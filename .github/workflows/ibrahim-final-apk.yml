@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - "ibrahim/universal-video-control"
+      - "ibrahim/microg-account-shortcut"
   pull_request:
     branches:
       - "dev"
