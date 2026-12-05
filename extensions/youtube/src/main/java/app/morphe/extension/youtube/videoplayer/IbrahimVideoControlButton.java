@@ -9,6 +9,8 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.pm.PackageInfo;
 import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
 import android.media.MediaCodecInfo;
 import android.media.MediaCodecList;
 import android.os.Build;
@@ -116,12 +118,44 @@ public final class IbrahimVideoControlButton {
                 .getInt(BUFFER_RESUME_KEY, 2);
     }
 
+    /**
+     * Opens MicroG-RE's own account/settings screen from Ibrahim's in-player panel.
+     * GmsCore must remain a separate Android package because it owns the
+     * app.revanced.android.gms package identity and Android AccountManager services.
+     */
+    private static void openMicroGSettings(Context context) {
+        Intent settingsIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("x-gms-settings://"));
+        settingsIntent.setPackage("app.revanced.android.gms");
+        settingsIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            context.startActivity(settingsIntent);
+        } catch (Exception ex) {
+            Logger.printException(() -> "MicroG-RE settings could not be opened; opening official download page", ex);
+            try {
+                Intent downloadIntent = new Intent(
+                        Intent.ACTION_VIEW,
+                        Uri.parse("https://morphe.software/microg")
+                );
+                downloadIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                context.startActivity(downloadIntent);
+            } catch (Exception downloadError) {
+                Logger.printException(() -> "MicroG-RE download page could not be opened", downloadError);
+                Utils.showToastShort("تعذر فتح إعدادات MicroG أو صفحة التنزيل");
+            }
+        }
+    }
+
     private static void showPanel(Context context) {
         try {
             final LinearLayout content = new LinearLayout(context);
             content.setOrientation(LinearLayout.VERTICAL);
             int pad = (int) (20 * context.getResources().getDisplayMetrics().density);
             content.setPadding(pad, pad / 2, pad, pad / 2);
+
+            Button googleAccountButton = new Button(context);
+            googleAccountButton.setText("إضافة أو إدارة حساب Google");
+            googleAccountButton.setOnClickListener(view -> openMicroGSettings(context));
+            content.addView(googleAccountButton);
 
             TextView codecTitle = new TextView(context);
             codecTitle.setText("سياسة ترميز الفيديو");
