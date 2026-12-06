@@ -1,0 +1,56 @@
+name: Inspect latest MicroG RE release for embedding
+
+on:
+  push:
+    branches:
+      - "ibrahim/embedded-google-account"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-microg-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download latest official ARM64 MicroG RE APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/microg-release
+          curl --fail --location --retry 3 \
+            "https://github.com/MorpheApp/MicroG-RE/releases/download/7.5.0/microg-7.5.0-icon-arm64-v8a.apk" \
+            --output build/microg-release/microg-7.5.0-arm64.apk
+          test -s build/microg-release/microg-7.5.0-arm64.apk
+
+      - name: Inspect DEX, manifest, and resource table
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=build/microg-release/microg-7.5.0-arm64.apk
+          unzip -Z1 "$APK" | grep -E '^classes[0-9]*\\.dex$' | sort -V > build/microg-release/dex-list.txt
+          mkdir -p build/microg-release/dex
+          while IFS= read -r DEX; do
+            unzip -p "$APK" "$DEX" > "build/microg-release/dex/$DEX"
+          done < build/microg-release/dex-list.txt
+          unzip -p "$APK" AndroidManifest.xml > build/microg-release/AndroidManifest.axml
+          unzip -p "$APK" resources.arsc > build/microg-release/resources.arsc
+          {
+            echo "Release: 7.5.0"
+            echo "APK bytes: $(stat -c %s "$APK")"
+            echo "DEX count: $(wc -l < build/microg-release/dex-list.txt)"
+            echo "DEX files:"
+            cat build/microg-release/dex-list.txt
+            echo "DEX sizes:"
+            du -h build/microg-release/dex/*
+            echo "Manifest bytes: $(stat -c %s build/microg-release/AndroidManifest.axml)"
+            echo "Resource table bytes: $(stat -c %s build/microg-release/resources.arsc)"
+          } | tee build/microg-release/report.txt
+
+      - name: Upload official MicroG RE inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: microg-re-7.5.0-arm64-inspection
+          path: build/microg-release/**
+          if-no-files-found: error
+          retention-days: 14
