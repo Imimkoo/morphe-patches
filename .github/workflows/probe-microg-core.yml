@@ -1,0 +1,84 @@
+name: Probe embedded MicroG core build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "ibrahim/embedded-google-account"
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  build-microg-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout Morphe patches
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Clone MicroG RE source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/MorpheApp/MicroG-RE.git tools/MicroG-RE
+          test -s tools/MicroG-RE/play-services-core/build.gradle
+          echo "MicroG source revision:"
+          git -C tools/MicroG-RE rev-parse HEAD
+
+      - name: Build MicroG Core APK from source
+        shell: bash
+        env:
+          GRADLE_MICROG_VERSION_WITHOUT_GIT: "1"
+        run: |
+          set -euo pipefail
+          cd tools/MicroG-RE
+          ./gradlew :play-services-core:assembleDefaultRelease --no-daemon --stacktrace
+
+      - name: Inspect MicroG APK components for embedding
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="$(find tools/MicroG-RE/play-services-core/build/outputs/apk -type f -name '*.apk' -print -quit)"
+          test -s "$APK"
+          mkdir -p build/microg-probe/dex
+          unzip -Z1 "$APK" | grep -E '^classes[0-9]*\\.dex$' | sort -V > build/microg-probe/dex-list.txt
+          while IFS= read -r DEX; do
+            unzip -p "$APK" "$DEX" > "build/microg-probe/dex/$DEX"
+          done < build/microg-probe/dex-list.txt
+          unzip -p "$APK" AndroidManifest.xml > build/microg-probe/AndroidManifest.axml
+          unzip -p "$APK" resources.arsc > build/microg-probe/resources.arsc
+          {
+            echo "APK: $APK"
+            echo "APK bytes: $(stat -c %s "$APK")"
+            echo "DEX files: $(wc -l < build/microg-probe/dex-list.txt)"
+            echo "DEX names:"
+            cat build/microg-probe/dex-list.txt
+            echo "DEX bytes:"
+            du -h build/microg-probe/dex/*
+            echo "Manifest bytes: $(stat -c %s build/microg-probe/AndroidManifest.axml)"
+            echo "Resource table bytes: $(stat -c %s build/microg-probe/resources.arsc)"
+          } | tee build/microg-probe/report.txt
+
+      - name: Upload MicroG source-build probe
+        uses: actions/upload-artifact@v4
+        with:
+          name: embedded-microg-core-probe
+          path: |
+            build/microg-probe/**
+            tools/MicroG-RE/play-services-core/build/outputs/apk/**/*.apk
+          if-no-files-found: error
+          retention-days: 14
