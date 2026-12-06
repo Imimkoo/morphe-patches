@@ -28,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
           APK=build/microg-release/microg-7.5.0-arm64.apk
-          unzip -Z1 "$APK" | grep -E '^classes[0-9]*\\.dex$' | sort -V > build/microg-release/dex-list.txt
+          unzip -Z1 "$APK" | grep -E '^classes[0-9]*[.]dex$' | sort -V > build/microg-release/dex-list.txt
           mkdir -p build/microg-release/dex
           while IFS= read -r DEX; do
             unzip -p "$APK" "$DEX" > "build/microg-release/dex/$DEX"
