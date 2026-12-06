@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - "ibrahim/universal-video-control"
+      - "ibrahim/embedded-google-account"
   pull_request:
     branches:
       - "dev"
@@ -57,7 +58,7 @@ jobs:
           set -euo pipefail
           mkdir -p tools/morphe build
           git clone --depth 1 https://github.com/MorpheApp/morphe-desktop.git tools/morphe/morphe-desktop
-          git clone --depth 1 --branch v2.5.0 https://github.com/MorpheApp/morphe-patcher.git tools/morphe/morphe-patcher
+          git clone --depth 1 --branch v2.8.2 https://github.com/MorpheApp/morphe-patcher.git tools/morphe/morphe-patcher
           git clone --depth 1 --branch v1.4.0 https://github.com/MorpheApp/morphe-library.git tools/morphe/morphe-library
           (
             cd tools/morphe/morphe-desktop
