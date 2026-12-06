@@ -57,7 +57,7 @@ jobs:
           APK="$(find tools/MicroG-RE/play-services-core/build/outputs/apk -type f -name '*.apk' -print -quit)"
           test -s "$APK"
           mkdir -p build/microg-probe/dex
-          unzip -Z1 "$APK" | grep -E '^classes[0-9]*\\.dex$' | sort -V > build/microg-probe/dex-list.txt
+          unzip -Z1 "$APK" | grep -E '^classes[0-9]*[.]dex$' | sort -V > build/microg-probe/dex-list.txt
           while IFS= read -r DEX; do
             unzip -p "$APK" "$DEX" > "build/microg-probe/dex/$DEX"
           done < build/microg-probe/dex-list.txt
