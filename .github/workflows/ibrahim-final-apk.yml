@@ -49,6 +49,17 @@ jobs:
           github-token: ${{ github.token }}
           path: source
 
+      - name: Download official MicroG-RE 7.5.0 (ARM64, no launcher icon)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 600 \
+            https://github.com/MorpheApp/MicroG-RE/releases/download/7.5.0/microg-7.5.0-noicon-arm64-v8a.apk \
+            -o build/microg-7.5.0-noicon-arm64-v8a.apk
+          echo "23c6e606bf9c55489de61a335936412bd1038bdbd8c21db489469d9e0afb1b0c  build/microg-7.5.0-noicon-arm64-v8a.apk" \
+            | sha256sum -c -
+
       - name: Build compatible Morphe CLI and download apksigner
         shell: bash
         env:
@@ -114,6 +125,7 @@ jobs:
             --striplibs arm64-v8a \
             -p "$MPP" \
             -e "Ibrahim: Universal video control" \
+            -e "GmsCore support" \
             -d "Custom branding" \
             -d "Change header" \
             -d "Return YouTube Dislike" \
@@ -190,6 +202,32 @@ jobs:
             cat build/signature.txt
           } > build/verification.txt
 
+      - name: Create one-download YouTube + MicroG package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/ibrahim-youtube-complete
+          cp build/youtube-21.30.216-dav1d-arm64.apk build/ibrahim-youtube-complete/Ibrahim-YouTube-21.30.216-ARM64.apk
+          cp build/microg-7.5.0-noicon-arm64-v8a.apk build/ibrahim-youtube-complete/MicroG-RE-7.5.0-ARM64-no-icon.apk
+          cat > build/ibrahim-youtube-complete/INSTALL.txt <<'EOF'
+          IBRAHIM YOUTUBE — ARM64
+
+          This package contains two Android packages, delivered together:
+          1. MicroG RE 7.5.0 (ARM64, no launcher icon) — Google services backend.
+          2. Ibrahim YouTube 21.30.216 (ARM64) — YouTube with Ibrahim controls and GmsCore support.
+
+          Install MicroG RE first, then install Ibrahim YouTube.
+          Keep MicroG RE installed; it runs as a background service and does not need a separate launcher icon.
+          Open Ibrahim YouTube and sign in through the Google account flow.
+
+          The YouTube app remains the only intended launcher icon. Android still records MicroG RE as a separate installed package because it provides system-level Google service APIs.
+
+          The Ibrahim player controls and AV1/buffer code are preserved from the selected development branch.
+          EOF
+          (cd build/ibrahim-youtube-complete && zip -9 -q ../Ibrahim-YouTube-Complete-ARM64.zip ./*)
+          unzip -t build/Ibrahim-YouTube-Complete-ARM64.zip >/dev/null
+          sha256sum build/Ibrahim-YouTube-Complete-ARM64.zip | tee build/complete-package-sha256.txt
+
       - name: Upload final APK and verification report
         uses: actions/upload-artifact@v4
         with:
@@ -199,5 +237,9 @@ jobs:
             build/verification.txt
             build/final-sha256.txt
             build/patch-result.json
+            build/microg-7.5.0-noicon-arm64-v8a.apk
+            build/Ibrahim-YouTube-Complete-ARM64.zip
+            build/complete-package-sha256.txt
+            build/ibrahim-youtube-complete/INSTALL.txt
           if-no-files-found: error
           retention-days: 30
