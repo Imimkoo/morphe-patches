@@ -40,14 +40,35 @@ jobs:
           echo "Built MPP: $MPP"
           ls -lh "$MPP"
 
-      - name: Download verified YouTube stock APK
-        uses: actions/download-artifact@v4
-        with:
-          name: youtube-21.30.216-stock-av1-inspection
-          repository: ${{ github.repository }}
-          run-id: 45085016704
-          github-token: ${{ github.token }}
-          path: source
+      - name: Download and verify YouTube 21.30.216 stock APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p source
+          BASE="https://archive.org/download/jhc-apks/apks/com.google.android.youtube"
+          STOCK="source/youtube-stock.apk"
+          EXPECTED_SHA256="3775a15129dcc4e5b80fc17b7e0841b7fdd1ca89a6e72baa798806f666c74d02"
+          FOUND=0
+          for VARIANT in arm64-v8a all; do
+            URL="$BASE/com.google.android.youtube-21.30.216-$VARIANT.apk"
+            echo "Trying $URL"
+            if curl --fail --location --retry 1 --connect-timeout 20 --max-time 600 "$URL" -o "source/candidate-$VARIANT.apk"; then
+              ACTUAL="$(sha256sum "source/candidate-$VARIANT.apk" | cut -d' ' -f1)"
+              echo "$VARIANT SHA256=$ACTUAL"
+              if [ "$ACTUAL" = "$EXPECTED_SHA256" ]; then
+                mv "source/candidate-$VARIANT.apk" "$STOCK"
+                echo "SOURCE_VARIANT=$VARIANT" | tee source/source.txt
+                FOUND=1
+                break
+              fi
+            fi
+            rm -f "source/candidate-$VARIANT.apk"
+          done
+          if [ "$FOUND" != 1 ]; then
+            echo "::error::Official YouTube source APK was not found or its SHA-256 did not match."
+            exit 1
+          fi
+          sha256sum "$STOCK" | tee source/source-sha256.txt
 
       - name: Download official MicroG-RE 7.5.0 (ARM64, no launcher icon)
         shell: bash
