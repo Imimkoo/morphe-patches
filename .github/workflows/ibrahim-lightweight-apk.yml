@@ -1,0 +1,199 @@
+name: Ibrahim lightweight YouTube + MicroG package
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - ibrahim/lightweight-buffer-clean
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ibrahim-lightweight-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Build Morphe patch bundle
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./gradlew :patches:buildAndroid -PpatchesName="Ibrahim Lightweight Buffer" --no-daemon
+          MPP="$(find patches/build/libs -type f -name '*.mpp' -print -quit)"
+          test -n "$MPP" && test -s "$MPP"
+          unzip -t "$MPP" >/dev/null
+          echo "MPP=$MPP" >> "$GITHUB_ENV"
+          sha256sum "$MPP" | tee build-mpp-sha256.txt
+
+      - name: Download pinned Morphe CLI and apksigner
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p tools
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 600 \
+            https://github.com/MorpheApp/morphe-desktop/releases/download/v2.6.3/morphe-desktop-2.6.3-all.jar \
+            -o tools/morphe-desktop.jar
+          echo "21f8c7a3f92a809d1d0f1927e6cd132eb3c0b5cc044341f55a3892ae90254628  tools/morphe-desktop.jar" | sha256sum -c -
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 300 \
+            https://raw.githubusercontent.com/asp345/morphe-builds/main/bin/apksigner.jar \
+            -o tools/apksigner.jar
+          echo "eefdd6aed9db9fb849e4c98a50d8741e19d1b674ba6547220bcb9c3ed152123a  tools/apksigner.jar" | sha256sum -c -
+
+      - name: Select and download a compatible Google-signed stock YouTube APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p source build
+          java -jar tools/morphe-desktop.jar list-patches --patches="$MPP" -f com.google.android.youtube > build/available-patches.txt
+          grep -Fx "Name: Ibrahim: Buffer control" build/available-patches.txt
+          grep -Fx "Name: GmsCore support" build/available-patches.txt
+          grep -Fx "Name: Remove background playback restrictions" build/available-patches.txt
+
+          java -jar tools/morphe-desktop.jar list-versions --patches="$MPP" -f com.google.android.youtube > build/compatible-versions.txt
+          sed -n '/Most common compatible versions:/,$p' build/compatible-versions.txt \
+            | awk 'NR > 1 && $1 ~ /^[0-9][0-9A-Za-z._-]*$/ {print $1}' \
+            | sort -Vu -r > build/versions.txt
+          test -s build/versions.txt
+
+          BASE="https://archive.org/download/jhc-apks/apks/com.google.android.youtube"
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 120 "$BASE/" -o build/archive-listing.html
+          STOCK=""
+          while IFS= read -r VERSION; do
+            FILE="com.google.android.youtube-$VERSION-all.apk"
+            if grep -qF "$FILE" build/archive-listing.html; then
+              echo "Downloading compatible source: $FILE"
+              curl --fail --location --retry 3 --connect-timeout 20 --max-time 900 "$BASE/$FILE" -o source/youtube-stock.apk
+              STOCK="source/youtube-stock.apk"
+              echo "$VERSION" > source/youtube-version.txt
+              break
+            fi
+          done < build/versions.txt
+          test -n "$STOCK" && test -s "$STOCK"
+          echo "STOCK=$STOCK" >> "$GITHUB_ENV"
+          sha256sum "$STOCK" | tee source/stock-sha256.txt
+
+          java -jar tools/apksigner.jar verify --print-certs "$STOCK" | tee source/stock-signature.txt
+          grep -F "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a" source/stock-signature.txt
+
+      - name: Download and verify MicroG RE ARM64
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 600 \
+            https://github.com/MorpheApp/MicroG-RE/releases/download/7.5.0/microg-7.5.0-noicon-arm64-v8a.apk \
+            -o build/microg-7.5.0-noicon-arm64-v8a.apk
+          echo "23c6e606bf9c55489de61a335936412bd1038bdbd8c21db489469d9e0afb1b0c  build/microg-7.5.0-noicon-arm64-v8a.apk" | sha256sum -c -
+
+      - name: Patch YouTube with buffer control and GmsCore support
+        shell: bash
+        run: |
+          set -euo pipefail
+          java -jar tools/morphe-desktop.jar patch "$STOCK" \
+            -o build/youtube-unsigned.apk \
+            --unsigned \
+            --striplibs arm64-v8a \
+            -p "$MPP" \
+            -e "Ibrahim: Buffer control" \
+            -e "GmsCore support" \
+            -e "Remove background playback restrictions" \
+            -d "Custom branding" \
+            -d "Change header" \
+            -d "Return YouTube Dislike" \
+            -r build/patch-result.json \
+            -t build/patch-tmp
+          test -s build/youtube-unsigned.apk
+          jq -e '.success == true and (.failedPatches | length) == 0' build/patch-result.json
+          jq -e '.appliedPatches | index("Ibrahim: Buffer control") != null' build/patch-result.json
+          jq -e '.appliedPatches | index("GmsCore support") != null' build/patch-result.json
+          jq -e '.appliedPatches | index("Remove background playback restrictions") != null' build/patch-result.json
+          unzip -t build/youtube-unsigned.apk >/dev/null
+
+          : > build/dex-strings.txt
+          while IFS= read -r DEX; do
+            unzip -p build/youtube-unsigned.apk "$DEX" | strings >> build/dex-strings.txt
+          done < <(unzip -Z1 build/youtube-unsigned.apk | grep -E '^classes[0-9]*\.dex$')
+          grep -q "IbrahimBufferOnlyButton" build/dex-strings.txt
+          ! grep -q "IbrahimVideoControlButton" build/dex-strings.txt
+          ! grep -q "IbrahimAv1DecoderProbe" build/dex-strings.txt
+          ! grep -q "Ibrahim Universal video control" build/dex-strings.txt
+
+      - name: Sign and verify YouTube APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          keytool -genkeypair -noprompt \
+            -alias release -keyalg RSA -keysize 2048 -validity 10000 \
+            -keystore build/ibrahim-debug.keystore \
+            -storepass android -keypass android \
+            -dname "CN=Ibrahim Lightweight Build,O=Morphe,C=EG"
+          java -jar tools/apksigner.jar sign \
+            --ks build/ibrahim-debug.keystore \
+            --ks-pass pass:android \
+            --key-pass pass:android \
+            --ks-key-alias release \
+            --v4-signing-enabled false \
+            --out build/Ibrahim-YouTube-Lightweight-ARM64.apk \
+            build/youtube-unsigned.apk
+          java -jar tools/apksigner.jar verify --print-certs build/Ibrahim-YouTube-Lightweight-ARM64.apk | tee build/youtube-signature.txt
+          unzip -t build/Ibrahim-YouTube-Lightweight-ARM64.apk >/dev/null
+          sha256sum build/Ibrahim-YouTube-Lightweight-ARM64.apk | tee build/youtube-sha256.txt
+
+      - name: Create one-download package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p package
+          cp build/Ibrahim-YouTube-Lightweight-ARM64.apk package/
+          cp build/microg-7.5.0-noicon-arm64-v8a.apk package/MicroG-RE-7.5.0-ARM64-no-icon.apk
+          cp source/stock-sha256.txt package/
+          cp source/stock-signature.txt package/
+          cp build/youtube-sha256.txt package/
+          cp build/youtube-signature.txt package/
+          cp build/patch-result.json package/
+          cp build-mpp-sha256.txt package/
+          cat > package/INSTALL.txt <<'EOF'
+          IBRAHIM LIGHTWEIGHT YOUTUBE — ARM64
+
+          This single ZIP contains two Android installers:
+          1. MicroG RE 7.5.0 ARM64 (no launcher icon).
+          2. Ibrahim YouTube ARM64 with the buffer-only control and GmsCore support.
+
+          Install MicroG RE first, then install Ibrahim YouTube.
+          MicroG remains a separate Android package; hiding its launcher icon does not merge it into YouTube.
+
+          The player contains only the Ibrahim buffer control. Background playback is enabled, but the app does not claim to switch to an audio-only stream when the screen locks. Video data use may therefore continue in the background.
+          EOF
+          (cd package && zip -9 -q ../build/Ibrahim-YouTube-Lightweight-Complete-ARM64.zip ./*)
+          unzip -t build/Ibrahim-YouTube-Lightweight-Complete-ARM64.zip >/dev/null
+          sha256sum build/Ibrahim-YouTube-Lightweight-Complete-ARM64.zip | tee build/complete-package-sha256.txt
+
+      - name: Upload verified package
+        uses: actions/upload-artifact@v7
+        with:
+          name: Ibrahim-YouTube-Lightweight-Complete-ARM64
+          path: |
+            build/Ibrahim-YouTube-Lightweight-Complete-ARM64.apk
+            build/Ibrahim-YouTube-Lightweight-Complete-ARM64.zip
+            build/youtube-sha256.txt
+            build/complete-package-sha256.txt
+            build/patch-result.json
+            source/stock-sha256.txt
+            source/stock-signature.txt
+          if-no-files-found: error
+          retention-days: 30
