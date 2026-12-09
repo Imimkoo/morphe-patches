@@ -54,7 +54,9 @@ jobs:
           test -s source/youtube-stock.apk
           echo "3775a15129dcc4e5b80fc17b7e0841b7fdd1ca89a6e72baa798806f666c74d02  source/youtube-stock.apk" | sha256sum -c -
           sha256sum source/youtube-stock.apk | tee source/source-sha256.txt
-          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging source/youtube-stock.apk | grep -F "package: name='com.google.android.youtube' versionName='21.30.216'"
+          BADGING="$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging source/youtube-stock.apk)"
+          printf '%s\n' "$BADGING" | grep -F "package: name='com.google.android.youtube'"
+          printf '%s\n' "$BADGING" | grep -F "versionCode='1561187872'"
       - name: Download official MicroG-RE 7.5.0 (ARM64, no launcher icon)
         shell: bash
         run: |
