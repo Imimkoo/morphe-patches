@@ -658,8 +658,8 @@ public final class IbrahimVideoControlButton {
                 }
             }
             lastCodecDecision = av1DecoderAvailable
-                    ? "PREFER_AV1: AV1 أولًا داخل كل دقة مع إبقاء البدائل"
-                    : "PREFER_AV1: dav1d غير متاح؛ ترتيب آمن دون فرض AV1";
+                    ? "AV1_CAPABILITY_SPOOF: إخفاء VP9/AVC عن فحص الدعم مع بقاء AV1 قابلًا للفك"
+                    : "AV1_CAPABILITY_SPOOF متوقف مؤقتًا: dav1d غير متاح؛ السماح بالبدائل";
         }
 
         StringBuilder summary = new StringBuilder();
@@ -692,11 +692,11 @@ public final class IbrahimVideoControlButton {
     public static boolean allowVP9() {
         // Capability deception layer: report VP9 unavailable so YouTube does not
         // prefer it over AV1. This is not a user-selectable Force mode.
-        return false;
+        return !isDav1dAvailable();
     }
 
     /**
-     * Hook: filters video MIME types in Force AV1 only mode.
+     * Hook: advertises AV1 and masks competing video codecs only while the bundled decoder is loadable.
      * Audio codecs are deliberately left untouched.
      */
     public static boolean allowCodec(String mimeType) {
@@ -706,7 +706,8 @@ public final class IbrahimVideoControlButton {
         // only when the bundled dav1d library is actually loadable. This makes
         // YouTube's own selector choose from the AV1 formats it receives.
         if (!normalized.startsWith("video/")) return true;
-        return normalized.contains("av01") && isDav1dAvailable();
+        if (!isDav1dAvailable()) return true;
+        return normalized.contains("av01");
     }
 
     /**
