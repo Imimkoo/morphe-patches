@@ -658,21 +658,28 @@ public final class IbrahimVideoControlButton {
                     ? "STRICT_AV1: المنافسون محجوبون؛ dav1d متاح"
                     : "STRICT_AV1: المنافسون محجوبون؛ dav1d غير متاح وقد يتوقف التشغيل";
         } else {
-            // Stable ordering: preserve descending resolution, then prefer AV1, VP9, AVC.
-            // Audio formats retain their relative order and are not ranked against video.
-            Collections.sort(result, new Comparator<VideoFormat.FormatInterface>() {
+            // Sort only video entries, then put them back into the same video slots.
+            // This keeps audio positions and order untouched and avoids a mixed-type comparator.
+            ArrayList<VideoFormat.FormatInterface> videoFormats = new ArrayList<>();
+            for (VideoFormat.FormatInterface format : result) {
+                String mime = format == null ? "" : format.patch_getMimeType();
+                if (mime != null && mime.toLowerCase(Locale.ROOT).startsWith("video/")) videoFormats.add(format);
+            }
+            Collections.sort(videoFormats, new Comparator<VideoFormat.FormatInterface>() {
                 @Override public int compare(VideoFormat.FormatInterface left, VideoFormat.FormatInterface right) {
-                    if (left == null || right == null) return 0;
-                    String lm = left.patch_getMimeType();
-                    String rm = right.patch_getMimeType();
-                    boolean lv = lm != null && lm.toLowerCase(Locale.ROOT).startsWith("video/");
-                    boolean rv = rm != null && rm.toLowerCase(Locale.ROOT).startsWith("video/");
-                    if (!lv || !rv) return 0;
                     int height = Integer.compare(right.patch_getHeight(), left.patch_getHeight());
                     if (height != 0) return height;
-                    return Integer.compare(codecRank(lm), codecRank(rm));
+                    return Integer.compare(codecRank(left.patch_getMimeType()), codecRank(right.patch_getMimeType()));
                 }
             });
+            int videoIndex = 0;
+            for (int i = 0; i < result.size(); i++) {
+                VideoFormat.FormatInterface format = result.get(i);
+                String mime = format == null ? "" : format.patch_getMimeType();
+                if (mime != null && mime.toLowerCase(Locale.ROOT).startsWith("video/")) {
+                    result.set(i, videoFormats.get(videoIndex++));
+                }
+            }
             lastCodecDecision = av1DecoderAvailable
                     ? "PREFER_AV1: AV1 أولًا داخل كل دقة مع إبقاء البدائل"
                     : "PREFER_AV1: dav1d غير متاح؛ ترتيب آمن دون فرض AV1";
@@ -728,7 +735,7 @@ public final class IbrahimVideoControlButton {
         }
         // Strict mode is strict even when dav1d is unavailable: do not silently
         // fall back to AVC/VP9. The panel reports decoder availability separately.
-        return "video/av01".equalsIgnoreCase(mimeType);
+        return mimeType.toLowerCase(java.util.Locale.ROOT).contains("av01");
     }
 
     /**
