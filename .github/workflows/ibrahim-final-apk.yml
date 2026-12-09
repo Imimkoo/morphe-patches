@@ -68,23 +68,20 @@ jobs:
           echo "23c6e606bf9c55489de61a335936412bd1038bdbd8c21db489469d9e0afb1b0c  build/microg-7.5.0-noicon-arm64-v8a.apk" \
             | sha256sum -c -
 
-      - name: Build compatible Morphe CLI and download apksigner
+      - name: Download version-matched Morphe CLI and apksigner
         shell: bash
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          mkdir -p tools/morphe build
-          git clone --depth 1 https://github.com/MorpheApp/morphe-desktop.git tools/morphe/morphe-desktop
-          git clone --depth 1 --branch v2.5.0 https://github.com/MorpheApp/morphe-patcher.git tools/morphe/morphe-patcher
-          git clone --depth 1 --branch v1.4.0 https://github.com/MorpheApp/morphe-library.git tools/morphe/morphe-library
-          (
-            cd tools/morphe/morphe-desktop
-            ./gradlew build --no-daemon
-            cp "$(find build/libs -type f -name 'morphe-desktop-*-all.jar' -print -quit)" ../../../tools/morphe-desktop.jar
-          )
-          test -s tools/morphe-desktop.jar
+          mkdir -p tools build
+          # This patch source declares Morphe patcher 2.4.0. Use the matching
+          # published desktop CLI instead of compiling the moving desktop main
+          # branch against unrelated patcher/library versions.
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 600 \
+            https://github.com/MorpheApp/morphe-desktop/releases/download/v2.4.0/morphe-desktop-2.4.0-all.jar \
+            -o tools/morphe-desktop.jar
+          echo "d5f75c05e6c84731dc18faa658810a3ed49ab32d60b756da8503432e78cf1477  tools/morphe-desktop.jar" | sha256sum -c -
           java -jar tools/morphe-desktop.jar --help > build/morphe-cli-help.txt 2>&1 || true
+          grep -q "patch" build/morphe-cli-help.txt
 
           curl --fail --location --retry 2 --connect-timeout 20 --max-time 300 \
             https://raw.githubusercontent.com/asp345/morphe-builds/main/bin/apksigner.jar \
