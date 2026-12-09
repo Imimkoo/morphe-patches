@@ -690,10 +690,9 @@ public final class IbrahimVideoControlButton {
 
     /** Hook: controls whether YouTube may use VP9. */
     public static boolean allowVP9() {
-        Context context = getContext();
-        // Prefer AV1 must keep all normal fallback codecs available. Only the
-        // explicit strict mode may reject VP9.
-        return context == null || getMode(context) != FORCE_AV1_ONLY;
+        // Capability deception layer: report VP9 unavailable so YouTube does not
+        // prefer it over AV1. This is not a user-selectable Force mode.
+        return false;
     }
 
     /**
@@ -701,18 +700,13 @@ public final class IbrahimVideoControlButton {
      * Audio codecs are deliberately left untouched.
      */
     public static boolean allowCodec(String mimeType) {
-        Context context = getContext();
-        if (context == null) return true;
-        if (isAudioOnly(context)) {
-            return mimeType == null || !mimeType.toLowerCase(java.util.Locale.ROOT).startsWith("video/");
-        }
-        if (getMode(context) != FORCE_AV1_ONLY) return true;
-        if (mimeType == null || !mimeType.toLowerCase(java.util.Locale.ROOT).startsWith("video/")) {
-            return true;
-        }
-        // Strict mode is strict even when dav1d is unavailable: do not silently
-        // fall back to AVC/VP9. The panel reports decoder availability separately.
-        return mimeType.toLowerCase(java.util.Locale.ROOT).contains("av01");
+        if (mimeType == null) return true;
+        String normalized = mimeType.toLowerCase(Locale.ROOT);
+        // Preserve every audio codec. For video capability checks, advertise AV1
+        // only when the bundled dav1d library is actually loadable. This makes
+        // YouTube's own selector choose from the AV1 formats it receives.
+        if (!normalized.startsWith("video/")) return true;
+        return normalized.contains("av01") && isDav1dAvailable();
     }
 
     /**
