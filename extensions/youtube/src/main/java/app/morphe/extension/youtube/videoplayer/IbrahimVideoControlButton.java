@@ -54,16 +54,13 @@ import app.morphe.extension.youtube.patches.VideoInformation;
 @SuppressWarnings("unused")
 public final class IbrahimVideoControlButton {
     private static final String PREFS = "ibrahim_universal_video_control";
-    private static final String MODE_KEY = "codec_mode_v2";
     private static final String BUFFER_ENABLED_KEY = "buffer_enabled";
     private static final String BUFFER_TARGET_KEY = "buffer_target_seconds";
     private static final String BUFFER_RESUME_KEY = "buffer_resume_seconds";
     private static final String BUFFER_STABILITY_KEY = "buffer_stability_ms";
     private static final String AUDIO_ONLY_KEY = "audio_only";
 
-    public static final int DEFAULT = 0;
     public static final int PREFER_AV1 = 1;
-    public static final int FORCE_AV1_ONLY = 2;
 
     private static volatile Context appContext;
     private static volatile boolean bufferThrottled;
@@ -90,10 +87,6 @@ public final class IbrahimVideoControlButton {
         } catch (Exception ex) {
             Logger.printException(() -> "Ibrahim button initialization failed", ex);
         }
-    }
-
-    private static int getMode(Context context) {
-        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(MODE_KEY, PREFER_AV1);
     }
 
     private static Context getContext() {
@@ -123,7 +116,7 @@ public final class IbrahimVideoControlButton {
     public static ClientType getPreferredAv1Client(ClientType requested) {
         Context context = getContext();
         if (context == null) return requested;
-        if (isAudioOnly(context) || getMode(context) == DEFAULT || !isDav1dAvailable()) return requested;
+        if (isAudioOnly(context) || !isDav1dAvailable()) return requested;
         // Prefer the AV1-capable visionOS device profile that does not require the
         // JavaScript/PoToken path used by TV_SIMPLY. TV_SIMPLY and TV_SABR can be
         // skipped entirely when the embedded JS engine is unavailable.
@@ -253,33 +246,15 @@ public final class IbrahimVideoControlButton {
             content.setOrientation(LinearLayout.VERTICAL);
             scroll.addView(content);
 
-            LinearLayout codecSection = panelSection(context, content, "اختيار الترميز", surfaceColor, textPrimary);
-            RadioGroup codecGroup = new RadioGroup(context);
-            codecGroup.setOrientation(RadioGroup.VERTICAL);
-            int[] modes = { PREFER_AV1, FORCE_AV1_ONLY, DEFAULT };
-            String[] labels = {
-                    "الأفضل تلقائيًا — AV1 أولًا مع السماح ببديل متوافق",
-                    "AV1 فقط — إذا لم تتوفر نسخة AV1 قابلة للفك فسيتوقف الفيديو بدل تغيير الترميز",
-                    "اختيار YouTube الأصلي — بدون فرض ترميز"
-            };
-            int selectedMode = getMode(context);
-            for (int i = 0; i < modes.length; i++) {
-                RadioButton option = new RadioButton(context);
-                option.setId(View.generateViewId());
-                option.setTag(modes[i]);
-                option.setText(labels[i]);
-                option.setTextSize(14);
-                option.setTextColor(textPrimary);
-                option.setPadding(0, dp(context, 5), 0, dp(context, 5));
-                codecGroup.addView(option);
-                if (modes[i] == selectedMode) option.setChecked(true);
-            }
-            codecSection.addView(codecGroup);
+            LinearLayout codecSection = panelSection(context, content, "سياسة الترميز", surfaceColor, textPrimary);
+            TextView codecPolicy = panelText(context,
+                    "وضع واحد فقط: AV1 أولًا. لا يوجد وضع إجبار منفصل ولا مفتاح اختيار وهمي.",
+                    14, textPrimary, true);
+            codecSection.addView(codecPolicy);
             String codecHintText = isDav1dAvailable()
-                    ? "تفضيل AV1 يطلب نسخة AV1 أولًا مع إبقاء بدائل التشغيل. لا يتم تزوير قدرات الجهاز."
-                    : "مفكك dav1d غير متاح الآن؛ سيحتفظ التطبيق بترميزات YouTube المتوافقة حتى لا يتوقف الفيديو.";
-            TextView codecHint = panelText(context, codecHintText, 12, textSecondary, false);
-            codecSection.addView(codecHint);
+                    ? "dav1d موجود داخل التطبيق؛ اختيار YouTube الفعلي وفك الإطار وعرضه تُقاس كلٌّ على حدة."
+                    : "dav1d غير متاح؛ سيبقى التشغيل على ترميز متوافق بدل تعطيل الفيديو.";
+            codecSection.addView(panelText(context, codecHintText, 12, textSecondary, false));
 
             LinearLayout bufferSection = panelSection(context, content, "توفير الإنترنت والتحكم في البفر",
                     surfaceColor, textPrimary);
@@ -397,15 +372,7 @@ public final class IbrahimVideoControlButton {
             dialog.setCanceledOnTouchOutside(true);
             closeButton.setOnClickListener(view -> dialog.dismiss());
             saveButton.setOnClickListener(view -> {
-                int checkedId = codecGroup.getCheckedRadioButtonId();
                 int mode = PREFER_AV1;
-                for (int i = 0; i < codecGroup.getChildCount(); i++) {
-                    RadioButton option = (RadioButton) codecGroup.getChildAt(i);
-                    if (option.getId() == checkedId) {
-                        mode = (int) option.getTag();
-                        break;
-                    }
-                }
                 int target = targetBar.getProgress();
                 int resume = target > 0
                         ? Math.min(resumeBar.getProgress(), Math.max(0, target - 1))
@@ -624,11 +591,10 @@ public final class IbrahimVideoControlButton {
             String videoId, List<VideoFormat.FormatInterface> adaptiveFormats) {
         Context context = getContext();
         if (adaptiveFormats == null || adaptiveFormats.isEmpty() || context == null
-                || isAudioOnly(context) || getMode(context) == DEFAULT) {
+                || isAudioOnly(context)) {
             return adaptiveFormats;
         }
 
-        final boolean strict = getMode(context) == FORCE_AV1_ONLY;
         final boolean av1DecoderAvailable = isDav1dAvailable();
         final ArrayList<VideoFormat.FormatInterface> result = new ArrayList<>(adaptiveFormats);
         int av1Count = 0, vp9Count = 0, avcCount = 0, otherVideoCount = 0, audioCount = 0;
@@ -648,43 +614,35 @@ public final class IbrahimVideoControlButton {
             }
         }
 
-        if (strict) {
-            result.removeIf(format -> {
-                if (format == null) return true;
-                String mime = format.patch_getMimeType();
-                String normalized = mime == null ? "" : mime.toLowerCase(Locale.ROOT);
-                return normalized.startsWith("video/") && !normalized.contains("av01");
-            });
-            lastCodecDecision = av1DecoderAvailable
-                    ? "STRICT_AV1: المنافسون محجوبون؛ dav1d متاح"
-                    : "STRICT_AV1: المنافسون محجوبون؛ dav1d غير متاح وقد يتوقف التشغيل";
-        } else {
-            // Sort only video entries, then put them back into the same video slots.
-            // This keeps audio positions and order untouched and avoids a mixed-type comparator.
-            ArrayList<VideoFormat.FormatInterface> videoFormats = new ArrayList<>();
-            for (VideoFormat.FormatInterface format : result) {
-                String mime = format == null ? "" : format.patch_getMimeType();
-                if (mime != null && mime.toLowerCase(Locale.ROOT).startsWith("video/")) videoFormats.add(format);
-            }
-            Collections.sort(videoFormats, new Comparator<VideoFormat.FormatInterface>() {
-                @Override public int compare(VideoFormat.FormatInterface left, VideoFormat.FormatInterface right) {
-                    int height = Integer.compare(right.patch_getHeight(), left.patch_getHeight());
-                    if (height != 0) return height;
-                    return Integer.compare(codecRank(left.patch_getMimeType()), codecRank(right.patch_getMimeType()));
-                }
-            });
-            int videoIndex = 0;
-            for (int i = 0; i < result.size(); i++) {
-                VideoFormat.FormatInterface format = result.get(i);
-                String mime = format == null ? "" : format.patch_getMimeType();
-                if (mime != null && mime.toLowerCase(Locale.ROOT).startsWith("video/")) {
-                    result.set(i, videoFormats.get(videoIndex++));
-                }
-            }
-            lastCodecDecision = av1DecoderAvailable
-                    ? "PREFER_AV1: AV1 أولًا داخل كل دقة مع إبقاء البدائل"
-                    : "PREFER_AV1: dav1d غير متاح؛ ترتيب آمن دون فرض AV1";
+        // Sort only video entries, then put them back into the same video slots.
+        // This keeps audio positions and order untouched and avoids a mixed-type comparator.
+        ArrayList<VideoFormat.FormatInterface> videoFormats = new ArrayList<>();
+        for (VideoFormat.FormatInterface format : result) {
+            String mime = format == null ? "" : format.patch_getMimeType();
+            if (mime != null && mime.toLowerCase(Locale.ROOT).startsWith("video/")) videoFormats.add(format);
         }
+        Collections.sort(videoFormats, new Comparator<VideoFormat.FormatInterface>() {
+            @Override public int compare(VideoFormat.FormatInterface left, VideoFormat.FormatInterface right) {
+                // Codec preference is primary; resolution breaks ties within a codec.
+                int codec = Integer.compare(codecRank(left.patch_getMimeType()), codecRank(right.patch_getMimeType()));
+                if (codec != 0) return codec;
+                return Integer.compare(right.patch_getHeight(), left.patch_getHeight());
+            }
+        });
+        int videoIndex = 0;
+        for (int i = 0; i < result.size(); i++) {
+            VideoFormat.FormatInterface format = result.get(i);
+            String mime = format == null ? "" : format.patch_getMimeType();
+            if (mime != null && mime.toLowerCase(Locale.ROOT).startsWith("video/")) {
+                result.set(i, videoFormats.get(videoIndex++));
+            }
+        }
+        lastCodecDecision = av1DecoderAvailable
+                ? "AV1_CAPABILITY_SPOOF: إخفاء VP9/AVC عن فحص الدعم مع بقاء AV1 قابلًا للفك"
+                : "AV1_CAPABILITY_SPOOF متوقف مؤقتًا: dav1d غير متاح؛ السماح بالبدائل";
+        lastCodecDecision = av1DecoderAvailable
+                ? "AV1_CAPABILITY_SPOOF: إخفاء الترميزات المنافسة عن فحص الدعم"
+                : "AV1_CAPABILITY_SPOOF متوقف مؤقتًا: dav1d غير متاح؛ السماح بالبدائل";
 
         StringBuilder summary = new StringBuilder();
         summary.append("videoId=").append(videoId == null ? "" : videoId)
@@ -714,29 +672,24 @@ public final class IbrahimVideoControlButton {
 
     /** Hook: controls whether YouTube may use VP9. */
     public static boolean allowVP9() {
-        Context context = getContext();
-        // Prefer AV1 must keep all normal fallback codecs available. Only the
-        // explicit strict mode may reject VP9.
-        return context == null || getMode(context) != FORCE_AV1_ONLY;
+        // Capability deception layer: report VP9 unavailable so YouTube does not
+        // prefer it over AV1. This is not a user-selectable Force mode.
+        return !isDav1dAvailable();
     }
 
     /**
-     * Hook: filters video MIME types in Force AV1 only mode.
+     * Hook: advertises AV1 and masks competing video codecs only while the bundled decoder is loadable.
      * Audio codecs are deliberately left untouched.
      */
     public static boolean allowCodec(String mimeType) {
-        Context context = getContext();
-        if (context == null) return true;
-        if (isAudioOnly(context)) {
-            return mimeType == null || !mimeType.toLowerCase(java.util.Locale.ROOT).startsWith("video/");
-        }
-        if (getMode(context) != FORCE_AV1_ONLY) return true;
-        if (mimeType == null || !mimeType.toLowerCase(java.util.Locale.ROOT).startsWith("video/")) {
-            return true;
-        }
-        // Strict mode is strict even when dav1d is unavailable: do not silently
-        // fall back to AVC/VP9. The panel reports decoder availability separately.
-        return mimeType.toLowerCase(java.util.Locale.ROOT).contains("av01");
+        if (mimeType == null) return true;
+        String normalized = mimeType.toLowerCase(Locale.ROOT);
+        // Preserve every audio codec. For video capability checks, advertise AV1
+        // only when the bundled dav1d library is actually loadable. This makes
+        // YouTube's own selector choose from the AV1 formats it receives.
+        if (!normalized.startsWith("video/")) return true;
+        if (!isDav1dAvailable()) return true;
+        return normalized.contains("av01");
     }
 
     /**
