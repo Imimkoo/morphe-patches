@@ -185,9 +185,13 @@ jobs:
             -e "Ibrahim: Universal video control" \
             -e "GmsCore support" \
             -e "Custom branding" \
+            -e "Downloads" \
+            -e "Hide ads" \
             "-OcustomName=Ibrahim YouTube" \
             "-OcustomIcon=build/ibrahim-icon" \
             -d "Change header" \
+            -d "Disable video codecs" \
+            -d "Playback buffer" \
             -r build/patch-result.json \
             -t build/patch-tmp
           test -s build/youtube-unsigned.apk
