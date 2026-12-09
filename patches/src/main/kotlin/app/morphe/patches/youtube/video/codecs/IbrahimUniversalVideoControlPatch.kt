@@ -68,8 +68,10 @@ val ibrahimUniversalVideoControlPatch = patch(
             """
         )
 
-        // Use the APK-bundled dav1d JNI library rather than Android MediaCodec.
-        // This removes the hardware/system-codec gate only for AV1 streams.
+        // Prefer Android's real AV1 MediaCodec decoder when the device exposes one.
+        // On this device that decoder is software (c2.android.av1.decoder /
+        // c2.android.av1-dav1d.decoder), so this still provides software AV1 decode.
+        // Use the APK-bundled dav1d renderer only when Android has no AV1 decoder.
         EmbeddedDav1dFormatFingerprint.method.addInstructionsWithLabels(
             0,
             """
@@ -79,6 +81,9 @@ val ibrahimUniversalVideoControlPatch = patch(
                 invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
                 move-result v0
                 if-eqz v0, :ibrahim_no_dav1d
+                invoke-static {}, $IBRAHIM_CLASS->hasSystemAv1Decoder()Z
+                move-result v0
+                if-nez v0, :ibrahim_no_dav1d
                 invoke-static {}, Landroidx/media3/decoder/av1/Dav1dLibrary;->a()Z
                 move-result v0
                 return v0
