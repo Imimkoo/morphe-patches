@@ -323,7 +323,7 @@ public final class IbrahimVideoControlButton {
 
             targetBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
                 @Override public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                    int target = progress + 1;
+                    int target = progress;
                     targetLabel.setText("الحد الأمامي: " + (target == 0 ? "غير محدود" : target + " ثانية"));
                     if (target > 1 && resumeBar.getProgress() >= target) {
                         resumeBar.setProgress(Math.max(1, target - 3));
