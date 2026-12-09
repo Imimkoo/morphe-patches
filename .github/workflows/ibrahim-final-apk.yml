@@ -121,8 +121,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m pip install --quiet pillow
-          python3 - <<'PY'
+          python3 -m venv build/icon-venv
+          build/icon-venv/bin/pip install --quiet pillow
+          build/icon-venv/bin/python - <<'PY'
           from PIL import Image, ImageDraw, ImageFont
           from pathlib import Path
           import math
