@@ -251,7 +251,7 @@ public final class IbrahimVideoControlButton {
             int[] modes = { PREFER_AV1, FORCE_AV1_ONLY, DEFAULT };
             String[] labels = {
                     "الأفضل تلقائيًا — AV1 أولًا مع السماح ببديل متوافق",
-                    "AV1 فقط عند توفر المفكك — وإلا يعود للوضع المتوافق",
+                    "AV1 فقط — إذا لم تتوفر نسخة AV1 قابلة للفك فسيتوقف الفيديو بدل تغيير الترميز",
                     "اختيار YouTube الأصلي — بدون فرض ترميز"
             };
             int selectedMode = getMode(context);
@@ -604,8 +604,9 @@ public final class IbrahimVideoControlButton {
     /** Hook: controls whether YouTube may use VP9. */
     public static boolean allowVP9() {
         Context context = getContext();
-        // Preserve YouTube's original behavior if the app context is not ready yet.
-        return context == null || getMode(context) == DEFAULT || !isDav1dAvailable();
+        // Prefer AV1 must keep all normal fallback codecs available. Only the
+        // explicit strict mode may reject VP9.
+        return context == null || getMode(context) != FORCE_AV1_ONLY;
     }
 
     /**
@@ -618,10 +619,12 @@ public final class IbrahimVideoControlButton {
         if (isAudioOnly(context)) {
             return mimeType == null || !mimeType.toLowerCase(java.util.Locale.ROOT).startsWith("video/");
         }
-        if (getMode(context) != FORCE_AV1_ONLY || !isDav1dAvailable()) return true;
+        if (getMode(context) != FORCE_AV1_ONLY) return true;
         if (mimeType == null || !mimeType.toLowerCase(java.util.Locale.ROOT).startsWith("video/")) {
             return true;
         }
+        // Strict mode is strict even when dav1d is unavailable: do not silently
+        // fall back to AVC/VP9. The panel reports decoder availability separately.
         return "video/av01".equalsIgnoreCase(mimeType);
     }
 
