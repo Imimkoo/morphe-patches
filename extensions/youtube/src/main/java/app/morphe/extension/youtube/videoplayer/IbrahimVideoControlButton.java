@@ -331,7 +331,7 @@ public final class IbrahimVideoControlButton {
 
             LinearLayout statusSection = panelSection(context, content, "حالة التشغيل", surfaceColor, textPrimary);
             TextView liveInfo = panelText(context,
-                    currentVideoSummary() + "\n" + av1DecoderSummary()
+                    currentVideoSummary() + "\n" + systemAv1DecoderSummary() + "\n" + av1DecoderSummary()
                             + "\nمسار فك الفيديو: " + rendererSummary()
                             + "\n" + currentBufferSummary(context)
                             + "\nلم نعرض اسم الترميز كحقيقة إلا إذا أكده المشغل؛ راجع إحصاءات YouTube للتأكيد النهائي.",
@@ -704,7 +704,8 @@ public final class IbrahimVideoControlButton {
             }
         }
         lastCodecDecision = systemAv1Available
-                ? "AV1_FIRST: استخدام Android MediaCodec AV1 (قد يكون Software) مع استبعاد المقاسات غير المدعومة؛ إخفاء VP9/AVC."\n                : "AV1_FIRST: لا يوجد Android AV1 decoder؛ تجربة dav1d المدمج فقط؛ إخفاء VP9/AVC.";
+                ? "AV1_FIRST: استخدام Android MediaCodec AV1 (قد يكون Software) مع استبعاد المقاسات غير المدعومة؛ إخفاء VP9/AVC."
+                : "AV1_FIRST: لا يوجد Android AV1 decoder؛ تجربة dav1d المدمج فقط؛ إخفاء VP9/AVC.";
 
         StringBuilder summary = new StringBuilder();
         summary.append("videoId=").append(videoId == null ? "" : videoId)
