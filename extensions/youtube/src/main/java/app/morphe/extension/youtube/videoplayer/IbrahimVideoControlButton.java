@@ -735,22 +735,20 @@ public final class IbrahimVideoControlButton {
         return lastCodecDecision + "\\n" + lastAdaptiveFormatSummary;
     }
 
-    /** Hook: controls whether YouTube may use VP9. */
+    /** Hook: keep the player's real fallback decoders available. */
     public static boolean allowVP9() {
-        // Always mask VP9 in YouTube's capability checks, regardless of decoder probes.
-        return false;
+        // AV1 is ordered first in prioritizeAdaptiveFormats; VP9 remains a
+        // recovery path if the selected AV1 stream/decoder cannot be initialized.
+        return true;
     }
 
     /**
-     * Always advertises AV1 and masks every competing video codec in YouTube's
-     * capability checks. This policy intentionally does not consult device or
-     * bundled-decoder availability. Audio codecs remain untouched.
+     * Advertise codecs supported by the real player. AV1 is still ranked first
+     * before track construction, but hiding every fallback codec made videos
+     * unplayable whenever an AV1 stream or decoder could not be used.
      */
     public static boolean allowCodec(String mimeType) {
-        if (mimeType == null) return true;
-        String normalized = mimeType.toLowerCase(Locale.ROOT);
-        if (!normalized.startsWith("video/")) return true;
-        return normalized.contains("av01");
+        return true;
     }
 
     /**
