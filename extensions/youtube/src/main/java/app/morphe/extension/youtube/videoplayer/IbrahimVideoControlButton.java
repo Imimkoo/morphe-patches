@@ -64,6 +64,7 @@ public final class IbrahimVideoControlButton {
     private static volatile long bufferResumeCandidateSinceMs = -1L;
     private static volatile String lastRendererState = "UNKNOWN";
     private static volatile long lastBufferedUs = -1L;
+    private static volatile String bufferVideoId = "";
 
     private IbrahimVideoControlButton() {}
 
@@ -612,6 +613,14 @@ public final class IbrahimVideoControlButton {
      * and resume only after buffered duration falls to Resume.
      */
     public static long applyBufferPolicy(long bufferedUs) {
+        String activeVideoId = VideoInformation.getStartingOrPlayingVideoId();
+        if (activeVideoId != null && !activeVideoId.isEmpty() && !activeVideoId.equals(bufferVideoId)) {
+            // A new video must not inherit the previous video's throttle state.
+            bufferVideoId = activeVideoId;
+            bufferThrottled = false;
+            bufferResumeCandidateSinceMs = -1L;
+            lastBufferedUs = -1L;
+        }
         lastBufferedUs = bufferedUs;
         Context context = getContext();
         if (context == null || !isBufferEnabled(context)) {
