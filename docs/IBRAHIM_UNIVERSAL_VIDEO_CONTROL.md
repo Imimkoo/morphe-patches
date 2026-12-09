@@ -34,6 +34,7 @@ The selected codec policy must be applied at stream selection/request constructi
 - Enable/disable custom buffer control.
 - Target buffered-ahead duration: default 3 seconds.
 - Resume threshold: default 2 seconds.
+- Optional stability window before resuming: default 0.5 seconds.
 - Editable values with validation and safe bounds.
 - Display current forward buffer and whether throttling is active.
 
@@ -93,6 +94,9 @@ Show values only when they can be measured or reliably obtained; otherwise show 
 - The old Morphe video-codec patch no longer injects VP9/AV1 codec overrides or exposes its codec selector. Its remaining patch is renamed **HDR video controls** and retains only HDR behavior.
 - Ibrahim's codec callbacks read settings through the application context even before the Ibrahim player button has been created.
 - The Ibrahim panel includes a persistent **audio-only** checkbox. When enabled, video MIME types are rejected while audio MIME types remain permitted. This is a source-level implementation and still needs playback verification.
+- The player control is now a custom in-app bottom sheet with three codec modes, editable buffer target/resume/stability values, live renderer/buffer state, and on-demand diagnostics.
+- The panel exposes an on-device dav1d smoke test that attempts to decode a generated AV1 frame using the bundled decoder.
+- The final APK workflow applies the launcher name **Ibrahim YouTube** and generates a matching custom adaptive icon; MicroG-RE is packaged separately for sign-in.
 - Buffer defaults remain enabled at Target 3 seconds / Resume 2 seconds. The hook now uses the application context fallback and applies those defaults even before the button initializes.
 - Ibrahim's patch now depends on Morphe's spoof-video-streams patch so the AV1-capable client selection hook is included in the build.
 
@@ -101,7 +105,7 @@ Show values only when they can be measured or reliably obtained; otherwise show 
 - No runtime test has yet confirmed that TV_SIMPLY and its fallbacks produce a playable AV1 stream for the full range of videos, accounts, regions, and client choices.
 - Audio-only mode has not yet been tested against the exact YouTube player behavior.
 - Buffer behavior still requires multi-video, Shorts, live-stream, and client-switch testing; the current hysteresis state is shared and may need per-player scoping if those tests expose cross-player interference.
-- The final UI remains a native settings dialog, not the requested themed bottom sheet.
-- Live codec/profile, FPS, exact buffer-ahead, bytes, frame counters and other diagnostics are not implemented.
+- The exact selected stream codec/profile, FPS, byte counters, and frame counters are not yet measured by the current hook. The panel reports only confirmed renderer state and the latest native buffer-duration value; YouTube Stats for nerds remains the source of truth for the actual stream codec.
+- The bottom-sheet UI and custom app branding are source-level changes pending a fresh successful build and install test.
 
 A source build, even if successful, is not proof of runtime behavior on YouTube 21.30.216. Do not label this a release until the MPP applies to the exact target APK and the runtime checks above pass.
