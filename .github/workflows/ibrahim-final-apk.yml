@@ -11,7 +11,7 @@ on:
       - "dev"
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 jobs:
@@ -40,36 +40,19 @@ jobs:
           echo "Built MPP: $MPP"
           ls -lh "$MPP"
 
-      - name: Download and verify YouTube 21.30.216 stock APK
+      - name: Download verified YouTube 21.30.216 source from signed Morphe build archive
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p source
-          BASE="https://archive.org/download/jhc-apks/apks/com.google.android.youtube"
-          STOCK="source/youtube-stock.apk"
-          EXPECTED_SHA256="3775a15129dcc4e5b80fc17b7e0841b7fdd1ca89a6e72baa798806f666c74d02"
-          FOUND=0
-          for VARIANT in arm64-v8a all; do
-            URL="$BASE/com.google.android.youtube-21.30.216-$VARIANT.apk"
-            echo "Trying $URL"
-            if curl --fail --location --retry 1 --connect-timeout 20 --max-time 600 "$URL" -o "source/candidate-$VARIANT.apk"; then
-              ACTUAL="$(sha256sum "source/candidate-$VARIANT.apk" | cut -d' ' -f1)"
-              echo "$VARIANT SHA256=$ACTUAL"
-              if [ "$ACTUAL" = "$EXPECTED_SHA256" ]; then
-                mv "source/candidate-$VARIANT.apk" "$STOCK"
-                echo "SOURCE_VARIANT=$VARIANT" | tee source/source.txt
-                FOUND=1
-                break
-              fi
-            fi
-            rm -f "source/candidate-$VARIANT.apk"
-          done
-          if [ "$FOUND" != 1 ]; then
-            echo "::error::Official YouTube source APK was not found or its SHA-256 did not match."
-            exit 1
-          fi
-          sha256sum "$STOCK" | tee source/source-sha256.txt
-
+          MODULE_URL="https://github.com/asp345/morphe-builds/releases/download/youtube-21.30.216-patches-v2.4.0/youtube-module-21.30.216-arm64-v8a.zip"
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 900 "$MODULE_URL" -o source/morphe-reference-module.zip
+          unzip -t source/morphe-reference-module.zip >/dev/null
+          unzip -p source/morphe-reference-module.zip stock/base.apk > source/youtube-stock.apk
+          test -s source/youtube-stock.apk
+          echo "3775a15129dcc4e5b80fc17b7e0841b7fdd1ca89a6e72baa798806f666c74d02  source/youtube-stock.apk" | sha256sum -c -
+          sha256sum source/youtube-stock.apk | tee source/source-sha256.txt
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging source/youtube-stock.apk | grep -F "package: name='com.google.android.youtube' versionName='21.30.216'"
       - name: Download official MicroG-RE 7.5.0 (ARM64, no launcher icon)
         shell: bash
         run: |
@@ -134,6 +117,58 @@ jobs:
           sha256sum "$MPP" | tee build/mpp-sha256.txt
           echo "Stock APK checksum verified; MPP was built from this workflow's checked-out source and passed archive/manifest checks."
 
+      - name: Generate Ibrahim launcher icon
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          from pathlib import Path
+          import math
+          root = Path("build/ibrahim-icon")
+          sizes = {"mipmap-mdpi":108, "mipmap-hdpi":162, "mipmap-xhdpi":216,
+                   "mipmap-xxhdpi":324, "mipmap-xxxhdpi":432}
+          font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+          for folder, size in sizes.items():
+              scale = 4
+              n = size * scale
+              out = root / folder
+              out.mkdir(parents=True, exist_ok=True)
+              bg = Image.new("RGBA", (n,n))
+              pixels = bg.load()
+              for y in range(n):
+                  t = y / max(1,n-1)
+                  col = (int(9+7*t), int(18+8*t), int(34+18*t), 255)
+                  for x in range(n):
+                      pixels[x,y] = col
+              d = ImageDraw.Draw(bg)
+              margin = int(n*.105)
+              d.rounded_rectangle((margin,margin,n-margin,n-margin), radius=int(n*.23),
+                                  outline=(255,180,75,100), width=max(2,int(n*.012)))
+              fg = Image.new("RGBA",(n,n),(0,0,0,0))
+              f = ImageDraw.Draw(fg)
+              font = ImageFont.truetype(font_path, int(n*.60))
+              box = f.textbbox((0,0),"I",font=font,stroke_width=0)
+              tw, th = box[2]-box[0], box[3]-box[1]
+              x = int(n*.37 - tw/2)
+              y = int(n*.50 - th/2 - box[1])
+              f.text((x,y),"I",font=font,fill=(255,190,88,255),
+                     stroke_width=max(1,int(n*.006)),stroke_fill=(255,230,180,255))
+              # Small white play mark on the right side of the monogram.
+              cx, cy = int(n*.68), int(n*.53)
+              r = int(n*.105)
+              f.ellipse((cx-r,cy-r,cx+r,cy+r),fill=(255,255,255,245))
+              f.polygon([(cx-int(r*.25),cy-int(r*.55)),
+                         (cx+int(r*.58),cy),
+                         (cx-int(r*.25),cy+int(r*.55))],
+                        fill=(17,29,48,255))
+              bg = bg.resize((size,size),Image.Resampling.LANCZOS)
+              fg = fg.resize((size,size),Image.Resampling.LANCZOS)
+              bg.save(out/"morphe_adaptive_background_custom.png")
+              fg.save(out/"morphe_adaptive_foreground_custom.png")
+          PY
+
       - name: Patch YouTube using the embedded dav1d path
         shell: bash
         run: |
@@ -147,9 +182,10 @@ jobs:
             -p "$MPP" \
             -e "Ibrahim: Universal video control" \
             -e "GmsCore support" \
-            -d "Custom branding" \
+            -e "Custom branding" \
+            "-OcustomName=Ibrahim YouTube" \
+            "-OcustomIcon=build/ibrahim-icon" \
             -d "Change header" \
-            -d "Return YouTube Dislike" \
             -r build/patch-result.json \
             -t build/patch-tmp
           test -s build/youtube-unsigned.apk
@@ -264,3 +300,21 @@ jobs:
             build/ibrahim-youtube-complete/INSTALL.txt
           if-no-files-found: error
           retention-days: 30
+      - name: Publish direct APK download release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="ibrahim-youtube-21.30.216-build-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" \
+            build/youtube-21.30.216-dav1d-arm64.apk \
+            build/microg-7.5.0-noicon-arm64-v8a.apk \
+            build/Ibrahim-YouTube-Complete-ARM64.zip \
+            build/verification.txt \
+            build/final-sha256.txt \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Ibrahim YouTube — AV1 Edition (ARM64)" \
+            --notes "Branded YouTube build for Ibrahim, based on Morphe patches. Includes Ibrahim's independent AV1 policy and native buffer controls, APK-bundled dav1d path, GmsCore support, and a custom launcher icon. The upstream Morphe source and its required license notices are preserved. AV1 playback still requires runtime verification on the target device; use the Ibrahim panel's diagnostics and YouTube Stats for nerds to confirm the active codec."
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,assets
+
