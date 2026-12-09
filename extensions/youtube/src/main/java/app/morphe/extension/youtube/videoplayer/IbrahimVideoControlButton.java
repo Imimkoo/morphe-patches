@@ -136,12 +136,12 @@ public final class IbrahimVideoControlButton {
 
     private static int getTargetSeconds(Context context) {
         return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .getInt(BUFFER_TARGET_KEY, 3);
+                .getInt(BUFFER_TARGET_KEY, 12);
     }
 
     private static int getResumeSeconds(Context context) {
         return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .getInt(BUFFER_RESUME_KEY, 2);
+                .getInt(BUFFER_RESUME_KEY, 8);
     }
 
     private static int getStabilityMillis(Context context) {
@@ -284,16 +284,16 @@ public final class IbrahimVideoControlButton {
 
             final TextView targetLabel = panelText(context, "", 13, textPrimary, false);
             final SeekBar targetBar = new SeekBar(context);
-            targetBar.setMax(9);
-            targetBar.setProgress(Math.max(0, Math.min(9, getTargetSeconds(context) - 1)));
-            targetLabel.setText("الحد الأمامي: " + (targetBar.getProgress() + 1) + " ثوانٍ");
+            targetBar.setMax(120);
+            targetBar.setProgress(Math.max(0, Math.min(120, getTargetSeconds(context))));
+            targetLabel.setText("الحد الأمامي: " + (targetBar.getProgress() == 0 ? "غير محدود" : targetBar.getProgress() + " ثانية"));
             bufferSection.addView(targetLabel);
             bufferSection.addView(targetBar);
 
             final TextView resumeLabel = panelText(context, "", 13, textPrimary, false);
             final SeekBar resumeBar = new SeekBar(context);
-            resumeBar.setMax(Math.max(0, targetBar.getProgress()));
-            resumeBar.setProgress(Math.max(0, Math.min(resumeBar.getMax(), getResumeSeconds(context))));
+            resumeBar.setMax(60);
+            resumeBar.setProgress(Math.max(1, Math.min(60, getResumeSeconds(context))));
             resumeLabel.setText("استئناف التحميل عند: " + resumeBar.getProgress() + " ثانية");
             LinearLayout.LayoutParams resumeLabelParams = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -316,9 +316,10 @@ public final class IbrahimVideoControlButton {
             targetBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
                 @Override public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
                     int target = progress + 1;
-                    targetLabel.setText("الحد الأمامي: " + target + " ثوانٍ");
-                    resumeBar.setMax(Math.max(0, target - 1));
-                    if (resumeBar.getProgress() > resumeBar.getMax()) resumeBar.setProgress(resumeBar.getMax());
+                    targetLabel.setText("الحد الأمامي: " + (target == 0 ? "غير محدود" : target + " ثانية"));
+                    if (target > 1 && resumeBar.getProgress() >= target) {
+                        resumeBar.setProgress(Math.max(1, target - 3));
+                    }
                 }
                 @Override public void onStartTrackingTouch(SeekBar seekBar) {}
                 @Override public void onStopTrackingTouch(SeekBar seekBar) {}
@@ -397,8 +398,10 @@ public final class IbrahimVideoControlButton {
                         break;
                     }
                 }
-                int target = targetBar.getProgress() + 1;
-                int resume = Math.min(resumeBar.getProgress(), target - 1);
+                int target = targetBar.getProgress();
+                int resume = target > 0
+                        ? Math.min(resumeBar.getProgress(), Math.max(0, target - 1))
+                        : resumeBar.getProgress();
                 int stabilityMs = stabilityBar.getProgress() * 250;
                 context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
                         .putInt(MODE_KEY, mode)
@@ -649,8 +652,13 @@ public final class IbrahimVideoControlButton {
             return bufferedUs;
         }
 
-        int targetSeconds = Math.max(1, Math.min(10, getTargetSeconds(context)));
-        int resumeSeconds = Math.max(0, Math.min(targetSeconds - 1, getResumeSeconds(context)));
+        int targetSeconds = Math.max(0, Math.min(120, getTargetSeconds(context)));
+        if (targetSeconds == 0) {
+            bufferThrottled = false;
+            bufferResumeCandidateSinceMs = -1L;
+            return bufferedUs;
+        }
+        int resumeSeconds = Math.max(0, Math.min(Math.min(60, targetSeconds - 1), getResumeSeconds(context)));
         long targetUs = targetSeconds * 1_000_000L;
         long resumeUs = resumeSeconds * 1_000_000L;
         if (bufferThrottled) {
