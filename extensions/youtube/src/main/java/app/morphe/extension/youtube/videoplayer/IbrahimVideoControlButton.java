@@ -108,7 +108,7 @@ public final class IbrahimVideoControlButton {
         } catch (Throwable ignored) {
             available = false;
         }
-        dav1dAvailabilityCache = available ? 1 : 0;
+        dav1dAvailabilityCache = available ? 1 : -1;
         return available;
     }
 
@@ -251,7 +251,7 @@ public final class IbrahimVideoControlButton {
             int[] modes = { PREFER_AV1, FORCE_AV1_ONLY, DEFAULT };
             String[] labels = {
                     "الأفضل تلقائيًا — AV1 أولًا مع السماح ببديل متوافق",
-                    "AV1 فقط — لا تستخدم ترميز فيديو بديلًا",
+                    "AV1 فقط عند توفر المفكك — وإلا يعود للوضع المتوافق",
                     "اختيار YouTube الأصلي — بدون فرض ترميز"
             };
             int selectedMode = getMode(context);
@@ -267,9 +267,10 @@ public final class IbrahimVideoControlButton {
                 if (modes[i] == selectedMode) option.setChecked(true);
             }
             codecSection.addView(codecGroup);
-            TextView codecHint = panelText(context,
-                    "تفضيل AV1 يطلب نسخة AV1 من YouTube أولًا، ولا يعلن دعمًا وهميًا عن الجهاز. قد يحتاج تغيير السياسة إلى إعادة تحميل الفيديو.",
-                    12, textSecondary, false);
+            String codecHintText = isDav1dAvailable()
+                    ? "تفضيل AV1 يطلب نسخة AV1 أولًا مع إبقاء بدائل التشغيل. لا يتم تزوير قدرات الجهاز."
+                    : "مفكك dav1d غير متاح الآن؛ سيحتفظ التطبيق بترميزات YouTube المتوافقة حتى لا يتوقف الفيديو.";
+            TextView codecHint = panelText(context, codecHintText, 12, textSecondary, false);
             codecSection.addView(codecHint);
 
             LinearLayout bufferSection = panelSection(context, content, "توفير الإنترنت والتحكم في البفر",
