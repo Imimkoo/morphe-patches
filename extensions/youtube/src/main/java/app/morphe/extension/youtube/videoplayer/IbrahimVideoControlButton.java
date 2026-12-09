@@ -5,6 +5,14 @@
 package app.morphe.extension.youtube.videoplayer;
 
 import android.app.AlertDialog;
+import android.app.Dialog;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
+import android.os.SystemClock;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.Window;
+import android.view.WindowManager;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.pm.PackageInfo;
@@ -44,6 +52,7 @@ public final class IbrahimVideoControlButton {
     private static final String BUFFER_ENABLED_KEY = "buffer_enabled";
     private static final String BUFFER_TARGET_KEY = "buffer_target_seconds";
     private static final String BUFFER_RESUME_KEY = "buffer_resume_seconds";
+    private static final String BUFFER_STABILITY_KEY = "buffer_stability_ms";
     private static final String AUDIO_ONLY_KEY = "audio_only";
 
     public static final int DEFAULT = 0;
@@ -52,6 +61,7 @@ public final class IbrahimVideoControlButton {
 
     private static volatile Context appContext;
     private static volatile boolean bufferThrottled;
+    private static volatile long bufferResumeCandidateSinceMs = -1L;
     private static volatile String lastRendererState = "UNKNOWN";
 
     private IbrahimVideoControlButton() {}
@@ -86,7 +96,7 @@ public final class IbrahimVideoControlButton {
 
     public static ClientType getPreferredAv1Client(ClientType requested) {
         Context context = getContext();
-        if (context == null) return ClientType.VISIONOS_1_06_AV1;
+        if (context == null) return requested;
         if (isAudioOnly(context) || getMode(context) == DEFAULT) return requested;
         // Prefer the AV1-capable visionOS device profile that does not require the
         // JavaScript/PoToken path used by TV_SIMPLY. TV_SIMPLY and TV_SABR can be
@@ -116,133 +126,285 @@ public final class IbrahimVideoControlButton {
                 .getInt(BUFFER_RESUME_KEY, 2);
     }
 
+    private static int getStabilityMillis(Context context) {
+        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .getInt(BUFFER_STABILITY_KEY, 500);
+    }
+
+    private static int dp(Context context, float value) {
+        return Math.round(value * context.getResources().getDisplayMetrics().density);
+    }
+
+    private static int themeColor(Context context, int attribute, int fallback) {
+        TypedValue value = new TypedValue();
+        if (!context.getTheme().resolveAttribute(attribute, value, true)) return fallback;
+        if (value.type >= TypedValue.TYPE_FIRST_COLOR_INT && value.type <= TypedValue.TYPE_LAST_COLOR_INT) {
+            return value.data;
+        }
+        if (value.resourceId != 0) {
+            try { return context.getColor(value.resourceId); } catch (Exception ignored) {}
+        }
+        return fallback;
+    }
+
+    private static int blendColor(int base, int overlay, float amount) {
+        float inverse = 1f - amount;
+        return Color.rgb(
+                Math.round(Color.red(base) * inverse + Color.red(overlay) * amount),
+                Math.round(Color.green(base) * inverse + Color.green(overlay) * amount),
+                Math.round(Color.blue(base) * inverse + Color.blue(overlay) * amount));
+    }
+
+    private static TextView panelText(Context context, String value, float sizeSp, int color, boolean bold) {
+        TextView text = new TextView(context);
+        text.setText(value);
+        text.setTextSize(sizeSp);
+        text.setTextColor(color);
+        if (bold) text.setTypeface(null, android.graphics.Typeface.BOLD);
+        return text;
+    }
+
+    private static LinearLayout panelSection(Context context, LinearLayout parent, String title,
+                                             int surfaceColor, int textColor) {
+        LinearLayout section = new LinearLayout(context);
+        section.setOrientation(LinearLayout.VERTICAL);
+        section.setPadding(dp(context, 16), dp(context, 14), dp(context, 16), dp(context, 14));
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(surfaceColor);
+        background.setCornerRadius(dp(context, 18));
+        section.setBackground(background);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        params.bottomMargin = dp(context, 10);
+        parent.addView(section, params);
+        TextView heading = panelText(context, title, 15, textColor, true);
+        LinearLayout.LayoutParams headingParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        headingParams.bottomMargin = dp(context, 8);
+        section.addView(heading, headingParams);
+        return section;
+    }
+
     private static void showPanel(Context context) {
         try {
-            final LinearLayout content = new LinearLayout(context);
+            final int textPrimary = themeColor(context, android.R.attr.textColorPrimary, 0xFFF4F6FA);
+            final int textSecondary = blendColor(textPrimary, themeColor(context, android.R.attr.colorBackground, 0xFF111827), 0.32f);
+            final int pageColor = themeColor(context, android.R.attr.colorBackground, 0xFF111827);
+            final int accent = themeColor(context, android.R.attr.colorAccent, 0xFFFF5252);
+            final int surfaceColor = blendColor(pageColor, textPrimary, 0.07f);
+
+            LinearLayout root = new LinearLayout(context);
+            root.setOrientation(LinearLayout.VERTICAL);
+            root.setPadding(dp(context, 18), dp(context, 16), dp(context, 18), dp(context, 14));
+            GradientDrawable rootBackground = new GradientDrawable();
+            rootBackground.setColor(pageColor);
+            rootBackground.setCornerRadii(new float[] {
+                    dp(context, 26), dp(context, 26), dp(context, 26), dp(context, 26),
+                    dp(context, 0), dp(context, 0), dp(context, 0), dp(context, 0)
+            });
+            root.setBackground(rootBackground);
+
+            LinearLayout header = new LinearLayout(context);
+            header.setOrientation(LinearLayout.VERTICAL);
+            TextView title = panelText(context, "إبراهيم", 23, textPrimary, true);
+            header.addView(title);
+            TextView subtitle = panelText(context, "مركز التحكم الذكي في الفيديو", 13, textSecondary, false);
+            LinearLayout.LayoutParams subtitleParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            subtitleParams.topMargin = dp(context, 2);
+            header.addView(subtitle, subtitleParams);
+            root.addView(header);
+
+            ScrollView scroll = new ScrollView(context);
+            scroll.setFillViewport(false);
+            LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f);
+            scrollParams.topMargin = dp(context, 14);
+            scrollParams.bottomMargin = dp(context, 8);
+            root.addView(scroll, scrollParams);
+
+            LinearLayout content = new LinearLayout(context);
             content.setOrientation(LinearLayout.VERTICAL);
-            int pad = (int) (20 * context.getResources().getDisplayMetrics().density);
-            content.setPadding(pad, pad / 2, pad, pad / 2);
+            scroll.addView(content);
 
-            TextView codecTitle = new TextView(context);
-            codecTitle.setText("سياسة ترميز الفيديو");
-            content.addView(codecTitle);
-
+            LinearLayout codecSection = panelSection(context, content, "اختيار الترميز", surfaceColor, textPrimary);
             RadioGroup codecGroup = new RadioGroup(context);
             codecGroup.setOrientation(RadioGroup.VERTICAL);
+            int[] modes = { PREFER_AV1, FORCE_AV1_ONLY, DEFAULT };
             String[] labels = {
-                    "Default — اختيار YouTube الأصلي",
-                    "Prefer AV1 — اختيار AV1 أولًا مع السماح بالبدائل المتوافقة",
-                    "Force AV1 only — منع كل ترميز فيديو غير AV1"
+                    "الأفضل تلقائيًا — AV1 أولًا مع السماح ببديل متوافق",
+                    "AV1 فقط — لا تستخدم ترميز فيديو بديلًا",
+                    "اختيار YouTube الأصلي — بدون فرض ترميز"
             };
             int selectedMode = getMode(context);
-            for (int i = 0; i < labels.length; i++) {
+            for (int i = 0; i < modes.length; i++) {
                 RadioButton option = new RadioButton(context);
                 option.setId(View.generateViewId());
+                option.setTag(modes[i]);
                 option.setText(labels[i]);
-                option.setTag(i);
+                option.setTextSize(14);
+                option.setTextColor(textPrimary);
+                option.setPadding(0, dp(context, 5), 0, dp(context, 5));
                 codecGroup.addView(option);
-                if (i == selectedMode) option.setChecked(true);
+                if (modes[i] == selectedMode) option.setChecked(true);
             }
-            content.addView(codecGroup);
+            codecSection.addView(codecGroup);
+            TextView codecHint = panelText(context,
+                    "تفضيل AV1 يطلب نسخة AV1 من YouTube أولًا، ولا يعلن دعمًا وهميًا عن الجهاز. قد يحتاج تغيير السياسة إلى إعادة تحميل الفيديو.",
+                    12, textSecondary, false);
+            codecSection.addView(codecHint);
 
-            TextView bufferTitle = new TextView(context);
-            bufferTitle.setText("\nالتحكم في التحميل المسبق");
-            content.addView(bufferTitle);
-
-            CheckBox audioOnly = new CheckBox(context);
-            audioOnly.setText("تشغيل الفيديوهات كصوت فقط");
-            audioOnly.setChecked(isAudioOnly(context));
-            content.addView(audioOnly);
-
+            LinearLayout bufferSection = panelSection(context, content, "توفير الإنترنت والتحكم في البفر",
+                    surfaceColor, textPrimary);
             CheckBox bufferEnabled = new CheckBox(context);
-            bufferEnabled.setText("تفعيل حد التخزين المؤقت");
+            bufferEnabled.setText("تفعيل التحكم في التحميل المسبق");
+            bufferEnabled.setTextColor(textPrimary);
+            bufferEnabled.setTextSize(14);
             bufferEnabled.setChecked(isBufferEnabled(context));
-            content.addView(bufferEnabled);
+            bufferSection.addView(bufferEnabled);
 
-            final TextView targetLabel = new TextView(context);
+            final TextView targetLabel = panelText(context, "", 13, textPrimary, false);
             final SeekBar targetBar = new SeekBar(context);
             targetBar.setMax(9);
             targetBar.setProgress(Math.max(0, Math.min(9, getTargetSeconds(context) - 1)));
-            targetLabel.setText("Target: " + (targetBar.getProgress() + 1) + " ثانية");
-            content.addView(targetLabel);
-            content.addView(targetBar, new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+            targetLabel.setText("الحد الأمامي: " + (targetBar.getProgress() + 1) + " ثوانٍ");
+            bufferSection.addView(targetLabel);
+            bufferSection.addView(targetBar);
 
-            final TextView resumeLabel = new TextView(context);
+            final TextView resumeLabel = panelText(context, "", 13, textPrimary, false);
             final SeekBar resumeBar = new SeekBar(context);
-            resumeBar.setMax(9);
             resumeBar.setMax(Math.max(0, targetBar.getProgress()));
             resumeBar.setProgress(Math.max(0, Math.min(resumeBar.getMax(), getResumeSeconds(context))));
-            resumeLabel.setText("Resume: " + resumeBar.getProgress() + " ثانية");
-            content.addView(resumeLabel);
-            content.addView(resumeBar, new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+            resumeLabel.setText("استئناف التحميل عند: " + resumeBar.getProgress() + " ثانية");
+            LinearLayout.LayoutParams resumeLabelParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            resumeLabelParams.topMargin = dp(context, 8);
+            bufferSection.addView(resumeLabel, resumeLabelParams);
+            bufferSection.addView(resumeBar);
+
+            final TextView stabilityLabel = panelText(context, "", 13, textPrimary, false);
+            final SeekBar stabilityBar = new SeekBar(context);
+            stabilityBar.setMax(20);
+            stabilityBar.setProgress(Math.max(0, Math.min(20, getStabilityMillis(context) / 250)));
+            stabilityLabel.setText("فترة الثبات قبل الاستئناف: " +
+                    String.format(Locale.US, "%.2f", stabilityBar.getProgress() * 0.25f) + " ثانية");
+            LinearLayout.LayoutParams stabilityParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            stabilityParams.topMargin = dp(context, 8);
+            bufferSection.addView(stabilityLabel, stabilityParams);
+            bufferSection.addView(stabilityBar);
 
             targetBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
                 @Override public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
                     int target = progress + 1;
-                    targetLabel.setText("Target: " + target + " ثانية");
+                    targetLabel.setText("الحد الأمامي: " + target + " ثوانٍ");
                     resumeBar.setMax(Math.max(0, target - 1));
-                    if (resumeBar.getProgress() >= target) resumeBar.setProgress(target - 1);
+                    if (resumeBar.getProgress() > resumeBar.getMax()) resumeBar.setProgress(resumeBar.getMax());
                 }
                 @Override public void onStartTrackingTouch(SeekBar seekBar) {}
                 @Override public void onStopTrackingTouch(SeekBar seekBar) {}
             });
             resumeBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
                 @Override public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                    resumeLabel.setText("Resume: " + progress + " ثانية");
+                    resumeLabel.setText("استئناف التحميل عند: " + progress + " ثانية");
+                }
+                @Override public void onStartTrackingTouch(SeekBar seekBar) {}
+                @Override public void onStopTrackingTouch(SeekBar seekBar) {}
+            });
+            stabilityBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+                @Override public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                    stabilityLabel.setText("فترة الثبات قبل الاستئناف: " +
+                            String.format(Locale.US, "%.2f", progress * 0.25f) + " ثانية");
                 }
                 @Override public void onStartTrackingTouch(SeekBar seekBar) {}
                 @Override public void onStopTrackingTouch(SeekBar seekBar) {}
             });
 
-            TextView liveInfo = new TextView(context);
-            liveInfo.setText("\n" + currentVideoSummary()
-                    + "\n" + av1DecoderSummary()
-                    + "\nالتغييرات تطبق أثناء قرارات التحميل؛ سياسة الترميز قد تتطلب إعادة تحميل الفيديو.");
-            content.addView(liveInfo);
+            LinearLayout advancedSection = panelSection(context, content, "خيارات إضافية", surfaceColor, textPrimary);
+            CheckBox audioOnly = new CheckBox(context);
+            audioOnly.setText("تشغيل صوت فقط لتقليل استهلاك البيانات");
+            audioOnly.setTextColor(textPrimary);
+            audioOnly.setTextSize(14);
+            audioOnly.setChecked(isAudioOnly(context));
+            advancedSection.addView(audioOnly);
 
-            Button decoderProbeButton = new Button(context);
-            decoderProbeButton.setText("اختبار مفكك AV1 المدمج داخل التطبيق");
-            decoderProbeButton.setOnClickListener(view -> IbrahimAv1DecoderProbe.run(context));
-            content.addView(decoderProbeButton);
+            LinearLayout statusSection = panelSection(context, content, "حالة التشغيل", surfaceColor, textPrimary);
+            TextView liveInfo = panelText(context,
+                    currentVideoSummary() + "\n" + av1DecoderSummary()
+                            + "\nالمفكك النشط: " + lastRendererState
+                            + "\nالترميز المختار من YouTube: غير متاح بشكل موثوق في نقطة القياس الحالية.",
+                    12, textSecondary, false);
+            statusSection.addView(liveInfo);
 
             Button diagnosticButton = new Button(context);
-            diagnosticButton.setText("جمع تقرير تشخيص الفيديو");
+            diagnosticButton.setText("نسخ تقرير التشخيص");
             diagnosticButton.setOnClickListener(view -> runDiagnostic(context));
-            content.addView(diagnosticButton);
+            statusSection.addView(diagnosticButton);
 
-            new AlertDialog.Builder(context)
-                    .setTitle("إبراهيم · التحكم في الفيديو")
-                    .setView(content)
-                    .setPositiveButton("حفظ", (dialog, which) -> {
-                        int checkedId = codecGroup.getCheckedRadioButtonId();
-                        int mode = DEFAULT;
-                        for (int i = 0; i < codecGroup.getChildCount(); i++) {
-                            RadioButton option = (RadioButton) codecGroup.getChildAt(i);
-                            if (option.getId() == checkedId) {
-                                mode = (int) option.getTag();
-                                break;
-                            }
-                        }
-                        int target = targetBar.getProgress() + 1;
-                        int resume = Math.min(resumeBar.getProgress(), target - 1);
-                        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-                                .putInt(MODE_KEY, mode)
-                                .putBoolean(AUDIO_ONLY_KEY, audioOnly.isChecked())
-                                .putBoolean(BUFFER_ENABLED_KEY, bufferEnabled.isChecked())
-                                .putInt(BUFFER_TARGET_KEY, target)
-                                .putInt(BUFFER_RESUME_KEY, resume)
-                                .apply();
-                        bufferThrottled = false;
-                    })
-                    .setNegativeButton("إغلاق", null)
-                    .show();
+            LinearLayout actions = new LinearLayout(context);
+            actions.setOrientation(LinearLayout.HORIZONTAL);
+            actions.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+            Button closeButton = new Button(context);
+            closeButton.setText("إغلاق");
+            Button saveButton = new Button(context);
+            saveButton.setText("حفظ الإعدادات");
+            saveButton.setTextColor(Color.WHITE);
+            saveButton.setBackgroundTintList(android.content.res.ColorStateList.valueOf(accent));
+            LinearLayout.LayoutParams actionParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            actionParams.setMarginStart(dp(context, 8));
+            actions.addView(closeButton);
+            actions.addView(saveButton, actionParams);
+            root.addView(actions);
+
+            Dialog dialog = new Dialog(context);
+            dialog.setContentView(root);
+            dialog.setCancelable(true);
+            dialog.setCanceledOnTouchOutside(true);
+            closeButton.setOnClickListener(view -> dialog.dismiss());
+            saveButton.setOnClickListener(view -> {
+                int checkedId = codecGroup.getCheckedRadioButtonId();
+                int mode = PREFER_AV1;
+                for (int i = 0; i < codecGroup.getChildCount(); i++) {
+                    RadioButton option = (RadioButton) codecGroup.getChildAt(i);
+                    if (option.getId() == checkedId) {
+                        mode = (int) option.getTag();
+                        break;
+                    }
+                }
+                int target = targetBar.getProgress() + 1;
+                int resume = Math.min(resumeBar.getProgress(), target - 1);
+                int stabilityMs = stabilityBar.getProgress() * 250;
+                context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                        .putInt(MODE_KEY, mode)
+                        .putBoolean(AUDIO_ONLY_KEY, audioOnly.isChecked())
+                        .putBoolean(BUFFER_ENABLED_KEY, bufferEnabled.isChecked())
+                        .putInt(BUFFER_TARGET_KEY, target)
+                        .putInt(BUFFER_RESUME_KEY, resume)
+                        .putInt(BUFFER_STABILITY_KEY, stabilityMs)
+                        .apply();
+                bufferThrottled = false;
+                bufferResumeCandidateSinceMs = -1L;
+                dialog.dismiss();
+            });
+
+            dialog.show();
+            Window window = dialog.getWindow();
+            if (window != null) {
+                window.setBackgroundDrawableResource(android.R.color.transparent);
+                window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+                WindowManager.LayoutParams attributes = window.getAttributes();
+                attributes.gravity = Gravity.BOTTOM;
+                attributes.width = WindowManager.LayoutParams.MATCH_PARENT;
+                attributes.height = Math.min(context.getResources().getDisplayMetrics().heightPixels * 3 / 4,
+                        dp(context, 720));
+                attributes.dimAmount = 0.42f;
+                window.setAttributes(attributes);
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "Ibrahim panel failed", ex);
         }
     }
-
 
     /**
      * Collects diagnostics only after an explicit user tap. No background polling or
@@ -403,7 +565,8 @@ public final class IbrahimVideoControlButton {
     /** Hook: controls whether YouTube may use VP9. */
     public static boolean allowVP9() {
         Context context = getContext();
-        return context != null && getMode(context) == DEFAULT;
+        // Preserve YouTube's original behavior if the app context is not ready yet.
+        return context == null || getMode(context) == DEFAULT;
     }
 
     /**
@@ -431,15 +594,31 @@ public final class IbrahimVideoControlButton {
         Context context = getContext();
         if (context == null || !isBufferEnabled(context)) {
             bufferThrottled = false;
+            bufferResumeCandidateSinceMs = -1L;
             return bufferedUs;
         }
 
-        long targetUs = getTargetSeconds(context) * 1_000_000L;
-        long resumeUs = getResumeSeconds(context) * 1_000_000L;
+        int targetSeconds = Math.max(1, Math.min(10, getTargetSeconds(context)));
+        int resumeSeconds = Math.max(0, Math.min(targetSeconds - 1, getResumeSeconds(context)));
+        long targetUs = targetSeconds * 1_000_000L;
+        long resumeUs = resumeSeconds * 1_000_000L;
         if (bufferThrottled) {
-            if (bufferedUs <= resumeUs) bufferThrottled = false;
+            if (bufferedUs <= resumeUs) {
+                long now = SystemClock.elapsedRealtime();
+                if (bufferResumeCandidateSinceMs < 0L) {
+                    bufferResumeCandidateSinceMs = now;
+                }
+                if (now - bufferResumeCandidateSinceMs >= Math.max(0, getStabilityMillis(context))) {
+                    bufferThrottled = false;
+                    bufferResumeCandidateSinceMs = -1L;
+                }
+            } else {
+                // The buffer rose again; restart the stability window on the next low-water mark.
+                bufferResumeCandidateSinceMs = -1L;
+            }
         } else if (bufferedUs >= targetUs) {
             bufferThrottled = true;
+            bufferResumeCandidateSinceMs = -1L;
         }
 
         // The patched load-control decision sees a saturated buffer while throttled.
