@@ -63,6 +63,7 @@ public final class IbrahimVideoControlButton {
     private static volatile boolean bufferThrottled;
     private static volatile long bufferResumeCandidateSinceMs = -1L;
     private static volatile String lastRendererState = "UNKNOWN";
+    private static volatile long lastBufferedUs = -1L;
 
     private IbrahimVideoControlButton() {}
 
@@ -331,10 +332,16 @@ public final class IbrahimVideoControlButton {
             LinearLayout statusSection = panelSection(context, content, "حالة التشغيل", surfaceColor, textPrimary);
             TextView liveInfo = panelText(context,
                     currentVideoSummary() + "\n" + av1DecoderSummary()
-                            + "\nالمفكك النشط: " + lastRendererState
-                            + "\nالترميز المختار من YouTube: غير متاح بشكل موثوق في نقطة القياس الحالية.",
+                            + "\nمسار فك الفيديو: " + rendererSummary()
+                            + "\n" + currentBufferSummary(context)
+                            + "\nلم نعرض اسم الترميز كحقيقة إلا إذا أكده المشغل؛ راجع إحصاءات YouTube للتأكيد النهائي.",
                     12, textSecondary, false);
             statusSection.addView(liveInfo);
+
+            Button decoderProbeButton = new Button(context);
+            decoderProbeButton.setText("اختبار فك إطار AV1 باستخدام dav1d");
+            decoderProbeButton.setOnClickListener(view -> IbrahimAv1DecoderProbe.run(context));
+            statusSection.addView(decoderProbeButton);
 
             Button diagnosticButton = new Button(context);
             diagnosticButton.setText("نسخ تقرير التشخيص");
@@ -546,6 +553,20 @@ public final class IbrahimVideoControlButton {
         }
     }
 
+    private static String rendererSummary() {
+        if ("DAV1D".equals(lastRendererState)) return "AV1 / dav1d نشط";
+        if ("MEDIA_CODEC".equals(lastRendererState)) return "Android MediaCodec (نوع الترميز غير متاح هنا)";
+        return "غير معروف بعد";
+    }
+
+    private static String currentBufferSummary(Context context) {
+        if (lastBufferedUs < 0L) return "البفر الأمامي: غير متاح بعد";
+        double seconds = lastBufferedUs / 1_000_000.0;
+        String state = !isBufferEnabled(context) ? "التحكم متوقف"
+                : (bufferThrottled ? "تم إيقاف التحميل عند الحد" : "التحميل مسموح");
+        return "البفر الأمامي: " + String.format(Locale.US, "%.2f", seconds) + " ثانية | " + state;
+    }
+
     private static String currentVideoSummary() {
         try {
             VideoInformation.VideoQualityInterface quality = VideoInformation.getCurrentQuality();
@@ -591,6 +612,7 @@ public final class IbrahimVideoControlButton {
      * and resume only after buffered duration falls to Resume.
      */
     public static long applyBufferPolicy(long bufferedUs) {
+        lastBufferedUs = bufferedUs;
         Context context = getContext();
         if (context == null || !isBufferEnabled(context)) {
             bufferThrottled = false;
