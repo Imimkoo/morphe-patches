@@ -479,10 +479,12 @@ public final class IbrahimVideoControlButton {
                 .append("streamResponseFormats=\\n")
                 .append(StreamingDataRequest.getLastStreamFormatsSummary()).append("\\n");
 
-        out.append("\\n[ANDROID SYSTEM AV1 DECODERS]\\n")\n                .append(systemAv1DecoderSummary()).append("\\n");\n        out.append("\\n[EMBEDDED APP AV1 DECODER]\\n")
+        out.append("\\n[ANDROID SYSTEM AV1 DECODERS]\\n")
+                .append(systemAv1DecoderSummary()).append("\\n");
+        out.append("\\n[EMBEDDED APP AV1 DECODER]\\n")
                 .append(av1DecoderSummary()).append("\\n")
-                .append("AV1 playback uses the APK-bundled dav1d JNI library, not Android MediaCodec.\\n");
-        out.append("\\n[SYSTEM MEDIA CODECS - INFO ONLY; NOT USED BY EMBEDDED AV1]\\n");
+                .append("AV1 uses Android MediaCodec when an AV1 decoder is present; bundled dav1d is fallback only.\\n");
+        out.append("\\n[SYSTEM MEDIA CODECS - DEVICE INVENTORY]\\n");
         try {
             MediaCodecInfo[] codecs = new MediaCodecList(MediaCodecList.ALL_CODECS).getCodecInfos();
             int found = 0;
@@ -701,7 +703,8 @@ public final class IbrahimVideoControlButton {
                 result.set(i, videoFormats.get(videoIndex++));
             }
         }
-        lastCodecDecision = systemAv1Available\n                ? "AV1_FIRST: استخدام Android MediaCodec AV1 (قد يكون Software) مع استبعاد المقاسات غير المدعومة؛ إخفاء VP9/AVC."\n                : "AV1_FIRST: لا يوجد Android AV1 decoder؛ تجربة dav1d المدمج فقط؛ إخفاء VP9/AVC.";
+        lastCodecDecision = systemAv1Available
+                ? "AV1_FIRST: استخدام Android MediaCodec AV1 (قد يكون Software) مع استبعاد المقاسات غير المدعومة؛ إخفاء VP9/AVC."\n                : "AV1_FIRST: لا يوجد Android AV1 decoder؛ تجربة dav1d المدمج فقط؛ إخفاء VP9/AVC.";
 
         StringBuilder summary = new StringBuilder();
         summary.append("videoId=").append(videoId == null ? "" : videoId)
@@ -709,6 +712,8 @@ public final class IbrahimVideoControlButton {
                 .append(" | VP9=").append(vp9Count)
                 .append(" | AVC=").append(avcCount)
                 .append(" | otherVideo=").append(otherVideoCount)
+                .append(" | unsupportedAv1Sizes=").append(av1UnsupportedSizeCount)
+                .append(" | systemAv1Decoder=").append(systemAv1Available)
                 .append(" | audio=").append(audioCount)
                 .append(" | output=").append(result.size());
         lastAdaptiveFormatSummary = summary.toString();
