@@ -447,44 +447,44 @@ public final class IbrahimVideoControlButton {
 
     private static String buildDiagnosticReport(Context context) {
         StringBuilder out = new StringBuilder(4096);
-        out.append("IBRAHIM VIDEO DIAGNOSTIC v1\\n");
-        out.append("Collected: ").append(new java.util.Date()).append("\\n");
-        out.append("\\n[APP]\\n");
+        out.append("IBRAHIM VIDEO DIAGNOSTIC v1\n");
+        out.append("Collected: ").append(new java.util.Date()).append("\n");
+        out.append("\n[APP]\n");
         try {
             PackageInfo info = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
-            out.append("package=").append(context.getPackageName()).append("\\n");
-            out.append("versionName=").append(info.versionName).append("\\n");
-            if (Build.VERSION.SDK_INT >= 28) out.append("versionCode=").append(info.getLongVersionCode()).append("\\n");
-            else out.append("versionCode=").append(info.versionCode).append("\\n");
+            out.append("package=").append(context.getPackageName()).append("\n");
+            out.append("versionName=").append(info.versionName).append("\n");
+            if (Build.VERSION.SDK_INT >= 28) out.append("versionCode=").append(info.getLongVersionCode()).append("\n");
+            else out.append("versionCode=").append(info.versionCode).append("\n");
         } catch (Exception ex) {
-            out.append("packageInfoError=").append(ex.getClass().getSimpleName()).append("\\n");
+            out.append("packageInfoError=").append(ex.getClass().getSimpleName()).append("\n");
         }
 
-        out.append("\\n[DEVICE]\\n")
-                .append("manufacturer=").append(Build.MANUFACTURER).append("\\n")
-                .append("model=").append(Build.MODEL).append("\\n")
-                .append("device=").append(Build.DEVICE).append("\\n")
-                .append("product=").append(Build.PRODUCT).append("\\n")
-                .append("hardware=").append(Build.HARDWARE).append("\\n")
-                .append("board=").append(Build.BOARD).append("\\n")
-                .append("socModel=").append(Build.VERSION.SDK_INT >= 31 ? Build.SOC_MODEL : "API<31").append("\\n")
-                .append("android=").append(Build.VERSION.RELEASE).append("\\n")
-                .append("sdk=").append(Build.VERSION.SDK_INT).append("\\n")
-                .append("supportedAbis=").append(java.util.Arrays.toString(Build.SUPPORTED_ABIS)).append("\\n");
+        out.append("\n[DEVICE]\n")
+                .append("manufacturer=").append(Build.MANUFACTURER).append("\n")
+                .append("model=").append(Build.MODEL).append("\n")
+                .append("device=").append(Build.DEVICE).append("\n")
+                .append("product=").append(Build.PRODUCT).append("\n")
+                .append("hardware=").append(Build.HARDWARE).append("\n")
+                .append("board=").append(Build.BOARD).append("\n")
+                .append("socModel=").append(Build.VERSION.SDK_INT >= 31 ? Build.SOC_MODEL : "API<31").append("\n")
+                .append("android=").append(Build.VERSION.RELEASE).append("\n")
+                .append("sdk=").append(Build.VERSION.SDK_INT).append("\n")
+                .append("supportedAbis=").append(java.util.Arrays.toString(Build.SUPPORTED_ABIS)).append("\n");
 
-        out.append("\\n[CURRENT VIDEO]\\n")
-                .append(currentVideoSummary()).append("\\n")
-                .append("spoofClient=").append(StreamingDataRequest.getLastSpoofedClientName()).append("\\n")
-                .append("adaptiveFormatPolicy=").append(getAdaptiveFormatDiagnostics()).append("\\n")
-                .append("streamResponseFormats=\\n")
-                .append(StreamingDataRequest.getLastStreamFormatsSummary()).append("\\n");
+        out.append("\n[CURRENT VIDEO]\n")
+                .append(currentVideoSummary()).append("\n")
+                .append("spoofClient=").append(StreamingDataRequest.getLastSpoofedClientName()).append("\n")
+                .append("adaptiveFormatPolicy=").append(getAdaptiveFormatDiagnostics()).append("\n")
+                .append("streamResponseFormats=\n")
+                .append(StreamingDataRequest.getLastStreamFormatsSummary()).append("\n");
 
-        out.append("\\n[ANDROID SYSTEM AV1 DECODERS]\\n")
-                .append(systemAv1DecoderSummary()).append("\\n");
-        out.append("\\n[EMBEDDED APP AV1 DECODER]\\n")
-                .append(av1DecoderSummary()).append("\\n")
-                .append("AV1 uses Android MediaCodec when an AV1 decoder is present; bundled dav1d is fallback only.\\n");
-        out.append("\\n[SYSTEM MEDIA CODECS - DEVICE INVENTORY]\\n");
+        out.append("\n[ANDROID SYSTEM AV1 DECODERS]\n")
+                .append(systemAv1DecoderSummary()).append("\n");
+        out.append("\n[EMBEDDED APP AV1 DECODER]\n")
+                .append(av1DecoderSummary()).append("\n")
+                .append("AV1 uses Android MediaCodec when an AV1 decoder is present; bundled dav1d is fallback only.\n");
+        out.append("\n[SYSTEM MEDIA CODECS - DEVICE INVENTORY]\n");
         try {
             MediaCodecInfo[] codecs = new MediaCodecList(MediaCodecList.ALL_CODECS).getCodecInfos();
             int found = 0;
@@ -514,19 +514,19 @@ public final class IbrahimVideoControlButton {
                     } catch (Exception capError) {
                         out.append(" | capabilityError=").append(capError.getClass().getSimpleName());
                     }
-                    out.append("\\n");
+                    out.append("\n");
                 }
             }
-            out.append("videoDecoderEntries=").append(found).append("\\n");
+            out.append("videoDecoderEntries=").append(found).append("\n");
         } catch (Exception ex) {
             out.append("codecScanError=").append(ex.getClass().getSimpleName()).append(": ")
-                    .append(ex.getMessage()).append("\\n");
+                    .append(ex.getMessage()).append("\n");
         }
 
-        out.append("\\n[IMPORTANT]\\n")
-                .append("Codec inventory means Android advertises a decoder; it does NOT prove a frame was decoded.\\n")
-                .append("streamResponseFormats are formats offered by the last spoof response, not necessarily the selected track.\\n")
-                .append("No continuous monitoring or background collection is active.\\n");
+        out.append("\n[IMPORTANT]\n")
+                .append("Codec inventory means Android advertises a decoder; it does NOT prove a frame was decoded.\n")
+                .append("streamResponseFormats are formats offered by the last spoof response, not necessarily the selected track.\n")
+                .append("No continuous monitoring or background collection is active.\n");
         return out.toString();
     }
 
