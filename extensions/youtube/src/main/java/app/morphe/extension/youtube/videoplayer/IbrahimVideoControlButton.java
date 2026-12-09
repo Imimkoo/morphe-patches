@@ -116,7 +116,7 @@ public final class IbrahimVideoControlButton {
     public static ClientType getPreferredAv1Client(ClientType requested) {
         Context context = getContext();
         if (context == null) return requested;
-        if (isAudioOnly(context) || !isDav1dAvailable()) return requested;
+        if (isAudioOnly(context)) return requested;
         // Prefer the AV1-capable visionOS device profile that does not require the
         // JavaScript/PoToken path used by TV_SIMPLY. TV_SIMPLY and TV_SABR can be
         // skipped entirely when the embedded JS engine is unavailable.
@@ -251,9 +251,7 @@ public final class IbrahimVideoControlButton {
                     "وضع واحد فقط: AV1 أولًا. لا يوجد وضع إجبار منفصل ولا مفتاح اختيار وهمي.",
                     14, textPrimary, true);
             codecSection.addView(codecPolicy);
-            String codecHintText = isDav1dAvailable()
-                    ? "dav1d موجود داخل التطبيق؛ اختيار YouTube الفعلي وفك الإطار وعرضه تُقاس كلٌّ على حدة."
-                    : "dav1d غير متاح؛ سيبقى التشغيل على ترميز متوافق بدل تعطيل الفيديو.";
+            String codecHintText = "أولوية AV1 وتزوير فحوص دعم الترميزات المنافسة يعملان دائمًا دون ربطهما بفحص المكتبة؛ نجاح فك الإطار يعتمد على وجود Decoder فعلي.";
             codecSection.addView(panelText(context, codecHintText, 12, textSecondary, false));
 
             LinearLayout bufferSection = panelSection(context, content, "توفير الإنترنت والتحكم في البفر",
@@ -584,8 +582,7 @@ public final class IbrahimVideoControlButton {
     /**
      * Native equivalent of V14's AV1 preference layer.
      * The list is intercepted before YouTube builds its adaptive video tracks.
-     * Prefer mode keeps compatible fallbacks and orders AV1 first at each resolution.
-     * Strict mode removes competing video formats but never removes audio formats.
+     * AV1-first ordering is unconditional; capability hooks mask competing codecs.
      */
     public static List<VideoFormat.FormatInterface> prioritizeAdaptiveFormats(
             String videoId, List<VideoFormat.FormatInterface> adaptiveFormats) {
@@ -595,7 +592,6 @@ public final class IbrahimVideoControlButton {
             return adaptiveFormats;
         }
 
-        final boolean av1DecoderAvailable = isDav1dAvailable();
         final ArrayList<VideoFormat.FormatInterface> result = new ArrayList<>(adaptiveFormats);
         int av1Count = 0, vp9Count = 0, avcCount = 0, otherVideoCount = 0, audioCount = 0;
         for (VideoFormat.FormatInterface format : adaptiveFormats) {
@@ -637,12 +633,7 @@ public final class IbrahimVideoControlButton {
                 result.set(i, videoFormats.get(videoIndex++));
             }
         }
-        lastCodecDecision = av1DecoderAvailable
-                ? "AV1_CAPABILITY_SPOOF: إخفاء VP9/AVC عن فحص الدعم مع بقاء AV1 قابلًا للفك"
-                : "AV1_CAPABILITY_SPOOF متوقف مؤقتًا: dav1d غير متاح؛ السماح بالبدائل";
-        lastCodecDecision = av1DecoderAvailable
-                ? "AV1_CAPABILITY_SPOOF: إخفاء الترميزات المنافسة عن فحص الدعم"
-                : "AV1_CAPABILITY_SPOOF متوقف مؤقتًا: dav1d غير متاح؛ السماح بالبدائل";
+        lastCodecDecision = "AV1_FIRST_CAPABILITY_SPOOF: إخفاء كل ترميزات الفيديو المنافسة دائمًا؛ لا يعتمد على فحص dav1d أو MediaCodec.";
 
         StringBuilder summary = new StringBuilder();
         summary.append("videoId=").append(videoId == null ? "" : videoId)
@@ -672,23 +663,19 @@ public final class IbrahimVideoControlButton {
 
     /** Hook: controls whether YouTube may use VP9. */
     public static boolean allowVP9() {
-        // Capability deception layer: report VP9 unavailable so YouTube does not
-        // prefer it over AV1. This is not a user-selectable Force mode.
-        return !isDav1dAvailable();
+        // Always mask VP9 in YouTube's capability checks, regardless of decoder probes.
+        return false;
     }
 
     /**
-     * Hook: advertises AV1 and masks competing video codecs only while the bundled decoder is loadable.
-     * Audio codecs are deliberately left untouched.
+     * Always advertises AV1 and masks every competing video codec in YouTube's
+     * capability checks. This policy intentionally does not consult device or
+     * bundled-decoder availability. Audio codecs remain untouched.
      */
     public static boolean allowCodec(String mimeType) {
         if (mimeType == null) return true;
         String normalized = mimeType.toLowerCase(Locale.ROOT);
-        // Preserve every audio codec. For video capability checks, advertise AV1
-        // only when the bundled dav1d library is actually loadable. This makes
-        // YouTube's own selector choose from the AV1 formats it receives.
         if (!normalized.startsWith("video/")) return true;
-        if (!isDav1dAvailable()) return true;
         return normalized.contains("av01");
     }
 
