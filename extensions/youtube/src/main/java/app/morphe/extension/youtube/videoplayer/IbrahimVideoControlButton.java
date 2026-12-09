@@ -377,7 +377,6 @@ public final class IbrahimVideoControlButton {
                         : resumeBar.getProgress();
                 int stabilityMs = stabilityBar.getProgress() * 250;
                 context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-                        .putInt(MODE_KEY, mode)
                         .putBoolean(AUDIO_ONLY_KEY, audioOnly.isChecked())
                         .putBoolean(BUFFER_ENABLED_KEY, bufferEnabled.isChecked())
                         .putInt(BUFFER_TARGET_KEY, target)
