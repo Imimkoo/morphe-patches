@@ -479,7 +479,7 @@ public final class IbrahimVideoControlButton {
                 .append("streamResponseFormats=\\n")
                 .append(StreamingDataRequest.getLastStreamFormatsSummary()).append("\\n");
 
-        out.append("\\n[EMBEDDED APP AV1 DECODER]\\n")
+        out.append("\\n[ANDROID SYSTEM AV1 DECODERS]\\n")\n                .append(systemAv1DecoderSummary()).append("\\n");\n        out.append("\\n[EMBEDDED APP AV1 DECODER]\\n")
                 .append(av1DecoderSummary()).append("\\n")
                 .append("AV1 playback uses the APK-bundled dav1d JNI library, not Android MediaCodec.\\n");
         out.append("\\n[SYSTEM MEDIA CODECS - INFO ONLY; NOT USED BY EMBEDDED AV1]\\n");
@@ -529,6 +529,66 @@ public final class IbrahimVideoControlButton {
     }
 
     /** Reports the AV1 decoders Android advertises; this is inventory, not a decode test. */
+    /** True when Android exposes a usable AV1 MediaCodec decoder (hardware or software). */
+    public static boolean hasSystemAv1Decoder() {
+        try {
+            MediaCodecInfo[] codecs = new MediaCodecList(MediaCodecList.ALL_CODECS).getCodecInfos();
+            for (MediaCodecInfo codec : codecs) {
+                if (codec.isEncoder()) continue;
+                for (String type : codec.getSupportedTypes()) {
+                    if (!"video/av01".equalsIgnoreCase(type)) continue;
+                    try {
+                        MediaCodecInfo.CodecCapabilities caps = codec.getCapabilitiesForType(type);
+                        if (caps != null && caps.getVideoCapabilities() != null) return true;
+                    } catch (Exception ignored) {}
+                }
+            }
+        } catch (Throwable ignored) {}
+        return false;
+    }
+
+    /** Keep only AV1 sizes the phone's advertised MediaCodec decoder can handle at 30 fps. */
+    private static boolean supportsSystemAv1Size(int width, int height) {
+        if (width <= 0 || height <= 0) return true;
+        try {
+            MediaCodecInfo[] codecs = new MediaCodecList(MediaCodecList.ALL_CODECS).getCodecInfos();
+            for (MediaCodecInfo codec : codecs) {
+                if (codec.isEncoder()) continue;
+                for (String type : codec.getSupportedTypes()) {
+                    if (!"video/av01".equalsIgnoreCase(type)) continue;
+                    try {
+                        MediaCodecInfo.CodecCapabilities caps = codec.getCapabilitiesForType(type);
+                        MediaCodecInfo.VideoCapabilities video = caps == null ? null : caps.getVideoCapabilities();
+                        if (video != null && video.areSizeAndRateSupported(width, height, 30.0)) return true;
+                    } catch (Exception ignored) {}
+                }
+            }
+        } catch (Throwable ignored) {}
+        return false;
+    }
+
+    private static String systemAv1DecoderSummary() {
+        StringBuilder out = new StringBuilder();
+        int found = 0;
+        try {
+            MediaCodecInfo[] codecs = new MediaCodecList(MediaCodecList.ALL_CODECS).getCodecInfos();
+            for (MediaCodecInfo codec : codecs) {
+                if (codec.isEncoder()) continue;
+                for (String type : codec.getSupportedTypes()) {
+                    if (!"video/av01".equalsIgnoreCase(type)) continue;
+                    found++;
+                    out.append(codec.getName()).append(" (")
+                            .append(Build.VERSION.SDK_INT >= 29 && codec.isHardwareAccelerated() ? "HW" : "SW")
+                            .append(") ");
+                }
+            }
+        } catch (Throwable error) {
+            return "فشل فحص مفككات Android AV1: " + error.getClass().getSimpleName();
+        }
+        return found == 0 ? "لا يوجد Android MediaCodec AV1 decoder"
+                : "Android AV1 decoders: " + out.toString().trim();
+    }
+
     /** Reports the app-bundled dav1d library, not codecs provided by the phone. */
     private static String av1DecoderSummary() {
         try {
@@ -591,11 +651,20 @@ public final class IbrahimVideoControlButton {
             return adaptiveFormats;
         }
 
-        final ArrayList<VideoFormat.FormatInterface> result = new ArrayList<>(adaptiveFormats);
+        final boolean systemAv1Available = hasSystemAv1Decoder();
+        final ArrayList<VideoFormat.FormatInterface> result = new ArrayList<>();
         int av1Count = 0, vp9Count = 0, avcCount = 0, otherVideoCount = 0, audioCount = 0;
+        int av1UnsupportedSizeCount = 0;
         for (VideoFormat.FormatInterface format : adaptiveFormats) {
             String mime = format == null ? "" : format.patch_getMimeType();
             String normalized = mime == null ? "" : mime.toLowerCase(Locale.ROOT);
+            if (normalized.startsWith("video/") && normalized.contains("av01")
+                    && systemAv1Available
+                    && !supportsSystemAv1Size(format.patch_getWidth(), format.patch_getHeight())) {
+                av1UnsupportedSizeCount++;
+                continue;
+            }
+            result.add(format);
             if (!normalized.startsWith("video/")) {
                 audioCount++;
             } else if (normalized.contains("av01")) {
@@ -632,7 +701,7 @@ public final class IbrahimVideoControlButton {
                 result.set(i, videoFormats.get(videoIndex++));
             }
         }
-        lastCodecDecision = "AV1_FIRST_CAPABILITY_SPOOF: إخفاء كل ترميزات الفيديو المنافسة دائمًا؛ لا يعتمد على فحص dav1d أو MediaCodec.";
+        lastCodecDecision = systemAv1Available\n                ? "AV1_FIRST: استخدام Android MediaCodec AV1 (قد يكون Software) مع استبعاد المقاسات غير المدعومة؛ إخفاء VP9/AVC."\n                : "AV1_FIRST: لا يوجد Android AV1 decoder؛ تجربة dav1d المدمج فقط؛ إخفاء VP9/AVC.";
 
         StringBuilder summary = new StringBuilder();
         summary.append("videoId=").append(videoId == null ? "" : videoId)
