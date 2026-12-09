@@ -116,6 +116,19 @@ public final class IbrahimAv1DecoderProbe {
             decoderClass.getMethod("queueInputBuffer", inputClass).invoke(decoder, input);
             out.append("AV1_TEST_BITSTREAM_BYTES=").append(frame.length).append("\n");
 
+            // dav1d may hold a frame until end-of-stream when reordering is enabled.
+            // Queue an explicit EOS buffer so the single-frame smoke test is flushed.
+            Object eosInput = decoderClass.getMethod("dequeueInputBuffer").invoke(decoder);
+            if (eosInput == null) {
+                throw new IllegalStateException("No input buffer available to flush decoder");
+            }
+            inputClass.getMethod("ensureSpaceForWrite", int.class).invoke(eosInput, 0);
+            inputClass.getField("timeUs").setLong(eosInput, 0L);
+            inputClass.getMethod("addFlag", int.class).invoke(eosInput, 4); // end of stream
+            inputClass.getMethod("flip").invoke(eosInput);
+            decoderClass.getMethod("queueInputBuffer", inputClass).invoke(decoder, eosInput);
+            out.append("EOS_FLUSH=QUEUED\\n");
+
             Class<?> outputClass = Class.forName("androidx.media3.decoder.VideoDecoderOutputBuffer");
             Method dequeueOutput = decoderClass.getMethod("dequeueOutputBuffer");
             boolean decoded = false;
