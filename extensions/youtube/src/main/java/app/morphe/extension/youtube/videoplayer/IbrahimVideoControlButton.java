@@ -511,7 +511,8 @@ public final class IbrahimVideoControlButton {
         out.append("\\n[CURRENT VIDEO]\\n")
                 .append(currentVideoSummary()).append("\\n")
                 .append("spoofClient=").append(StreamingDataRequest.getLastSpoofedClientName()).append("\\n")
-                .append("adaptiveFormatPolicy=").append(getAdaptiveFormatDiagnostics()).append("\\n")\n                .append("streamResponseFormats=\\n")
+                .append("adaptiveFormatPolicy=").append(getAdaptiveFormatDiagnostics()).append("\\n")
+                .append("streamResponseFormats=\\n")
                 .append(StreamingDataRequest.getLastStreamFormatsSummary()).append("\\n");
 
         out.append("\\n[EMBEDDED APP AV1 DECODER]\\n")
