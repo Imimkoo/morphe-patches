@@ -31,6 +31,12 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import java.util.Locale;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+
+import app.morphe.extension.youtube.patches.VideoFormat;
 import java.lang.reflect.Method;
 
 import androidx.annotation.Nullable;
@@ -66,6 +72,8 @@ public final class IbrahimVideoControlButton {
     private static volatile long lastBufferedUs = -1L;
     private static volatile String bufferVideoId = "";
     private static volatile int dav1dAvailabilityCache = -1;
+    private static volatile String lastAdaptiveFormatSummary = "لم تصل قائمة صيغ بعد";
+    private static volatile String lastCodecDecision = "لم يتم اتخاذ قرار بعد";
 
     private IbrahimVideoControlButton() {}
 
@@ -503,7 +511,7 @@ public final class IbrahimVideoControlButton {
         out.append("\\n[CURRENT VIDEO]\\n")
                 .append(currentVideoSummary()).append("\\n")
                 .append("spoofClient=").append(StreamingDataRequest.getLastSpoofedClientName()).append("\\n")
-                .append("streamResponseFormats=\\n")
+                .append("adaptiveFormatPolicy=").append(getAdaptiveFormatDiagnostics()).append("\\n")\n                .append("streamResponseFormats=\\n")
                 .append(StreamingDataRequest.getLastStreamFormatsSummary()).append("\\n");
 
         out.append("\\n[EMBEDDED APP AV1 DECODER]\\n")
@@ -602,6 +610,98 @@ public final class IbrahimVideoControlButton {
     /** Called by YouTube's renderer splice when its active renderer changes. */
     public static void setRendererState(String state) {
         if (state != null) lastRendererState = state;
+    }
+
+
+    /**
+     * Native equivalent of V14's AV1 preference layer.
+     * The list is intercepted before YouTube builds its adaptive video tracks.
+     * Prefer mode keeps compatible fallbacks and orders AV1 first at each resolution.
+     * Strict mode removes competing video formats but never removes audio formats.
+     */
+    public static List<VideoFormat.FormatInterface> prioritizeAdaptiveFormats(
+            String videoId, List<VideoFormat.FormatInterface> adaptiveFormats) {
+        Context context = getContext();
+        if (adaptiveFormats == null || adaptiveFormats.isEmpty() || context == null
+                || isAudioOnly(context) || getMode(context) == DEFAULT) {
+            return adaptiveFormats;
+        }
+
+        final boolean strict = getMode(context) == FORCE_AV1_ONLY;
+        final boolean av1DecoderAvailable = isDav1dAvailable();
+        final ArrayList<VideoFormat.FormatInterface> result = new ArrayList<>(adaptiveFormats);
+        int av1Count = 0, vp9Count = 0, avcCount = 0, otherVideoCount = 0, audioCount = 0;
+        for (VideoFormat.FormatInterface format : adaptiveFormats) {
+            String mime = format == null ? "" : format.patch_getMimeType();
+            String normalized = mime == null ? "" : mime.toLowerCase(Locale.ROOT);
+            if (!normalized.startsWith("video/")) {
+                audioCount++;
+            } else if (normalized.contains("av01")) {
+                av1Count++;
+            } else if (normalized.contains("vp9") || normalized.contains("vp09")) {
+                vp9Count++;
+            } else if (normalized.contains("avc") || normalized.contains("h264")) {
+                avcCount++;
+            } else {
+                otherVideoCount++;
+            }
+        }
+
+        if (strict) {
+            result.removeIf(format -> {
+                if (format == null) return true;
+                String mime = format.patch_getMimeType();
+                String normalized = mime == null ? "" : mime.toLowerCase(Locale.ROOT);
+                return normalized.startsWith("video/") && !normalized.contains("av01");
+            });
+            lastCodecDecision = av1DecoderAvailable
+                    ? "STRICT_AV1: المنافسون محجوبون؛ dav1d متاح"
+                    : "STRICT_AV1: المنافسون محجوبون؛ dav1d غير متاح وقد يتوقف التشغيل";
+        } else {
+            // Stable ordering: preserve descending resolution, then prefer AV1, VP9, AVC.
+            // Audio formats retain their relative order and are not ranked against video.
+            Collections.sort(result, new Comparator<VideoFormat.FormatInterface>() {
+                @Override public int compare(VideoFormat.FormatInterface left, VideoFormat.FormatInterface right) {
+                    if (left == null || right == null) return 0;
+                    String lm = left.patch_getMimeType();
+                    String rm = right.patch_getMimeType();
+                    boolean lv = lm != null && lm.toLowerCase(Locale.ROOT).startsWith("video/");
+                    boolean rv = rm != null && rm.toLowerCase(Locale.ROOT).startsWith("video/");
+                    if (!lv || !rv) return 0;
+                    int height = Integer.compare(right.patch_getHeight(), left.patch_getHeight());
+                    if (height != 0) return height;
+                    return Integer.compare(codecRank(lm), codecRank(rm));
+                }
+            });
+            lastCodecDecision = av1DecoderAvailable
+                    ? "PREFER_AV1: AV1 أولًا داخل كل دقة مع إبقاء البدائل"
+                    : "PREFER_AV1: dav1d غير متاح؛ ترتيب آمن دون فرض AV1";
+        }
+
+        StringBuilder summary = new StringBuilder();
+        summary.append("videoId=").append(videoId == null ? "" : videoId)
+                .append(" | AV1=").append(av1Count)
+                .append(" | VP9=").append(vp9Count)
+                .append(" | AVC=").append(avcCount)
+                .append(" | otherVideo=").append(otherVideoCount)
+                .append(" | audio=").append(audioCount)
+                .append(" | output=").append(result.size());
+        lastAdaptiveFormatSummary = summary.toString();
+        Logger.printDebug(() -> "Ibrahim adaptive format policy: " + lastCodecDecision + " | " + lastAdaptiveFormatSummary);
+        return result;
+    }
+
+    private static int codecRank(String mime) {
+        if (mime == null) return 4;
+        String value = mime.toLowerCase(Locale.ROOT);
+        if (value.contains("av01")) return 0;
+        if (value.contains("vp9") || value.contains("vp09")) return 1;
+        if (value.contains("avc") || value.contains("h264")) return 2;
+        return 3;
+    }
+
+    public static String getAdaptiveFormatDiagnostics() {
+        return lastCodecDecision + "\\n" + lastAdaptiveFormatSummary;
     }
 
     /** Hook: controls whether YouTube may use VP9. */
