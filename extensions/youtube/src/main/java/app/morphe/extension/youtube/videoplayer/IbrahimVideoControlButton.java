@@ -92,8 +92,9 @@ public final class IbrahimVideoControlButton {
         }
     }
 
+    // One permanent policy. Legacy Force/Default values are no longer exposed.
     private static int getMode(Context context) {
-        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(MODE_KEY, PREFER_AV1);
+        return PREFER_AV1;
     }
 
     private static Context getContext() {
@@ -253,33 +254,15 @@ public final class IbrahimVideoControlButton {
             content.setOrientation(LinearLayout.VERTICAL);
             scroll.addView(content);
 
-            LinearLayout codecSection = panelSection(context, content, "اختيار الترميز", surfaceColor, textPrimary);
-            RadioGroup codecGroup = new RadioGroup(context);
-            codecGroup.setOrientation(RadioGroup.VERTICAL);
-            int[] modes = { PREFER_AV1, FORCE_AV1_ONLY, DEFAULT };
-            String[] labels = {
-                    "الأفضل تلقائيًا — AV1 أولًا مع السماح ببديل متوافق",
-                    "AV1 فقط — إذا لم تتوفر نسخة AV1 قابلة للفك فسيتوقف الفيديو بدل تغيير الترميز",
-                    "اختيار YouTube الأصلي — بدون فرض ترميز"
-            };
-            int selectedMode = getMode(context);
-            for (int i = 0; i < modes.length; i++) {
-                RadioButton option = new RadioButton(context);
-                option.setId(View.generateViewId());
-                option.setTag(modes[i]);
-                option.setText(labels[i]);
-                option.setTextSize(14);
-                option.setTextColor(textPrimary);
-                option.setPadding(0, dp(context, 5), 0, dp(context, 5));
-                codecGroup.addView(option);
-                if (modes[i] == selectedMode) option.setChecked(true);
-            }
-            codecSection.addView(codecGroup);
+            LinearLayout codecSection = panelSection(context, content, "سياسة الترميز", surfaceColor, textPrimary);
+            TextView codecPolicy = panelText(context,
+                    "وضع واحد فقط: AV1 أولًا. لا يوجد وضع إجبار منفصل ولا مفتاح اختيار وهمي.",
+                    14, textPrimary, true);
+            codecSection.addView(codecPolicy);
             String codecHintText = isDav1dAvailable()
-                    ? "تفضيل AV1 يطلب نسخة AV1 أولًا مع إبقاء بدائل التشغيل. لا يتم تزوير قدرات الجهاز."
-                    : "مفكك dav1d غير متاح الآن؛ سيحتفظ التطبيق بترميزات YouTube المتوافقة حتى لا يتوقف الفيديو.";
-            TextView codecHint = panelText(context, codecHintText, 12, textSecondary, false);
-            codecSection.addView(codecHint);
+                    ? "dav1d موجود داخل التطبيق؛ اختيار YouTube الفعلي وفك الإطار وعرضه تُقاس كلٌّ على حدة."
+                    : "dav1d غير متاح؛ سيبقى التشغيل على ترميز متوافق بدل تعطيل الفيديو.";
+            codecSection.addView(panelText(context, codecHintText, 12, textSecondary, false));
 
             LinearLayout bufferSection = panelSection(context, content, "توفير الإنترنت والتحكم في البفر",
                     surfaceColor, textPrimary);
@@ -397,15 +380,7 @@ public final class IbrahimVideoControlButton {
             dialog.setCanceledOnTouchOutside(true);
             closeButton.setOnClickListener(view -> dialog.dismiss());
             saveButton.setOnClickListener(view -> {
-                int checkedId = codecGroup.getCheckedRadioButtonId();
                 int mode = PREFER_AV1;
-                for (int i = 0; i < codecGroup.getChildCount(); i++) {
-                    RadioButton option = (RadioButton) codecGroup.getChildAt(i);
-                    if (option.getId() == checkedId) {
-                        mode = (int) option.getTag();
-                        break;
-                    }
-                }
                 int target = targetBar.getProgress();
                 int resume = target > 0
                         ? Math.min(resumeBar.getProgress(), Math.max(0, target - 1))
@@ -668,9 +643,10 @@ public final class IbrahimVideoControlButton {
             }
             Collections.sort(videoFormats, new Comparator<VideoFormat.FormatInterface>() {
                 @Override public int compare(VideoFormat.FormatInterface left, VideoFormat.FormatInterface right) {
-                    int height = Integer.compare(right.patch_getHeight(), left.patch_getHeight());
-                    if (height != 0) return height;
-                    return Integer.compare(codecRank(left.patch_getMimeType()), codecRank(right.patch_getMimeType()));
+                    // Codec preference is primary; resolution breaks ties within a codec.
+                    int codec = Integer.compare(codecRank(left.patch_getMimeType()), codecRank(right.patch_getMimeType()));
+                    if (codec != 0) return codec;
+                    return Integer.compare(right.patch_getHeight(), left.patch_getHeight());
                 }
             });
             int videoIndex = 0;
