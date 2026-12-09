@@ -127,7 +127,7 @@ public final class IbrahimAv1DecoderProbe {
             inputClass.getMethod("addFlag", int.class).invoke(eosInput, 4); // end of stream
             inputClass.getMethod("flip").invoke(eosInput);
             decoderClass.getMethod("queueInputBuffer", inputClass).invoke(decoder, eosInput);
-            out.append("EOS_FLUSH=QUEUED\\n");
+            out.append("EOS_FLUSH=QUEUED\n");
 
             Class<?> outputClass = Class.forName("androidx.media3.decoder.VideoDecoderOutputBuffer");
             Method dequeueOutput = decoderClass.getMethod("dequeueOutputBuffer");
