@@ -144,12 +144,12 @@ public final class IbrahimVideoControlButton {
 
     private static int getTargetSeconds(Context context) {
         return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .getInt(BUFFER_TARGET_KEY, 12);
+                .getInt(BUFFER_TARGET_KEY, 3);
     }
 
     private static int getResumeSeconds(Context context) {
         return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .getInt(BUFFER_RESUME_KEY, 8);
+                .getInt(BUFFER_RESUME_KEY, 2);
     }
 
     private static int getStabilityMillis(Context context) {
