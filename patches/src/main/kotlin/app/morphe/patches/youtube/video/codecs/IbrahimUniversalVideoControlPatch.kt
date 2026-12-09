@@ -9,6 +9,8 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
 import app.morphe.patches.youtube.video.buffer.ibrahimBufferControlPatch
+import app.morphe.patches.youtube.video.format.videoFormatPatch
+import app.morphe.patches.youtube.video.format.hookAdaptiveFormat
 import app.morphe.patches.youtube.misc.spoof.spoofVideoStreamsPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
@@ -28,13 +30,17 @@ val ibrahimUniversalVideoControlPatch = patch(
         sharedExtensionPatch,
         spoofVideoStreamsPatch,
         playerOverlayButtonsHookPatch,
-        ibrahimBufferControlPatch
+        ibrahimBufferControlPatch,
+        videoFormatPatch
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
         addPlayerBottomButton(IBRAHIM_CLASS)
+
+        // Intercept the real adaptiveFormats list before YouTube creates player tracks.
+        hookAdaptiveFormat("Lapp/morphe/extension/youtube/videoplayer/IbrahimVideoControlButton;->prioritizeAdaptiveFormats")
 
         // Reuse the verified codec capability decision points, but route them to Ibrahim's
         // independent policy implementation. The existing codec patch is not invoked.
