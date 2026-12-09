@@ -136,8 +136,10 @@ public class SplashAnimationPatch {
      * The default style, which is the Morphe glow animation if the app has the Rive animations.
      */
     public static SplashScreenAnimationStyle getDefaultStyle() {
+        // Keep YouTube's own startup animation; the launcher/app branding is Ibrahim's,
+        // so do not show a Morphe-branded splash by default.
         return isRiveIncluded()
-                ? SplashScreenAnimationStyle.RIVE_GLOW_MORPHE
+                ? SplashScreenAnimationStyle.RIVE_GLOW
                 : getDefaultLottieStyle();
     }
 
@@ -145,9 +147,7 @@ public class SplashAnimationPatch {
      * The default style that is not a Rive animation.
      */
     public static SplashScreenAnimationStyle getDefaultLottieStyle() {
-        return CustomBrandingPatch.isPatchIncluded()
-                ? SplashScreenAnimationStyle.MORPHE_COLOR
-                : SplashScreenAnimationStyle.FPS_60_ONE_SECOND;
+        return SplashScreenAnimationStyle.FPS_60_ONE_SECOND;
     }
 
     public static boolean isMonochrome() {
