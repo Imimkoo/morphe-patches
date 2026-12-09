@@ -65,6 +65,7 @@ public final class IbrahimVideoControlButton {
     private static volatile String lastRendererState = "UNKNOWN";
     private static volatile long lastBufferedUs = -1L;
     private static volatile String bufferVideoId = "";
+    private static volatile int dav1dAvailabilityCache = -1;
 
     private IbrahimVideoControlButton() {}
 
@@ -96,10 +97,25 @@ public final class IbrahimVideoControlButton {
         return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(AUDIO_ONLY_KEY, false);
     }
 
+    private static boolean isDav1dAvailable() {
+        int cached = dav1dAvailabilityCache;
+        if (cached >= 0) return cached == 1;
+        boolean available = false;
+        try {
+            Class<?> library = Class.forName("androidx.media3.decoder.av1.Dav1dLibrary");
+            Method method = library.getMethod("a");
+            available = Boolean.TRUE.equals(method.invoke(null));
+        } catch (Throwable ignored) {
+            available = false;
+        }
+        dav1dAvailabilityCache = available ? 1 : 0;
+        return available;
+    }
+
     public static ClientType getPreferredAv1Client(ClientType requested) {
         Context context = getContext();
         if (context == null) return requested;
-        if (isAudioOnly(context) || getMode(context) == DEFAULT) return requested;
+        if (isAudioOnly(context) || getMode(context) == DEFAULT || !isDav1dAvailable()) return requested;
         // Prefer the AV1-capable visionOS device profile that does not require the
         // JavaScript/PoToken path used by TV_SIMPLY. TV_SIMPLY and TV_SABR can be
         // skipped entirely when the embedded JS engine is unavailable.
@@ -588,7 +604,7 @@ public final class IbrahimVideoControlButton {
     public static boolean allowVP9() {
         Context context = getContext();
         // Preserve YouTube's original behavior if the app context is not ready yet.
-        return context == null || getMode(context) == DEFAULT;
+        return context == null || getMode(context) == DEFAULT || !isDav1dAvailable();
     }
 
     /**
@@ -601,7 +617,7 @@ public final class IbrahimVideoControlButton {
         if (isAudioOnly(context)) {
             return mimeType == null || !mimeType.toLowerCase(java.util.Locale.ROOT).startsWith("video/");
         }
-        if (getMode(context) != FORCE_AV1_ONLY) return true;
+        if (getMode(context) != FORCE_AV1_ONLY || !isDav1dAvailable()) return true;
         if (mimeType == null || !mimeType.toLowerCase(java.util.Locale.ROOT).startsWith("video/")) {
             return true;
         }
