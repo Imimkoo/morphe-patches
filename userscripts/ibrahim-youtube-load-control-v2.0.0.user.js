@@ -156,7 +156,7 @@
     const ahead = actualAhead(v), s = getState(v);
     chip.textContent = 'إبراهيم · ' + ahead.toFixed(1) + ' ث';
     ui.buffer.textContent = 'البفر الفعلي: ' + ahead.toFixed(1) + ' ث | الهدف: ' + (config.target ? config.target + ' ث' : 'بلا حد');
-    ui.state.textContent = 'الحالة: ' + (!config.enabled || !config.target ? 'متوقف' : s.throttled ? 'إيقاف طلب البيانات مؤقتًا' : 'السماح بالتحميل');
+    ui.state.textContent = 'الحالة: ' + (!config.enabled || !config.target ? 'متوقف' : s.throttled ? 'إرسال إشارة إيقاف للمشغل' : 'السماح بالتحميل');
     ui.codec.textContent = 'الترميز: غير متاح من واجهة البفر';
     ui.data.textContent = 'البيانات المنقولة: ' + bytesInfo();
   }
@@ -182,7 +182,7 @@
     const saveButton = document.createElement('button'); saveButton.textContent = 'حفظ';
     const copyButton = document.createElement('button'); copyButton.textContent = 'نسخ التشخيص';
     actions.append(saveButton, copyButton);
-    const hint = line(); hint.textContent = 'نفس منطق التطبيق: إيقاف عند الهدف واستئناف عند الحد الأدنى بعد الثبات. البيانات التي وصلت بالفعل لا تُحذف.';
+    const hint = line(); hint.textContent = 'نفس منطق التطبيق: إشارة إيقاف عند الهدف واستئناف عند الحد الأدنى بعد الثبات. لا يتم حذف البيانات التي وصلت بالفعل.';
     box.append(title, enabledLabel, ui.buffer, ui.state, field('هدف البفر (0 = بلا حد)', target), field('حد الاستئناف', resume), field('الثبات بالمللي ثانية', stability), ui.codec, ui.data, actions, hint);
     chip = document.createElement('button'); chip.className = 'chip'; chip.textContent = 'إبراهيم';
     chip.addEventListener('click', () => { box.style.display = box.style.display === 'block' ? 'none' : 'block'; render(); });
@@ -224,7 +224,7 @@
     document.querySelectorAll('video').forEach(v => {
       if (v.__ibrahimLoadControl200) return;
       try { Object.defineProperty(v, '__ibrahimLoadControl200', { value: true }); } catch (_) {}
-      v.addEventListener('timeupdate', () => { void v.buffered; render(); }, { passive: true });
+      v.addEventListener('timeupdate', render, { passive: true });
       v.addEventListener('seeking', () => resetOne(v), { passive: true });
       v.addEventListener('emptied', () => resetOne(v), { passive: true });
       v.addEventListener('loadedmetadata', () => resetOne(v), { passive: true });
