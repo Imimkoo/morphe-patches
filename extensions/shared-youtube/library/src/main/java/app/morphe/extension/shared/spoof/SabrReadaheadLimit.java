@@ -89,6 +89,17 @@ final class SabrReadaheadLimit {
     }
 
     /**
+     * Releases response parsing state and bitrate history when all Mobile Web streams are discarded.
+     */
+    static void clear() {
+        responseReaders.clear();
+        synchronized (bitrates) {
+            bitrates.clear();
+        }
+        lastLoggedLimitMs = 0;
+    }
+
+    /**
      * @param callbacks Native callbacks of a SABR media request, which are also given the response.
      */
     static void onRequest(Object callbacks) {
