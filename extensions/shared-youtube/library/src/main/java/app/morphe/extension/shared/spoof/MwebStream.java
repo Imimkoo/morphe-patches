@@ -174,6 +174,7 @@ public final class MwebStream {
     static void clear() {
         streams.clear();
         responseReaders.clear();
+        SabrReadaheadLimit.clear();
     }
 
     /**
