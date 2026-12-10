@@ -66,10 +66,15 @@
 
   function canRelease(video) {
     const ahead = getAhead(video);
-    if (ahead > settings.resume) { belowSince = 0; return false; }
-    const now = performance.now();
-    if (!belowSince) belowSince = now;
-    return now - belowSince >= settings.stability;
+    if (ahead >= settings.target) { belowSince = 0; return false; }
+    // Start a release cycle only after the resume threshold has remained stable.
+    // Once started, drain queued chunks only until the target threshold is reached.
+    if (!belowSince) {
+      if (ahead > settings.resume) return false;
+      belowSince = performance.now();
+      return settings.stability === 0;
+    }
+    return performance.now() - belowSince >= settings.stability;
   }
 
   function updateQueueBytes() {
