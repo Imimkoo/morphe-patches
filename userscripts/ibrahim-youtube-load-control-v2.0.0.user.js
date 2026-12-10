@@ -6,6 +6,7 @@
 // @match        https://www.youtube.com/*
 // @match        https://m.youtube.com/*
 // @run-at       document-start
+// @sandbox      raw
 // @inject-into  page
 // @grant        none
 // ==/UserScript==
@@ -37,7 +38,7 @@
   const nativeBuffered = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'buffered');
   const states = new WeakMap();
   const stats = { installed: false, reads: 0, syntheticReads: 0, starts: 0, releases: 0, error: '' };
-  let videoId = '', host, chip, ui = {}, lastUi = 0;
+  let videoId = '', host, chip, ui = {}, lastUi = 0, lastBytesRead = 0, bytesCache = 'غير متاحة للصفحة';
 
   function getVideoId() {
     const flexy = document.querySelector('ytd-watch-flexy[video-id]');
@@ -139,12 +140,15 @@
     return list.find(v => !v.paused && !v.ended) || list[0] || null;
   }
   function bytesInfo() {
+    if (performance.now() - lastBytesRead < 5000) return bytesCache;
+    lastBytesRead = performance.now();
     try {
       const entries = performance.getEntriesByType('resource');
       let total = 0;
       for (const e of entries) if (e.name.includes('googlevideo.com/videoplayback')) total += e.transferSize || 0;
-      return total ? (total / 1048576).toFixed(2) + ' MB ظاهرة للمتصفح' : 'غير متاحة للصفحة';
-    } catch (_) { return 'غير متاحة للصفحة'; }
+      bytesCache = total ? (total / 1048576).toFixed(2) + ' MB ظاهرة للمتصفح' : 'غير متاحة للصفحة';
+      return bytesCache;
+    } catch (_) { bytesCache = 'غير متاحة للصفحة'; return bytesCache; }
   }
   function render() {
     if (!chip || !ui.buffer) return;
