@@ -4,6 +4,7 @@
 // @version      2.0.0
 // @description  Ports Ibrahim's working app load-control policy to YouTube Web.
 // @match        https://www.youtube.com/*
+// @match        https://youtube.com/*
 // @match        https://m.youtube.com/*
 // @run-at       document-start
 // @sandbox      raw
@@ -47,7 +48,7 @@
     return u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|embed|live)\/([^/?]+)/) || [])[1] || u.pathname;
   }
   function isPlayerVideo(v) {
-    return v instanceof HTMLVideoElement && v.isConnected && !!v.closest('#movie_player, ytd-player, .html5-video-container');
+    return v instanceof HTMLVideoElement && v.isConnected && !!v.closest('#movie_player, ytd-player, ytm-player, .html5-video-container, .html5-video-player');
   }
   function getState(v) {
     const id = videoId || getVideoId();
@@ -136,7 +137,7 @@
     } catch (_) { return 0; }
   }
   function activeVideo() {
-    const list = [...document.querySelectorAll('#movie_player video, ytd-player video, .html5-video-container video')];
+    const list = [...document.querySelectorAll('#movie_player video, ytd-player video, ytm-player video, .html5-video-container video, .html5-video-player video')];
     return list.find(v => !v.paused && !v.ended) || list[0] || null;
   }
   function bytesInfo() {
