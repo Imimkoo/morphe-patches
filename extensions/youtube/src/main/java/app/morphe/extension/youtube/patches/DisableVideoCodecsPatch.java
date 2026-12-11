@@ -80,9 +80,15 @@ public class DisableVideoCodecsPatch {
         return true;
     }
 
-    /** Injection point. Accept AV1 even without a hardware decoder. */
-    public static boolean forceCodecSupported(String mimeType) {
-        return "video/av01".equals(mimeType) && VideoFormat.hasAv1Decoder();
+    /**
+     * Codec support override: -1 lets YouTube run its original check for other codecs;
+     * 1 accepts AV1 only when a hardware decoder is present; 0 explicitly rejects AV1.
+     */
+    public static int getCodecSupportOverride(String mimeType) {
+        if (!"video/av01".equalsIgnoreCase(mimeType)) {
+            return -1;
+        }
+        return VideoFormat.hasHardwareAv1Decoder() ? 1 : 0;
     }
 
     /** Injection point for the independent HDR settings. */
