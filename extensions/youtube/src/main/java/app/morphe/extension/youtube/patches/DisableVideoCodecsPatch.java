@@ -164,7 +164,7 @@ public class DisableVideoCodecsPatch {
      * A failed software implementation falls through to the next software one;
      * hardware AV1 is never used as a fallback.
      */
-    private static MediaCodec createSoftwareAv1Decoder(@Nullable String preferredName) throws IOException {
+    private static MediaCodec createSoftwareAv1Decoder(String preferredName) throws IOException {
         String[] available = VideoFormat.getSoftwareAv1DecoderNames();
         List<String> candidates = new ArrayList<>();
         if (preferredName != null && VideoFormat.isSoftwareAv1DecoderName(preferredName)) {
