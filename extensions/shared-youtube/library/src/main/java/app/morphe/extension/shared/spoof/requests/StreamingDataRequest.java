@@ -83,6 +83,33 @@ public class StreamingDataRequest {
     private static volatile ClientType[] clientOrderToUse = ClientType.values();
 
     private static volatile boolean preferAv1Streams;
+    private static volatile String lastSelectedStreamDiagnostic = "لم يتم اختيار Stream بعد.";
+
+    public static String getLastSelectedStreamDiagnostic() {
+        return lastSelectedStreamDiagnostic;
+    }
+
+    private static void recordSelectedStream(StreamData streamData, ClientType client, boolean hasAv1) {
+        try {
+            PlayerResponse response = PlayerResponse.parseFrom(streamData.streamingData());
+            List<String> videoMimes = new ArrayList<>();
+            if (response.hasStreamingData()) {
+                for (Format format : response.getStreamingData().getAdaptiveFormatsList()) {
+                    String mimeType = format.getMimeType();
+                    if (mimeType != null && mimeType.toLowerCase(java.util.Locale.ROOT).startsWith("video/")
+                            && !videoMimes.contains(mimeType)) {
+                        videoMimes.add(mimeType);
+                    }
+                }
+            }
+            lastSelectedStreamDiagnostic = "Stream client: " + client.name()
+                    + "\nAV1 stream present: " + hasAv1
+                    + "\nVideo MIME formats: " + (videoMimes.isEmpty() ? "unknown" : String.join(", ", videoMimes));
+        } catch (InvalidProtocolBufferException ex) {
+            lastSelectedStreamDiagnostic = "Stream client: " + client.name() + " | could not parse stream formats";
+            Logger.printException(() -> "Could not record selected stream diagnostic", ex);
+        }
+    }
 
     /** Enabled only when AV1 spoofing and a software-only AV1 decoder are both available. */
     public static void setPreferAv1Streams(boolean prefer) {
@@ -1049,8 +1076,9 @@ public class StreamingDataRequest {
                     : resultClientType + " gave no playable streams") + (isDownload ? " (download)" : ""));
 
             if (streamingData != null) {
-                boolean hasAv1 = seekAv1 && hasAv1AdaptiveFormat(streamingData);
+                boolean hasAv1 = hasAv1AdaptiveFormat(streamingData);
                 if (!seekAv1 || hasAv1) {
+                    recordSelectedStream(streamingData, resultClientType, hasAv1);
                     if (!isDownload) {
                         PreferredClientCheck.onStreamsFetched(videoId, i == 1, resultClientType);
                     }
@@ -1085,6 +1113,7 @@ public class StreamingDataRequest {
             final int fallbackAttempt = firstPlayableFallbackAttempt;
             Logger.printDebug(() -> "No configured client supplied AV1; using first playable fallback: "
                     + fallbackClient + ", videoId: " + videoId);
+            recordSelectedStream(fallback, fallbackClient, hasAv1AdaptiveFormat(fallback));
             if (!isDownload) {
                 PreferredClientCheck.onStreamsFetched(videoId, fallbackAttempt == 1, fallbackClient);
             }
