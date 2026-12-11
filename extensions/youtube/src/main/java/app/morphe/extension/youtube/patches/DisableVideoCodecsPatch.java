@@ -11,6 +11,9 @@
 package app.morphe.extension.youtube.patches;
 
 import android.media.MediaCodec;
+import android.media.MediaCrypto;
+import android.media.MediaFormat;
+import android.view.Surface;
 import android.os.Build;
 import android.view.Display;
 
@@ -116,6 +119,23 @@ public class DisableVideoCodecsPatch {
             return MediaCodec.createDecoderByType(mimeType);
         }
         return createSoftwareAv1Decoder();
+    }
+
+    /**
+     * Intercepts MediaCodec.configure. Record the real decoder and MIME only after
+     * Android successfully accepts the requested format.
+     */
+    public static void configure(MediaCodec codec, MediaFormat format, Surface surface,
+                                 MediaCrypto crypto, int flags) {
+        codec.configure(format, surface, crypto, flags);
+        if (format == null || !format.containsKey(MediaFormat.KEY_MIME)) return;
+
+        String mimeType = format.getString(MediaFormat.KEY_MIME);
+        int width = format.containsKey(MediaFormat.KEY_WIDTH)
+                ? format.getInteger(MediaFormat.KEY_WIDTH) : 0;
+        int height = format.containsKey(MediaFormat.KEY_HEIGHT)
+                ? format.getInteger(MediaFormat.KEY_HEIGHT) : 0;
+        VideoFormat.recordConfiguredVideoDecoder(codec.getName(), mimeType, width, height);
     }
 
     /**
