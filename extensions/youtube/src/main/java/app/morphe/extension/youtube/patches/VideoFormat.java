@@ -35,6 +35,7 @@ public final class VideoFormat {
     // Empty string is the cached "not found" value; null means not queried yet.
     private static volatile String[] softwareAv1DecoderNames;
     private static volatile String lastCreatedAv1DecoderName;
+    private static volatile String lastConfiguredVideoDecoderDiagnostic = "لم يتم تهيئة مفكك فيديو بعد.";
 
     /**
      * Injection point.
@@ -261,5 +262,21 @@ public final class VideoFormat {
     @Nullable
     public static String getLastCreatedAv1DecoderName() {
         return lastCreatedAv1DecoderName;
+    }
+
+    /** Called after MediaCodec.configure succeeds, so the panel can report the actual configured MIME. */
+    public static void recordConfiguredVideoDecoder(@Nullable String codecName, @Nullable String mimeType,
+                                                    int width, int height) {
+        if (mimeType == null || !mimeType.toLowerCase(Locale.ROOT).startsWith("video/")) return;
+        String diagnostic = "Decoder: " + (codecName == null ? "unknown" : codecName)
+                + " | MIME: " + mimeType
+                + " | " + width + "x" + height;
+        lastConfiguredVideoDecoderDiagnostic = diagnostic;
+        Logger.printDebug(() -> "Configured video decoder: " + diagnostic);
+    }
+
+    @NonNull
+    public static String getLastConfiguredVideoDecoderDiagnostic() {
+        return lastConfiguredVideoDecoderDiagnostic;
     }
 }
