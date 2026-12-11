@@ -115,6 +115,26 @@ val disableVideoCodecsPatch = patch(
             replaceInstruction(index, replacement)
         }
 
+        // Where YouTube asks Android for a decoder for a concrete MediaFormat,
+        // choose only a software-only AV1 decoder that supports that full format.
+        MediaCodecListFindDecoderForFormatFingerprint.matchAllMethodIndicesForEach { index ->
+            val instruction = getInstruction<Instruction>(index)
+            val replacement = when (instruction) {
+                is FiveRegisterInstruction ->
+                    "invoke-static { v${instruction.registerC}, v${instruction.registerD} }, " +
+                            "$EXTENSION_CLASS->findDecoderForFormat(Landroid/media/MediaCodecList;" +
+                            "Landroid/media/MediaFormat;)Ljava/lang/String;"
+                is RegisterRangeInstruction -> {
+                    val startRegister = instruction.startRegister
+                    "invoke-static/range { v$startRegister .. v${startRegister + 1} }, " +
+                            "$EXTENSION_CLASS->findDecoderForFormat(Landroid/media/MediaCodecList;" +
+                            "Landroid/media/MediaFormat;)Ljava/lang/String;"
+                }
+                else -> throw IllegalStateException("Unsupported MediaCodecList instruction: ${instruction.opcode}")
+            }
+            replaceInstruction(index, replacement)
+        }
+
         // Keep HDR capability handling independent of codec selection.
         HDRCapabilityFingerprint.matchAllMethodIndicesForEach { index ->
             val instruction = getInstruction<FiveRegisterInstruction>(index)
