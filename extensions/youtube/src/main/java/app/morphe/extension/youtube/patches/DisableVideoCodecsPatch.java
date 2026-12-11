@@ -70,6 +70,16 @@ public class DisableVideoCodecsPatch {
         return true;
     }
 
+    /** Compatibility no-op retained for the existing adaptive-format observer. */
+    public static void observeAdaptiveFormats(String videoId, boolean hasAv1) {
+        // Codec format filtering has been removed. YouTube may see every format normally.
+    }
+
+    /** Compatibility for the retired AVC selector; no codec filtering is active. */
+    public static boolean isAvcAvailable() {
+        return true;
+    }
+
     /** Injection point for the independent HDR settings. */
     public static int[] overrideSupportedHdrTypes(Display.HdrCapabilities capabilities) {
         if (Settings.DISABLE_HDR_VIDEO.get()) {
