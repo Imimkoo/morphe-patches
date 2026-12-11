@@ -74,6 +74,11 @@ public class DisableVideoCodecsPatch {
         return true;
     }
 
+    /** Compatibility method retained for the existing video-codec settings UI. */
+    public static boolean isAvcAvailable() {
+        return true;
+    }
+
     /** Compatibility no-op retained for the existing adaptive-format observer. */
     public static void observeAdaptiveFormats(String videoId, boolean hasAv1) {
         // Codec format filtering has been removed. YouTube may see every format normally.
