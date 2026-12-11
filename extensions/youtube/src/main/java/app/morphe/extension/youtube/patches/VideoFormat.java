@@ -9,6 +9,7 @@ package app.morphe.extension.youtube.patches;
 
 import android.media.MediaCodecInfo;
 import android.media.MediaCodecList;
+import android.os.Build;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,7 +32,7 @@ public final class VideoFormat {
         int patch_getItag();
     }
 
-    private static volatile Boolean av1DecoderExists;
+    private static volatile Boolean hardwareAv1DecoderExists;
 
     /**
      * Injection point.
@@ -70,15 +71,30 @@ public final class VideoFormat {
             for (FormatInterface f : formats) {
                 best = Math.max(best, codecRank(f));
             }
-            // AV1 is only forced if the device has some AV1 decoder (hardware or software).
-            if (best == 3 && !hasAv1Decoder()) best = 2;
-            if (best < 2) return formats;
+            // AV1 is eligible only when Android exposes a hardware-accelerated decoder.
+            boolean hardwareAv1 = hasHardwareAv1Decoder();
+            if (!hardwareAv1) {
+                best = 0;
+                for (FormatInterface f : formats) {
+                    int rank = codecRank(f);
+                    if (rank != 3) best = Math.max(best, rank);
+                }
+            }
+            if (best == 0) {
+                if (hardwareAv1) return formats;
+                List<FormatInterface> safe = new ArrayList<>(formats.size());
+                for (FormatInterface f : formats) {
+                    if (codecRank(f) != 3) safe.add(f);
+                }
+                return safe.isEmpty() ? formats : safe;
+            }
 
             final int bestRank = best;
             List<FormatInterface> result = new ArrayList<>(formats.size());
             for (FormatInterface f : formats) {
                 int rank = codecRank(f);
-                if (rank == 0 || rank >= bestRank) result.add(f);
+                if (!hardwareAv1 && rank == 3) continue;
+                if (rank == 0 || rank == bestRank) result.add(f);
             }
             if (result.isEmpty()) return formats;
             Logger.printDebug(() -> "Kept best codec rank " + bestRank
@@ -89,24 +105,33 @@ public final class VideoFormat {
         }
     }
 
-    static boolean hasAv1Decoder() {
-        Boolean cached = av1DecoderExists;
+    /**
+     * Returns true only when Android reports a hardware-accelerated AV1 decoder.
+     * Software-only decoders are deliberately not used for forced AV1 selection:
+     * their presence does not establish that real-time YouTube playback is viable.
+     * On API levels that cannot reliably classify codecs, fail closed and use VP9/AVC.
+     */
+    static boolean hasHardwareAv1Decoder() {
+        Boolean cached = hardwareAv1DecoderExists;
         if (cached != null) return cached;
         boolean found = false;
-        try {
-            for (MediaCodecInfo info : new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()) {
-                if (info.isEncoder()) continue;
-                for (String type : info.getSupportedTypes()) {
-                    if ("video/av01".equalsIgnoreCase(type)) {
-                        found = true;
-                        break;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            try {
+                for (MediaCodecInfo info : new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()) {
+                    if (info.isEncoder() || !info.isHardwareAccelerated()) continue;
+                    for (String type : info.getSupportedTypes()) {
+                        if ("video/av01".equalsIgnoreCase(type)) {
+                            found = true;
+                            break;
+                        }
                     }
+                    if (found) break;
                 }
-                if (found) break;
+            } catch (Exception ignored) {
             }
-        } catch (Exception ignored) {
         }
-        av1DecoderExists = found;
+        hardwareAv1DecoderExists = found;
+        Logger.printDebug(() -> "AV1 hardware decoder available: " + found);
         return found;
     }
 }
