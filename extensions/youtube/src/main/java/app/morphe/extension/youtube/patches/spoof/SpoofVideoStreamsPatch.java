@@ -1,6 +1,5 @@
 package app.morphe.extension.youtube.patches.spoof;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import app.morphe.extension.shared.settings.Setting;
@@ -11,8 +10,8 @@ import app.morphe.extension.youtube.settings.Settings;
 public class SpoofVideoStreamsPatch {
 
     /**
-     * Retained for compatibility with the stored legacy setting. The separate AV1 switch is
-     * removed from the settings UI and no longer participates in client selection.
+     * Retained for compatibility with the old stored setting. The AV1 toggle is no longer
+     * shown or used; codec selection itself is left to YouTube.
      */
     public static final class SpoofClientAv1Availability implements Setting.Availability {
         @Override
@@ -33,22 +32,22 @@ public class SpoofVideoStreamsPatch {
     /**
      * Injection point.
      *
-     * The clean-install default remains TV_SABR, whose Morphe client profile supports AV1.
-     * TV_SIMPLY is added as an alternate TV client, followed by the existing Android Creator
-     * fallback. The user's selected client remains first when changed in settings.
+     * Always start with Morphe's AV1-capable TV SABR client. Morphe's current client enum
+     * does not expose a distinct Android TV client; TV_SABR is the available TV profile
+     * documented as AV1-capable. The shared request builder also adds TV_SABR_WII_U directly
+     * after TV_SABR as its built-in TV fallback.
+     *
+     * Keep AV1-capable Android XR and visionOS clients ahead of Android Creator in the
+     * fallback list. No codec is forced or filtered: YouTube still chooses the returned stream.
      */
     public static void setClientOrderToUse() {
-        ClientType preferredClient = Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get();
+        final ClientType preferredClient = ClientType.TV_SABR;
 
-        List<ClientType> availableClients = new ArrayList<>(List.of(
-                ClientType.TV_SABR,
-                ClientType.TV_SIMPLY,
+        final List<ClientType> availableClients = List.of(
+                ClientType.ANDROID_XR_EXPERIMENTAL,
+                ClientType.VISIONOS_1_06_AV1,
                 ClientType.ANDROID_CREATOR
-        ));
-
-        if (!availableClients.contains(preferredClient)) {
-            availableClients.add(preferredClient);
-        }
+        );
 
         app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch.setClientsToUse(
                 availableClients, preferredClient);
