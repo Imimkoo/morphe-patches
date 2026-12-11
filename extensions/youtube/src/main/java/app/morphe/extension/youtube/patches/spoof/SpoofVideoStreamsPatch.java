@@ -1,16 +1,19 @@
 package app.morphe.extension.youtube.patches.spoof;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.spoof.ClientType;
-import app.morphe.extension.youtube.patches.DisableVideoCodecsPatch;
-import app.morphe.extension.youtube.patches.DisableVideoCodecsPatch.VideoCodec;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
 public class SpoofVideoStreamsPatch {
 
+    /**
+     * Retained for compatibility with the stored legacy setting. The separate AV1 switch is
+     * removed from the settings UI and no longer participates in client selection.
+     */
     public static final class SpoofClientAv1Availability implements Setting.Availability {
         @Override
         public boolean isAvailable() {
@@ -29,39 +32,25 @@ public class SpoofVideoStreamsPatch {
 
     /**
      * Injection point.
+     *
+     * The clean-install default remains TV_SABR, whose Morphe client profile supports AV1.
+     * TV_SIMPLY is added as an alternate TV client, followed by the existing Android Creator
+     * fallback. The user's selected client remains first when changed in settings.
      */
     public static void setClientOrderToUse() {
-        ClientType client = Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get();
+        ClientType preferredClient = Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get();
 
-        // Use the Android XR or visionOS client that has AV1 if user settings allow it.
-        // AVC cannot be forced with these clients because they use VP9 and AV1.
-        // VP9 blocks AV1, so the AV1 clients are not used.
-        final VideoCodec codec = DisableVideoCodecsPatch.getVideoCodec();
-        // An explicit AV1 codec preference must also select an AV1-capable spoof client.
-        // The separate AV1 toggle remains useful when the codec preference is left on Default.
-        if (codec == VideoCodec.AV1 || (Settings.SPOOF_VIDEO_STREAMS_AV1.get() && codec == VideoCodec.DEFAULT)) {
-            if (client == ClientType.ANDROID_VR_DASH) {
-                client = ClientType.ANDROID_XR_DASH;
-            } else if (client == ClientType.ANDROID_VR_SABR) {
-                client = ClientType.ANDROID_XR_SABR;
-            } else if (client == ClientType.ANDROID_VR_EXPERIMENTAL) {
-                client = ClientType.ANDROID_XR_EXPERIMENTAL;
-            } else if (client == ClientType.VISIONOS_1_02) {
-                client = ClientType.VISIONOS_1_03;
-            } else if (client == ClientType.VISIONOS_1_06) {
-                client = ClientType.VISIONOS_1_06_AV1;
-            }
+        List<ClientType> availableClients = new ArrayList<>(List.of(
+                ClientType.TV_SABR,
+                ClientType.TV_SIMPLY,
+                ClientType.ANDROID_CREATOR
+        ));
+
+        if (!availableClients.contains(preferredClient)) {
+            availableClients.add(preferredClient);
         }
 
-        List<ClientType> availableClients = List.of(
-                ClientType.TV_SABR,
-                ClientType.ANDROID_CREATOR
-                // If not signed in to Android VR, there may be playback issues.
-                // Only use it if the user has selected it.
-                // ClientType.ANDROID_VR_DASH
-        );
-
         app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch.setClientsToUse(
-                availableClients, client);
+                availableClients, preferredClient);
     }
 }
