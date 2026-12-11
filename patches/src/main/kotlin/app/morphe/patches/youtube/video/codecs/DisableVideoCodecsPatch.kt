@@ -93,6 +93,28 @@ val disableVideoCodecsPatch = patch(
             "Could not locate a MediaCodec decoder creation call in this YouTube version; refusing an AV1 patch without a real decoder hook."
         }
 
+        // Capture the codec/MIME Android actually accepts during configure().
+        // This is diagnostic-only: if a target player uses a wrapper with no direct call,
+        // decoder creation redirection remains active and playback is not blocked.
+        MediaCodecConfigureFingerprint.matchAllMethodIndicesForEach { index ->
+            val instruction = getInstruction<Instruction>(index)
+            val replacement = when (instruction) {
+                is FiveRegisterInstruction ->
+                    "invoke-static { v${instruction.registerC}, v${instruction.registerD}, " +
+                            "v${instruction.registerE}, v${instruction.registerF}, v${instruction.registerG} }, " +
+                            "$EXTENSION_CLASS->configure(Landroid/media/MediaCodec;Landroid/media/MediaFormat;" +
+                            "Landroid/view/Surface;Landroid/media/MediaCrypto;I)V"
+                is RegisterRangeInstruction -> {
+                    val startRegister = instruction.startRegister
+                    "invoke-static/range { v$startRegister .. v${startRegister + 4} }, " +
+                            "$EXTENSION_CLASS->configure(Landroid/media/MediaCodec;Landroid/media/MediaFormat;" +
+                            "Landroid/view/Surface;Landroid/media/MediaCrypto;I)V"
+                }
+                else -> throw IllegalStateException("Unsupported MediaCodec configure instruction: ${instruction.opcode}")
+            }
+            replaceInstruction(index, replacement)
+        }
+
         // Keep HDR capability handling independent of codec selection.
         HDRCapabilityFingerprint.matchAllMethodIndicesForEach { index ->
             val instruction = getInstruction<FiveRegisterInstruction>(index)
