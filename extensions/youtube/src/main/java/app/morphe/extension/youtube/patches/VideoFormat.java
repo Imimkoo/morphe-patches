@@ -32,7 +32,7 @@ public final class VideoFormat {
         int patch_getItag();
     }
 
-    private static volatile Boolean hardwareAv1DecoderExists;
+    private static volatile Boolean softwareAv1DecoderExists;
 
     /**
      * Injection point.
@@ -71,9 +71,10 @@ public final class VideoFormat {
             for (FormatInterface f : formats) {
                 best = Math.max(best, codecRank(f));
             }
-            // AV1 is eligible only when Android exposes a hardware-accelerated decoder.
-            boolean hardwareAv1 = hasHardwareAv1Decoder();
-            if (!hardwareAv1) {
+            // Prefer AV1 when a software decoder is available. This is intentional
+            // for devices such as the OPPO CPH2457 that lack hardware AV1 decoding.
+            boolean softwareAv1 = hasSoftwareAv1Decoder();
+            if (!softwareAv1) {
                 best = 0;
                 for (FormatInterface f : formats) {
                     int rank = codecRank(f);
@@ -81,19 +82,18 @@ public final class VideoFormat {
                 }
             }
             if (best == 0) {
-                if (hardwareAv1) return formats;
                 List<FormatInterface> safe = new ArrayList<>(formats.size());
                 for (FormatInterface f : formats) {
-                    if (codecRank(f) != 3) safe.add(f);
+                    if (softwareAv1 || codecRank(f) != 3) safe.add(f);
                 }
-                return safe;
+                return safe.isEmpty() ? formats : safe;
             }
 
             final int bestRank = best;
             List<FormatInterface> result = new ArrayList<>(formats.size());
             for (FormatInterface f : formats) {
                 int rank = codecRank(f);
-                if (!hardwareAv1 && rank == 3) continue;
+                if (!softwareAv1 && rank == 3) continue;
                 if (rank == 0 || rank == bestRank) result.add(f);
             }
             if (result.isEmpty()) return formats;
@@ -106,19 +106,17 @@ public final class VideoFormat {
     }
 
     /**
-     * Returns true only when Android reports a hardware-accelerated AV1 decoder.
-     * Software-only decoders are deliberately not used for forced AV1 selection:
-     * their presence does not establish that real-time YouTube playback is viable.
-     * On API levels that cannot reliably classify codecs, fail closed and use VP9/AVC.
+     * Returns true when Android exposes a software AV1 decoder.
+     * We deliberately target software decoding on devices without AV1 hardware support.
      */
-    static boolean hasHardwareAv1Decoder() {
-        Boolean cached = hardwareAv1DecoderExists;
+    static boolean hasSoftwareAv1Decoder() {
+        Boolean cached = softwareAv1DecoderExists;
         if (cached != null) return cached;
         boolean found = false;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             try {
                 for (MediaCodecInfo info : new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()) {
-                    if (info.isEncoder() || !info.isHardwareAccelerated()) continue;
+                    if (info.isEncoder() || !info.isSoftwareOnly()) continue;
                     for (String type : info.getSupportedTypes()) {
                         if ("video/av01".equalsIgnoreCase(type)) {
                             found = true;
@@ -130,9 +128,8 @@ public final class VideoFormat {
             } catch (Exception ignored) {
             }
         }
-        hardwareAv1DecoderExists = found;
+        softwareAv1DecoderExists = found;
         final boolean available = found;
-        Logger.printDebug(() -> "AV1 hardware decoder available: " + available);
+        Logger.printDebug(() -> "AV1 software decoder available: " + available);
         return available;
-    }
-}
+    }}
