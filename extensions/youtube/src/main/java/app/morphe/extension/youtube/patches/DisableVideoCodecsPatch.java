@@ -81,14 +81,14 @@ public class DisableVideoCodecsPatch {
     }
 
     /**
-     * Codec support override: -1 lets YouTube run its original check for other codecs;
-     * 1 accepts AV1 only when a hardware decoder is present; 0 explicitly rejects AV1.
+     * Codec support override: -1 keeps YouTube's original check for other codecs;
+     * AV1 is accepted when Android exposes a software AV1 decoder.
      */
     public static int getCodecSupportOverride(String mimeType) {
         if (!"video/av01".equalsIgnoreCase(mimeType)) {
             return -1;
         }
-        return VideoFormat.hasHardwareAv1Decoder() ? 1 : 0;
+        return VideoFormat.hasSoftwareAv1Decoder() ? 1 : 0;
     }
 
     /** Injection point for the independent HDR settings. */
