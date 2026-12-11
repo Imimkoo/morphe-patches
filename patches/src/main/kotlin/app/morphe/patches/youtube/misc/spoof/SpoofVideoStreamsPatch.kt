@@ -78,7 +78,6 @@ val spoofVideoStreamsPatch = spoofVideoStreamsPatch(
                         titleKey = "morphe_spoof_video_streams_screen_title",
                         summary = true
                     ),
-                    ListPreference("morphe_spoof_video_streams_client_type"),
                     NonInteractivePreference(
                         // Requires a key and title but the actual text is chosen at runtime.
                         key = "morphe_spoof_video_streams_about",
