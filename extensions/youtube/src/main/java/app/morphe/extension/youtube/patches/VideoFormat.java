@@ -86,7 +86,7 @@ public final class VideoFormat {
                 for (FormatInterface f : formats) {
                     if (codecRank(f) != 3) safe.add(f);
                 }
-                return safe.isEmpty() ? formats : safe;
+                return safe;
             }
 
             final int bestRank = best;
