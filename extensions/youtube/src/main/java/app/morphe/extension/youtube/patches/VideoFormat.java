@@ -132,4 +132,5 @@ public final class VideoFormat {
         final boolean available = found;
         Logger.printDebug(() -> "AV1 software decoder available: " + available);
         return available;
-    }}
+    }
+}
