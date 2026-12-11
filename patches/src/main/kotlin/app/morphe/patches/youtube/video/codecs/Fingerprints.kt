@@ -110,3 +110,18 @@ internal object MediaCodecConfigureFingerprint : Fingerprint(
         !classDef.type.startsWith("Lapp/morphe/")
     }
 )
+
+/** MediaCodecList query for a decoder that supports a concrete MediaFormat. */
+internal object MediaCodecListFindDecoderForFormatFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(
+            definingClass = "Landroid/media/MediaCodecList;",
+            name = "findDecoderForFormat",
+            returnType = "Ljava/lang/String;",
+            parameters = listOf("Landroid/media/MediaFormat;")
+        )
+    ),
+    custom = { _, classDef ->
+        !classDef.type.startsWith("Lapp/morphe/")
+    }
+)
