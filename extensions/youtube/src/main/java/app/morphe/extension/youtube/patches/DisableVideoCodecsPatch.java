@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches/pull/2634
+ * https://github.com/MorpheApp/morphe-patches
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -10,53 +10,33 @@
 
 package app.morphe.extension.youtube.patches;
 
-import android.media.MediaCodecInfo;
-import android.media.MediaCodecList;
+import android.media.MediaCodec;
 import android.os.Build;
 import android.view.Display;
 
-import androidx.annotation.Nullable;
-
-import java.util.List;
+import java.io.IOException;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.settings.SharedYouTubeSettings;
-import app.morphe.extension.shared.spoof.ClientType;
-import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
+/**
+ * Preserves HDR controls and routes AV1 decoder creation to a verified software-only
+ * Android MediaCodec. AV1 hardware decoders are never used through the hooked paths.
+ */
 @SuppressWarnings({"unused", "deprecation", "RedundantSuppression"})
 public class DisableVideoCodecsPatch {
 
+    // Keep old enum values so existing preferences can be read safely during migration.
     public enum VideoCodec {
         DEFAULT,
+        AV1,
         VP9,
         AVC
     }
 
-    /**
-     * Same as MediaFormat.MIMETYPE_VIDEO_AV1, which is only available with Android 10 and newer.
-     */
-    private static final String MIMETYPE_VIDEO_AV1 = "video/av01";
-
-    /**
-     * Resolved on first use and not in a static initializer, because the default value of
-     * {@link Settings#VIDEO_CODEC} comes from this class.
-     */
-    @Nullable
-    private static volatile VideoCodec videoCodec;
-
     private static final int[] EMPTY_ARRAY_INT = new int[0];
-
-    /**
-     * HDR types YouTube checks via {@link Display.HdrCapabilities#getSupportedHdrTypes()}.
-     * HLG is the type HyperOS often omits even when the decoder can play YouTube HDR.
-     */
     private static final int[] HDR_TYPES = getHdrTypes();
 
-    /**
-     * @return Equivalent of Display.HdrCapabilities.HDR_TYPES
-     */
     private static int[] getHdrTypes() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             return new int[]{
@@ -74,9 +54,90 @@ public class DisableVideoCodecsPatch {
         };
     }
 
+    /** Clean installs use normal YouTube codec selection. */
+    public static VideoCodec getDefaultVideoCodec() {
+        return VideoCodec.DEFAULT;
+    }
+
+    /** Ignore any legacy saved AV1/VP9/AVC preference. */
+    public static VideoCodec getVideoCodec() {
+        return VideoCodec.DEFAULT;
+    }
+
+    /** Compatibility no-op: do not exclude VP9. */
+    public static boolean allowVP9() {
+        return true;
+    }
+
+    /** Compatibility no-op: do not exclude AV1, AVC, or any other video codec. */
+    public static boolean allowCodec(String mimeType) {
+        return true;
+    }
+
+    /** Compatibility method retained for the existing video-codec settings UI. */
+    public static boolean isAvcAvailable() {
+        return true;
+    }
+
+    /** Compatibility no-op retained for the existing adaptive-format observer. */
+    public static void observeAdaptiveFormats(String videoId, boolean hasAv1) {
+        // Codec format filtering has been removed. YouTube may see every format normally.
+    }
+
     /**
-     * Injection point.
+     * AV1 is accepted only when a software-only Android decoder is available.
+     * The MediaCodec creation hooks below then select that decoder by name.
      */
+    public static int getCodecSupportOverride(String mimeType) {
+        if (!"video/av01".equalsIgnoreCase(mimeType)) {
+            return -1;
+        }
+        return VideoFormat.hasSoftwareAv1Decoder() ? 1 : 0;
+    }
+
+    /**
+     * Replacement for YouTube's MediaCodec.createByCodecName(String) call sites.
+     * If YouTube requested an AV1 decoder, redirect it to the verified software-only
+     * decoder. If none exists, fail this AV1 initialization so the player can try VP9/AVC.
+     */
+    public static MediaCodec createByCodecName(String requestedCodecName) throws IOException {
+        String codecName = requestedCodecName;
+        if (VideoFormat.isAv1DecoderName(requestedCodecName)) {
+            codecName = requireSoftwareAv1Decoder();
+        }
+
+        MediaCodec codec = MediaCodec.createByCodecName(codecName);
+        VideoFormat.recordAv1DecoderCreated(codec.getName());
+        return codec;
+    }
+
+    /**
+     * Replacement for MIME-based decoder creation. AV1 is never delegated to Android's
+     * default MIME selector because that selector may prefer a hardware decoder.
+     */
+    public static MediaCodec createDecoderByType(String mimeType) throws IOException {
+        if (!"video/av01".equalsIgnoreCase(mimeType)) {
+            return MediaCodec.createDecoderByType(mimeType);
+        }
+
+        String softwareDecoderName = requireSoftwareAv1Decoder();
+        MediaCodec codec = MediaCodec.createByCodecName(softwareDecoderName);
+        VideoFormat.recordAv1DecoderCreated(codec.getName());
+        return codec;
+    }
+
+    private static String requireSoftwareAv1Decoder() throws IOException {
+        String softwareDecoderName = VideoFormat.getSoftwareAv1DecoderName();
+        if (softwareDecoderName == null
+                || !VideoFormat.isSoftwareAv1DecoderName(softwareDecoderName)) {
+            Logger.printDebug(() -> "Refusing AV1 hardware decoder: no verified software-only AV1 decoder is available");
+            throw new IOException("No software-only AV1 decoder is available; hardware AV1 is disabled.");
+        }
+        Logger.printDebug(() -> "Routing AV1 decoder request to software codec: " + softwareDecoderName);
+        return softwareDecoderName;
+    }
+
+    /** Injection point for the independent HDR settings. */
     public static int[] overrideSupportedHdrTypes(Display.HdrCapabilities capabilities) {
         if (Settings.DISABLE_HDR_VIDEO.get()) {
             return EMPTY_ARRAY_INT;
@@ -118,7 +179,6 @@ public class DisableVideoCodecsPatch {
         return result;
     }
 
-    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean containsHdrType(int[] types, int type) {
         for (int existing : types) {
             if (existing == type) {
@@ -126,96 +186,5 @@ public class DisableVideoCodecsPatch {
             }
         }
         return false;
-    }
-
-    /**
-     * @return If AVC can be forced, which needs spoofing to be off or a spoof client that has AVC formats.
-     */
-    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
-    public static boolean isAvcAvailable() {
-        return !SpoofVideoStreamsPatch.isPatchIncluded()
-                || !SharedYouTubeSettings.SPOOF_VIDEO_STREAMS.get() || List.of(
-                ClientType.ANDROID_CREATOR,
-                ClientType.ANDROID_VR_DASH,
-                ClientType.ANDROID_VR_SABR,
-                ClientType.ANDROID_VR_EXPERIMENTAL,
-                ClientType.VISIONOS_1_02,
-                ClientType.VISIONOS_1_06).contains(Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get());
-    }
-
-    /**
-     * @return The default codec setting, which is VP9 if the device cannot hardware decode AV1.
-     */
-    public static VideoCodec getDefaultVideoCodec() {
-        return hasHardwareAv1Decoder() ? VideoCodec.DEFAULT : VideoCodec.VP9;
-    }
-
-    private static boolean hasHardwareAv1Decoder() {
-        // Android 9 and older cannot report if a decoder is hardware accelerated,
-        // and devices with a hardware AV1 decoder all ship with Android 10 or newer.
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-            return false;
-        }
-
-        try {
-            for (MediaCodecInfo info : new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()) {
-                if (info.isEncoder() || !info.isHardwareAccelerated()) {
-                    continue;
-                }
-                for (String type : info.getSupportedTypes()) {
-                    if (MIMETYPE_VIDEO_AV1.equalsIgnoreCase(type)) {
-                        Logger.printDebug(() -> "Found hardware AV1 decoder: " + info.getName());
-                        return true;
-                    }
-                }
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "hasHardwareAv1Decoder failure", ex);
-        }
-
-        Logger.printDebug(() -> "No hardware AV1 decoder found");
-        return false;
-    }
-
-    private static VideoCodec resolveVideoCodec() {
-        VideoCodec codec = Settings.VIDEO_CODEC.get();
-        if (codec == VideoCodec.AVC && !isAvcAvailable()) {
-            return VideoCodec.VP9;
-        }
-        return codec;
-    }
-
-    /**
-     * @return The codec in use, which is VP9 if AVC is selected but cannot be forced.
-     */
-    public static VideoCodec getVideoCodec() {
-        VideoCodec codec = videoCodec;
-        if (codec == null) {
-            codec = resolveVideoCodec();
-            videoCodec = codec;
-        }
-        return codec;
-    }
-
-    /**
-     * Injection point.
-     */
-    public static boolean allowVP9() {
-        final boolean allowed = getVideoCodec() != VideoCodec.AVC;
-        if (!allowed) {
-            Logger.printVerbose(() -> "VP9 not allowed");
-        }
-        return allowed;
-    }
-
-    /**
-     * Injection point.
-     */
-    public static boolean allowCodec(String mimeType) {
-        final boolean allowed = !(getVideoCodec() == VideoCodec.VP9 && MIMETYPE_VIDEO_AV1.equals(mimeType));
-        if (!allowed) {
-            Logger.printVerbose(() -> "Codec not allowed: " + mimeType);
-        }
-        return allowed;
     }
 }
