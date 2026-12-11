@@ -125,7 +125,7 @@ public class DisableVideoCodecsPatch {
         String softwareDecoderName = VideoFormat.getSoftwareAv1DecoderName();
         if (softwareDecoderName == null
                 || !VideoFormat.isSoftwareAv1DecoderName(softwareDecoderName)) {
-            Logger.printInfo(() -> "Refusing AV1 hardware decoder: no verified software-only AV1 decoder is available");
+            Logger.printDebug(() -> "Refusing AV1 hardware decoder: no verified software-only AV1 decoder is available");
             throw new IOException("No software-only AV1 decoder is available; hardware AV1 is disabled.");
         }
         Logger.printDebug(() -> "Routing AV1 decoder request to software codec: " + softwareDecoderName);
