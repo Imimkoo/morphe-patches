@@ -99,8 +99,7 @@ public final class VideoFormat {
             ordered.addAll(av1Supported);
             ordered.addAll(vp9);
             ordered.addAll(avc);
-            // Keep unsupported/unknown AV1 formats available only after normal fallbacks.
-            ordered.addAll(av1Deferred);
+            // Unsupported or unknown-size AV1 formats are omitted; VP9/AVC remain as safe fallbacks.
             ordered.addAll(other);
 
             Logger.printDebug(() -> "Codec priority: softwareAV1=" + softwareDecoder
@@ -206,15 +205,18 @@ public final class VideoFormat {
         } catch (Exception ex) {
             return false;
         }
-        // Unknown dimensions cannot be disproved here; MediaCodec configure remains authoritative.
-        if (width <= 0 || height <= 0) return true;
+        // Unknown dimensions cannot be verified against this software decoder.
+        if (width <= 0 || height <= 0) return false;
 
         try {
             for (MediaCodecInfo info : new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()) {
                 if (!decoderName.equalsIgnoreCase(info.getName())
                         || info.isEncoder() || !info.isSoftwareOnly()) continue;
                 MediaCodecInfo.CodecCapabilities capabilities = info.getCapabilitiesForType("video/av01");
-                return capabilities.isSizeSupported(width, height);
+                MediaCodecInfo.VideoCapabilities videoCapabilities = capabilities.getVideoCapabilities();
+                return videoCapabilities != null && (
+                        videoCapabilities.isSizeSupported(width, height)
+                                || videoCapabilities.isSizeSupported(height, width));
             }
         } catch (Exception ex) {
             Logger.printException(() -> "Could not check software AV1 size support", ex);
