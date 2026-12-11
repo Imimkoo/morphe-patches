@@ -5,6 +5,7 @@ import java.util.List;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.spoof.ClientType;
 import app.morphe.extension.youtube.patches.DisableVideoCodecsPatch;
+import app.morphe.extension.youtube.patches.VideoFormat;
 import app.morphe.extension.youtube.patches.DisableVideoCodecsPatch.VideoCodec;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -44,6 +45,13 @@ public class SpoofVideoStreamsPatch {
 
         ClientType client = Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get();
 
+        // Prefer AV1 streams only when the user enables AV1 spoofing and Android
+        // reports at least one software-only AV1 decoder on this device.
+        app.morphe.extension.shared.spoof.requests.StreamingDataRequest.setPreferAv1Streams(
+                Settings.SPOOF_VIDEO_STREAMS.get()
+                        && Settings.SPOOF_VIDEO_STREAMS_AV1.get()
+                        && VideoFormat.hasSoftwareAv1Decoder());
+
         // Morphe's AV1-capable visionOS profile: 1.06 app version with the RealityDevice17,1
         // device model. AV1 is offered by the server for this device model.
         final VideoCodec codec = DisableVideoCodecsPatch.getVideoCodec();
@@ -63,9 +71,14 @@ public class SpoofVideoStreamsPatch {
 
         // AV1-capable alternatives first; TV SABR is only a fallback, not the default.
         final List<ClientType> availableClients = List.of(
+                ClientType.VISIONOS_1_06_AV1,
                 ClientType.VISIONOS_1_03,
                 ClientType.ANDROID_XR_EXPERIMENTAL,
+                ClientType.ANDROID_XR_SABR,
+                ClientType.ANDROID_XR_DASH,
                 ClientType.TV_SABR,
+                ClientType.TV_SIMPLY,
+                // Non-AV1 final compatibility fallback; retained for playback reliability.
                 ClientType.ANDROID_CREATOR
         );
 
