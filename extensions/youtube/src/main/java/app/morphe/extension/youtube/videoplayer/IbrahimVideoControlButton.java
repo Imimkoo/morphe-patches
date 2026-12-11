@@ -88,15 +88,25 @@ public final class IbrahimVideoControlButton {
                 : exoPlayerActive
                         ? "المسار الحالي يستخدم ExoPlayer — التحكم في بفر الفيديو نشط."
                         : "لم يتم التعرف على محرك البث الحالي؛ إعدادات البفر محفوظة لكن تطبيقها غير مؤكد.";
-        String availableSoftwareAv1 = VideoFormat.getSoftwareAv1DecoderName();
+        String[] availableSoftwareAv1 = VideoFormat.getSoftwareAv1DecoderNames();
         String lastCreatedAv1 = VideoFormat.getLastCreatedAv1DecoderName();
-        String codecStatus = availableSoftwareAv1 == null
-                ? "مفكك AV1 البرمجي: غير موجود."
-                : "مفكك AV1 البرمجي المتاح: " + availableSoftwareAv1;
+        String codecStatus = availableSoftwareAv1.length == 0
+                ? "مفككات AV1 البرمجية: غير موجودة."
+                : "مفككات AV1 البرمجية المتاحة: "
+                        + java.util.Arrays.toString(availableSoftwareAv1);
         codecStatus += lastCreatedAv1 == null
-                ? "\nلم يتم إنشاء جلسة AV1 برمجية في هذه الجلسة بعد."
-                : "\nآخر مفكك AV1 تم إنشاؤه: " + lastCreatedAv1;
-        status.setText(playbackStatus + "\n\n" + codecStatus);
+                ? "\nلم يتم إنشاء Decoder AV1 برمجي في هذه الجلسة بعد."
+                : "\nآخر Decoder AV1 تم إنشاؤه: " + lastCreatedAv1;
+
+        String streamStatus = app.morphe.extension.shared.spoof.requests.StreamingDataRequest
+                .getLastSelectedStreamDiagnostic();
+        String configuredDecoder = VideoFormat.getLastConfiguredVideoDecoderDiagnostic();
+        status.setText(playbackStatus
+                + "\n\nبيانات Stream التي اختارها يوتيوب:"
+                + "\n" + streamStatus
+                + "\n\n" + codecStatus
+                + "\n\nآخر Decoder فيديو تمت تهيئته بنجاح:"
+                + "\n" + configuredDecoder);
         status.setTextSize(13);
         status.setPadding(0, 0, 0, dp(context, 12));
         content.addView(status);
