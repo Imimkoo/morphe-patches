@@ -10,6 +10,7 @@
 
 package app.morphe.patches.youtube.video.codecs
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
@@ -42,6 +43,18 @@ val disableVideoCodecsPatch = patch(
                 SwitchPreference("morphe_disable_hdr_video"),
                 SwitchPreference("morphe_force_hdr_video", summary = true),
             )
+        )
+
+        CodecSupportCheckFingerprint.method.addInstructionsWithLabels(
+            0,
+            """
+                invoke-static { p2 }, $EXTENSION_CLASS->forceCodecSupported(Ljava/lang/String;)Z
+                move-result v0
+                if-eqz v0, :default
+                return v0
+                :default
+                nop
+            """
         )
 
         // Keep HDR capability handling. Do not inject codec filters: YouTube chooses the
