@@ -63,7 +63,7 @@ val disableVideoCodecsPatch = patch(
             val register = getInstruction<FiveRegisterInstruction>(index).registerC
             replaceInstruction(
                 index,
-                "invoke-static { v$register }, $EXTENSION_CLASS->createByCodecName(Ljava/lang/String;)Landroid/media/MediaCodec;"
+                "invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->createByCodecName(Ljava/lang/String;)Landroid/media/MediaCodec;"
             )
         }
 
@@ -71,7 +71,7 @@ val disableVideoCodecsPatch = patch(
             val register = getInstruction<FiveRegisterInstruction>(index).registerC
             replaceInstruction(
                 index,
-                "invoke-static { v$register }, $EXTENSION_CLASS->createDecoderByType(Ljava/lang/String;)Landroid/media/MediaCodec;"
+                "invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->createDecoderByType(Ljava/lang/String;)Landroid/media/MediaCodec;"
             )
         }
 
