@@ -19,6 +19,8 @@ import android.os.Build;
 import android.view.Display;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.settings.Settings;
@@ -106,7 +108,9 @@ public class DisableVideoCodecsPatch {
      */
     public static MediaCodec createByCodecName(String requestedCodecName) throws IOException {
         if (VideoFormat.isAv1DecoderName(requestedCodecName)) {
-            return createSoftwareAv1Decoder();
+            String preferred = VideoFormat.isSoftwareAv1DecoderName(requestedCodecName)
+                    ? requestedCodecName : null;
+            return createSoftwareAv1Decoder(preferred);
         }
         return MediaCodec.createByCodecName(requestedCodecName);
     }
@@ -119,7 +123,7 @@ public class DisableVideoCodecsPatch {
         if (!"video/av01".equalsIgnoreCase(mimeType)) {
             return MediaCodec.createDecoderByType(mimeType);
         }
-        return createSoftwareAv1Decoder();
+        return createSoftwareAv1Decoder(null);
     }
 
     /**
@@ -160,15 +164,23 @@ public class DisableVideoCodecsPatch {
      * A failed software implementation falls through to the next software one;
      * hardware AV1 is never used as a fallback.
      */
-    private static MediaCodec createSoftwareAv1Decoder() throws IOException {
-        String[] candidates = VideoFormat.getSoftwareAv1DecoderNames();
-        if (candidates.length == 0) {
+    private static MediaCodec createSoftwareAv1Decoder(@Nullable String preferredName) throws IOException {
+        String[] available = VideoFormat.getSoftwareAv1DecoderNames();
+        List<String> candidates = new ArrayList<>();
+        if (preferredName != null && VideoFormat.isSoftwareAv1DecoderName(preferredName)) {
+            candidates.add(preferredName);
+        }
+        for (String name : available) {
+            if (VideoFormat.isSoftwareAv1DecoderName(name) && !candidates.contains(name)) {
+                candidates.add(name);
+            }
+        }
+        if (candidates.isEmpty()) {
             throw new IOException("No software-only AV1 decoder is available; hardware AV1 is disabled.");
         }
 
         Exception lastFailure = null;
         for (String name : candidates) {
-            if (!VideoFormat.isSoftwareAv1DecoderName(name)) continue;
             try {
                 MediaCodec codec = MediaCodec.createByCodecName(name);
                 VideoFormat.recordAv1DecoderCreated(codec.getName());
@@ -185,6 +197,7 @@ public class DisableVideoCodecsPatch {
         if (lastFailure != null) failure.initCause(lastFailure);
         throw failure;
     }
+
 
     /** Injection point for the independent HDR settings. */
     public static int[] overrideSupportedHdrTypes(Display.HdrCapabilities capabilities) {
