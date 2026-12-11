@@ -27,8 +27,8 @@ private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/DisableVideoCodecsPatch;"
 
 val disableVideoCodecsPatch = patch(
-    name = "HDR video controls",
-    description = "Adds options to disable or force HDR. Video codec selection is left to YouTube.",
+    name = "HDR controls and software AV1 decoder preference",
+    description = "Redirects AV1 MediaCodec creation to a software-only Android decoder when available. Other codecs retain their normal decoder path.",
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -57,8 +57,25 @@ val disableVideoCodecsPatch = patch(
             """
         )
 
-        // Keep HDR capability handling. Do not inject codec filters: YouTube chooses the
-        // stream codec normally, while the selected spoof client may expose AV1 formats.
+        // Intercept the actual MediaCodec construction calls. For AV1, the extension
+        // creates the exact software-only decoder by name and refuses hardware fallback.
+        MediaCodecCreateByCodecNameFingerprint.matchAllMethodIndicesForEach { index ->
+            val register = getInstruction<FiveRegisterInstruction>(index).registerC
+            replaceInstruction(
+                index,
+                "invoke-static { v$register }, $EXTENSION_CLASS->createByCodecName(Ljava/lang/String;)Landroid/media/MediaCodec;"
+            )
+        }
+
+        MediaCodecCreateDecoderByTypeFingerprint.matchAllMethodIndicesForEach { index ->
+            val register = getInstruction<FiveRegisterInstruction>(index).registerC
+            replaceInstruction(
+                index,
+                "invoke-static { v$register }, $EXTENSION_CLASS->createDecoderByType(Ljava/lang/String;)Landroid/media/MediaCodec;"
+            )
+        }
+
+        // Keep HDR capability handling independent of codec selection.
         HDRCapabilityFingerprint.matchAllMethodIndicesForEach { index ->
             val instruction = getInstruction<FiveRegisterInstruction>(index)
             val register = instruction.registerC
