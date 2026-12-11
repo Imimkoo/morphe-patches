@@ -28,13 +28,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstructio
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/DisableVideoCodecsPatch;"
 
-private fun singleArgumentRegister(index: Int): Int {
-    return when (val instruction = getInstruction<Instruction>(index)) {
-        is FiveRegisterInstruction -> instruction.registerC
-        is RegisterRangeInstruction -> instruction.startRegister
-        else -> throw IllegalStateException("Unsupported MediaCodec call instruction: ${instruction.opcode}")
-    }
-}
 
 val disableVideoCodecsPatch = patch(
     name = "HDR controls and software AV1 decoder preference",
@@ -71,7 +64,11 @@ val disableVideoCodecsPatch = patch(
         // creates the exact software-only decoder by name and refuses hardware fallback.
         var mediaCodecCreationHookCount = 0
         MediaCodecCreateByCodecNameFingerprint.matchAllMethodIndicesForEach { index ->
-            val register = singleArgumentRegister(index)
+            val register = when (val instruction = getInstruction<Instruction>(index)) {
+                is FiveRegisterInstruction -> instruction.registerC
+                is RegisterRangeInstruction -> instruction.startRegister
+                else -> throw IllegalStateException("Unsupported MediaCodec call instruction: ${instruction.opcode}")
+            }
             mediaCodecCreationHookCount++
             replaceInstruction(
                 index,
@@ -80,7 +77,11 @@ val disableVideoCodecsPatch = patch(
         }
 
         MediaCodecCreateDecoderByTypeFingerprint.matchAllMethodIndicesForEach { index ->
-            val register = singleArgumentRegister(index)
+            val register = when (val instruction = getInstruction<Instruction>(index)) {
+                is FiveRegisterInstruction -> instruction.registerC
+                is RegisterRangeInstruction -> instruction.startRegister
+                else -> throw IllegalStateException("Unsupported MediaCodec call instruction: ${instruction.opcode}")
+            }
             mediaCodecCreationHookCount++
             replaceInstruction(
                 index,
