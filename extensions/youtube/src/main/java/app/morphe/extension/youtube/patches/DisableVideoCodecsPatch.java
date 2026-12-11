@@ -10,14 +10,18 @@
 
 package app.morphe.extension.youtube.patches;
 
+import android.media.MediaCodec;
 import android.os.Build;
 import android.view.Display;
 
+import java.io.IOException;
+
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
- * Legacy class retained for settings compatibility and HDR controls only.
- * Codec filtering is intentionally disabled: stream selection is left to YouTube.
+ * Preserves HDR controls and routes AV1 decoder creation to a verified software-only
+ * Android MediaCodec. AV1 hardware decoders are never used through the hooked paths.
  */
 @SuppressWarnings({"unused", "deprecation", "RedundantSuppression"})
 public class DisableVideoCodecsPatch {
@@ -75,20 +79,57 @@ public class DisableVideoCodecsPatch {
         // Codec format filtering has been removed. YouTube may see every format normally.
     }
 
-    /** Compatibility for the retired AVC selector; no codec filtering is active. */
-    public static boolean isAvcAvailable() {
-        return true;
-    }
-
     /**
-     * Codec support override: -1 keeps YouTube's original check for other codecs;
-     * AV1 is accepted when Android exposes a software AV1 decoder.
+     * AV1 is accepted only when a software-only Android decoder is available.
+     * The MediaCodec creation hooks below then select that decoder by name.
      */
     public static int getCodecSupportOverride(String mimeType) {
         if (!"video/av01".equalsIgnoreCase(mimeType)) {
             return -1;
         }
         return VideoFormat.hasSoftwareAv1Decoder() ? 1 : 0;
+    }
+
+    /**
+     * Replacement for YouTube's MediaCodec.createByCodecName(String) call sites.
+     * If YouTube requested an AV1 decoder, redirect it to the verified software-only
+     * decoder. If none exists, fail this AV1 initialization so the player can try VP9/AVC.
+     */
+    public static MediaCodec createByCodecName(String requestedCodecName) throws IOException {
+        String codecName = requestedCodecName;
+        if (VideoFormat.isAv1DecoderName(requestedCodecName)) {
+            codecName = requireSoftwareAv1Decoder();
+        }
+
+        MediaCodec codec = MediaCodec.createByCodecName(codecName);
+        VideoFormat.recordAv1DecoderCreated(codec.getName());
+        return codec;
+    }
+
+    /**
+     * Replacement for MIME-based decoder creation. AV1 is never delegated to Android's
+     * default MIME selector because that selector may prefer a hardware decoder.
+     */
+    public static MediaCodec createDecoderByType(String mimeType) throws IOException {
+        if (!"video/av01".equalsIgnoreCase(mimeType)) {
+            return MediaCodec.createDecoderByType(mimeType);
+        }
+
+        String softwareDecoderName = requireSoftwareAv1Decoder();
+        MediaCodec codec = MediaCodec.createByCodecName(softwareDecoderName);
+        VideoFormat.recordAv1DecoderCreated(codec.getName());
+        return codec;
+    }
+
+    private static String requireSoftwareAv1Decoder() throws IOException {
+        String softwareDecoderName = VideoFormat.getSoftwareAv1DecoderName();
+        if (softwareDecoderName == null
+                || !VideoFormat.isSoftwareAv1DecoderName(softwareDecoderName)) {
+            Logger.printInfo(() -> "Refusing AV1 hardware decoder: no verified software-only AV1 decoder is available");
+            throw new IOException("No software-only AV1 decoder is available; hardware AV1 is disabled.");
+        }
+        Logger.printDebug(() -> "Routing AV1 decoder request to software codec: " + softwareDecoderName);
+        return softwareDecoderName;
     }
 
     /** Injection point for the independent HDR settings. */
