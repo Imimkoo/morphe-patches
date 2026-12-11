@@ -22,9 +22,19 @@ import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/DisableVideoCodecsPatch;"
+
+private fun singleArgumentRegister(index: Int): Int {
+    return when (val instruction = getInstruction<Instruction>(index)) {
+        is FiveRegisterInstruction -> instruction.registerC
+        is RegisterRangeInstruction -> instruction.startRegister
+        else -> throw IllegalStateException("Unsupported MediaCodec call instruction: ${instruction.opcode}")
+    }
+}
 
 val disableVideoCodecsPatch = patch(
     name = "HDR controls and software AV1 decoder preference",
@@ -59,8 +69,10 @@ val disableVideoCodecsPatch = patch(
 
         // Intercept the actual MediaCodec construction calls. For AV1, the extension
         // creates the exact software-only decoder by name and refuses hardware fallback.
+        var mediaCodecCreationHookCount = 0
         MediaCodecCreateByCodecNameFingerprint.matchAllMethodIndicesForEach { index ->
-            val register = getInstruction<FiveRegisterInstruction>(index).registerC
+            val register = singleArgumentRegister(index)
+            mediaCodecCreationHookCount++
             replaceInstruction(
                 index,
                 "invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->createByCodecName(Ljava/lang/String;)Landroid/media/MediaCodec;"
@@ -68,11 +80,16 @@ val disableVideoCodecsPatch = patch(
         }
 
         MediaCodecCreateDecoderByTypeFingerprint.matchAllMethodIndicesForEach { index ->
-            val register = getInstruction<FiveRegisterInstruction>(index).registerC
+            val register = singleArgumentRegister(index)
+            mediaCodecCreationHookCount++
             replaceInstruction(
                 index,
                 "invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->createDecoderByType(Ljava/lang/String;)Landroid/media/MediaCodec;"
             )
+        }
+
+        check(mediaCodecCreationHookCount > 0) {
+            "Could not locate a MediaCodec decoder creation call in this YouTube version; refusing an AV1 patch without a real decoder hook."
         }
 
         // Keep HDR capability handling independent of codec selection.
