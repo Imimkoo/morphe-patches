@@ -14,6 +14,7 @@ import java.util.Locale;
 
 import app.morphe.extension.shared.spoof.requests.StreamingDataRequest;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.VideoFormat;
 import app.morphe.extension.youtube.settings.Settings;
 
 /** In-player entry point for Ibrahim's unified video buffer controls. */
@@ -82,11 +83,20 @@ public final class IbrahimVideoControlButton {
 
         TextView status = new TextView(context);
         boolean exoPlayerActive = VideoInformation.isExoPlayerInitialized();
-        status.setText(sabrActive
+        String playbackStatus = sabrActive
                 ? "المسار الحالي يستخدم SABR — التحكم في بفر الفيديو نشط."
                 : exoPlayerActive
                         ? "المسار الحالي يستخدم ExoPlayer — التحكم في بفر الفيديو نشط."
-                        : "لم يتم التعرف على محرك البث الحالي؛ إعدادات البفر محفوظة لكن تطبيقها غير مؤكد.");
+                        : "لم يتم التعرف على محرك البث الحالي؛ إعدادات البفر محفوظة لكن تطبيقها غير مؤكد.";
+        String availableSoftwareAv1 = VideoFormat.getSoftwareAv1DecoderName();
+        String lastCreatedAv1 = VideoFormat.getLastCreatedAv1DecoderName();
+        String codecStatus = availableSoftwareAv1 == null
+                ? "مفكك AV1 البرمجي: غير موجود."
+                : "مفكك AV1 البرمجي المتاح: " + availableSoftwareAv1;
+        codecStatus += lastCreatedAv1 == null
+                ? "\nلم يتم إنشاء جلسة AV1 برمجية في هذه الجلسة بعد."
+                : "\nآخر مفكك AV1 تم إنشاؤه: " + lastCreatedAv1;
+        status.setText(playbackStatus + "\n\n" + codecStatus);
         status.setTextSize(13);
         status.setPadding(0, 0, 0, dp(context, 12));
         content.addView(status);
