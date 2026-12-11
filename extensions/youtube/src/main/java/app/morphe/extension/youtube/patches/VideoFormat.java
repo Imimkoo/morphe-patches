@@ -131,7 +131,8 @@ public final class VideoFormat {
             }
         }
         hardwareAv1DecoderExists = found;
-        Logger.printDebug(() -> "AV1 hardware decoder available: " + found);
-        return found;
+        final boolean available = found;
+        Logger.printDebug(() -> "AV1 hardware decoder available: " + available);
+        return available;
     }
 }
