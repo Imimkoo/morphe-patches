@@ -32,7 +32,9 @@ public final class VideoFormat {
         int patch_getItag();
     }
 
-    private static volatile Boolean softwareAv1DecoderExists;
+    // Empty string is the cached "not found" value; null means not queried yet.
+    private static volatile String softwareAv1DecoderName;
+    private static volatile String lastCreatedAv1DecoderName;
 
     /**
      * Injection point.
@@ -66,21 +68,27 @@ public final class VideoFormat {
     }
 
     /**
-     * Prefer AV1 when Android exposes a software decoder, but NEVER discard VP9/AVC.
-     * Keeping fallback formats is essential if a particular AV1 profile, resolution,
-     * bit depth, or stream configuration cannot be decoded by the device.
+     * Prefer AV1 only when the selected software decoder reports support for the stream size.
+     * VP9 and AVC are always retained as playback fallbacks.
      */
     private static List<FormatInterface> prioritizeCodecs(List<FormatInterface> formats) {
         try {
-            final boolean softwareAv1 = hasSoftwareAv1Decoder();
-            List<FormatInterface> av1 = new ArrayList<>();
+            final String softwareDecoder = getSoftwareAv1DecoderName();
+            List<FormatInterface> av1Supported = new ArrayList<>();
+            List<FormatInterface> av1Deferred = new ArrayList<>();
             List<FormatInterface> vp9 = new ArrayList<>();
             List<FormatInterface> avc = new ArrayList<>();
             List<FormatInterface> other = new ArrayList<>();
 
             for (FormatInterface format : formats) {
                 switch (codecRank(format)) {
-                    case 3: av1.add(format); break;
+                    case 3:
+                        if (softwareDecoder != null && softwareDecoderSupportsFormat(softwareDecoder, format)) {
+                            av1Supported.add(format);
+                        } else {
+                            av1Deferred.add(format);
+                        }
+                        break;
                     case 2: vp9.add(format); break;
                     case 1: avc.add(format); break;
                     default: other.add(format); break;
@@ -88,55 +96,142 @@ public final class VideoFormat {
             }
 
             List<FormatInterface> ordered = new ArrayList<>(formats.size());
-            if (softwareAv1) {
-                ordered.addAll(av1);
-                ordered.addAll(vp9);
-                ordered.addAll(avc);
-            } else {
-                // AV1 remains visible as a last-resort candidate; the support override
-                // below rejects it when no Android software AV1 decoder is present.
-                ordered.addAll(vp9);
-                ordered.addAll(avc);
-                ordered.addAll(av1);
-            }
+            ordered.addAll(av1Supported);
+            ordered.addAll(vp9);
+            ordered.addAll(avc);
+            // Keep unsupported/unknown AV1 formats available only after normal fallbacks.
+            ordered.addAll(av1Deferred);
             ordered.addAll(other);
 
-            Logger.printDebug(() -> "Codec priority: softwareAV1=" + softwareAv1
-                    + ", AV1=" + av1.size() + ", VP9=" + vp9.size()
+            Logger.printDebug(() -> "Codec priority: softwareAV1=" + softwareDecoder
+                    + ", AV1 supported=" + av1Supported.size()
+                    + ", AV1 deferred=" + av1Deferred.size()
+                    + ", VP9=" + vp9.size()
                     + ", AVC=" + avc.size() + ", other=" + other.size()
-                    + "; all fallback formats retained");
+                    + "; VP9/AVC fallback formats retained");
             return ordered;
         } catch (Exception ex) {
+            Logger.printException(() -> "Could not prioritize adaptive video formats", ex);
             return formats;
         }
     }
 
     /**
-     * Returns true when Android exposes a software AV1 decoder.
-     * This is capability discovery, not a guarantee of real-time playback performance.
+     * Returns the name of a registered software-only AV1 decoder.
+     * On the user's device, prefer the exact codec reported by Android's codec inspector.
      */
-    static boolean hasSoftwareAv1Decoder() {
-        Boolean cached = softwareAv1DecoderExists;
-        if (cached != null) return cached;
-        boolean found = false;
+    @Nullable
+    public static String getSoftwareAv1DecoderName() {
+        String cached = softwareAv1DecoderName;
+        if (cached != null) {
+            return cached.isEmpty() ? null : cached;
+        }
+
+        String preferred = null;
+        String fallback = null;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             try {
                 for (MediaCodecInfo info : new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()) {
                     if (info.isEncoder() || !info.isSoftwareOnly()) continue;
                     for (String type : info.getSupportedTypes()) {
-                        if ("video/av01".equalsIgnoreCase(type)) {
-                            found = true;
+                        if (!"video/av01".equalsIgnoreCase(type)) continue;
+                        if ("c2.android.av1.decoder".equalsIgnoreCase(info.getName())) {
+                            preferred = info.getName();
                             break;
                         }
+                        if (fallback == null) fallback = info.getName();
                     }
-                    if (found) break;
+                    if (preferred != null) break;
                 }
-            } catch (Exception ignored) {
+            } catch (Exception ex) {
+                Logger.printException(() -> "Could not enumerate software AV1 decoders", ex);
             }
         }
-        softwareAv1DecoderExists = found;
-        final boolean available = found;
-        Logger.printDebug(() -> "AV1 software decoder available: " + available);
-        return available;
+
+        String selected = preferred != null ? preferred : fallback;
+        softwareAv1DecoderName = selected == null ? "" : selected;
+        Logger.printDebug(() -> "Software-only AV1 decoder selected: "
+                + (selected == null ? "none" : selected));
+        return selected;
+    }
+
+    public static boolean hasSoftwareAv1Decoder() {
+        return getSoftwareAv1DecoderName() != null;
+    }
+
+    /** Checks whether a name is an AV1 decoder, excluding encoders. */
+    public static boolean isAv1DecoderName(@Nullable String codecName) {
+        if (codecName == null || codecName.isEmpty()) return false;
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return false;
+        try {
+            for (MediaCodecInfo info : new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()) {
+                if (!info.isEncoder() && codecName.equalsIgnoreCase(info.getName())) {
+                    for (String type : info.getSupportedTypes()) {
+                        if ("video/av01".equalsIgnoreCase(type)) return true;
+                    }
+                    return false;
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "Could not identify MediaCodec name: " + codecName, ex);
+        }
+        return false;
+    }
+
+    /** Confirms that a decoder name is both software-only and AV1-capable. */
+    public static boolean isSoftwareAv1DecoderName(@Nullable String codecName) {
+        if (codecName == null || codecName.isEmpty() || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            return false;
+        }
+        try {
+            for (MediaCodecInfo info : new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()) {
+                if (info.isEncoder() || !info.isSoftwareOnly()
+                        || !codecName.equalsIgnoreCase(info.getName())) continue;
+                for (String type : info.getSupportedTypes()) {
+                    if ("video/av01".equalsIgnoreCase(type)) return true;
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "Could not verify software AV1 decoder: " + codecName, ex);
+        }
+        return false;
+    }
+
+    private static boolean softwareDecoderSupportsFormat(String decoderName, FormatInterface format) {
+        final int width;
+        final int height;
+        try {
+            width = format.patch_getWidth();
+            height = format.patch_getHeight();
+        } catch (Exception ex) {
+            return false;
+        }
+        // Unknown dimensions cannot be disproved here; MediaCodec configure remains authoritative.
+        if (width <= 0 || height <= 0) return true;
+
+        try {
+            for (MediaCodecInfo info : new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()) {
+                if (!decoderName.equalsIgnoreCase(info.getName())
+                        || info.isEncoder() || !info.isSoftwareOnly()) continue;
+                MediaCodecInfo.CodecCapabilities capabilities = info.getCapabilitiesForType("video/av01");
+                return capabilities.isSizeSupported(width, height);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "Could not check software AV1 size support", ex);
+        }
+        return false;
+    }
+
+    /** Called only after MediaCodec successfully creates an AV1 decoder instance. */
+    public static void recordAv1DecoderCreated(@Nullable String codecName) {
+        if (codecName == null || !isSoftwareAv1DecoderName(codecName)) return;
+        lastCreatedAv1DecoderName = codecName;
+        Logger.printDebug(() -> "Created software-only AV1 decoder instance: " + codecName);
+    }
+
+    /** Last software AV1 MediaCodec instance created in this app process; null until one is created. */
+    @Nullable
+    public static String getLastCreatedAv1DecoderName() {
+        return lastCreatedAv1DecoderName;
     }
 }
