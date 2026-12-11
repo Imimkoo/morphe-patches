@@ -48,9 +48,9 @@ val disableVideoCodecsPatch = patch(
         CodecSupportCheckFingerprint.method.addInstructionsWithLabels(
             0,
             """
-                invoke-static { p2 }, $EXTENSION_CLASS->forceCodecSupported(Ljava/lang/String;)Z
+                invoke-static { p2 }, $EXTENSION_CLASS->getCodecSupportOverride(Ljava/lang/String;)I
                 move-result v0
-                if-eqz v0, :default
+                if-ltz v0, :default
                 return v0
                 :default
                 nop
