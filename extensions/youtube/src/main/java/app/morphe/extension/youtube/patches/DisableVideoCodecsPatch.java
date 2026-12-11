@@ -80,6 +80,11 @@ public class DisableVideoCodecsPatch {
         return true;
     }
 
+    /** Injection point. Accept AV1 even without a hardware decoder. */
+    public static boolean forceCodecSupported(String mimeType) {
+        return "video/av01".equals(mimeType) && VideoFormat.hasAv1Decoder();
+    }
+
     /** Injection point for the independent HDR settings. */
     public static int[] overrideSupportedHdrTypes(Display.HdrCapabilities capabilities) {
         if (Settings.DISABLE_HDR_VIDEO.get()) {
