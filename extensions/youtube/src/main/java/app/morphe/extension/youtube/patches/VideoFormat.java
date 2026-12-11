@@ -38,7 +38,7 @@ public final class VideoFormat {
      * Injection point.
      */
     public static List<FormatInterface> hookAdaptiveFormats(@Nullable String videoId, @NonNull List<FormatInterface> adaptiveFormats) {
-        List<FormatInterface> formats = keepBestCodecOnly(adaptiveFormats);
+        List<FormatInterface> formats = prioritizeCodecs(adaptiveFormats);
         DisableVideoCodecsPatch.observeAdaptiveFormats(videoId, false);
 
         return Utils.isNotEmpty(videoId) && !"zzzzzzzzzzz".equals(videoId) && !formats.isEmpty()
@@ -51,7 +51,7 @@ public final class VideoFormat {
         return adaptiveFormats;
     }
 
-    /** AV1 = 3, VP9 = 2, AVC = 1, anything else = 0 (never removed). */
+    /** AV1 = 3, VP9 = 2, AVC = 1, anything else = 0. */
     private static int codecRank(FormatInterface format) {
         try {
             String mime = format.patch_getMimeType();
@@ -65,41 +65,47 @@ public final class VideoFormat {
         return 0;
     }
 
-    private static List<FormatInterface> keepBestCodecOnly(List<FormatInterface> formats) {
+    /**
+     * Prefer AV1 when Android exposes a software decoder, but NEVER discard VP9/AVC.
+     * Keeping fallback formats is essential if a particular AV1 profile, resolution,
+     * bit depth, or stream configuration cannot be decoded by the device.
+     */
+    private static List<FormatInterface> prioritizeCodecs(List<FormatInterface> formats) {
         try {
-            int best = 0;
-            for (FormatInterface f : formats) {
-                best = Math.max(best, codecRank(f));
-            }
-            // Prefer AV1 when a software decoder is available. This is intentional
-            // for devices such as the OPPO CPH2457 that lack hardware AV1 decoding.
-            boolean softwareAv1 = hasSoftwareAv1Decoder();
-            if (!softwareAv1) {
-                best = 0;
-                for (FormatInterface f : formats) {
-                    int rank = codecRank(f);
-                    if (rank != 3) best = Math.max(best, rank);
+            final boolean softwareAv1 = hasSoftwareAv1Decoder();
+            List<FormatInterface> av1 = new ArrayList<>();
+            List<FormatInterface> vp9 = new ArrayList<>();
+            List<FormatInterface> avc = new ArrayList<>();
+            List<FormatInterface> other = new ArrayList<>();
+
+            for (FormatInterface format : formats) {
+                switch (codecRank(format)) {
+                    case 3: av1.add(format); break;
+                    case 2: vp9.add(format); break;
+                    case 1: avc.add(format); break;
+                    default: other.add(format); break;
                 }
-            }
-            if (best == 0) {
-                List<FormatInterface> safe = new ArrayList<>(formats.size());
-                for (FormatInterface f : formats) {
-                    if (softwareAv1 || codecRank(f) != 3) safe.add(f);
-                }
-                return safe.isEmpty() ? formats : safe;
             }
 
-            final int bestRank = best;
-            List<FormatInterface> result = new ArrayList<>(formats.size());
-            for (FormatInterface f : formats) {
-                int rank = codecRank(f);
-                if (!softwareAv1 && rank == 3) continue;
-                if (rank == 0 || rank == bestRank) result.add(f);
+            List<FormatInterface> ordered = new ArrayList<>(formats.size());
+            if (softwareAv1) {
+                ordered.addAll(av1);
+                ordered.addAll(vp9);
+                ordered.addAll(avc);
+            } else {
+                // AV1 remains visible as a last-resort candidate; the support override
+                // below rejects it when no Android software AV1 decoder is present.
+                ordered.addAll(vp9);
+                ordered.addAll(avc);
+                ordered.addAll(av1);
             }
-            if (result.isEmpty()) return formats;
-            Logger.printDebug(() -> "Kept best codec rank " + bestRank
-                    + ": " + result.size() + "/" + formats.size() + " formats");
-            return result;
+            ordered.addAll(other);
+
+            Logger.printDebug(() -> "Codec priority: softwareAV1=" + softwareAv1
+                    + ", AV1=" + av1.size() + ", VP9=" + vp9.size()
+                    + ", AVC=" + avc.size() + ", other=" + other.size()
+                    + "; all fallback formats retained");
+            return ordered;
         } catch (Exception ex) {
             return formats;
         }
@@ -107,7 +113,7 @@ public final class VideoFormat {
 
     /**
      * Returns true when Android exposes a software AV1 decoder.
-     * We deliberately target software decoding on devices without AV1 hardware support.
+     * This is capability discovery, not a guarantee of real-time playback performance.
      */
     static boolean hasSoftwareAv1Decoder() {
         Boolean cached = softwareAv1DecoderExists;
