@@ -9,6 +9,7 @@ package app.morphe.extension.youtube.patches;
 
 import android.media.MediaCodecInfo;
 import android.media.MediaCodecList;
+import android.media.MediaFormat;
 import android.os.Build;
 
 import java.util.ArrayList;
@@ -176,6 +177,38 @@ public final class VideoFormat {
 
     public static boolean hasSoftwareAv1Decoder() {
         return getSoftwareAv1DecoderNames().length > 0;
+    }
+
+    /**
+     * Selects a software-only AV1 decoder using the complete requested MediaFormat.
+     * This checks the actual profile/size/rate constraints instead of assuming that
+     * every decoder advertising video/av01 can handle every AV1 stream.
+     */
+    @Nullable
+    public static String findSoftwareAv1DecoderForFormat(@Nullable MediaFormat format) {
+        if (format == null || !format.containsKey(MediaFormat.KEY_MIME)) return null;
+        String mimeType = format.getString(MediaFormat.KEY_MIME);
+        if (mimeType == null || !"video/av01".equalsIgnoreCase(mimeType)) return null;
+
+        String[] decoderNames = getSoftwareAv1DecoderNames();
+        for (String decoderName : decoderNames) {
+            try {
+                for (MediaCodecInfo info : new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()) {
+                    if (info.isEncoder() || !info.isSoftwareOnly()
+                            || !decoderName.equalsIgnoreCase(info.getName())) continue;
+                    MediaCodecInfo.CodecCapabilities capabilities =
+                            info.getCapabilitiesForType("video/av01");
+                    if (capabilities.isFormatSupported(format)) {
+                        Logger.printDebug(() -> "Software AV1 decoder supports requested format: " + decoderName);
+                        return info.getName();
+                    }
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "Software AV1 format check failed for " + decoderName, ex);
+            }
+        }
+        Logger.printDebug(() -> "No software-only AV1 decoder supports requested MediaFormat");
+        return null;
     }
 
     /** Checks whether a name is an AV1 decoder, excluding encoders. */
