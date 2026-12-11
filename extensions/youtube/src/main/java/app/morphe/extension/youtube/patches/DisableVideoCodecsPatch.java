@@ -11,6 +11,7 @@
 package app.morphe.extension.youtube.patches;
 
 import android.media.MediaCodec;
+import android.media.MediaCodecList;
 import android.media.MediaCrypto;
 import android.media.MediaFormat;
 import android.view.Surface;
@@ -119,6 +120,22 @@ public class DisableVideoCodecsPatch {
             return MediaCodec.createDecoderByType(mimeType);
         }
         return createSoftwareAv1Decoder();
+    }
+
+    /**
+     * Prefer a software-only AV1 decoder that supports the complete requested format.
+     * Return null when no software implementation supports AV1; never ask Android to
+     * silently substitute a hardware decoder.
+     */
+    public static String findDecoderForFormat(MediaCodecList codecList, MediaFormat format) {
+        if (format == null || !format.containsKey(MediaFormat.KEY_MIME)) {
+            return codecList.findDecoderForFormat(format);
+        }
+        String mimeType = format.getString(MediaFormat.KEY_MIME);
+        if (!"video/av01".equalsIgnoreCase(mimeType)) {
+            return codecList.findDecoderForFormat(format);
+        }
+        return VideoFormat.findSoftwareAv1DecoderForFormat(format);
     }
 
     /**
