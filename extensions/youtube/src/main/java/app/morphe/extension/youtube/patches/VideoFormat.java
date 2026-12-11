@@ -89,7 +89,7 @@ public final class VideoFormat {
         }
     }
 
-    private static boolean hasAv1Decoder() {
+    static boolean hasAv1Decoder() {
         Boolean cached = av1DecoderExists;
         if (cached != null) return cached;
         boolean found = false;
