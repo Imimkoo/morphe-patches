@@ -26,11 +26,11 @@ public final class IbrahimAccessGate {
         input.setSingleLine(true);
         input.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
         input.setHint("كلمة المرور");
-        input.setPadding(36, 18, 36, 18);
+        input.setPadding(20, 18, 20, 18);
 
         AlertDialog dialog = new AlertDialog.Builder(context)
                 .setTitle(title)
-                .setView(input, 20, 4, 20, 0)
+                .setView(input)
                 .setPositiveButton("فتح", (d, which) -> {
                     if (password.equals(input.getText().toString())) {
                         if (onGranted != null) onGranted.run();
