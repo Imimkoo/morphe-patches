@@ -45,4 +45,6 @@ When the user says **Ibrahim YouTube** or **كلمة سر** in the context of th
 
 ## Build and release rule
 
-Only call an MPP final when the GitHub Actions workflow has completed successfully for the exact latest branch commit, an artifact is present, and its downloaded file has been verified. A commit being pushed or a workflow still running is not a release.
+Only call an MPP final when the GitHub Actions workflow has completed successfully for the exact latest branch commit, an artifact is present, and its downloaded file has been verified.
+
+Latest maintenance note (2026-12-12): live ExoPlayer buffered-duration telemetry is used for the player HUD, same-video buffer sessions are preserved across background audio-only recreation, and the last successful AV1 client/codec profile is preferred when that same video is requested again. A commit being pushed or a workflow still running is not a release.
