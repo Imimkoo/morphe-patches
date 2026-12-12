@@ -110,3 +110,21 @@ internal object MediaCodecConfigureFingerprint : Fingerprint(
         !classDef.type.startsWith("Lapp/morphe/")
     }
 )
+
+/**
+ * Direct MediaCodec.release() call sites. The extension releases software AV1 decoders
+ * off the playback thread so audio does not stall while the video decoder shuts down.
+ */
+internal object MediaCodecReleaseFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(
+            definingClass = "Landroid/media/MediaCodec;",
+            name = "release",
+            returnType = "V",
+            parameters = listOf()
+        )
+    ),
+    custom = { _, classDef ->
+        !classDef.type.startsWith("Lapp/morphe/")
+    }
+)
