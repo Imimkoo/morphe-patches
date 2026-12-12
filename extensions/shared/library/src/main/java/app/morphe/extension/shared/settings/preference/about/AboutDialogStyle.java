@@ -166,18 +166,10 @@ final class AboutDialogStyle {
     /**
      * The mark of the Morphe logo, drawn in place so it needs no network and is there from the start.
      */
-    static final String LOGO = "<svg viewBox='63 88 386 340'>"
-            + "<defs><linearGradient id='morphe-mark' gradientUnits='userSpaceOnUse' x1='83' y1='216' x2='429' y2='216'>"
-            + "<stop offset='0' stop-color='" + MORPHE_BLUE + "'/><stop offset='1' stop-color='" + MORPHE_TEAL + "'/>"
-            + "</linearGradient></defs>"
-            + "<path fill='" + MORPHE_BLUE + "' d='M123,140 c-21,0 -39,17 -40,38 v192 c1,21 19,38 40,38 21,0 39,-17 "
-            + "40,-38 V178 c-1,-21 -19,-38 -40,-38 z'/>"
-            + "<path fill='" + MORPHE_TEAL + "' d='M349,285 v85 c1,21 19,38 40,38 21,0 39,-17 40,-38 V182 c-11,-14 "
-            + "-74,63 -80,103 z'/>"
-            + "<path fill='url(#morphe-mark)' d='M127,108 c-34,0 -44,25 -44,40 v54 c30,-33 75,27 80,33 28,32 44,87 "
-            + "93,89 48,-2 67,-56 93,-89 0,0 45,-74 80,-80 0,-28 -11,-47 -44,-47 -34,0 -58,50 -75,72 -17,22 -25,46 "
-            + "-54,46 -29,0 -38,-25 -54,-46 -17,-22 -41,-72 -75,-72 z'/>"
-            + "</svg>";
+    static final String LOGO = "<svg viewBox='0 0 100 100' role='img' aria-label='YouTube'>"
+            + "<rect x='5' y='17' width='90' height='66' rx='20' fill='#FF0033'/>"
+            + "<path d='M43 35 L68 50 L43 65 Z' fill='#FFFFFF'/>"
+            + "</svg>"
 
     /**
      * Dummy url of the button closing a dialog.
