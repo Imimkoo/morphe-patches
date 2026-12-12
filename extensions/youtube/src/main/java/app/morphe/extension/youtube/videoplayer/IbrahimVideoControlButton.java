@@ -54,7 +54,7 @@ public final class IbrahimVideoControlButton {
         circle.setShape(GradientDrawable.OVAL);
         circle.setColor(0xCC171717);
         circle.setStroke(dp(button.getContext(), 1), 0xFF777777);
-        button.setBackground(circle);
+        PlayerOverlayButton.setCustomBackground(button, circle);
         ViewGroup.LayoutParams params = button.getLayoutParams();
         if (params != null) {
             params.width = dp(button.getContext(), 44);
