@@ -98,6 +98,12 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
         }
     }
 
+    @Override
+    public void onDestroy() {
+        IbrahimAccessGate.setAdvancedSettingsUnlocked(false);
+        super.onDestroy();
+    }
+
     /**
      * Called when the fragment starts.
      */
