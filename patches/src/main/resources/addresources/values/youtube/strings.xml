@@ -17,7 +17,7 @@ Second \"item\" text"</string>
 <resources>
     <!-- misc.settings.settingsPatch -->
 
-    <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
+    <!-- In languages where "About" is ambiguous, translate this as "About Ibrahim" (i.e., About this app). -->
     <string name="morphe_settings_screen_00_about_title">About</string>
     <string name="morphe_settings_screen_01_ads_title">Ads</string>
     <string name="morphe_settings_screen_02_dearrow_title" translatable="false">DeArrow</string>
@@ -32,7 +32,7 @@ Second \"item\" text"</string>
     <string name="morphe_settings_screen_12_video_title">Video</string>
     <string name="morphe_restore_old_settings_menus_title">Restore old YouTube settings screen</string>
     <string name="morphe_native_snackbar_title">Show messages in YouTube snackbar</string>
-    <string name="morphe_native_snackbar_summary">Morphe messages, such as the confirmation of a player button, are shown in the YouTube snackbar instead of a popup</string>
+    <string name="morphe_native_snackbar_summary">Ibrahim messages, such as the confirmation of a player button, are shown in the YouTube snackbar instead of a popup</string>
 
     <!-- misc.backgroundplayback.backgroundPlaybackPatch -->
     <string name="morphe_remove_background_playback_restrictions_title">Remove background play restrictions</string>
@@ -445,7 +445,7 @@ Limitations:
     <string name="morphe_hide_comments_menu_button_summary">Hides the 3-dot menu button of each comment</string>
     <string name="morphe_hide_comments_preview_comment_title">Hide preview comment</string>
     <string name="morphe_hide_comments_preview_comment_summary">Hides the comment preview under video before opening the full comments section</string>
-    <string name="morphe_hide_comments_preview_comment_hidden">Comment hidden by Morphe…</string>
+    <string name="morphe_hide_comments_preview_comment_hidden">Comment hidden by Ibrahim…</string>
     <string name="morphe_minimal_comments_button_title">Enable minimal comments button</string>
     <string name="morphe_minimal_comments_button_summary">Hides the sliding cards and its page selector, displayed on the comments button</string>
     <string name="morphe_hide_comments_timestamp_button_title">Hide Timestamp button</string>
@@ -673,9 +673,9 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
 
     <!-- interaction.onthego.onTheGoPatch -->
     <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-    <string name="morphe_on_the_go_title">Enable Morphe on-the-go</string>
+    <string name="morphe_on_the_go_title">Enable Ibrahim on-the-go</string>
     <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-    <string name="morphe_on_the_go_summary">Player flyout \'on-the-go\' opens Morphe custom player controls</string>
+    <string name="morphe_on_the_go_summary">Player flyout \'on-the-go\' opens Ibrahim custom player controls</string>
     <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
     <string name="morphe_on_the_go_panel_title">On-the-go</string>
     <string name="morphe_on_the_go_audio_mode">Switch to audio mode</string>
@@ -928,7 +928,7 @@ Info: May not work on live streams"</string>
     <string name="morphe_save_to_watch_later_flyout_button_summary">Allows saving the current watching video in the \'Watch later\' from the video settings flyout</string>
     <string name="morphe_save_to_watch_later_redirect_playlist_id_title">Redirect Watch later to playlist</string>
     <string name="morphe_save_to_watch_later_redirect_playlist_id_summary">Watch later</string>
-    <string name="morphe_queue_flyout_title">Add to Morphe queue</string>
+    <string name="morphe_queue_flyout_title">Add to Ibrahim queue</string>
     <string name="morphe_queue_restore_title">Keep queue between sessions</string>
     <string name="morphe_queue_restore_summary">Queue is kept after restarting the app</string>
     <string name="morphe_swap_save_and_queue_actions_title">Swap Save and Queue actions</string>
@@ -937,8 +937,8 @@ Info: May not work on live streams"</string>
     <string name="morphe_queue_type_title">Play next in queue type</string>
     <string name="morphe_queue_type_entry_1">Default</string>
     <string name="morphe_queue_type_entry_2">Native queue</string>
-    <string name="morphe_queue_type_entry_3">Morphe queue</string>
-    <string name="morphe_queue_type_entry_4">Morphe queue client side</string>
+    <string name="morphe_queue_type_entry_3">Ibrahim queue</string>
+    <string name="morphe_queue_type_entry_4">Ibrahim queue client side</string>
     <string name="morphe_local_queue_sheet_title">Queue</string>
     <string name="morphe_local_queue_open">Queue (%s)</string>
     <string name="morphe_local_queue_clear">Clear all</string>
@@ -973,7 +973,7 @@ Info: May not work on live streams"</string>
     <string name="morphe_queue_manager_fetch_succeeded_create">Queue created</string>
     <string name="morphe_queue_manager_fetch_succeeded_remove">Removed from queue</string>
     <string name="morphe_queue_manager_fetch_succeeded_save">Queue saved to %s</string>
-    <string name="morphe_queue_manager_playlist_title">Morphe Queue</string>
+    <string name="morphe_queue_manager_playlist_title">Ibrahim Queue</string>
     <string name="morphe_queue_manager_add_to_queue">Add to queue</string>
     <string name="morphe_queue_manager_add_to_queue_and_open_queue">Add to queue and open</string>
     <string name="morphe_queue_manager_add_to_queue_and_play_video">Add to queue and play</string>
@@ -1189,7 +1189,7 @@ To fix this, turn on \'Spoof video streams\' and change the \'Default client\' t
     <string name="morphe_watch_later_navigation_label">Watch later</string>
     <string name="morphe_show_settings_button_title">Show Settings button</string>
     <string name="morphe_show_settings_button_type_title">Settings button action</string>
-    <string name="morphe_show_settings_button_type_summary">When enabled, tap opens Morphe settings and long press opens YouTube settings, disable to swap</string>
+    <string name="morphe_show_settings_button_type_summary">When enabled, tap opens Ibrahim settings and long press opens YouTube settings, disable to swap</string>
     <string name="morphe_navigation_buttons_order_title">Navigation buttons order</string>
     <string name="morphe_navigation_buttons_order_summary">Drag the buttons to change their order in the navigation bar</string>
     <string name="morphe_swap_create_with_notifications_button_title">Swap Create button with Notifications button</string>
@@ -1559,8 +1559,8 @@ Automotive layout
 
     <!-- layout.theme.themePatch -->
     <string name="morphe_splash_screen_style_entry_6">Glow</string>
-    <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-    <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+    <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+    <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
     <string name="morphe_splash_screen_style_glow_not_supported">Glow splash screen is not supported by this device</string>
     <string name="morphe_splash_screen_duration_title">Startup animation duration</string>
     <string name="morphe_splash_screen_duration_summary">How long the glow animation plays. Tap the animation to skip it</string>
@@ -1589,7 +1589,7 @@ Automotive layout
 
     <!-- layout.branding.customBrandingPatch -->
     <string name="morphe_custom_branding_name_entry_2" translatable="false">Ibrahim</string>
-    <string name="morphe_custom_branding_name_entry_3" translatable="false">YT Morphe</string>
+    <string name="morphe_custom_branding_name_entry_3" translatable="false">YT Ibrahim</string>
     <string name="morphe_custom_branding_name_entry_4" translatable="false">YT</string>
     <string name="morphe_custom_branding_icon_entry_8">Original analog</string>
     <string name="morphe_custom_branding_icon_entry_9">Original cake</string>
@@ -1600,7 +1600,7 @@ Automotive layout
     <string name="morphe_header_logo_entry_1">Default</string>
     <string name="morphe_header_logo_entry_2">Regular</string>
     <string name="morphe_header_logo_entry_3" translatable="false">Premium</string>
-    <string name="morphe_header_logo_entry_4" translatable="false">Morphe</string>
+    <string name="morphe_header_logo_entry_4" translatable="false">Ibrahim</string>
     <!-- Translations should match the language used in 'morphe_custom_branding_icon_entry_7'. -->
     <string name="morphe_header_logo_entry_5">Custom</string>
 
