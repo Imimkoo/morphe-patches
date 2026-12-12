@@ -121,6 +121,7 @@ public final class VideoInformation extends BaseVideoInformation {
 
     /** Last video ID whose buffer session was initialized; retained across audio-only recreation. */
     private static volatile String lastBufferSessionVideoId = "";
+    private static volatile long lastBufferSessionPositionMs = -1L;
 
     /**
      * Information of the video loaded by one of the two players.
@@ -312,6 +313,7 @@ public final class VideoInformation extends BaseVideoInformation {
                 return;
             }
             lastBufferSessionVideoId = videoId;
+            lastBufferSessionPositionMs = -1L;
             Logger.printDebug(() -> "Starting new Ibrahim buffer session for video: " + videoId);
             SpoofVideoStreamsPatch.onPlaybackStarted();
             PlaybackBufferPatch.onPlaybackStarted();
@@ -367,6 +369,16 @@ public final class VideoInformation extends BaseVideoInformation {
     /** Called about once per second with the current playback position. */
     public static void videoTimeChanged(long positionMs) {
         updateBufferSessionForCurrentVideo();
+
+        // A rewind/restart of the same video is a new buffer timeline. Returning from
+        // background audio normally moves forward, so it deliberately does not reset.
+        long previousPositionMs = lastBufferSessionPositionMs;
+        if (previousPositionMs >= 0L && positionMs + 2000L < previousPositionMs) {
+            Logger.printDebug(() -> "Resetting Ibrahim buffer timeline after backward seek");
+            SpoofVideoStreamsPatch.onPlaybackStarted();
+            PlaybackBufferPatch.onPlaybackStarted();
+        }
+        lastBufferSessionPositionMs = positionMs;
         SpoofVideoStreamsPatch.onPlaybackTime(positionMs);
     }
 
