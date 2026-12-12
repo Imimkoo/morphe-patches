@@ -147,12 +147,8 @@ public final class VideoInformation extends BaseVideoInformation {
     // audio handoff. Snapshot the codec before that handoff, then let the audio player settle.
     private static final Handler BACKGROUND_TRANSITION_HANDLER = new Handler(Looper.getMainLooper());
     private static final long SOFTWARE_AV1_BACKGROUND_DISABLE_DELAY_MS = 1800L;
-    private static final Runnable DISABLE_BACKGROUND_VIDEO = () -> {
-        synchronized (startedActivities) {
-            if (!startedActivities.isEmpty()) return;
-        }
-        setBackgroundPlaybackActive(true);
-    };
+    private static final Runnable DISABLE_BACKGROUND_VIDEO =
+            VideoInformation::disableBackgroundVideoIfStillBackground;
     private static final Set<Activity> startedActivities =
             Collections.newSetFromMap(new WeakHashMap<>());
     private static volatile boolean activityLifecycleCallbacksRegistered;
@@ -502,6 +498,13 @@ public final class VideoInformation extends BaseVideoInformation {
             becameBackground = removed && startedActivities.isEmpty();
         }
         if (becameBackground) scheduleBackgroundVideoDisable();
+    }
+
+    private static void disableBackgroundVideoIfStillBackground() {
+        synchronized (startedActivities) {
+            if (!startedActivities.isEmpty()) return;
+        }
+        setBackgroundPlaybackActive(true);
     }
 
     private static void scheduleBackgroundVideoDisable() {
