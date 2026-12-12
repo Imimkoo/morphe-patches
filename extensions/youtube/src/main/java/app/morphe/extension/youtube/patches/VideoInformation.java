@@ -593,6 +593,12 @@ public final class VideoInformation extends BaseVideoInformation {
     public static void setVideoTrackDisabled(Object playerObject, boolean disabled) {
         if (playerObject == null) return;
         try {
+            if (disabled && Boolean.FALSE.equals(hasVideoTrackGroup(playerObject))) {
+                // A YouTube audio-only replacement has no video renderer to suspend.
+                // Avoid changing its track-selection parameters, which could disturb audio.
+                Logger.printDebug(() -> "Ibrahim: skipping video disable on audio-only player");
+                return;
+            }
             String[] preferredVideoMimeTypes;
             if (disabled) {
                 // Prefer the snapshot taken in onActivityPaused, before YouTube's native
@@ -664,6 +670,26 @@ public final class VideoInformation extends BaseVideoInformation {
             // A missing optional player API must never interrupt, pause, or crash audio playback.
             Logger.printDebug(() -> "Ibrahim video-only background toggle unavailable: "
                     + error.getClass().getSimpleName() + ": " + error.getMessage());
+        }
+    }
+
+    /** Returns whether the player currently exposes a video track group; null means unknown. */
+    private static Boolean hasVideoTrackGroup(Object playerObject) {
+        try {
+            Object tracks = playerObject.getClass().getMethod("getCurrentTracks").invoke(playerObject);
+            Object groups = tracks.getClass().getMethod("getGroups").invoke(tracks);
+            if (!(groups instanceof Iterable<?> iterable)) return null;
+            for (Object group : iterable) {
+                int trackType = ((Number) group.getClass().getMethod("getType").invoke(group)).intValue();
+                if (trackType != 2) continue;
+                int length = ((Number) group.getClass().getMethod("length").invoke(group)).intValue();
+                if (length > 0) return true;
+            }
+            return false;
+        } catch (Throwable error) {
+            Logger.printDebug(() -> "Could not inspect video track groups: "
+                    + error.getClass().getSimpleName());
+            return null;
         }
     }
 
@@ -777,18 +803,6 @@ public final class VideoInformation extends BaseVideoInformation {
                             player.patch_setVideoTrackDisabled(true);
                         } catch (Exception ex) {
                             Logger.printException(() -> "Could not suppress video on new background player", ex);
-                        }
-                    }
-                });
-            } else if (lastBackgroundVideoMimeTypes.length > 0) {
-                // A new foreground ExoPlayer may be created instead of reusing the audio-only
-                // instance. Apply the saved MIME preference to it before normal video selection.
-                Utils.runOnMainThreadNowOrLater(() -> {
-                    if (!backgroundPlaybackActive) {
-                        try {
-                            player.patch_setVideoTrackDisabled(false);
-                        } catch (Exception ex) {
-                            Logger.printException(() -> "Could not restore previous video codec preference", ex);
                         }
                     }
                 });
