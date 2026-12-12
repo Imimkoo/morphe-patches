@@ -819,6 +819,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final EnumSetting<ClientType> SPOOF_VIDEO_STREAMS_CLIENT_TYPE = new EnumSetting<>("morphe_spoof_video_streams_client_type", ClientType.VISIONOS_1_06, true, parent(SPOOF_VIDEO_STREAMS));
     /** One-time migration to the preferred non-TV AV1 client profile. */
     public static final BooleanSetting IBRAHIM_AV1_PROFILE_INITIALIZED = new BooleanSetting("morphe_ibrahim_av1_profile_initialized", FALSE, false, false);
+    public static final BooleanSetting IBRAHIM_WELCOME_SHOWN = new BooleanSetting("ibrahim_welcome_shown", FALSE, false, false);
     public static final BooleanSetting SPOOF_VIDEO_STREAMS_AV1 = new BooleanSetting("morphe_spoof_video_streams_av1", TRUE, true,
             "morphe_spoof_video_streams_av1_user_dialog_message", new SpoofClientAv1Availability());
 
