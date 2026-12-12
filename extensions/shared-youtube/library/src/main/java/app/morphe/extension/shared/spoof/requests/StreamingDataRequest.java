@@ -256,6 +256,14 @@ public class StreamingDataRequest {
     private static final Map<String, ClientType> preferredAv1Clients = Collections.synchronizedMap(
             Utils.createSizeRestrictedMap(50));
 
+    /** Last AV1 response per video, reused when returning from background audio-only playback. */
+    private record Av1Snapshot(StreamData stream, @Nullable String authorization, long time) {
+    }
+
+    private static final long AV1_SNAPSHOT_MAX_AGE_MS = 30 * 60 * 1000L;
+    private static final Map<String, Av1Snapshot> av1Snapshots = Collections.synchronizedMap(
+            Utils.createSizeRestrictedMap(20));
+
     /**
      * If the last TV SABR response built on the thread is of a live stream, which is fetched again with TV DASH.
      * A fetch runs on a single thread, and other fetches running at the same time must not see this.
@@ -484,6 +492,7 @@ public class StreamingDataRequest {
      * started again, the Mobile Web client is used again with a new session of the website.
      */
     public static void onWebClientFailed(String videoId, String reason) {
+        av1Snapshots.remove(videoId);
         Logger.printDebug(() -> "Mobile Web cannot play: " + videoId + " reason: " + reason);
         synchronized (cache) {
             StreamingDataRequest request = cache.get(videoId);
@@ -502,6 +511,7 @@ public class StreamingDataRequest {
      * This does not know the video, but a reload is rare.
      */
     public static void onPlayerResponseReloadRequested() {
+        av1Snapshots.clear();
         playerResponseReloadCount.incrementAndGet();
     }
 
@@ -1052,6 +1062,17 @@ public class StreamingDataRequest {
         final boolean seekAv1 = preferAv1Streams && !isDownload;
         String authorization = playerHeaders.get(AUTHORIZATION_HEADER);
 
+        if (seekAv1) {
+            Av1Snapshot snapshot = av1Snapshots.get(videoId);
+            if (snapshot != null && Objects.equals(snapshot.authorization(), authorization)
+                    && System.currentTimeMillis() - snapshot.time() < AV1_SNAPSHOT_MAX_AGE_MS) {
+                Logger.printDebug(() -> "Reusing last AV1 stream for: " + videoId);
+                recordSelectedStream(snapshot.stream(), snapshot.stream().client(), true);
+                return snapshot.stream();
+            }
+            av1Snapshots.remove(videoId);
+        }
+
         ClientType[] clientsToTry = clientOrder;
         if (seekAv1) {
             ClientType previousAv1Client = preferredAv1Clients.get(videoId);
@@ -1126,6 +1147,8 @@ public class StreamingDataRequest {
                 boolean hasVideo = hasVideoAdaptiveFormat(streamingData);
                 if (hasAv1 && !isDownload) {
                     preferredAv1Clients.put(videoId, resultClientType);
+                    av1Snapshots.put(videoId, new Av1Snapshot(streamingData, authorization,
+                            System.currentTimeMillis()));
                 }
                 // Background audio-only responses have no video codec to optimize. Accept
                 // them immediately instead of probing every spoof client for an AV1 video
