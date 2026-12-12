@@ -17,7 +17,7 @@ Second \"item\" text"</string>
 <resources>
     <!-- misc.settings.settingsResourcePatch -->
     <string name="morphe_settings_submenu_title">Settings</string>
-    <string name="morphe_settings_title" translatable="false">Morphe</string>
+    <string name="morphe_settings_title" translatable="false">Ibrahim</string>
     <string name="morphe_settings_confirm_user_dialog_title">Are you sure you want to proceed?</string>
     <string name="morphe_settings_save">Save</string>
     <string name="morphe_settings_reset">Reset</string>
@@ -29,7 +29,7 @@ Second \"item\" text"</string>
     <!-- String is also duplicated in Reddit import / export preference -->
     <string name="morphe_settings_import">Import</string>
     <string name="morphe_settings_import_copy">Copy</string>
-    <string name="morphe_settings_import_reset">Morphe settings reset to default</string>
+    <string name="morphe_settings_import_reset">Ibrahim settings reset to default</string>
     <string name="morphe_settings_import_success">Imported %s settings</string>
     <string name="morphe_settings_import_failure_parse">Import failed: %s</string>
     <string name="morphe_settings_navigate_up">Navigate up</string>
@@ -51,7 +51,7 @@ Second \"item\" text"</string>
     <string name="morphe_settings_search_empty_history_title">Search history is empty</string>
     <string name="morphe_settings_search_empty_history_summary">To save search history, type a search query and press Enter</string>
     <string name="morphe_settings_search_history_title">Show settings search history</string>
-    <string name="morphe_settings_name_title">Morphe settings name</string>
+    <string name="morphe_settings_name_title">Ibrahim settings name</string>
     <string name="morphe_settings_name_default_item">Default</string>
     <string name="morphe_settings_name_entry_1" translatable="false">Premium</string>
     <string name="morphe_settings_name_entry_2">Extras</string>
@@ -60,15 +60,15 @@ Second \"item\" text"</string>
     <string name="morphe_settings_name_custom_item">Custom</string>
     <string name="morphe_settings_name_custom_item_hint">Enter a name</string>
     <string name="morphe_settings_name_empty_warning">Name cannot be empty</string>
-    <string name="morphe_show_menu_icons_title">Show Morphe setting icons</string>
+    <string name="morphe_show_menu_icons_title">Show Ibrahim setting icons</string>
     <string name="morphe_settings_menu_copy_path">Copied: %s</string>
-    <string name="morphe_language_title">Morphe language</string>
+    <string name="morphe_language_title" translatable="false">Ibrahim language</string>
     <string name="morphe_language_user_dialog_message">"Translations for some languages may be missing or incomplete.
 
 To translate new languages or improve the existing translations, visit morphe.software/translate"</string>
     <string name="morphe_language_DEFAULT">App language</string>
     <string name="morphe_pref_import_export_title">Import / Export</string>
-    <string name="morphe_pref_import_export_summary">Import / Export Morphe settings</string>
+    <string name="morphe_pref_import_export_summary">Import / Export Ibrahim settings</string>
     <string name="morphe_settings_import_file">Import from file</string>
     <string name="morphe_settings_import_file_success">Settings imported successfully, tap Save to apply</string>
     <string name="morphe_settings_import_file_failed">Failed to import settings</string>
@@ -82,7 +82,7 @@ To translate new languages or improve the existing translations, visit morphe.so
     <string name="morphe_settings_about_close">Close</string>
     <string name="morphe_settings_about_prerelease">Pre-release</string>
     <string name="morphe_settings_about_update_available">Update available: %s</string>
-    <string name="morphe_settings_about_update_hint">To update your patches, use Morphe to repatch this app</string>
+    <string name="morphe_settings_about_update_hint">To update your patches, use Ibrahim to repatch this app</string>
     <string name="morphe_settings_about_links_header">Official links</string>
     <string name="morphe_settings_about_links_website">Website</string>
     <string name="morphe_settings_about_links_donate">Donate</string>
@@ -120,12 +120,12 @@ To translate new languages or improve the existing translations, visit morphe.so
     <string name="morphe_debug_level_entry_disabled">Disabled</string>
     <string name="morphe_debug_level_entry_debug">Debug</string>
     <string name="morphe_debug_level_entry_verbose">Verbose</string>
-    <string name="morphe_debug_toast_on_error_title">Show toast on Morphe error</string>
-    <string name="morphe_debug_toast_on_error_user_dialog_message">"Turning off error toasts hides all Morphe error notifications.
+    <string name="morphe_debug_toast_on_error_title">Show toast on Ibrahim error</string>
+    <string name="morphe_debug_toast_on_error_user_dialog_message">"Turning off error toasts hides all Ibrahim error notifications.
 
 You will not be notified of any unexpected events"</string>
     <string name="morphe_debug_export_logs_title">Export debug logs</string>
-    <string name="morphe_debug_export_logs_summary">Export Morphe debug logs</string>
+    <string name="morphe_debug_export_logs_summary">Export Ibrahim debug logs</string>
     <string name="morphe_debug_export_logs_success">Debug logs exported successfully</string>
     <string name="morphe_debug_export_logs_failed">Failed to export debug logs</string>
     <string name="morphe_debug_logs_search_hint">Search debug logs…</string>
@@ -208,7 +208,7 @@ The behavior went away earlier in the search, so more than one flag may be invol
 Please update MicroG to the latest version v%2$s"</string>
     <string name="gms_core_dialog_update_text">Update</string>
     <string name="gms_core_dialog_ignore_text">Ignore</string>
-    <string name="gms_core_dialog_conflict_message">"The installed MicroG is not recommended by Morphe:
+    <string name="gms_core_dialog_conflict_message">"The installed MicroG is not recommended by Ibrahim:
 
 %s
 
@@ -265,7 +265,7 @@ If you want the most trouble free experience, then &lt;b>uninstall&lt;/b> this a
     <string name="morphe_patches_update_notice_entry_stable">Stable releases</string>
     <string name="morphe_patches_update_notice_entry_dev">Stable and dev releases</string>
     <string name="morphe_patches_update_notice_dialog_title">New patches available</string>
-    <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b>%1$s&lt;/b> (current: %2$s)</string>
+    <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b>%1$s&lt;/b> (current: %2$s)</string>
     <string name="morphe_patches_update_notice_dialog_features">✨ New features</string>
     <string name="morphe_patches_update_notice_dialog_fixes">🐛 Bug fixes</string>
     <string name="morphe_patches_update_notice_dialog_other">🚀 Other changes</string>
