@@ -96,6 +96,7 @@ val disableVideoCodecsPatch = patch(
         // Capture the codec/MIME Android actually accepts during configure().
         // This is diagnostic-only: if a target player uses a wrapper with no direct call,
         // decoder creation redirection remains active and playback is not blocked.
+        var mediaCodecConfigureHookCount = 0
         MediaCodecConfigureFingerprint.matchAllMethodIndicesForEach { index ->
             val instruction = getInstruction<Instruction>(index)
             val replacement = when (instruction) {
@@ -112,7 +113,11 @@ val disableVideoCodecsPatch = patch(
                 }
                 else -> throw IllegalStateException("Unsupported MediaCodec configure instruction: ${instruction.opcode}")
             }
+            mediaCodecConfigureHookCount++
             replaceInstruction(index, replacement)
+        }
+        check(mediaCodecConfigureHookCount > 0) {
+            "Could not locate a direct MediaCodec.configure() call; background video codec isolation cannot be guaranteed."
         }
 
         // Release software AV1 decoders away from YouTube's playback thread when leaving foreground.
