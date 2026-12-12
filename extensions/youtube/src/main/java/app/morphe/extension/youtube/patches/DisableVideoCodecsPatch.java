@@ -52,14 +52,14 @@ public class DisableVideoCodecsPatch {
 
     /**
      * Replacement for YouTube's MediaCodec.release() call sites.
-     * A software AV1 decoder is released on another thread while the app is leaving the
-     * foreground, so the audio renderer on the playback thread is not blocked.
+     * Any software video decoder is released on another thread while the app is leaving
+     * the foreground. Audio decoders keep their normal synchronous release path.
      */
     public static void release(MediaCodec codec) {
         boolean async = false;
         try {
             async = VideoInformation.isLeavingForeground()
-                    && VideoFormat.isSoftwareAv1DecoderName(codec.getName());
+                    && VideoFormat.isSoftwareVideoDecoderName(codec.getName());
         } catch (Throwable ignored) {
             // Already released, or null: fall through to the normal call below.
         }
@@ -71,7 +71,7 @@ public class DisableVideoCodecsPatch {
             try {
                 codec.release();
             } catch (Throwable ex) {
-                Logger.printException(() -> "Async AV1 decoder release failed", ex);
+                Logger.printException(() -> "Async software video decoder release failed", ex);
             }
         });
     }
