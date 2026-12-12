@@ -15,8 +15,6 @@ import android.app.Application;
 import android.content.Context;
 import android.icu.text.NumberFormat;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
@@ -145,12 +143,6 @@ public final class VideoInformation extends BaseVideoInformation {
             Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
     private static volatile String[] lastBackgroundVideoMimeTypes = new String[0];
 
-    // Software AV1 decoder shutdown can overlap YouTube's own foreground-to-background
-    // audio handoff. Snapshot the codec before that handoff, then let the audio player settle.
-    private static final Handler BACKGROUND_TRANSITION_HANDLER = new Handler(Looper.getMainLooper());
-    private static final long SOFTWARE_AV1_BACKGROUND_DISABLE_DELAY_MS = 1800L;
-    private static final Runnable DISABLE_BACKGROUND_VIDEO =
-            VideoInformation::disableBackgroundVideoIfStillBackground;
     private static final Set<Activity> startedActivities =
             Collections.newSetFromMap(new WeakHashMap<>());
     private static volatile boolean activityLifecycleCallbacksRegistered;
@@ -466,7 +458,6 @@ public final class VideoInformation extends BaseVideoInformation {
                             startedActivities.add(activity);
                         }
                         if (becameForeground) {
-                            cancelPendingBackgroundVideoDisable();
                             setBackgroundPlaybackActive(false);
                         }
                     }
@@ -514,24 +505,11 @@ public final class VideoInformation extends BaseVideoInformation {
         if (becameBackground) scheduleBackgroundVideoDisable();
     }
 
-    private static void disableBackgroundVideoIfStillBackground() {
-        synchronized (startedActivities) {
-            if (!startedActivities.isEmpty()) return;
-        }
-        setBackgroundPlaybackActive(true);
-    }
-
     private static void scheduleBackgroundVideoDisable() {
-        // Do not modify ExoPlayer track selection on app backgrounding.
-        // The Activity becoming invisible is enough to hide the picture. Keeping the
-        // renderer/codec untouched avoids tearing down software AV1 beside the audio
-        // handoff and gives the same player/stream a chance to remain alive.
-        BACKGROUND_TRANSITION_HANDLER.removeCallbacks(DISABLE_BACKGROUND_VIDEO);
+        // Disable only the video track as soon as the app is fully backgrounded.
+        // Audio selection stays enabled; software AV1 codec.release() is intercepted
+        // and moved to a worker thread so its shutdown cannot block the audio renderer.
         setBackgroundPlaybackActive(true);
-    }
-
-    private static void cancelPendingBackgroundVideoDisable() {
-        BACKGROUND_TRANSITION_HANDLER.removeCallbacks(DISABLE_BACKGROUND_VIDEO);
     }
 
     private static void captureBackgroundVideoCodecPreferences() {
