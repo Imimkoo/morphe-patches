@@ -32,6 +32,7 @@ import java.util.Locale;
 import java.util.Map;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.settings.IbrahimAccessGate;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
@@ -200,27 +201,28 @@ public class MorpheAboutPreference extends Preference {
     {
         setOnPreferenceClickListener(pref -> {
             Context context = pref.getContext();
-
-            // Show a progress spinner if the social links are not fetched yet.
-            if (Utils.isNetworkConnected() && !AboutRoutes.hasFetchedLinks() && !AboutRoutes.hasFetchedPatchersVersion()) {
-                // Show a progress spinner, but only if the api fetch takes more than a half a second.
-                final long delayToShowProgressSpinner = 500;
-                ProgressDialog progress = new ProgressDialog(getContext());
-                progress.setProgressStyle(ProgressDialog.STYLE_SPINNER);
-
-                Handler handler = new Handler(Looper.getMainLooper());
-                Runnable showDialogRunnable = progress::show;
-                handler.postDelayed(showDialogRunnable, delayToShowProgressSpinner);
-
-                Utils.runOnBackgroundThread(() ->
-                        fetchLinksAndShowDialog(context, handler, showDialogRunnable, progress));
-            } else {
-                // No network call required and can run now.
-                fetchLinksAndShowDialog(context, null, null, null);
-            }
-
-            return false;
+            IbrahimAccessGate.requestAccess(context, "لمحة", "3711225",
+                    () -> showAbout(context), null);
+            return true;
         });
+    }
+
+    private void showAbout(Context context) {
+        // Show a progress spinner if the social links are not fetched yet.
+        if (Utils.isNetworkConnected() && !AboutRoutes.hasFetchedLinks() && !AboutRoutes.hasFetchedPatchersVersion()) {
+            final long delayToShowProgressSpinner = 500;
+            ProgressDialog progress = new ProgressDialog(getContext());
+            progress.setProgressStyle(ProgressDialog.STYLE_SPINNER);
+
+            Handler handler = new Handler(Looper.getMainLooper());
+            Runnable showDialogRunnable = progress::show;
+            handler.postDelayed(showDialogRunnable, delayToShowProgressSpinner);
+
+            Utils.runOnBackgroundThread(() ->
+                    fetchLinksAndShowDialog(context, handler, showDialogRunnable, progress));
+        } else {
+            fetchLinksAndShowDialog(context, null, null, null);
+        }
     }
 
     private void fetchLinksAndShowDialog(Context context,
