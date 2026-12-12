@@ -57,9 +57,11 @@ public class DisableVideoCodecsPatch {
      */
     public static void release(MediaCodec codec) {
         boolean async = false;
+        String codecName = "unknown";
         try {
+            codecName = codec.getName();
             async = VideoInformation.isLeavingForeground()
-                    && VideoFormat.isSoftwareVideoDecoderName(codec.getName());
+                    && VideoFormat.isSoftwareVideoDecoderName(codecName);
         } catch (Throwable ignored) {
             // Already released, or null: fall through to the normal call below.
         }
@@ -67,11 +69,18 @@ public class DisableVideoCodecsPatch {
             codec.release();
             return;
         }
+
+        final String releasedCodecName = codecName;
+        Logger.printDebug(() -> "Ibrahim: asynchronous software video decoder release started: "
+                + releasedCodecName);
         CODEC_RELEASE_EXECUTOR.execute(() -> {
             try {
                 codec.release();
+                Logger.printDebug(() -> "Ibrahim: asynchronous software video decoder release completed: "
+                        + releasedCodecName);
             } catch (Throwable ex) {
-                Logger.printException(() -> "Async software video decoder release failed", ex);
+                Logger.printException(() -> "Async software video decoder release failed: "
+                        + releasedCodecName, ex);
             }
         });
     }
