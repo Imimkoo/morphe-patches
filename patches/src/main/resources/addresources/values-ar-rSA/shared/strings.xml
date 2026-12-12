@@ -29,7 +29,7 @@ Second \"item\" text"</string>
   <!-- String is also duplicated in Reddit import / export preference -->
   <string name="morphe_settings_import">استيراد</string>
   <string name="morphe_settings_import_copy">نسخ</string>
-  <string name="morphe_settings_import_reset">إعادة تعيين إعدادات Morphe إلى الوضع الافتراضي</string>
+  <string name="morphe_settings_import_reset">إعادة تعيين إعدادات إبراهيم إلى الوضع الافتراضي</string>
   <string name="morphe_settings_import_success">تم استيراد %s إعدادات</string>
   <string name="morphe_settings_import_failure_parse">فشل الاستيراد: %s</string>
   <string name="morphe_settings_navigate_up">الانتقال لأعلى</string>
@@ -51,7 +51,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_empty_history_title">سجل البحث فارغ</string>
   <string name="morphe_settings_search_empty_history_summary">لحفظ سجل البحث، اكتب استعلام بحث واضغط على Enter</string>
   <string name="morphe_settings_search_history_title">عرض سجل بحث الإعدادات</string>
-  <string name="morphe_settings_name_title">اسم إعدادات Morphe</string>
+  <string name="morphe_settings_name_title">اسم إعدادات إبراهيم</string>
   <string name="morphe_settings_name_default_item">الافتراضي</string>
   <string name="morphe_settings_name_entry_2">الإضافات</string>
   <string name="morphe_settings_name_entry_3">الأدوات</string>
@@ -59,28 +59,28 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_custom_item">مخصّص</string>
   <string name="morphe_settings_name_custom_item_hint">أدخل اسم</string>
   <string name="morphe_settings_name_empty_warning">خانة الاسم لايمكن ان تكون فارغه</string>
-  <string name="morphe_show_menu_icons_title">عرض أيقونات إعدادات Morphe</string>
+  <string name="morphe_show_menu_icons_title">عرض أيقونات إعدادات إبراهيم</string>
   <string name="morphe_settings_menu_copy_path">تم نسخ: %s</string>
-  <string name="morphe_language_title">لغة Morphe</string>
+  <string name="morphe_language_title">لغة إبراهيم</string>
   <string name="morphe_language_user_dialog_message">"قد تكون ترجمات بعض اللغات مفقودة أو غير مكتملة.
 
 لترجمة لغات جديدة أو تحسين الترجمات الحالية، تفضل بزيارة morphe.software/translate"</string>
   <string name="morphe_language_DEFAULT">لغة التطبيق</string>
   <string name="morphe_pref_import_export_title">استيراد / تصدير</string>
-  <string name="morphe_pref_import_export_summary">استيراد / تصدير إعدادات Morphe</string>
+  <string name="morphe_pref_import_export_summary">استيراد / تصدير إعدادات إبراهيم</string>
   <string name="morphe_settings_import_file">استيراد من ملف</string>
   <string name="morphe_settings_import_file_success">تم استيراد الإعدادات بنجاح، انقر على حفظ للتطبيق</string>
   <string name="morphe_settings_import_file_failed">فشل استيراد الإعدادات</string>
   <string name="morphe_settings_export_file">تصدير إلى ملف</string>
   <string name="morphe_settings_export_file_success">تم تصدير الإعدادات بنجاح</string>
   <string name="morphe_settings_export_file_failed">فشل تصدير الإعدادات</string>
-  <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
+  <!-- Names which part of إبراهيم the About dialog is about, under the name "إبراهيم". The إبراهيم app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">التعديلات</string>
   <string name="morphe_settings_about_version">الإصدار</string>
   <string name="morphe_settings_about_close">إغلاق</string>
   <string name="morphe_settings_about_prerelease">إصدار ما قبل الإطلاق</string>
   <string name="morphe_settings_about_update_available">تحديث متاح: %s</string>
-  <string name="morphe_settings_about_update_hint">لتحديث التعديلات الخاصة بك، استخدم Morphe لإعادة تعديل هذا التطبيق</string>
+  <string name="morphe_settings_about_update_hint">لتحديث التعديلات الخاصة بك، استخدم إبراهيم لإعادة تعديل هذا التطبيق</string>
   <string name="morphe_settings_about_links_header">الروابط الرسمية</string>
   <string name="morphe_settings_about_links_website">الموقع الإلكتروني</string>
   <string name="morphe_settings_about_links_donate">تبرع</string>
@@ -95,7 +95,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_contributors_period_menu">الفترة الزمنية</string>
   <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
   <string name="morphe_settings_about_contributors_count">%s مستخدمًا</string>
-  <!-- People who donate to Morphe -->
+  <!-- People who donate to إبراهيم -->
   <string name="morphe_settings_about_supporters">الداعمون</string>
   <string name="morphe_settings_about_supporters_summary">الداعمون على Open Collective</string>
   <string name="morphe_settings_about_supporters_become">كن داعمًا</string>
@@ -117,12 +117,12 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_disabled">معطّل</string>
   <string name="morphe_debug_level_entry_debug">Debug</string>
   <string name="morphe_debug_level_entry_verbose">مفصل</string>
-  <string name="morphe_debug_toast_on_error_title">عرض ملاحظة عند وجود خطأ في Morphe</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"يؤدي إيقاف تشغيل ملاحظات الأخطاء إلى إخفاء كافة إشعارات أخطاء Morphe.
+  <string name="morphe_debug_toast_on_error_title">عرض ملاحظة عند وجود خطأ في إبراهيم</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"يؤدي إيقاف تشغيل ملاحظات الأخطاء إلى إخفاء كافة إشعارات أخطاء إبراهيم.
 
 لن يتم إعلامك بأي أخطاء غير متوقعة"</string>
   <string name="morphe_debug_export_logs_title">تصدير سجلات تصحيح الأخطاء</string>
-  <string name="morphe_debug_export_logs_summary">تصدير سجلات تصحيح Morphe</string>
+  <string name="morphe_debug_export_logs_summary">تصدير سجلات تصحيح إبراهيم</string>
   <string name="morphe_debug_export_logs_success">تم تصدير سجلات التصحيح بنجاح</string>
   <string name="morphe_debug_export_logs_failed">فشل تصدير سجلات التصحيح</string>
   <string name="morphe_debug_logs_search_hint">البحث في سجلات التصحيح...</string>
@@ -203,7 +203,7 @@ Second \"item\" text"</string>
 يرجى تحديث MicroG إلى أحدث إصدار v%2$s"</string>
   <string name="gms_core_dialog_update_text">تحديث</string>
   <string name="gms_core_dialog_ignore_text">تجاهل</string>
-  <string name="gms_core_dialog_conflict_message">"MicroG الذي تم تثبيته غير موصّى به من قِبل Morphe:
+  <string name="gms_core_dialog_conflict_message">"MicroG الذي تم تثبيته غير موصّى به من قِبل إبراهيم:
 
 %s
 
@@ -257,7 +257,7 @@ Second \"item\" text"</string>
   <string name="morphe_patches_update_notice_entry_stable">الإصدارات المستقرة</string>
   <string name="morphe_patches_update_notice_entry_dev">إصدارات مستقرة وتجريبية</string>
   <string name="morphe_patches_update_notice_dialog_title">تعديلات جديدة متاحة</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (الحالي: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">إبراهيم Patches &lt;b&gt;%1$s&lt;/b&gt; (الحالي: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ ميزات جديدة</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 إصلاحات الأخطاء</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 تغييرات أخرى</string>
