@@ -119,6 +119,9 @@ public final class VideoInformation extends BaseVideoInformation {
     private static WeakReference<PlaybackController> mdxPlayerDirectorRef = new WeakReference<>(null);
     private static WeakReference<ExoPlayerInterface> exoPlayerImplRef = new WeakReference<>(null);
 
+    /** Last video ID whose buffer session was initialized; retained across audio-only recreation. */
+    private static volatile String lastBufferSessionVideoId = "";
+
     /**
      * Information of the video loaded by one of the two players.
      */
@@ -298,6 +301,26 @@ public final class VideoInformation extends BaseVideoInformation {
     }
 
     /**
+     * Reset stream readers and buffer hysteresis only when the active video really changes.
+     * YouTube recreates the video player when returning from background audio-only playback;
+     * resetting the same video's stream session there can interrupt audio and lose buffer state.
+     */
+    private static void updateBufferSessionForCurrentVideo() {
+        try {
+            String videoId = getStartingOrPlayingVideoId();
+            if (videoId == null || videoId.isEmpty() || videoId.equals(lastBufferSessionVideoId)) {
+                return;
+            }
+            lastBufferSessionVideoId = videoId;
+            Logger.printDebug(() -> "Starting new Ibrahim buffer session for video: " + videoId);
+            SpoofVideoStreamsPatch.onPlaybackStarted();
+            PlaybackBufferPatch.onPlaybackStarted();
+        } catch (Exception ex) {
+            Logger.printException(() -> "Could not update Ibrahim video buffer session", ex);
+        }
+    }
+
+    /**
      * Injection point.
      *
      * @param playerController player controller object.
@@ -305,8 +328,6 @@ public final class VideoInformation extends BaseVideoInformation {
     public static void initialize(PlaybackController playerController) {
         try {
             Logger.printDebug(() -> "newVideoStarted");
-            SpoofVideoStreamsPatch.onPlaybackStarted();
-            PlaybackBufferPatch.onPlaybackStarted();
 
             WeakReference<PlaybackController> playerControllerRef =
                     new WeakReference<>(Objects.requireNonNull(playerController));
@@ -316,6 +337,7 @@ public final class VideoInformation extends BaseVideoInformation {
                 pendingPlayerControllerRef = null;
                 startPlayerVideo(regularPlayerVideo, playerControllerRef);
             }
+            updateBufferSessionForCurrentVideo();
             // playbackSpeed = DEFAULT_PLAYBACK_SPEED; // Captured at video start, interferes otherwise.
             playbackSpeedFormattedString = "";
             final float audioPitchOverride = RememberPlaybackSpeedPatch.getPlaybackAudioPitchOverride();
@@ -344,6 +366,7 @@ public final class VideoInformation extends BaseVideoInformation {
 
     /** Called about once per second with the current playback position. */
     public static void videoTimeChanged(long positionMs) {
+        updateBufferSessionForCurrentVideo();
         SpoofVideoStreamsPatch.onPlaybackTime(positionMs);
     }
 
