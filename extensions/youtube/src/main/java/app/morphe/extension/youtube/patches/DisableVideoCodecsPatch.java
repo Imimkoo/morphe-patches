@@ -64,6 +64,7 @@ public class DisableVideoCodecsPatch {
      * the foreground. Audio decoders keep their normal synchronous release path.
      */
     public static void release(MediaCodec codec) {
+        if (codec == null) return;
         boolean videoCodec = false;
         String codecName = "unknown";
         try {
