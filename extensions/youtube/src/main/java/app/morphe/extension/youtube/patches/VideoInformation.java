@@ -552,10 +552,11 @@ public final class VideoInformation extends BaseVideoInformation {
                 throw new NoSuchMethodException("setTrackSelectionParameters");
             }
             setParameters.invoke(playerObject, updatedParameters);
+            final String[] codecPreferenceForLog = preferredVideoMimeTypes;
             Logger.printDebug(() -> "Ibrahim video track disabled=" + disabled
                     + "; audio selection and playback state untouched"
-                    + (preferredVideoMimeTypes != null && preferredVideoMimeTypes.length > 0
-                    ? "; video codec preference=" + java.util.Arrays.toString(preferredVideoMimeTypes)
+                    + (codecPreferenceForLog != null && codecPreferenceForLog.length > 0
+                    ? "; video codec preference=" + java.util.Arrays.toString(codecPreferenceForLog)
                     : ""));
         } catch (Throwable error) {
             // A missing optional player API must never interrupt, pause, or crash audio playback.
