@@ -545,8 +545,9 @@ public final class VideoInformation extends BaseVideoInformation {
                     || lastBackgroundVideoMimeTypes.length == 0) {
                 lastBackgroundVideoMimeTypes = selected.clone();
             }
+            final String[] capturedPreference = selected.clone();
             Logger.printDebug(() -> "Ibrahim captured background video codec preference: "
-                    + java.util.Arrays.toString(selected));
+                    + java.util.Arrays.toString(capturedPreference));
         } catch (Throwable error) {
             Logger.printDebug(() -> "Could not capture background video codec preference: "
                     + error.getClass().getSimpleName());
