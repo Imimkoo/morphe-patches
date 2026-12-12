@@ -353,7 +353,7 @@ public final class VideoInformation extends BaseVideoInformation {
             lastBufferSessionPositionMs = -1L;
             lastBackgroundVideoMimeTypes = new String[0];
             backgroundVideoMimeTypesByPlayer.clear();
-            playersWithVideoTrackDisabled.clear();
+            // Keep renderer-disable state until the exact player is restored on foreground return.
             Logger.printDebug(() -> "Starting new Ibrahim buffer session for video: " + videoId);
             SpoofVideoStreamsPatch.onPlaybackStarted();
             PlaybackBufferPatch.onPlaybackStarted();
