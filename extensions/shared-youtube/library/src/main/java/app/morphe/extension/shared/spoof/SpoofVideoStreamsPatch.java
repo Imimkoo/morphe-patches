@@ -312,6 +312,11 @@ public class SpoofVideoStreamsPatch {
         return SabrReadaheadLimit.getConfiguredVideoTargetMs();
     }
 
+    /** Live SABR buffered-ahead estimate; -1 when the current player path cannot report it. */
+    public static long getVideoBufferedAheadMs() {
+        return SabrReadaheadLimit.getBufferedAheadMs();
+    }
+
     public static long getVideoBufferResumeMs(long targetMs) {
         return SabrReadaheadLimit.getConfiguredVideoResumeMs(targetMs);
     }
