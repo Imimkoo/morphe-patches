@@ -19,7 +19,6 @@ import android.widget.Toolbar;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
-import app.morphe.extension.shared.settings.IbrahimAccessGate;
 import app.morphe.extension.shared.settings.preference.NewSettingsIndicator;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
 import app.morphe.extension.youtube.patches.HideStatusBarPatch;
@@ -40,17 +39,7 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
      */
     @Override
     protected void initialize() {
-        if (!IbrahimAccessGate.isAdvancedSettingsUnlocked()) {
-            Activity activity = getActivity();
-            if (activity == null) return;
-            IbrahimAccessGate.requestAccess(activity, "إعدادات متقدمة", "371122",
-                    () -> {
-                        IbrahimAccessGate.setAdvancedSettingsUnlocked(true);
-                        initializeSettingsContent();
-                    },
-                    activity::finish);
-            return;
-        }
+        // Advanced settings open directly. The separate About entry keeps its own password.
         initializeSettingsContent();
     }
 
@@ -100,7 +89,6 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
 
     @Override
     public void onDestroy() {
-        IbrahimAccessGate.setAdvancedSettingsUnlocked(false);
         super.onDestroy();
     }
 
