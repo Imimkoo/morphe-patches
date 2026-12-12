@@ -156,6 +156,13 @@ public final class VideoInformation extends BaseVideoInformation {
     private static volatile boolean activityLifecycleCallbacksRegistered;
     private static volatile boolean backgroundPlaybackActive;
 
+    private static volatile boolean leavingForeground;
+
+    /** True from the moment an activity pauses until the app is started/resumed again. */
+    public static boolean isLeavingForeground() {
+        return leavingForeground;
+    }
+
     /** Last video ID whose buffer session was initialized; retained across audio-only recreation. */
     private static volatile String lastBufferSessionVideoId = "";
     private static volatile long lastBufferSessionPositionMs = -1L;
@@ -452,6 +459,7 @@ public final class VideoInformation extends BaseVideoInformation {
 
                     @Override
                     public void onActivityStarted(Activity activity) {
+                        leavingForeground = false;
                         boolean becameForeground;
                         synchronized (startedActivities) {
                             becameForeground = startedActivities.isEmpty();
@@ -464,10 +472,13 @@ public final class VideoInformation extends BaseVideoInformation {
                     }
 
                     @Override
-                    public void onActivityResumed(Activity activity) {}
+                    public void onActivityResumed(Activity activity) {
+                        leavingForeground = false;
+                    }
 
                     @Override
                     public void onActivityPaused(Activity activity) {
+                        leavingForeground = true;
                         // Capture the active video MIME before YouTube can recreate its
                         // audio-only player or clear the old player's selected video tracks.
                         captureBackgroundVideoCodecPreferences();
