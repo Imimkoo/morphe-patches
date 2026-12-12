@@ -48,6 +48,12 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
         }
         if (activity == null) return;
 
+        // AbstractPreferenceFragment.onCreate() reads getPreferenceScreen() right after initialize().
+        // While the password dialog is showing it must not be null.
+        if (getPreferenceScreen() == null) {
+            setPreferenceScreen(getPreferenceManager().createPreferenceScreen(activity));
+        }
+
         IbrahimAccessGate.requestAccess(
                 activity,
                 "إعدادات متقدمة",
