@@ -13,8 +13,11 @@ import android.media.MediaFormat;
 import android.os.Build;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -38,11 +41,32 @@ public final class VideoFormat {
     private static volatile String lastCreatedAv1DecoderName;
     private static volatile String lastConfiguredVideoDecoderDiagnostic = "لم يتم تهيئة مفكك فيديو بعد.";
 
+    /** Last successfully configured video format per video, retained across audio-only playback. */
+    private static final Map<String, PlaybackCodecProfile> PLAYBACK_PROFILES =
+            Collections.synchronizedMap(new LinkedHashMap<String, PlaybackCodecProfile>(32, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, PlaybackCodecProfile> eldest) {
+                    return size() > 64;
+                }
+            });
+
+    private static final class PlaybackCodecProfile {
+        final int codecRank;
+        final int width;
+        final int height;
+
+        PlaybackCodecProfile(int codecRank, int width, int height) {
+            this.codecRank = codecRank;
+            this.width = width;
+            this.height = height;
+        }
+    }
+
     /**
      * Injection point.
      */
     public static List<FormatInterface> hookAdaptiveFormats(@Nullable String videoId, @NonNull List<FormatInterface> adaptiveFormats) {
-        List<FormatInterface> formats = prioritizeCodecs(adaptiveFormats);
+        List<FormatInterface> formats = prioritizeCodecs(videoId, adaptiveFormats);
         DisableVideoCodecsPatch.observeAdaptiveFormats(videoId, false);
 
         return Utils.isNotEmpty(videoId) && !"zzzzzzzzzzz".equals(videoId) && !formats.isEmpty()
@@ -74,7 +98,7 @@ public final class VideoFormat {
      * VP9 and AVC are always retained as playback fallbacks.
      */
 
-    private static List<FormatInterface> prioritizeCodecs(List<FormatInterface> formats) {
+    private static List<FormatInterface> prioritizeCodecs(@Nullable String videoId, List<FormatInterface> formats) {
         try {
             final String[] softwareDecoders = getSoftwareAv1DecoderNames();
             List<FormatInterface> av1Supported = new ArrayList<>();
@@ -99,20 +123,46 @@ public final class VideoFormat {
                 }
             }
 
+            PlaybackCodecProfile previous = videoId == null ? null : PLAYBACK_PROFILES.get(videoId);
             List<FormatInterface> ordered = new ArrayList<>(formats.size());
-            ordered.addAll(av1Supported);
-            ordered.addAll(vp9);
-            ordered.addAll(avc);
+
+            // A foreground player can be recreated after background audio-only playback.
+            // Keep the last successfully decoded codec first for this same video, then
+            // retain the normal fallbacks in the original preference order.
+            if (previous != null && previous.codecRank == 3 && !av1Supported.isEmpty()) {
+                sortNearPreviousResolution(av1Supported, previous);
+                ordered.addAll(av1Supported);
+                ordered.addAll(vp9);
+                ordered.addAll(avc);
+            } else if (previous != null && previous.codecRank == 2 && !vp9.isEmpty()) {
+                sortNearPreviousResolution(vp9, previous);
+                ordered.addAll(vp9);
+                ordered.addAll(av1Supported);
+                ordered.addAll(avc);
+            } else if (previous != null && previous.codecRank == 1 && !avc.isEmpty()) {
+                sortNearPreviousResolution(avc, previous);
+                ordered.addAll(avc);
+                ordered.addAll(av1Supported);
+                ordered.addAll(vp9);
+            } else {
+                ordered.addAll(av1Supported);
+                ordered.addAll(vp9);
+                ordered.addAll(avc);
+            }
+
             // Keep unknown-size/unsupported AV1 after known-safe fallbacks, not removed.
             ordered.addAll(av1Unverified);
             ordered.addAll(other);
 
-            Logger.printDebug(() -> "Codec priority: softwareAV1="
-                    + java.util.Arrays.toString(softwareDecoders)
+            final String previousCodec = previous == null ? "none"
+                    : previous.codecRank == 3 ? "AV1"
+                    : previous.codecRank == 2 ? "VP9" : "AVC";
+            Logger.printDebug(() -> "Codec priority for video " + videoId + ": previous="
+                    + previousCodec + ", softwareAV1=" + java.util.Arrays.toString(softwareDecoders)
                     + ", AV1 supported=" + av1Supported.size()
                     + ", AV1 unverified=" + av1Unverified.size()
                     + ", VP9=" + vp9.size() + ", AVC=" + avc.size()
-                    + ", other=" + other.size() + "; no AV1 formats discarded");
+                    + ", other=" + other.size() + "; previous video codec retained when available");
             return ordered;
         } catch (Exception ex) {
             Logger.printException(() -> "Could not prioritize adaptive video formats", ex);
@@ -120,6 +170,23 @@ public final class VideoFormat {
         }
     }
 
+
+    private static void sortNearPreviousResolution(List<FormatInterface> formats,
+                                                    PlaybackCodecProfile previous) {
+        formats.sort((left, right) -> Long.compare(
+                resolutionDistance(left, previous),
+                resolutionDistance(right, previous)));
+    }
+
+    private static long resolutionDistance(FormatInterface format, PlaybackCodecProfile previous) {
+        try {
+            long widthDistance = Math.abs((long) format.patch_getWidth() - previous.width);
+            long heightDistance = Math.abs((long) format.patch_getHeight() - previous.height);
+            return widthDistance * 1_000_000L + heightDistance;
+        } catch (Exception ignored) {
+            return Long.MAX_VALUE;
+        }
+    }
 
     /**
      * Enumerates software-only AV1 decoders, preferring the standard Android decoder
@@ -303,6 +370,15 @@ public final class VideoFormat {
         return false;
     }
 
+    private static int codecRankForMime(@Nullable String mimeType) {
+        if (mimeType == null) return 0;
+        String value = mimeType.toLowerCase(Locale.ROOT);
+        if (value.contains("av01")) return 3;
+        if (value.contains("vp09") || value.contains("vp9")) return 2;
+        if (value.contains("avc")) return 1;
+        return 0;
+    }
+
     /** Called only after MediaCodec successfully creates an AV1 decoder instance. */
     public static void recordAv1DecoderCreated(@Nullable String codecName) {
         if (codecName == null || !isSoftwareAv1DecoderName(codecName)) return;
@@ -324,6 +400,14 @@ public final class VideoFormat {
                 + " | MIME: " + mimeType
                 + " | " + width + "x" + height;
         lastConfiguredVideoDecoderDiagnostic = diagnostic;
+
+        int rank = codecRankForMime(mimeType);
+        String videoId = VideoInformation.getStartingOrPlayingVideoId();
+        if (rank > 0 && videoId != null && !videoId.isEmpty()) {
+            PLAYBACK_PROFILES.put(videoId, new PlaybackCodecProfile(rank, width, height));
+            Logger.printDebug(() -> "Saved codec profile for video " + videoId + ": "
+                    + mimeType + " " + width + "x" + height);
+        }
         Logger.printDebug(() -> "Configured video decoder: " + diagnostic);
     }
 
