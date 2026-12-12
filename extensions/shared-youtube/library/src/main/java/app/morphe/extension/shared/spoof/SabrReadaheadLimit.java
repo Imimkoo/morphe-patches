@@ -168,6 +168,14 @@ final class SabrReadaheadLimit {
         return Math.max(500L, targetTenths * 100L);
     }
 
+    /** Current received video buffer ahead of the playback clock, or -1 when unknown. */
+    static long getBufferedAheadMs() {
+        synchronized (videoBufferLock) {
+            if (lastPlaybackPositionMs < 0 || furthestBufferedVideoEndMs < 0) return -1L;
+            return Math.max(0L, furthestBufferedVideoEndMs - lastPlaybackPositionMs);
+        }
+    }
+
     static long getConfiguredVideoResumeMs(long targetMs) {
         final long configuredResumeMs = SharedYouTubeSettings.SABR_VIDEO_READAHEAD_RESUME_TENTHS.get() * 100L;
         return Math.max(100L, Math.min(configuredResumeMs, targetMs - 100L));
