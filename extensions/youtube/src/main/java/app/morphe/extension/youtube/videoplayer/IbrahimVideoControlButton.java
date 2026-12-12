@@ -19,7 +19,6 @@ import android.widget.TextView;
 
 import java.util.Locale;
 
-import app.morphe.extension.shared.patches.SettingsNamePatch;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
 import app.morphe.extension.youtube.patches.VideoFormat;
