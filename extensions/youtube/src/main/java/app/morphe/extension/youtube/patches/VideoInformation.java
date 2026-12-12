@@ -601,12 +601,89 @@ public final class VideoInformation extends BaseVideoInformation {
      * package/API surface, and a direct Player type reference can crash class resolution.
      */
     public static void setVideoTrackDisabled(Object playerObject, boolean disabled) {
-        // Intentionally do not disable the video track. Disabling TrackSelectionParameters
-        // tears down the selected decoder and can overlap YouTube's background audio handoff,
-        // causing an audible gap and a different codec selection on foreground return.
-        // The Activity is not visible in the background, so its picture is already hidden.
-        Logger.printDebug(() -> "Ibrahim: leaving video renderer and codec untouched; background="
-                + disabled);
+        if (playerObject == null) return;
+        if (!disabled && !playersWithVideoTrackDisabled.contains(playerObject)) {
+            // A distinct audio-only replacement was never changed; leave its audio parameters alone.
+            return;
+        }
+        try {
+            if (disabled && Boolean.FALSE.equals(hasVideoTrackGroup(playerObject))) {
+                Logger.printDebug(() -> "Ibrahim: skipping video disable on audio-only player");
+                return;
+            }
+
+            String[] preferredVideoMimeTypes;
+            if (disabled) {
+                preferredVideoMimeTypes = backgroundVideoMimeTypesByPlayer.get(playerObject);
+                if (preferredVideoMimeTypes == null || preferredVideoMimeTypes.length == 0) {
+                    preferredVideoMimeTypes = getSelectedVideoMimeTypes(playerObject);
+                }
+                if (preferredVideoMimeTypes.length == 0) {
+                    preferredVideoMimeTypes = getLastConfiguredVideoMimeType();
+                }
+                if (preferredVideoMimeTypes.length > 0) {
+                    backgroundVideoMimeTypesByPlayer.put(playerObject, preferredVideoMimeTypes.clone());
+                    lastBackgroundVideoMimeTypes = preferredVideoMimeTypes.clone();
+                }
+            } else {
+                preferredVideoMimeTypes = backgroundVideoMimeTypesByPlayer.remove(playerObject);
+                if (preferredVideoMimeTypes == null || preferredVideoMimeTypes.length == 0) {
+                    preferredVideoMimeTypes = lastBackgroundVideoMimeTypes;
+                }
+            }
+
+            Method getParameters = playerObject.getClass().getMethod("getTrackSelectionParameters");
+            Object parameters = getParameters.invoke(playerObject);
+            if (parameters == null) return;
+
+            // Change only TRACK_TYPE_VIDEO (2); audio selection, renderer and playback stay active.
+            Object builder = parameters.getClass().getMethod("buildUpon").invoke(parameters);
+            Method setTrackTypeDisabled = builder.getClass().getMethod(
+                    "setTrackTypeDisabled", int.class, boolean.class);
+            Object updatedBuilder = setTrackTypeDisabled.invoke(builder, 2, disabled);
+            if (updatedBuilder != null) builder = updatedBuilder;
+
+            if (!disabled && preferredVideoMimeTypes != null && preferredVideoMimeTypes.length > 0) {
+                try {
+                    Method setPreferredVideoMimeTypes = builder.getClass().getMethod(
+                            "setPreferredVideoMimeTypes", String[].class);
+                    Object preferredBuilder = setPreferredVideoMimeTypes.invoke(
+                            builder, (Object) preferredVideoMimeTypes);
+                    if (preferredBuilder != null) builder = preferredBuilder;
+                } catch (NoSuchMethodException ignored) {
+                    Logger.printDebug(() -> "Preferred video MIME API unavailable; restoring normal selection");
+                }
+            }
+
+            Object updatedParameters = builder.getClass().getMethod("build").invoke(builder);
+            Method setParameters = null;
+            for (Method method : playerObject.getClass().getMethods()) {
+                if (method.getName().equals("setTrackSelectionParameters")
+                        && method.getParameterTypes().length == 1
+                        && method.getParameterTypes()[0].isAssignableFrom(updatedParameters.getClass())) {
+                    setParameters = method;
+                    break;
+                }
+            }
+            if (setParameters == null) throw new NoSuchMethodException("setTrackSelectionParameters");
+
+            setParameters.invoke(playerObject, updatedParameters);
+            if (disabled) {
+                playersWithVideoTrackDisabled.add(playerObject);
+            } else {
+                playersWithVideoTrackDisabled.remove(playerObject);
+            }
+
+            final String[] codecPreferenceForLog = preferredVideoMimeTypes;
+            Logger.printDebug(() -> "Ibrahim video track disabled=" + disabled
+                    + "; audio track is unchanged"
+                    + (codecPreferenceForLog != null && codecPreferenceForLog.length > 0
+                    ? "; video codec preference=" + java.util.Arrays.toString(codecPreferenceForLog)
+                    : ""));
+        } catch (Throwable error) {
+            Logger.printDebug(() -> "Ibrahim video-only background toggle unavailable: "
+                    + error.getClass().getSimpleName() + ": " + error.getMessage());
+        }
     }
 
     /** Returns whether the player currently exposes a video track group; null means unknown. */
@@ -680,8 +757,22 @@ public final class VideoInformation extends BaseVideoInformation {
     private static void setBackgroundPlaybackActive(boolean background) {
         if (backgroundPlaybackActive == background) return;
         backgroundPlaybackActive = background;
-        Logger.printDebug(() -> "Ibrahim background playback state=" + background
-                + "; video renderer/track selection left untouched");
+        Utils.runOnMainThreadNowOrLater(() -> {
+            for (WeakReference<ExoPlayerInterface> reference : exoPlayerInstances) {
+                ExoPlayerInterface player = reference.get();
+                if (player == null) {
+                    exoPlayerInstances.remove(reference);
+                    continue;
+                }
+                try {
+                    player.patch_setVideoTrackDisabled(background);
+                } catch (Exception ex) {
+                    Logger.printException(() -> "Could not toggle background video track", ex);
+                }
+            }
+            Logger.printDebug(() -> "Ibrahim background playback: video track disabled="
+                    + background + "; audio track remains enabled");
+        });
     }
 
     /**
@@ -716,8 +807,19 @@ public final class VideoInformation extends BaseVideoInformation {
             }
             exoPlayerInstances.add(new WeakReference<>(player));
 
-            // Do not alter the new player's video track when created in background.
-            // Keeping its original selection avoids forcing a decoder/track reinitialization.
+            // Any player created while audio is already playing in background must also
+            // have its video renderer disabled, while its separate audio renderer remains active.
+            if (backgroundPlaybackActive) {
+                Utils.runOnMainThreadNowOrLater(() -> {
+                    if (backgroundPlaybackActive) {
+                        try {
+                            player.patch_setVideoTrackDisabled(true);
+                        } catch (Exception ex) {
+                            Logger.printException(() -> "Could not suppress video on new background player", ex);
+                        }
+                    }
+                });
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "initializeExoPlayer failure", ex);
         }
