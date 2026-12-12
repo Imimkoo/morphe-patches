@@ -639,16 +639,7 @@ internal fun addExoPlayerHooks(extensionClass: String) {
             EXTENSION_EXOPLAYER_INTERFACE,
             "patch_setVideoTrackDisabled",
             """
-                invoke-interface { p0 }, Landroidx/media3/common/Player;->getTrackSelectionParameters()Landroidx/media3/common/TrackSelectionParameters;
-                move-result-object v0
-                invoke-virtual { v0 }, Landroidx/media3/common/TrackSelectionParameters;->buildUpon()${trackSelectionParametersBuilderType}
-                move-result-object v0
-                const/4 v1, 0x2
-                invoke-virtual { v0, v1, p1 }, ${trackSelectionParametersBuilderType}->setTrackTypeDisabled(IZ)${trackSelectionParametersBuilderType}
-                move-result-object v0
-                invoke-virtual { v0 }, ${trackSelectionParametersBuilderType}->build()Landroidx/media3/common/TrackSelectionParameters;
-                move-result-object v0
-                invoke-interface { p0, v0 }, Landroidx/media3/common/Player;->setTrackSelectionParameters(Landroidx/media3/common/TrackSelectionParameters;)V
+                invoke-static { p0, p1 }, $extensionClass->setVideoTrackDisabled(Ljava/lang/Object;Z)V
                 return-void
             """
         )

@@ -20,6 +20,7 @@ import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
+import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
@@ -471,6 +472,50 @@ public final class VideoInformation extends BaseVideoInformation {
             becameBackground = removed && startedActivities.isEmpty();
         }
         if (becameBackground) setBackgroundPlaybackActive(true);
+    }
+
+    /**
+     * Toggles only the video track on the live ExoPlayer without linking the extension
+     * against a specific ExoPlayer package version. The audio track selection parameters
+     * are read from the current player and are otherwise left untouched.
+     *
+     * Reflection is intentional: some YouTube builds expose ExoPlayer through a different
+     * package/API surface, and a direct Player type reference can crash class resolution.
+     */
+    public static void setVideoTrackDisabled(Object playerObject, boolean disabled) {
+        if (playerObject == null) return;
+        try {
+            Method getParameters = playerObject.getClass().getMethod("getTrackSelectionParameters");
+            Object parameters = getParameters.invoke(playerObject);
+            if (parameters == null) return;
+
+            Object builder = parameters.getClass().getMethod("buildUpon").invoke(parameters);
+            Method setTrackTypeDisabled = builder.getClass().getMethod(
+                    "setTrackTypeDisabled", int.class, boolean.class);
+            Object updatedBuilder = setTrackTypeDisabled.invoke(builder, 2, disabled);
+            if (updatedBuilder != null) builder = updatedBuilder;
+
+            Object updatedParameters = builder.getClass().getMethod("build").invoke(builder);
+            Method setParameters = null;
+            for (Method method : playerObject.getClass().getMethods()) {
+                if (method.getName().equals("setTrackSelectionParameters")
+                        && method.getParameterTypes().length == 1
+                        && method.getParameterTypes()[0].isAssignableFrom(updatedParameters.getClass())) {
+                    setParameters = method;
+                    break;
+                }
+            }
+            if (setParameters == null) {
+                throw new NoSuchMethodException("setTrackSelectionParameters");
+            }
+            setParameters.invoke(playerObject, updatedParameters);
+            Logger.printDebug(() -> "Ibrahim video track disabled=" + disabled
+                    + "; audio track parameters preserved");
+        } catch (Throwable error) {
+            // A missing optional player API must never interrupt or crash audio playback.
+            Logger.printDebug(() -> "Ibrahim video-only background toggle unavailable: "
+                    + error.getClass().getSimpleName() + ": " + error.getMessage());
+        }
     }
 
     private static void setBackgroundPlaybackActive(boolean background) {
