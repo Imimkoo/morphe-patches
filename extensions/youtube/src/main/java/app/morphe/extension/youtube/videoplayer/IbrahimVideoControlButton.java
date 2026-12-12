@@ -6,7 +6,7 @@ import android.content.Context;
 import android.content.ContextWrapper;
 import android.graphics.Color;
 import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.Gravity;
@@ -43,22 +43,19 @@ public final class IbrahimVideoControlButton {
 
         button.setGravity(Gravity.CENTER);
         button.setTextColor(Color.WHITE);
-        button.setTextSize(8.5f);
+        button.setTextSize(7.5f);
         button.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         button.setIncludeFontPadding(false);
-        button.setMinWidth(dp(button.getContext(), 42));
-        button.setMinHeight(dp(button.getContext(), 42));
-        button.setPadding(dp(button.getContext(), 2), dp(button.getContext(), 2),
-                dp(button.getContext(), 2), dp(button.getContext(), 2));
-        GradientDrawable circle = new GradientDrawable();
-        circle.setShape(GradientDrawable.OVAL);
-        circle.setColor(0xCC171717);
-        circle.setStroke(dp(button.getContext(), 1), 0xFF777777);
-        PlayerOverlayButton.setCustomBackground(button, circle);
+        button.setShadowLayer(dp(button.getContext(), 2), 0, 0, Color.BLACK);
+        // Match the anchor's padding so the player layout does not expand this into a full-size button.
+        button.setPadding(sourceButton.getPaddingLeft(), sourceButton.getPaddingTop(),
+                sourceButton.getPaddingRight(), sourceButton.getPaddingBottom());
+        // Transparent hit target: the video remains visible behind the tiny live buffer/codec text.
+        PlayerOverlayButton.setCustomBackground(button, new ColorDrawable(Color.TRANSPARENT));
         ViewGroup.LayoutParams params = button.getLayoutParams();
         if (params != null) {
-            params.width = dp(button.getContext(), 44);
-            params.height = dp(button.getContext(), 44);
+            params.width = dp(button.getContext(), 38);
+            params.height = dp(button.getContext(), 32);
             button.setLayoutParams(params);
         }
         button.setContentDescription("Ibrahim: live video buffer and codec");
@@ -67,10 +64,9 @@ public final class IbrahimVideoControlButton {
             @Override public void run() {
                 if (!button.isAttachedToWindow()) return;
                 long aheadMs = SpoofVideoStreamsPatch.getVideoBufferedAheadMs();
-                long targetMs = SpoofVideoStreamsPatch.getVideoBufferTargetMs();
                 String buffer = aheadMs >= 0
                         ? String.format(Locale.ROOT, "%.1fs", aheadMs / 1000.0)
-                        : String.format(Locale.ROOT, "~%.1fs", targetMs / 1000.0);
+                        : "--";
                 String codec = getActiveCodecLabel();
                 button.setText(buffer + "\n" + codec);
                 button.setContentDescription("Ibrahim. Buffer " + buffer + ". Codec " + codec);
