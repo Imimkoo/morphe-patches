@@ -125,13 +125,18 @@ public final class VideoFormat {
 
             PlaybackCodecProfile previous = videoId == null ? null : PLAYBACK_PROFILES.get(videoId);
             List<FormatInterface> ordered = new ArrayList<>(formats.size());
+            boolean av1UnverifiedAddedEarly = false;
 
             // A foreground player can be recreated after background audio-only playback.
-            // Keep the last successfully decoded codec first for this same video, then
-            // retain the normal fallbacks in the original preference order.
-            if (previous != null && previous.codecRank == 3 && !av1Supported.isEmpty()) {
+            // For the same video, keep the last successfully playing codec first.
+            // If the last codec was AV1, try all remaining AV1 candidates before changing
+            // to VP9/AVC; decoder configure can still reject them and normal fallbacks remain.
+            if (previous != null && previous.codecRank == 3) {
                 sortNearPreviousResolution(av1Supported, previous);
+                sortNearPreviousResolution(av1Unverified, previous);
                 ordered.addAll(av1Supported);
+                ordered.addAll(av1Unverified);
+                av1UnverifiedAddedEarly = true;
                 ordered.addAll(vp9);
                 ordered.addAll(avc);
             } else if (previous != null && previous.codecRank == 2 && !vp9.isEmpty()) {
@@ -142,16 +147,19 @@ public final class VideoFormat {
             } else if (previous != null && previous.codecRank == 1 && !avc.isEmpty()) {
                 sortNearPreviousResolution(avc, previous);
                 ordered.addAll(avc);
-                ordered.addAll(av1Supported);
                 ordered.addAll(vp9);
+                ordered.addAll(av1Supported);
             } else {
                 ordered.addAll(av1Supported);
                 ordered.addAll(vp9);
                 ordered.addAll(avc);
             }
 
-            // Keep unknown-size/unsupported AV1 after known-safe fallbacks, not removed.
-            ordered.addAll(av1Unverified);
+            // Unverified AV1 stays available; when AV1 was previously working it is
+            // already ahead of fallbacks, otherwise it is kept after safe formats.
+            if (!av1UnverifiedAddedEarly) {
+                ordered.addAll(av1Unverified);
+            }
             ordered.addAll(other);
 
             final String previousCodec = previous == null ? "none"
