@@ -20,6 +20,8 @@ import android.view.Display;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.settings.Settings;
@@ -41,6 +43,38 @@ public class DisableVideoCodecsPatch {
 
     private static final int[] EMPTY_ARRAY_INT = new int[0];
     private static final int[] HDR_TYPES = getHdrTypes();
+
+    private static final ExecutorService CODEC_RELEASE_EXECUTOR = Executors.newCachedThreadPool(runnable -> {
+        Thread thread = new Thread(runnable, "Ibrahim-codec-release");
+        thread.setDaemon(true);
+        return thread;
+    });
+
+    /**
+     * Replacement for YouTube's MediaCodec.release() call sites.
+     * A software AV1 decoder is released on another thread while the app is leaving the
+     * foreground, so the audio renderer on the playback thread is not blocked.
+     */
+    public static void release(MediaCodec codec) {
+        boolean async = false;
+        try {
+            async = VideoInformation.isLeavingForeground()
+                    && VideoFormat.isSoftwareAv1DecoderName(codec.getName());
+        } catch (Throwable ignored) {
+            // Already released, or null: fall through to the normal call below.
+        }
+        if (!async) {
+            codec.release();
+            return;
+        }
+        CODEC_RELEASE_EXECUTOR.execute(() -> {
+            try {
+                codec.release();
+            } catch (Throwable ex) {
+                Logger.printException(() -> "Async AV1 decoder release failed", ex);
+            }
+        });
+    }
 
     private static int[] getHdrTypes() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
