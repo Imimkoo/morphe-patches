@@ -511,16 +511,12 @@ public final class VideoInformation extends BaseVideoInformation {
     }
 
     private static void scheduleBackgroundVideoDisable() {
+        // Do not modify ExoPlayer track selection on app backgrounding.
+        // The Activity becoming invisible is enough to hide the picture. Keeping the
+        // renderer/codec untouched avoids tearing down software AV1 beside the audio
+        // handoff and gives the same player/stream a chance to remain alive.
         BACKGROUND_TRANSITION_HANDLER.removeCallbacks(DISABLE_BACKGROUND_VIDEO);
-        final long delayMs = hasSoftwareAv1BackgroundVideo() 
-                ? SOFTWARE_AV1_BACKGROUND_DISABLE_DELAY_MS : 0L;
-        if (delayMs == 0L) {
-            setBackgroundPlaybackActive(true);
-        } else {
-            Logger.printDebug(() -> "Ibrahim: delaying software AV1 video-track disable by "
-                    + delayMs + "ms to avoid overlapping the background audio handoff");
-            BACKGROUND_TRANSITION_HANDLER.postDelayed(DISABLE_BACKGROUND_VIDEO, delayMs);
-        }
+        setBackgroundPlaybackActive(true);
     }
 
     private static void cancelPendingBackgroundVideoDisable() {
@@ -594,95 +590,12 @@ public final class VideoInformation extends BaseVideoInformation {
      * package/API surface, and a direct Player type reference can crash class resolution.
      */
     public static void setVideoTrackDisabled(Object playerObject, boolean disabled) {
-        if (playerObject == null) return;
-        if (!disabled && !playersWithVideoTrackDisabled.contains(playerObject)) {
-            // Do not touch a separate audio-only player when returning to the foreground.
-            return;
-        }
-        try {
-            if (disabled && Boolean.FALSE.equals(hasVideoTrackGroup(playerObject))) {
-                // A YouTube audio-only replacement has no video renderer to suspend.
-                // Avoid changing its track-selection parameters, which could disturb audio.
-                Logger.printDebug(() -> "Ibrahim: skipping video disable on audio-only player");
-                return;
-            }
-            String[] preferredVideoMimeTypes;
-            if (disabled) {
-                // Prefer the snapshot taken in onActivityPaused, before YouTube's native
-                // audio-only handoff can clear or replace the current video track selection.
-                preferredVideoMimeTypes = backgroundVideoMimeTypesByPlayer.get(playerObject);
-                if (preferredVideoMimeTypes == null || preferredVideoMimeTypes.length == 0) {
-                    preferredVideoMimeTypes = getSelectedVideoMimeTypes(playerObject);
-                }
-                if (preferredVideoMimeTypes.length == 0) {
-                    preferredVideoMimeTypes = getLastConfiguredVideoMimeType();
-                }
-                if (preferredVideoMimeTypes.length > 0) {
-                    backgroundVideoMimeTypesByPlayer.put(playerObject, preferredVideoMimeTypes);
-                    lastBackgroundVideoMimeTypes = preferredVideoMimeTypes.clone();
-                }
-            } else {
-                preferredVideoMimeTypes = backgroundVideoMimeTypesByPlayer.remove(playerObject);
-                if (preferredVideoMimeTypes == null || preferredVideoMimeTypes.length == 0) {
-                    preferredVideoMimeTypes = lastBackgroundVideoMimeTypes;
-                }
-            }
-
-            Method getParameters = playerObject.getClass().getMethod("getTrackSelectionParameters");
-            Object parameters = getParameters.invoke(playerObject);
-            if (parameters == null) return;
-
-            // buildUpon() retains all existing selection options, including audio language,
-            // audio format and audio track overrides. Only the video track type is changed.
-            Object builder = parameters.getClass().getMethod("buildUpon").invoke(parameters);
-            Method setTrackTypeDisabled = builder.getClass().getMethod(
-                    "setTrackTypeDisabled", int.class, boolean.class);
-            Object updatedBuilder = setTrackTypeDisabled.invoke(builder, 2, disabled);
-            if (updatedBuilder != null) builder = updatedBuilder;
-
-            if (!disabled && preferredVideoMimeTypes != null && preferredVideoMimeTypes.length > 0) {
-                try {
-                    // Prefer the same codec as before backgrounding, but never force an unavailable format.
-                    Method setPreferredVideoMimeTypes = builder.getClass().getMethod(
-                            "setPreferredVideoMimeTypes", String[].class);
-                    Object preferredBuilder = setPreferredVideoMimeTypes.invoke(
-                            builder, (Object) preferredVideoMimeTypes);
-                    if (preferredBuilder != null) builder = preferredBuilder;
-                } catch (NoSuchMethodException ignored) {
-                    Logger.printDebug(() -> "Preferred video MIME API unavailable; restoring normal selection");
-                }
-            }
-
-            Object updatedParameters = builder.getClass().getMethod("build").invoke(builder);
-            Method setParameters = null;
-            for (Method method : playerObject.getClass().getMethods()) {
-                if (method.getName().equals("setTrackSelectionParameters")
-                        && method.getParameterTypes().length == 1
-                        && method.getParameterTypes()[0].isAssignableFrom(updatedParameters.getClass())) {
-                    setParameters = method;
-                    break;
-                }
-            }
-            if (setParameters == null) {
-                throw new NoSuchMethodException("setTrackSelectionParameters");
-            }
-            setParameters.invoke(playerObject, updatedParameters);
-            if (disabled) {
-                playersWithVideoTrackDisabled.add(playerObject);
-            } else {
-                playersWithVideoTrackDisabled.remove(playerObject);
-            }
-            final String[] codecPreferenceForLog = preferredVideoMimeTypes;
-            Logger.printDebug(() -> "Ibrahim video track disabled=" + disabled
-                    + "; audio selection and playback state untouched"
-                    + (codecPreferenceForLog != null && codecPreferenceForLog.length > 0
-                    ? "; video codec preference=" + java.util.Arrays.toString(codecPreferenceForLog)
-                    : ""));
-        } catch (Throwable error) {
-            // A missing optional player API must never interrupt, pause, or crash audio playback.
-            Logger.printDebug(() -> "Ibrahim video-only background toggle unavailable: "
-                    + error.getClass().getSimpleName() + ": " + error.getMessage());
-        }
+        // Intentionally do not disable the video track. Disabling TrackSelectionParameters
+        // tears down the selected decoder and can overlap YouTube's background audio handoff,
+        // causing an audible gap and a different codec selection on foreground return.
+        // The Activity is not visible in the background, so its picture is already hidden.
+        Logger.printDebug(() -> "Ibrahim: leaving video renderer and codec untouched; background="
+                + disabled);
     }
 
     /** Returns whether the player currently exposes a video track group; null means unknown. */
@@ -756,22 +669,8 @@ public final class VideoInformation extends BaseVideoInformation {
     private static void setBackgroundPlaybackActive(boolean background) {
         if (backgroundPlaybackActive == background) return;
         backgroundPlaybackActive = background;
-        Utils.runOnMainThreadNowOrLater(() -> {
-            for (WeakReference<ExoPlayerInterface> reference : exoPlayerInstances) {
-                ExoPlayerInterface player = reference.get();
-                if (player == null) {
-                    exoPlayerInstances.remove(reference);
-                    continue;
-                }
-                try {
-                    player.patch_setVideoTrackDisabled(background);
-                } catch (Exception ex) {
-                    Logger.printException(() -> "Could not toggle background video track", ex);
-                }
-            }
-            Logger.printDebug(() -> "Ibrahim background playback: video track disabled="
-                    + background + "; audio track remains enabled");
-        });
+        Logger.printDebug(() -> "Ibrahim background playback state=" + background
+                + "; video renderer/track selection left untouched");
     }
 
     /**
@@ -806,19 +705,8 @@ public final class VideoInformation extends BaseVideoInformation {
             }
             exoPlayerInstances.add(new WeakReference<>(player));
 
-            // Players constructed after the app has entered the background must start with
-            // video disabled too; otherwise a replacement player can briefly fetch video.
-            if (backgroundPlaybackActive) {
-                Utils.runOnMainThreadNowOrLater(() -> {
-                    if (backgroundPlaybackActive) {
-                        try {
-                            player.patch_setVideoTrackDisabled(true);
-                        } catch (Exception ex) {
-                            Logger.printException(() -> "Could not suppress video on new background player", ex);
-                        }
-                    }
-                });
-            }
+            // Do not alter the new player's video track when created in background.
+            // Keeping its original selection avoids forcing a decoder/track reinitialization.
         } catch (Exception ex) {
             Logger.printException(() -> "initializeExoPlayer failure", ex);
         }
