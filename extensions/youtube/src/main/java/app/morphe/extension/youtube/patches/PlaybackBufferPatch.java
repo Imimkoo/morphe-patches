@@ -1,5 +1,7 @@
 package app.morphe.extension.youtube.patches;
 
+import android.os.SystemClock;
+
 import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -11,6 +13,11 @@ import app.morphe.extension.youtube.settings.Settings;
 public final class PlaybackBufferPatch {
     private static final long FORCED_STOP_BUFFERED_US = 120_000_000L;
     private static volatile long playbackGeneration;
+
+    /** Unmodified ExoPlayer buffered-duration observation, in milliseconds. */
+    private static volatile long lastObservedBufferedDurationMs = -1L;
+    private static volatile long lastObservedBufferUpdateMs = -1L;
+    private static final long BUFFER_OBSERVATION_STALE_MS = 2500L;
 
     private static final class ThreadState {
         long generation = -1;
@@ -28,10 +35,29 @@ public final class PlaybackBufferPatch {
     }
 
     /**
+     * Returns ExoPlayer's latest real buffered-ahead duration. A stale value is not
+     * presented as live telemetry after the player stops updating its load control.
+     */
+    public static long getLastObservedBufferedDurationMs() {
+        long updatedAt = lastObservedBufferUpdateMs;
+        if (updatedAt < 0L || SystemClock.elapsedRealtime() - updatedAt > BUFFER_OBSERVATION_STALE_MS) {
+            return -1L;
+        }
+        return Math.max(0L, lastObservedBufferedDurationMs);
+    }
+
+    /**
      * Re-shapes ExoPlayer's buffered-duration input so its existing load-control decision
      * observes the same target/resume hysteresis as the SABR adapter.
      */
     public static long adjustBufferedDurationUs(long bufferedDurationUs) {
+        // Capture the real player value before applying our load-control shim. This is
+        // the buffered-duration input used by ExoPlayer's shouldContinueLoading method.
+        if (bufferedDurationUs >= 0L) {
+            lastObservedBufferedDurationMs = bufferedDurationUs / 1000L;
+            lastObservedBufferUpdateMs = SystemClock.elapsedRealtime();
+        }
+
         if (!Settings.SPOOF_VIDEO_STREAMS.get()) {
             return bufferedDurationUs;
         }
