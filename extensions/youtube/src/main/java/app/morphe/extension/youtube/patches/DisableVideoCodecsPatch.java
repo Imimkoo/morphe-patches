@@ -20,6 +20,9 @@ import android.view.Display;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Collections;
+import java.util.Map;
+import java.util.WeakHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -50,36 +53,45 @@ public class DisableVideoCodecsPatch {
         return thread;
     });
 
+    // Remember the MIME type configured on each codec instance. This lets background
+    // shutdown distinguish a video decoder from the audio decoder without guessing by name.
+    private static final Map<MediaCodec, String> CONFIGURED_CODEC_MIME_TYPES =
+            Collections.synchronizedMap(new WeakHashMap<>());
+
     /**
      * Replacement for YouTube's MediaCodec.release() call sites.
      * Any software video decoder is released on another thread while the app is leaving
      * the foreground. Audio decoders keep their normal synchronous release path.
      */
     public static void release(MediaCodec codec) {
-        boolean async = false;
+        boolean videoCodec = false;
         String codecName = "unknown";
         try {
             codecName = codec.getName();
-            async = VideoInformation.isLeavingForeground()
-                    && VideoFormat.isSoftwareVideoDecoderName(codecName);
+            String configuredMime = CONFIGURED_CODEC_MIME_TYPES.remove(codec);
+            videoCodec = configuredMime != null
+                    ? configuredMime.regionMatches(true, 0, "video/", 0, 6)
+                    : VideoFormat.isSoftwareVideoDecoderName(codecName);
         } catch (Throwable ignored) {
-            // Already released, or null: fall through to the normal call below.
+            // If the codec identity cannot be inspected, keep the safe synchronous release path.
         }
-        if (!async) {
+
+        if (!VideoInformation.isLeavingForeground() || !videoCodec) {
+            CONFIGURED_CODEC_MIME_TYPES.remove(codec);
             codec.release();
             return;
         }
 
         final String releasedCodecName = codecName;
-        Logger.printDebug(() -> "Ibrahim: asynchronous software video decoder release started: "
+        Logger.printDebug(() -> "Ibrahim: asynchronous video decoder release started: "
                 + releasedCodecName);
         CODEC_RELEASE_EXECUTOR.execute(() -> {
             try {
                 codec.release();
-                Logger.printDebug(() -> "Ibrahim: asynchronous software video decoder release completed: "
+                Logger.printDebug(() -> "Ibrahim: asynchronous video decoder release completed: "
                         + releasedCodecName);
             } catch (Throwable ex) {
-                Logger.printException(() -> "Async software video decoder release failed: "
+                Logger.printException(() -> "Async video decoder release failed: "
                         + releasedCodecName, ex);
             }
         });
@@ -175,9 +187,17 @@ public class DisableVideoCodecsPatch {
     public static void configure(MediaCodec codec, MediaFormat format, Surface surface,
                                  MediaCrypto crypto, int flags) {
         codec.configure(format, surface, crypto, flags);
-        if (format == null || !format.containsKey(MediaFormat.KEY_MIME)) return;
+        if (format == null || !format.containsKey(MediaFormat.KEY_MIME)) {
+            CONFIGURED_CODEC_MIME_TYPES.remove(codec);
+            return;
+        }
 
         String mimeType = format.getString(MediaFormat.KEY_MIME);
+        if (mimeType == null || mimeType.isEmpty()) {
+            CONFIGURED_CODEC_MIME_TYPES.remove(codec);
+            return;
+        }
+        CONFIGURED_CODEC_MIME_TYPES.put(codec, mimeType);
         int width = format.containsKey(MediaFormat.KEY_WIDTH)
                 ? format.getInteger(MediaFormat.KEY_WIDTH) : 0;
         int height = format.containsKey(MediaFormat.KEY_HEIGHT)
