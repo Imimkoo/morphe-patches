@@ -17,7 +17,7 @@ Second \"item\" text"</string>
 -->
 <resources>
   <!-- misc.settings.settingsPatch -->
-  <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
+  <!-- In languages where "About" is ambiguous, translate this as "About إبراهيم" (i.e., About this app). -->
   <string name="morphe_settings_screen_00_about_title">لمحة</string>
   <string name="morphe_settings_screen_01_ads_title">الإعلانات</string>
   <string name="morphe_settings_screen_03_feed_title">الخلاصة</string>
@@ -30,7 +30,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_screen_12_video_title">الفيديو</string>
   <string name="morphe_restore_old_settings_menus_title">استعادة شاشة إعدادات YouTube القديمة</string>
   <string name="morphe_native_snackbar_title">عرض الرسائل في شريط تنبيهات YouTube</string>
-  <string name="morphe_native_snackbar_summary">يتم عرض رسائل Morphe، مثل تأكيد زر المشغل، في شريط تنبيهات YouTube بدلًا من ظهور نافذة منبثقة</string>
+  <string name="morphe_native_snackbar_summary">يتم عرض رسائل إبراهيم، مثل تأكيد زر المشغل، في شريط تنبيهات YouTube بدلًا من ظهور نافذة منبثقة</string>
   <!-- misc.backgroundplayback.backgroundPlaybackPatch -->
   <string name="morphe_remove_background_playback_restrictions_title">إزالة قيود التشغيل في الخلفية</string>
   <string name="morphe_shorts_disable_background_playback_title">تعطيل التشغيل في الخلفية</string>
@@ -422,7 +422,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_menu_button_summary">يخفي زر القائمة ذي النقاط الثلاث لكل تعليق</string>
   <string name="morphe_hide_comments_preview_comment_title">إخفاء تعليق المعاينة</string>
   <string name="morphe_hide_comments_preview_comment_summary">يخفي تعليق المعاينة أسفل الفيديو قبل فتح قسم التعليقات الكامل</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">تم إخفاء التعليق بواسطة Morphe...</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">تم إخفاء التعليق بواسطة إبراهيم...</string>
   <string name="morphe_minimal_comments_button_title">تمكين زر التعليقات المبسّط</string>
   <string name="morphe_minimal_comments_button_summary">يخفي البطاقات المنزلقة ومحدد الصفحات الخاص بها، الظاهرة على زر التعليقات</string>
   <string name="morphe_hide_comments_timestamp_button_title">إخفاء زر الطابع الزمني</string>
@@ -622,9 +622,9 @@ Second \"item\" text"</string>
   <string name="morphe_post_translate_same_language">المنشور موجود بالفعل باللغة المحددة للترجمة</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">تمكين Morphe أثناء التنقل</string>
+  <string name="morphe_on_the_go_title">تمكين إبراهيم أثناء التنقل</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">تفتح قائمة \'أثناء التنقل\' في المشغل عناصر التحكم المخصصة لمشغل Morphe</string>
+  <string name="morphe_on_the_go_summary">تفتح قائمة \'أثناء التنقل\' في المشغل عناصر التحكم المخصصة لمشغل إبراهيم</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">أثناء التنقل</string>
   <string name="morphe_on_the_go_audio_mode">التبديل إلى الوضع الصوتي</string>
@@ -855,7 +855,7 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_save_to_watch_later_flyout_button_summary">يتيح حفظ الفيديوهات المتعلقة بالأطفال في قائمة \"المشاهدة لاحقًا\" من قائمة إعدادات الفيديو المنبثقة</string>
   <string name="morphe_save_to_watch_later_redirect_playlist_id_title">إعادة توجيه المشاهدة لاحقًا إلى قائمة تشغيل</string>
   <string name="morphe_save_to_watch_later_redirect_playlist_id_summary">المشاهدة لاحقًا</string>
-  <string name="morphe_queue_flyout_title">إضافة الى قائمة المحتوى التالي الخاصة بـ Morphe</string>
+  <string name="morphe_queue_flyout_title">إضافة الى قائمة المحتوى التالي الخاصة بـ إبراهيم</string>
   <string name="morphe_queue_restore_title">احتفظ بقائمة المحتوى التالي بين الجلسات</string>
   <string name="morphe_queue_restore_summary">تبقى قائمة المحتوى التالي محفوظة بعد إعادة تشغيل التطبيق</string>
   <string name="morphe_swap_save_and_queue_actions_title">تبديل إجراءات حفظ وإضافة إلى قائمة المحتوى التالي</string>
@@ -864,8 +864,8 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_queue_type_title">نوع تشغيل التالي في قائمة المحتوى التالي</string>
   <string name="morphe_queue_type_entry_1">الافتراضي</string>
   <string name="morphe_queue_type_entry_2">قائمة المحتوى التالي الأصلية</string>
-  <string name="morphe_queue_type_entry_3">قائمة المحتوى التالي الخاصة بـ Morphe</string>
-  <string name="morphe_queue_type_entry_4">قائمة المحتوى التالي الخاصة بـ Morphe جانب العميل</string>
+  <string name="morphe_queue_type_entry_3">قائمة المحتوى التالي الخاصة بـ إبراهيم</string>
+  <string name="morphe_queue_type_entry_4">قائمة المحتوى التالي الخاصة بـ إبراهيم جانب العميل</string>
   <string name="morphe_local_queue_sheet_title">قائمة المحتوى التالي</string>
   <string name="morphe_local_queue_open">قائمة المحتوى التالي (%s)</string>
   <string name="morphe_local_queue_clear">مسح الكل</string>
@@ -900,7 +900,7 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_queue_manager_fetch_succeeded_create">تم إنشاء قائمة المحتوى التالي</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">تمت الإزالة من قائمة المحتوى التالي</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">تم حفظ قائمة المحتوى التالي في %s</string>
-  <string name="morphe_queue_manager_playlist_title">قائمة المحتوى التالي الخاصة بـ Morphe</string>
+  <string name="morphe_queue_manager_playlist_title">قائمة المحتوى التالي الخاصة بـ إبراهيم</string>
   <string name="morphe_queue_manager_add_to_queue">إضافة إلى قائمة المحتوى التالي</string>
   <string name="morphe_queue_manager_add_to_queue_and_open_queue">إضافة إلى قائمة المحتوى التالي وفتح</string>
   <string name="morphe_queue_manager_add_to_queue_and_play_video">إضافة إلى قائمة المحتوى التالي وتشغيل</string>
@@ -1098,7 +1098,7 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_watch_later_navigation_label">المشاهدة لاحقًا</string>
   <string name="morphe_show_settings_button_title">عرض زر الإعدادات</string>
   <string name="morphe_show_settings_button_type_title">إجراء زر الإعدادات</string>
-  <string name="morphe_show_settings_button_type_summary">عند التمكين، يفتح النقر إعدادات Morphe، ويفتح الضغط المطوّل إعدادات YouTube، قم بتعطيله للتبديل بينهما</string>
+  <string name="morphe_show_settings_button_type_summary">عند التمكين، يفتح النقر إعدادات إبراهيم، ويفتح الضغط المطوّل إعدادات YouTube، قم بتعطيله للتبديل بينهما</string>
   <string name="morphe_navigation_buttons_order_title">ترتيب أزرار التنقل</string>
   <string name="morphe_navigation_buttons_order_summary">اسحب الأزرار لتغيير ترتيبها في شريط التنقل</string>
   <string name="morphe_swap_create_with_notifications_button_title">تبديل زر الإنشاء بزر الإشعارات</string>
@@ -1427,8 +1427,8 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_fix_status_bar_layout_summary">يحافظ على تخطيط شريط الحالة بشكل متسق، بحيث لا يغطي الأشرطة العلوية ولا يترك مساحة فارغة فوق المشغل. قم بإيقاف تشغيل هذا إذا تعطل التطبيق أو ظهرت الأشرطة العلوية بشكل خاطئ</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_splash_screen_style_entry_6">توهج</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">إبراهيم Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">إبراهيم Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">شاشة البدء المتوهجة غير مدعومة في هذا الجهاز</string>
   <string name="morphe_splash_screen_duration_title">مدة تشغيل تأثير الحركة عند البدء</string>
   <string name="morphe_splash_screen_duration_summary">مدة تشغيل تأثير التوهج المتحرك. انقر على التأثير لتخطيه</string>
