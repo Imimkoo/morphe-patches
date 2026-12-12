@@ -65,10 +65,7 @@ public final class SettingsNamePatch {
      * The name to show where nothing was declared during patching, such as the toolbar.
      */
     public static String getSettingsName() {
-        String customName = getCustomSettingsName();
-        return customName != null
-                ? customName
-                : ResourceUtils.getString("morphe_settings_title");
+        return "Advanced Settings";
     }
 
     private SettingsNamePatch() {
