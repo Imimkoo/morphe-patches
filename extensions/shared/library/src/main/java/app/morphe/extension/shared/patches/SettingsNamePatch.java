@@ -65,7 +65,7 @@ public final class SettingsNamePatch {
      * The name to show where nothing was declared during patching, such as the toolbar.
      */
     public static String getSettingsName() {
-        return "Advanced Settings";
+        return "إعدادات متقدمة";
     }
 
     private SettingsNamePatch() {
