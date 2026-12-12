@@ -147,26 +147,45 @@ public final class VideoFormat {
             }
         }
 
-        List<String> ordered = new ArrayList<>();
-        addPreferredDecoder(ordered, discovered, "c2.android.av1.decoder");
-        addPreferredDecoder(ordered, discovered, "c2.android.av1-dav1d.decoder");
-        for (String name : discovered) {
-            if (!ordered.contains(name)) ordered.add(name);
-        }
+        // Rank by the maximum advertised frame size, not by decoder name. This chooses
+        // the software implementation with the broadest resolution capability first.
+        // Equal-capability ties keep Android's platform decoder ahead of dav1d.
+        discovered.sort((left, right) -> {
+            int capability = Long.compare(maxSupportedPixelArea(right), maxSupportedPixelArea(left));
+            if (capability != 0) return capability;
+            int leftRank = decoderTieBreakRank(left);
+            int rightRank = decoderTieBreakRank(right);
+            return Integer.compare(leftRank, rightRank);
+        });
 
-        String[] selected = ordered.toArray(new String[0]);
+        String[] selected = discovered.toArray(new String[0]);
         softwareAv1DecoderNames = selected;
-        Logger.printDebug(() -> "Software-only AV1 decoders: " + java.util.Arrays.toString(selected));
+        Logger.printDebug(() -> "Software-only AV1 decoders ranked by max advertised resolution: "
+                + java.util.Arrays.toString(selected));
         return selected.clone();
     }
 
-    private static void addPreferredDecoder(List<String> ordered, List<String> discovered, String preferred) {
-        for (String name : discovered) {
-            if (preferred.equalsIgnoreCase(name) && !ordered.contains(name)) {
-                ordered.add(name);
-                return;
+    private static long maxSupportedPixelArea(String decoderName) {
+        try {
+            for (MediaCodecInfo info : new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()) {
+                if (info.isEncoder() || !info.isSoftwareOnly()
+                        || !decoderName.equalsIgnoreCase(info.getName())) continue;
+                MediaCodecInfo.VideoCapabilities video = info.getCapabilitiesForType("video/av01")
+                        .getVideoCapabilities();
+                long maxWidth = video.getSupportedWidths().getUpper();
+                long maxHeight = video.getSupportedHeights().getUpper();
+                return maxWidth * maxHeight;
             }
+        } catch (Exception ex) {
+            Logger.printException(() -> "Could not rank AV1 decoder capability: " + decoderName, ex);
         }
+        return 0L;
+    }
+
+    private static int decoderTieBreakRank(String name) {
+        if ("c2.android.av1.decoder".equalsIgnoreCase(name)) return 0;
+        if ("c2.android.av1-dav1d.decoder".equalsIgnoreCase(name)) return 1;
+        return 2;
     }
 
     @Nullable
