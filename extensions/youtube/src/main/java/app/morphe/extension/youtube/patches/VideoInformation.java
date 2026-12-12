@@ -15,6 +15,8 @@ import android.app.Application;
 import android.content.Context;
 import android.icu.text.NumberFormat;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
@@ -140,6 +142,17 @@ public final class VideoInformation extends BaseVideoInformation {
     private static final Map<Object, String[]> backgroundVideoMimeTypesByPlayer =
             Collections.synchronizedMap(new WeakHashMap<>());
     private static volatile String[] lastBackgroundVideoMimeTypes = new String[0];
+
+    // Software AV1 decoder shutdown can overlap YouTube's own foreground-to-background
+    // audio handoff. Snapshot the codec before that handoff, then let the audio player settle.
+    private static final Handler BACKGROUND_TRANSITION_HANDLER = new Handler(Looper.getMainLooper());
+    private static final long SOFTWARE_AV1_BACKGROUND_DISABLE_DELAY_MS = 1800L;
+    private static final Runnable DISABLE_BACKGROUND_VIDEO = () -> {
+        synchronized (startedActivities) {
+            if (!startedActivities.isEmpty()) return;
+        }
+        setBackgroundPlaybackActive(true);
+    };
     private static final Set<Activity> startedActivities =
             Collections.newSetFromMap(new WeakHashMap<>());
     private static volatile boolean activityLifecycleCallbacksRegistered;
@@ -445,14 +458,21 @@ public final class VideoInformation extends BaseVideoInformation {
                             becameForeground = startedActivities.isEmpty();
                             startedActivities.add(activity);
                         }
-                        if (becameForeground) setBackgroundPlaybackActive(false);
+                        if (becameForeground) {
+                            cancelPendingBackgroundVideoDisable();
+                            setBackgroundPlaybackActive(false);
+                        }
                     }
 
                     @Override
                     public void onActivityResumed(Activity activity) {}
 
                     @Override
-                    public void onActivityPaused(Activity activity) {}
+                    public void onActivityPaused(Activity activity) {
+                        // Capture the active video MIME before YouTube can recreate its
+                        // audio-only player or clear the old player's selected video tracks.
+                        captureBackgroundVideoCodecPreferences();
+                    }
 
                     @Override
                     public void onActivityStopped(Activity activity) {
@@ -481,7 +501,81 @@ public final class VideoInformation extends BaseVideoInformation {
             removed = startedActivities.remove(activity);
             becameBackground = removed && startedActivities.isEmpty();
         }
-        if (becameBackground) setBackgroundPlaybackActive(true);
+        if (becameBackground) scheduleBackgroundVideoDisable();
+    }
+
+    private static void scheduleBackgroundVideoDisable() {
+        BACKGROUND_TRANSITION_HANDLER.removeCallbacks(DISABLE_BACKGROUND_VIDEO);
+        final long delayMs = hasSoftwareAv1BackgroundVideo() 
+                ? SOFTWARE_AV1_BACKGROUND_DISABLE_DELAY_MS : 0L;
+        if (delayMs == 0L) {
+            setBackgroundPlaybackActive(true);
+        } else {
+            Logger.printDebug(() -> "Ibrahim: delaying software AV1 video-track disable by "
+                    + delayMs + "ms to avoid overlapping the background audio handoff");
+            BACKGROUND_TRANSITION_HANDLER.postDelayed(DISABLE_BACKGROUND_VIDEO, delayMs);
+        }
+    }
+
+    private static void cancelPendingBackgroundVideoDisable() {
+        BACKGROUND_TRANSITION_HANDLER.removeCallbacks(DISABLE_BACKGROUND_VIDEO);
+    }
+
+    private static void captureBackgroundVideoCodecPreferences() {
+        ExoPlayerInterface activePlayer = exoPlayerImplRef == null ? null : exoPlayerImplRef.get();
+        if (activePlayer != null) {
+            captureBackgroundVideoCodecPreference(activePlayer);
+        }
+        for (WeakReference<ExoPlayerInterface> reference : exoPlayerInstances) {
+            ExoPlayerInterface player = reference.get();
+            if (player != null && player != activePlayer) {
+                captureBackgroundVideoCodecPreference(player);
+            }
+        }
+    }
+
+    private static void captureBackgroundVideoCodecPreference(ExoPlayerInterface player) {
+        try {
+            String[] selected = getSelectedVideoMimeTypes(player);
+            if (selected.length == 0) selected = getLastConfiguredVideoMimeType();
+            if (selected.length == 0) return;
+            backgroundVideoMimeTypesByPlayer.put(player, selected);
+            // The active player is captured first; secondary players must not overwrite it.
+            if (player == (exoPlayerImplRef == null ? null : exoPlayerImplRef.get())
+                    || lastBackgroundVideoMimeTypes.length == 0) {
+                lastBackgroundVideoMimeTypes = selected.clone();
+            }
+            Logger.printDebug(() -> "Ibrahim captured background video codec preference: "
+                    + java.util.Arrays.toString(selected));
+        } catch (Throwable error) {
+            Logger.printDebug(() -> "Could not capture background video codec preference: "
+                    + error.getClass().getSimpleName());
+        }
+    }
+
+    private static boolean hasSoftwareAv1BackgroundVideo() {
+        boolean hasAv1 = false;
+        for (String mime : lastBackgroundVideoMimeTypes) {
+            if (mime != null && mime.toLowerCase(Locale.ROOT).contains("av01")) {
+                hasAv1 = true;
+                break;
+            }
+        }
+        if (!hasAv1) return false;
+
+        String diagnostic = VideoFormat.getLastConfiguredVideoDecoderDiagnostic();
+        int decoderStart = diagnostic == null ? -1 : diagnostic.indexOf("Decoder: ");
+        if (decoderStart >= 0) {
+            int nameStart = decoderStart + "Decoder: ".length();
+            int nameEnd = diagnostic.indexOf(" |", nameStart);
+            if (nameEnd > nameStart) {
+                String decoderName = diagnostic.substring(nameStart, nameEnd).trim();
+                if (VideoFormat.isSoftwareAv1DecoderName(decoderName)) return true;
+            }
+        }
+        // On devices that expose only software AV1 decoders, video/av01 necessarily
+        // uses software decoding even if the diagnostic string was updated by another player.
+        return VideoFormat.hasSoftwareAv1Decoder();
     }
 
     /**
@@ -497,8 +591,12 @@ public final class VideoInformation extends BaseVideoInformation {
         try {
             String[] preferredVideoMimeTypes;
             if (disabled) {
-                // Snapshot the selected video MIME type before disabling TRACK_TYPE_VIDEO.
-                preferredVideoMimeTypes = getSelectedVideoMimeTypes(playerObject);
+                // Prefer the snapshot taken in onActivityPaused, before YouTube's native
+                // audio-only handoff can clear or replace the current video track selection.
+                preferredVideoMimeTypes = backgroundVideoMimeTypesByPlayer.get(playerObject);
+                if (preferredVideoMimeTypes == null || preferredVideoMimeTypes.length == 0) {
+                    preferredVideoMimeTypes = getSelectedVideoMimeTypes(playerObject);
+                }
                 if (preferredVideoMimeTypes.length == 0) {
                     preferredVideoMimeTypes = getLastConfiguredVideoMimeType();
                 }
@@ -675,6 +773,18 @@ public final class VideoInformation extends BaseVideoInformation {
                             player.patch_setVideoTrackDisabled(true);
                         } catch (Exception ex) {
                             Logger.printException(() -> "Could not suppress video on new background player", ex);
+                        }
+                    }
+                });
+            } else if (lastBackgroundVideoMimeTypes.length > 0) {
+                // A new foreground ExoPlayer may be created instead of reusing the audio-only
+                // instance. Apply the saved MIME preference to it before normal video selection.
+                Utils.runOnMainThreadNowOrLater(() -> {
+                    if (!backgroundPlaybackActive) {
+                        try {
+                            player.patch_setVideoTrackDisabled(false);
+                        } catch (Exception ex) {
+                            Logger.printException(() -> "Could not restore previous video codec preference", ex);
                         }
                     }
                 });
