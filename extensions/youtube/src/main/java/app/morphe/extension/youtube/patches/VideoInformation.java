@@ -141,6 +141,8 @@ public final class VideoInformation extends BaseVideoInformation {
     // Preserve the selected video codec across temporary background audio-only playback.
     private static final Map<Object, String[]> backgroundVideoMimeTypesByPlayer =
             Collections.synchronizedMap(new WeakHashMap<>());
+    private static final Set<Object> playersWithVideoTrackDisabled =
+            Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
     private static volatile String[] lastBackgroundVideoMimeTypes = new String[0];
 
     // Software AV1 decoder shutdown can overlap YouTube's own foreground-to-background
@@ -351,6 +353,7 @@ public final class VideoInformation extends BaseVideoInformation {
             lastBufferSessionPositionMs = -1L;
             lastBackgroundVideoMimeTypes = new String[0];
             backgroundVideoMimeTypesByPlayer.clear();
+            playersWithVideoTrackDisabled.clear();
             Logger.printDebug(() -> "Starting new Ibrahim buffer session for video: " + videoId);
             SpoofVideoStreamsPatch.onPlaybackStarted();
             PlaybackBufferPatch.onPlaybackStarted();
@@ -592,6 +595,10 @@ public final class VideoInformation extends BaseVideoInformation {
      */
     public static void setVideoTrackDisabled(Object playerObject, boolean disabled) {
         if (playerObject == null) return;
+        if (!disabled && !playersWithVideoTrackDisabled.contains(playerObject)) {
+            // Do not touch a separate audio-only player when returning to the foreground.
+            return;
+        }
         try {
             if (disabled && Boolean.FALSE.equals(hasVideoTrackGroup(playerObject))) {
                 // A YouTube audio-only replacement has no video renderer to suspend.
@@ -660,6 +667,11 @@ public final class VideoInformation extends BaseVideoInformation {
                 throw new NoSuchMethodException("setTrackSelectionParameters");
             }
             setParameters.invoke(playerObject, updatedParameters);
+            if (disabled) {
+                playersWithVideoTrackDisabled.add(playerObject);
+            } else {
+                playersWithVideoTrackDisabled.remove(playerObject);
+            }
             final String[] codecPreferenceForLog = preferredVideoMimeTypes;
             Logger.printDebug(() -> "Ibrahim video track disabled=" + disabled
                     + "; audio selection and playback state untouched"
