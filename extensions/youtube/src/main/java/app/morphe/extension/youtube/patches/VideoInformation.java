@@ -545,31 +545,6 @@ public final class VideoInformation extends BaseVideoInformation {
         }
     }
 
-    private static boolean hasSoftwareAv1BackgroundVideo() {
-        boolean hasAv1 = false;
-        for (String mime : lastBackgroundVideoMimeTypes) {
-            if (mime != null && mime.toLowerCase(Locale.ROOT).contains("av01")) {
-                hasAv1 = true;
-                break;
-            }
-        }
-        if (!hasAv1) return false;
-
-        String diagnostic = VideoFormat.getLastConfiguredVideoDecoderDiagnostic();
-        int decoderStart = diagnostic == null ? -1 : diagnostic.indexOf("Decoder: ");
-        if (decoderStart >= 0) {
-            int nameStart = decoderStart + "Decoder: ".length();
-            int nameEnd = diagnostic.indexOf(" |", nameStart);
-            if (nameEnd > nameStart) {
-                String decoderName = diagnostic.substring(nameStart, nameEnd).trim();
-                if (VideoFormat.isSoftwareAv1DecoderName(decoderName)) return true;
-            }
-        }
-        // On devices that expose only software AV1 decoders, video/av01 necessarily
-        // uses software decoding even if the diagnostic string was updated by another player.
-        return VideoFormat.hasSoftwareAv1Decoder();
-    }
-
     /**
      * Toggles only the video track on the live ExoPlayer without linking the extension
      * against a specific ExoPlayer package version. The audio track selection parameters
@@ -585,10 +560,8 @@ public final class VideoInformation extends BaseVideoInformation {
             return;
         }
         try {
-            if (disabled && Boolean.FALSE.equals(hasVideoTrackGroup(playerObject))) {
-                Logger.printDebug(() -> "Ibrahim: skipping video disable on audio-only player");
-                return;
-            }
+            // Apply the video-only disabled flag even before track groups are prepared.
+            // This prevents a replacement player created in background from later selecting video.
 
             String[] preferredVideoMimeTypes;
             if (disabled) {
@@ -661,26 +634,6 @@ public final class VideoInformation extends BaseVideoInformation {
         } catch (Throwable error) {
             Logger.printDebug(() -> "Ibrahim video-only background toggle unavailable: "
                     + error.getClass().getSimpleName() + ": " + error.getMessage());
-        }
-    }
-
-    /** Returns whether the player currently exposes a video track group; null means unknown. */
-    private static Boolean hasVideoTrackGroup(Object playerObject) {
-        try {
-            Object tracks = playerObject.getClass().getMethod("getCurrentTracks").invoke(playerObject);
-            Object groups = tracks.getClass().getMethod("getGroups").invoke(tracks);
-            if (!(groups instanceof Iterable<?> iterable)) return null;
-            for (Object group : iterable) {
-                int trackType = ((Number) group.getClass().getMethod("getType").invoke(group)).intValue();
-                if (trackType != 2) continue;
-                int length = ((Number) group.getClass().getMethod("length").invoke(group)).intValue();
-                if (length > 0) return true;
-            }
-            return false;
-        } catch (Throwable error) {
-            Logger.printDebug(() -> "Could not inspect video track groups: "
-                    + error.getClass().getSimpleName());
-            return null;
         }
     }
 
