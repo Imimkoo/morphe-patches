@@ -164,12 +164,12 @@ final class AboutDialogStyle {
             + "});});</script>";
 
     /**
-     * The mark of the Morphe logo, drawn in place so it needs no network and is there from the start.
+     * Ibrahim app mark, drawn locally as a YouTube play symbol.
      */
     static final String LOGO = "<svg viewBox='0 0 100 100' role='img' aria-label='YouTube'>"
             + "<rect x='5' y='17' width='90' height='66' rx='20' fill='#FF0033'/>"
             + "<path d='M43 35 L68 50 L43 65 Z' fill='#FFFFFF'/>"
-            + "</svg>"
+            + "</svg>";
 
     /**
      * Dummy url of the button closing a dialog.
