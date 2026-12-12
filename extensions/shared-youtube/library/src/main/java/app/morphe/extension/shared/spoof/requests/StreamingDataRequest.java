@@ -249,6 +249,14 @@ public class StreamingDataRequest {
             Utils.createSizeRestrictedMap(50));
 
     /**
+     * Last client that supplied an AV1 video stream for each video. A returning foreground
+     * player tries this client first so background audio-only recreation does not silently
+     * switch the video back to another client/codec.
+     */
+    private static final Map<String, ClientType> preferredAv1Clients = Collections.synchronizedMap(
+            Utils.createSizeRestrictedMap(50));
+
+    /**
      * If the last TV SABR response built on the thread is of a live stream, which is fetched again with TV DASH.
      * A fetch runs on a single thread, and other fetches running at the same time must not see this.
      */
@@ -1025,6 +1033,26 @@ public class StreamingDataRequest {
         final long fetchStartTime = System.currentTimeMillis();
         final boolean seekAv1 = preferAv1Streams && !isDownload;
         String authorization = playerHeaders.get(AUTHORIZATION_HEADER);
+
+        ClientType[] clientsToTry = clientOrder;
+        if (seekAv1) {
+            ClientType previousAv1Client = preferredAv1Clients.get(videoId);
+            if (previousAv1Client != null && !skipClient(previousAv1Client)) {
+                for (int index = 0; index < clientOrder.length; index++) {
+                    if (clientOrder[index] == previousAv1Client && index > 0) {
+                        ClientType[] reordered = new ClientType[clientOrder.length];
+                        reordered[0] = previousAv1Client;
+                        System.arraycopy(clientOrder, 0, reordered, 1, index);
+                        System.arraycopy(clientOrder, index + 1, reordered, index + 1,
+                                clientOrder.length - index - 1);
+                        clientsToTry = reordered;
+                        Logger.printDebug(() -> "Retrying last successful AV1 stream client first for "
+                                + videoId + ": " + previousAv1Client);
+                        break;
+                    }
+                }
+            }
+        }
         StreamData firstPlayableFallback = null;
         ClientType firstPlayableFallbackClient = null;
         int firstPlayableFallbackAttempt = Integer.MAX_VALUE;
@@ -1033,12 +1061,12 @@ public class StreamingDataRequest {
         // Check the configured AV1-capable clients and keep the first playable response
         // as a safety fallback if none of them supplies an AV1 adaptive format.
         int i = 0;
-        for (ClientType clientType : clientOrder) {
+        for (ClientType clientType : clientsToTry) {
             if (skipClient(clientType)) {
                 continue;
             }
 
-            final boolean showErrorToast = ((++i == clientOrder.length) || debugEnabled) && !isDownload;
+            final boolean showErrorToast = ((++i == clientsToTry.length) || debugEnabled) && !isDownload;
 
             if (clientType.requireJS) {
                 JavaScriptManager.warmUpInBackground();
@@ -1077,6 +1105,9 @@ public class StreamingDataRequest {
 
             if (streamingData != null) {
                 boolean hasAv1 = hasAv1AdaptiveFormat(streamingData);
+                if (hasAv1 && !isDownload) {
+                    preferredAv1Clients.put(videoId, resultClientType);
+                }
                 if (!seekAv1 || hasAv1) {
                     recordSelectedStream(streamingData, resultClientType, hasAv1);
                     if (!isDownload) {
