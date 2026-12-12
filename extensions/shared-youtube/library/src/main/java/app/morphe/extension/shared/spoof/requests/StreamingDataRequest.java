@@ -1022,6 +1022,24 @@ public class StreamingDataRequest {
         return false;
     }
 
+    /** Returns true when a response actually contains a video track to optimize. */
+    private static boolean hasVideoAdaptiveFormat(StreamData streamData) {
+        if (streamData == null) return false;
+        try {
+            PlayerResponse response = PlayerResponse.parseFrom(streamData.streamingData());
+            if (!response.hasStreamingData()) return false;
+            for (Format format : response.getStreamingData().getAdaptiveFormatsList()) {
+                String mimeType = format.getMimeType();
+                if (mimeType != null && mimeType.toLowerCase(java.util.Locale.ROOT).startsWith("video/")) {
+                    return true;
+                }
+            }
+        } catch (InvalidProtocolBufferException ex) {
+            Logger.printException(() -> "Could not inspect video tracks in spoofed stream", ex);
+        }
+        return false;
+    }
+
     private static StreamData fetch(String videoId, Map<String, String> playerHeaders,
                                     boolean includeVideoDetails, ClientType[] clientOrder, boolean isDownload) {
         if (!Utils.isNetworkConnected()) {
@@ -1105,10 +1123,14 @@ public class StreamingDataRequest {
 
             if (streamingData != null) {
                 boolean hasAv1 = hasAv1AdaptiveFormat(streamingData);
+                boolean hasVideo = hasVideoAdaptiveFormat(streamingData);
                 if (hasAv1 && !isDownload) {
                     preferredAv1Clients.put(videoId, resultClientType);
                 }
-                if (!seekAv1 || hasAv1) {
+                // Background audio-only responses have no video codec to optimize. Accept
+                // them immediately instead of probing every spoof client for an AV1 video
+                // track that is intentionally absent; this avoids delaying audio handoff.
+                if (!seekAv1 || hasAv1 || !hasVideo) {
                     recordSelectedStream(streamingData, resultClientType, hasAv1);
                     if (!isDownload) {
                         PreferredClientCheck.onStreamsFetched(videoId, i == 1, resultClientType);
