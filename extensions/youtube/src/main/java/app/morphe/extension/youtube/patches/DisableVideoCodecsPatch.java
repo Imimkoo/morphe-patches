@@ -107,9 +107,9 @@ public class DisableVideoCodecsPatch {
      */
     public static MediaCodec createByCodecName(String requestedCodecName) throws IOException {
         if (VideoFormat.isAv1DecoderName(requestedCodecName)) {
-            String preferred = VideoFormat.isSoftwareAv1DecoderName(requestedCodecName)
-                    ? requestedCodecName : null;
-            return createSoftwareAv1Decoder(preferred);
+            // Do not inherit YouTube's requested AV1 implementation: always apply
+            // Ibrahim's ranked software-only list (platform C2 first, dav1d fallback).
+            return createSoftwareAv1Decoder(null);
         }
         return MediaCodec.createByCodecName(requestedCodecName);
     }
