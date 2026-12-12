@@ -323,6 +323,26 @@ public final class VideoFormat {
         return false;
     }
 
+    /** Confirms that a decoder name is a software-only video decoder, regardless of codec. */
+    public static boolean isSoftwareVideoDecoderName(@Nullable String codecName) {
+        if (codecName == null || codecName.isEmpty() || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            return false;
+        }
+        try {
+            for (MediaCodecInfo info : new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()) {
+                if (info.isEncoder() || !info.isSoftwareOnly()
+                        || !codecName.equalsIgnoreCase(info.getName())) continue;
+                for (String type : info.getSupportedTypes()) {
+                    if (type != null && type.toLowerCase(Locale.ROOT).startsWith("video/")) return true;
+                }
+                return false;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "Could not verify software video decoder: " + codecName, ex);
+        }
+        return false;
+    }
+
     /** Confirms that a decoder name is both software-only and AV1-capable. */
     public static boolean isSoftwareAv1DecoderName(@Nullable String codecName) {
         if (codecName == null || codecName.isEmpty() || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
