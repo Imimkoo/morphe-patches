@@ -21,6 +21,7 @@ import java.util.Locale;
 
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
+import app.morphe.extension.youtube.patches.PlaybackBufferPatch;
 import app.morphe.extension.youtube.patches.VideoFormat;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
@@ -43,19 +44,33 @@ public final class IbrahimVideoControlButton {
 
         button.setGravity(Gravity.CENTER);
         button.setTextColor(Color.WHITE);
-        button.setTextSize(7.5f);
+        button.setTextSize(8.5f);
         button.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         button.setIncludeFontPadding(false);
+        button.setSingleLine(true);
+        button.setMaxLines(1);
+        button.setMinWidth(0);
+        button.setMinHeight(0);
         button.setShadowLayer(dp(button.getContext(), 2), 0, 0, Color.BLACK);
-        // Match the anchor's padding so the player layout does not expand this into a full-size button.
+        // Use the same transparent button slot as the other player controls. Only its
+        // small text is visible; the live video remains the background.
         button.setPadding(sourceButton.getPaddingLeft(), sourceButton.getPaddingTop(),
                 sourceButton.getPaddingRight(), sourceButton.getPaddingBottom());
-        // Transparent hit target: the video remains visible behind the tiny live buffer/codec text.
         PlayerOverlayButton.setCustomBackground(button, new ColorDrawable(Color.TRANSPARENT));
         ViewGroup.LayoutParams params = button.getLayoutParams();
-        if (params != null) {
-            params.width = dp(button.getContext(), 38);
-            params.height = dp(button.getContext(), 32);
+        ViewGroup.LayoutParams sourceParams = sourceButton.getLayoutParams();
+        if (params != null && sourceParams != null) {
+            params.width = sourceParams.width;
+            params.height = sourceParams.height;
+            if (params instanceof ViewGroup.MarginLayoutParams targetMargins
+                    && sourceParams instanceof ViewGroup.MarginLayoutParams sourceMargins) {
+                targetMargins.leftMargin = sourceMargins.leftMargin;
+                targetMargins.topMargin = sourceMargins.topMargin;
+                targetMargins.rightMargin = sourceMargins.rightMargin;
+                targetMargins.bottomMargin = sourceMargins.bottomMargin;
+                targetMargins.setMarginStart(sourceMargins.getMarginStart());
+                targetMargins.setMarginEnd(sourceMargins.getMarginEnd());
+            }
             button.setLayoutParams(params);
         }
         button.setContentDescription("Ibrahim: live video buffer and codec");
@@ -63,14 +78,15 @@ public final class IbrahimVideoControlButton {
         Runnable updater = new Runnable() {
             @Override public void run() {
                 if (!button.isAttachedToWindow()) return;
-                long aheadMs = SpoofVideoStreamsPatch.getVideoBufferedAheadMs();
-                String buffer = aheadMs >= 0
-                        ? String.format(Locale.ROOT, "%.1fs", aheadMs / 1000.0)
+                long bufferedMs = getLiveBufferedDurationMs();
+                String buffer = bufferedMs >= 0
+                        ? String.format(Locale.ROOT, "%.1fs", bufferedMs / 1000.0)
                         : "--";
                 String codec = getActiveCodecLabel();
-                button.setText(buffer + "\n" + codec);
+                // One compact line sits in the normal control row: buffer first, codec second.
+                button.setText(buffer + " " + codec);
                 button.setContentDescription("Ibrahim. Buffer " + buffer + ". Codec " + codec);
-                MAIN.postDelayed(this, 700);
+                MAIN.postDelayed(this, 350);
             }
         };
         button.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
@@ -80,6 +96,13 @@ public final class IbrahimVideoControlButton {
         if (button.isAttachedToWindow()) MAIN.post(updater);
 
         showWelcome(contextFor(button.getContext()));
+    }
+
+    private static long getLiveBufferedDurationMs() {
+        long exoPlayerBufferMs = PlaybackBufferPatch.getLastObservedBufferedDurationMs();
+        return exoPlayerBufferMs >= 0
+                ? exoPlayerBufferMs
+                : SpoofVideoStreamsPatch.getVideoBufferedAheadMs();
     }
 
     private static String getActiveCodecLabel() {
@@ -124,7 +147,7 @@ public final class IbrahimVideoControlButton {
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(dp(context, 18), dp(context, 4), dp(context, 18), dp(context, 2));
 
-        long aheadMs = SpoofVideoStreamsPatch.getVideoBufferedAheadMs();
+        long aheadMs = getLiveBufferedDurationMs();
         String buffer = aheadMs >= 0
                 ? String.format(Locale.ROOT, "%.1f ثانية", aheadMs / 1000.0)
                 : "غير متاح لهذا المسار";
