@@ -222,15 +222,14 @@ public final class VideoFormat {
             }
         }
 
-        // Rank by the maximum advertised frame size, not by decoder name. This chooses
-        // the software implementation with the broadest resolution capability first.
-        // Equal-capability ties keep Android's platform decoder ahead of dav1d.
+        // Prefer Android's platform AV1 software decoder first on this device, then dav1d.
+        // Maximum advertised resolution is only a capability ceiling, not a measure of
+        // decoding speed or CPU cost, so it must not outrank the known platform decoder.
         discovered.sort((left, right) -> {
-            int capability = Long.compare(maxSupportedPixelArea(right), maxSupportedPixelArea(left));
-            if (capability != 0) return capability;
             int leftRank = decoderTieBreakRank(left);
             int rightRank = decoderTieBreakRank(right);
-            return Integer.compare(leftRank, rightRank);
+            if (leftRank != rightRank) return Integer.compare(leftRank, rightRank);
+            return Long.compare(maxSupportedPixelArea(right), maxSupportedPixelArea(left));
         });
 
         String[] selected = discovered.toArray(new String[0]);
