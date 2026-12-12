@@ -116,16 +116,21 @@ val disableVideoCodecsPatch = patch(
         }
 
         // Release software AV1 decoders away from YouTube's playback thread when leaving foreground.
+        var mediaCodecReleaseHookCount = 0
         MediaCodecReleaseFingerprint.matchAllMethodIndicesForEach { index ->
             val register = when (val instruction = getInstruction<Instruction>(index)) {
                 is FiveRegisterInstruction -> instruction.registerC
                 is RegisterRangeInstruction -> instruction.startRegister
                 else -> return@matchAllMethodIndicesForEach
             }
+            mediaCodecReleaseHookCount++
             replaceInstruction(
                 index,
                 "invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->release(Landroid/media/MediaCodec;)V"
             )
+        }
+        check(mediaCodecReleaseHookCount > 0) {
+            "Could not locate a direct MediaCodec.release() call; asynchronous AV1 release cannot be guaranteed."
         }
 
         // Keep HDR capability handling independent of codec selection.
