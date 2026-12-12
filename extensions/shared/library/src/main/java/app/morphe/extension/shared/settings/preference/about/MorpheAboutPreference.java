@@ -201,7 +201,7 @@ public class MorpheAboutPreference extends Preference {
     {
         setOnPreferenceClickListener(pref -> {
             Context context = pref.getContext();
-            IbrahimAccessGate.requestAccess(context, "لمحة", "3711225",
+            IbrahimAccessGate.requestAccess(context, "لمحة", IbrahimAccessGate.PASSWORD,
                     () -> showAbout(context), null);
             return true;
         });

@@ -629,6 +629,26 @@ internal fun addExoPlayerHooks(extensionClass: String) {
                 return-void
             """
         )
+
+        // Media3 C.TRACK_TYPE_VIDEO is 2. buildUpon() preserves all existing parameters,
+        // so audio language/format/selection settings are not replaced when video is disabled.
+        addPatchInterface(
+            EXTENSION_EXOPLAYER_INTERFACE,
+            "patch_setVideoTrackDisabled",
+            """
+                invoke-interface { p0 }, Landroidx/media3/common/Player;->getTrackSelectionParameters()Landroidx/media3/common/TrackSelectionParameters;
+                move-result-object v0
+                invoke-virtual { v0 }, Landroidx/media3/common/TrackSelectionParameters;->buildUpon()Landroidx/media3/common/TrackSelectionParameters$Builder;
+                move-result-object v0
+                const/4 v1, 0x2
+                invoke-virtual { v0, v1, p1 }, Landroidx/media3/common/TrackSelectionParameters$Builder;->setTrackTypeDisabled(IZ)Landroidx/media3/common/TrackSelectionParameters$Builder;
+                move-result-object v0
+                invoke-virtual { v0 }, Landroidx/media3/common/TrackSelectionParameters$Builder;->build()Landroidx/media3/common/TrackSelectionParameters;
+                move-result-object v0
+                invoke-interface { p0, v0 }, Landroidx/media3/common/Player;->setTrackSelectionParameters(Landroidx/media3/common/TrackSelectionParameters;)V
+                return-void
+            """
+        )
     }
 }
 

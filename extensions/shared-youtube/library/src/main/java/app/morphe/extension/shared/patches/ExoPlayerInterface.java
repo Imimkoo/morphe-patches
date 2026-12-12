@@ -6,4 +6,7 @@ package app.morphe.extension.shared.patches;
 public interface ExoPlayerInterface {
     // Method is added during patching.
     void patch_setPlaybackParameters(float speed, float pitch);
+
+    /** Disables only video track selection; audio selection remains unchanged. */
+    void patch_setVideoTrackDisabled(boolean disabled);
 }

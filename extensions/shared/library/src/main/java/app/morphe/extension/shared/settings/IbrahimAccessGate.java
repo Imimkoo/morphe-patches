@@ -13,6 +13,9 @@ import android.widget.Toast;
 
 /** Lightweight in-app access prompts for Ibrahim's protected settings screens. */
 public final class IbrahimAccessGate {
+    /** Shared password for the protected Ibrahim settings and About screen. */
+    public static final String PASSWORD = "3711225";
+
     private static volatile boolean advancedSettingsUnlocked;
 
     private IbrahimAccessGate() {}

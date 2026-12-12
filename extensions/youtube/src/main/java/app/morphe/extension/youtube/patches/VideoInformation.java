@@ -10,7 +10,11 @@
 
 package app.morphe.extension.youtube.patches;
 
+import android.app.Activity;
+import android.app.Application;
+import android.content.Context;
 import android.icu.text.NumberFormat;
+import android.os.Bundle;
 
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
@@ -18,8 +22,12 @@ import androidx.annotation.Nullable;
 import java.lang.ref.WeakReference;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.Set;
+import java.util.WeakHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -118,6 +126,15 @@ public final class VideoInformation extends BaseVideoInformation {
 
     private static WeakReference<PlaybackController> mdxPlayerDirectorRef = new WeakReference<>(null);
     private static WeakReference<ExoPlayerInterface> exoPlayerImplRef = new WeakReference<>(null);
+
+    // Keep all live players so background mode also suspends secondary video renderers,
+    // without disabling their independent audio tracks.
+    private static final CopyOnWriteArrayList<WeakReference<ExoPlayerInterface>> exoPlayerInstances =
+            new CopyOnWriteArrayList<>();
+    private static final Set<Activity> startedActivities =
+            Collections.newSetFromMap(new WeakHashMap<>());
+    private static volatile boolean activityLifecycleCallbacksRegistered;
+    private static volatile boolean backgroundPlaybackActive;
 
     /** Last video ID whose buffer session was initialized; retained across audio-only recreation. */
     private static volatile String lastBufferSessionVideoId = "";
@@ -329,6 +346,7 @@ public final class VideoInformation extends BaseVideoInformation {
      */
     public static void initialize(PlaybackController playerController) {
         try {
+            registerActivityLifecycleCallbacks();
             Logger.printDebug(() -> "newVideoStarted");
 
             WeakReference<PlaybackController> playerControllerRef =
@@ -387,6 +405,96 @@ public final class VideoInformation extends BaseVideoInformation {
     }
 
     /**
+     * Watches actual app foreground/background transitions. Only the video track type is
+     * disabled in background mode, preserving the active media item, position and audio track.
+     */
+    private static void registerActivityLifecycleCallbacks() {
+        synchronized (VideoInformation.class) {
+            if (activityLifecycleCallbacksRegistered) return;
+            try {
+                Context context = Utils.getContext();
+                Context appContext = context == null ? null : context.getApplicationContext();
+                if (!(appContext instanceof Application application)) return;
+
+                Activity currentActivity = Utils.getActivity();
+                if (currentActivity != null) {
+                    synchronized (startedActivities) {
+                        startedActivities.add(currentActivity);
+                    }
+                }
+
+                application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
+                    @Override
+                    public void onActivityCreated(Activity activity, Bundle state) {}
+
+                    @Override
+                    public void onActivityStarted(Activity activity) {
+                        boolean becameForeground;
+                        synchronized (startedActivities) {
+                            becameForeground = startedActivities.isEmpty();
+                            startedActivities.add(activity);
+                        }
+                        if (becameForeground) setBackgroundPlaybackActive(false);
+                    }
+
+                    @Override
+                    public void onActivityResumed(Activity activity) {}
+
+                    @Override
+                    public void onActivityPaused(Activity activity) {}
+
+                    @Override
+                    public void onActivityStopped(Activity activity) {
+                        updateStartedActivity(activity);
+                    }
+
+                    @Override
+                    public void onActivitySaveInstanceState(Activity activity, Bundle state) {}
+
+                    @Override
+                    public void onActivityDestroyed(Activity activity) {
+                        updateStartedActivity(activity);
+                    }
+                });
+                activityLifecycleCallbacksRegistered = true;
+            } catch (Exception ex) {
+                Logger.printException(() -> "Could not register Ibrahim playback lifecycle callbacks", ex);
+            }
+        }
+    }
+
+    private static void updateStartedActivity(Activity activity) {
+        boolean removed;
+        boolean becameBackground;
+        synchronized (startedActivities) {
+            removed = startedActivities.remove(activity);
+            becameBackground = removed && startedActivities.isEmpty();
+        }
+        if (becameBackground) setBackgroundPlaybackActive(true);
+    }
+
+    private static void setBackgroundPlaybackActive(boolean background) {
+        if (backgroundPlaybackActive == background) return;
+        backgroundPlaybackActive = background;
+        Utils.runOnMainThreadNowOrLater(() -> {
+            for (WeakReference<ExoPlayerInterface> reference : exoPlayerInstances) {
+                ExoPlayerInterface player = reference.get();
+                if (player == null) {
+                    exoPlayerInstances.remove(reference);
+                    continue;
+                }
+                try {
+                    player.patch_setVideoTrackDisabled(background);
+                } catch (Exception ex) {
+                    Logger.printException(() -> "Could not toggle background video track", ex);
+                }
+            }
+            Logger.printDebug(() -> "Ibrahim background playback: video track disabled="
+                    + background + "; audio track remains enabled");
+        });
+    }
+
+    /**
      * Injection point.
      *
      * @param mdxPlayerDirector MDX player director object (casting mode).
@@ -406,7 +514,31 @@ public final class VideoInformation extends BaseVideoInformation {
      */
     public static void initializeExoPlayer(ExoPlayerInterface exoPlayerInterface) {
         try {
-            exoPlayerImplRef = new WeakReference<>(Objects.requireNonNull(exoPlayerInterface));
+            ExoPlayerInterface player = Objects.requireNonNull(exoPlayerInterface);
+            exoPlayerImplRef = new WeakReference<>(player);
+            registerActivityLifecycleCallbacks();
+
+            for (WeakReference<ExoPlayerInterface> reference : exoPlayerInstances) {
+                ExoPlayerInterface existing = reference.get();
+                if (existing == null || existing == player) {
+                    exoPlayerInstances.remove(reference);
+                }
+            }
+            exoPlayerInstances.add(new WeakReference<>(player));
+
+            // Players constructed after the app has entered the background must start with
+            // video disabled too; otherwise a replacement player can briefly fetch video.
+            if (backgroundPlaybackActive) {
+                Utils.runOnMainThreadNowOrLater(() -> {
+                    if (backgroundPlaybackActive) {
+                        try {
+                            player.patch_setVideoTrackDisabled(true);
+                        } catch (Exception ex) {
+                            Logger.printException(() -> "Could not suppress video on new background player", ex);
+                        }
+                    }
+                });
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "initializeExoPlayer failure", ex);
         }
