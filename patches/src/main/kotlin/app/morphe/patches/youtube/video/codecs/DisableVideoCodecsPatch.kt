@@ -120,6 +120,34 @@ val disableVideoCodecsPatch = patch(
             "Could not locate a direct MediaCodec.configure() call; background video codec isolation cannot be guaranteed."
         }
 
+        // Move the entire MediaCodecAdapter.release() call off ExoPlayer's playback thread.
+        // AsyncMediaCodecAdapter.release() also shuts down its queueing and callback threads
+        // and may call MediaCodec.stop() before release(); moving only MediaCodec.release()
+        // does not protect the audio renderer from those earlier blocking operations.
+        var mediaCodecAdapterReleaseHookCount = 0
+        fun hookAdapterRelease(fingerprint: app.morphe.patcher.Fingerprint) {
+            fingerprint.matchAllMethodIndicesForEach { index ->
+                val register = when (val instruction = getInstruction<Instruction>(index)) {
+                    is FiveRegisterInstruction -> instruction.registerC
+                    is RegisterRangeInstruction -> instruction.startRegister
+                    else -> throw IllegalStateException(
+                        "Unsupported MediaCodecAdapter.release instruction: ${instruction.opcode}"
+                    )
+                }
+                mediaCodecAdapterReleaseHookCount++
+                replaceInstruction(
+                    index,
+                    "invoke-static/range { v$register .. v$register }, " +
+                            "$EXTENSION_CLASS->releaseAdapter(Ljava/lang/Object;)V"
+                )
+            }
+        }
+        hookAdapterRelease(Media3MediaCodecAdapterReleaseFingerprint)
+        hookAdapterRelease(LegacyMediaCodecAdapterReleaseFingerprint)
+        check(mediaCodecAdapterReleaseHookCount > 0) {
+            "Could not locate MediaCodecAdapter.release(); cannot move complete software AV1 shutdown off the playback thread."
+        }
+
         // Release software AV1 decoders away from YouTube's playback thread when leaving foreground.
         var mediaCodecReleaseHookCount = 0
         MediaCodecReleaseFingerprint.matchAllMethodIndicesForEach { index ->
