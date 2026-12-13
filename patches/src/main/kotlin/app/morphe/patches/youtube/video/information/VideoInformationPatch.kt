@@ -560,7 +560,6 @@ val videoInformationPatch = patch(
         onCreateHook(EXTENSION_CLASS, "initialize")
         videoSpeedChangedHook(EXTENSION_CLASS, "videoSpeedChanged")
         userSelectedPlaybackSpeedHook(EXTENSION_CLASS, "userSelectedPlaybackSpeed")
-        videoTimeHook(EXTENSION_CLASS, "videoTimeChanged")
 
         onCreateHook(EXTENSION_ADD_ON_API_CLASS_DESCRIPTOR, "newVideoStarted")
         videoTimeHook(EXTENSION_ADD_ON_API_CLASS_DESCRIPTOR, "videoTimeChanged")
@@ -629,21 +628,6 @@ internal fun addExoPlayerHooks(extensionClass: String) {
                 return-void
             """
         )
-
-        // Media3 C.TRACK_TYPE_VIDEO is 2. buildUpon() preserves all existing parameters,
-        // so audio language/format/selection settings are not replaced when video is disabled.
-        // Construct the nested Builder descriptor from a char so Kotlin does not interpolate it.
-        val trackSelectionParametersBuilderType =
-            "Landroidx/media3/common/TrackSelectionParameters" + '$' + "Builder;"
-        addPatchInterface(
-            EXTENSION_EXOPLAYER_INTERFACE,
-            "patch_setVideoTrackDisabled",
-            """
-                invoke-static { p0, p1 }, $extensionClass->setVideoTrackDisabled(Ljava/lang/Object;Z)V
-                return-void
-            """
-        )
-
     }
 }
 
