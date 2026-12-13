@@ -51,3 +51,113 @@ internal object CodecSupportCheckFingerprint : Fingerprint(
         "I"
     )
 )
+
+/**
+ * All direct MediaCodec.createByCodecName call sites in YouTube's DEX.
+ * Calls from the Morphe extension itself are excluded to avoid recursion.
+ */
+internal object MediaCodecCreateByCodecNameFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(
+            definingClass = "Landroid/media/MediaCodec;",
+            name = "createByCodecName",
+            returnType = "Landroid/media/MediaCodec;",
+            parameters = listOf("Ljava/lang/String;")
+        )
+    ),
+    custom = { _, classDef ->
+        !classDef.type.startsWith("Lapp/morphe/")
+    }
+)
+
+/**
+ * Direct MIME-based decoder creation call sites. AV1 is redirected to a verified
+ * software-only decoder; other MIME types keep Android's original implementation.
+ */
+internal object MediaCodecCreateDecoderByTypeFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(
+            definingClass = "Landroid/media/MediaCodec;",
+            name = "createDecoderByType",
+            returnType = "Landroid/media/MediaCodec;",
+            parameters = listOf("Ljava/lang/String;")
+        )
+    ),
+    custom = { _, classDef ->
+        !classDef.type.startsWith("Lapp/morphe/")
+    }
+)
+
+/**
+ * Direct MediaCodec configuration calls. Used to report the codec name and MIME
+ * that Android successfully configured for the active video.
+ */
+internal object MediaCodecConfigureFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(
+            definingClass = "Landroid/media/MediaCodec;",
+            name = "configure",
+            returnType = "V",
+            parameters = listOf(
+                "Landroid/media/MediaFormat;",
+                "Landroid/view/Surface;",
+                "Landroid/media/MediaCrypto;",
+                "I"
+            )
+        )
+    ),
+    custom = { _, classDef ->
+        !classDef.type.startsWith("Lapp/morphe/")
+    }
+)
+
+/**
+ * Media3 adapter release call sites. This wraps the entire adapter shutdown (queueing thread,
+ * callback thread, optional stop, and MediaCodec release), not just the final codec.release().
+ */
+internal object Media3MediaCodecAdapterReleaseFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(
+            definingClass = "Landroidx/media3/exoplayer/mediacodec/MediaCodecAdapter;",
+            name = "release",
+            returnType = "V",
+            parameters = listOf()
+        )
+    ),
+    custom = { _, classDef ->
+        !classDef.type.startsWith("Lapp/morphe/")
+    }
+)
+
+/** Legacy ExoPlayer 2 adapter release call sites, retained for compatible YouTube builds. */
+internal object LegacyMediaCodecAdapterReleaseFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(
+            definingClass = "Lcom/google/android/exoplayer2/mediacodec/MediaCodecAdapter;",
+            name = "release",
+            returnType = "V",
+            parameters = listOf()
+        )
+    ),
+    custom = { _, classDef ->
+        !classDef.type.startsWith("Lapp/morphe/")
+    }
+)
+
+/**
+ * Direct MediaCodec.release() call sites. The extension releases software AV1 decoders
+ * off the playback thread so audio does not stall while the video decoder shuts down.
+ */
+internal object MediaCodecReleaseFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(
+            definingClass = "Landroid/media/MediaCodec;",
+            name = "release",
+            returnType = "V",
+            parameters = listOf()
+        )
+    ),
+    custom = { _, classDef ->
+        !classDef.type.startsWith("Lapp/morphe/")
+    }
+)

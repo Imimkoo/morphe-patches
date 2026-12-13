@@ -1,64 +1,95 @@
-/*
- * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches/pull/3386
- *
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
- */
-
 package app.morphe.extension.youtube.patches;
 
+import android.os.SystemClock;
+
+import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
+/**
+ * ExoPlayer adapter for the shared target/resume buffer policy.
+ * The SABR adapter controls NextRequestPolicy; this adapter controls shouldContinueLoading.
+ */
 @SuppressWarnings("unused")
-public class PlaybackBufferPatch {
+public final class PlaybackBufferPatch {
+    private static final long FORCED_STOP_BUFFERED_US = 120_000_000L;
+    private static volatile long playbackGeneration;
 
-    public enum PlaybackBufferSize {
-        DEFAULT(1),
-        LOW(2),
-        MEDIUM(4),
-        MAXIMUM(8);
+    /** Unmodified ExoPlayer buffered-duration observation, in milliseconds. */
+    private static volatile long lastObservedBufferedDurationMs = -1L;
+    private static volatile long lastObservedBufferUpdateMs = -1L;
+    private static final long BUFFER_OBSERVATION_STALE_MS = 2500L;
 
-        /**
-         * Upper limit for the buffer memory, regardless of the selected size.
-         */
-        private static final int MAX_BYTE_LIMIT = 128 * 1024 * 1024;
+    private static final class ThreadState {
+        long generation = -1;
+        boolean holding;
+    }
 
-        private final int multiplier;
+    private static final ThreadLocal<ThreadState> state =
+            ThreadLocal.withInitial(ThreadState::new);
 
-        PlaybackBufferSize(int multiplier) {
-            this.multiplier = multiplier;
-        }
+    private PlaybackBufferPatch() {}
 
-        public long scaleBufferedDurationUs(long bufferedUs) {
-            if (this == DEFAULT) {
-                return bufferedUs;
-            }
-            return bufferedUs / multiplier;
-        }
-
-        public int scaleByteLimit(int bytes) {
-            if (this == DEFAULT) {
-                return bytes;
-            }
-
-            final long scaled = (long) bytes * multiplier;
-            return (int) Math.min(scaled, Math.max(bytes, MAX_BYTE_LIMIT));
-        }
+    /** Reset hysteresis when YouTube starts a different video. */
+    public static void onPlaybackStarted() {
+        playbackGeneration++;
     }
 
     /**
-     * Injection point.
-     * <p>
-     * Dividing the buffered duration is the same as multiplying the duration limits.
+     * Returns ExoPlayer's latest real buffered-ahead duration. A stale value is not
+     * presented as live telemetry after the player stops updating its load control.
      */
-    public static long scaleBufferedDurationUs(long bufferedUs) {
-        return Settings.PLAYBACK_BUFFER_SIZE.get().scaleBufferedDurationUs(bufferedUs);
+    public static long getLastObservedBufferedDurationMs() {
+        long updatedAt = lastObservedBufferUpdateMs;
+        if (updatedAt < 0L || SystemClock.elapsedRealtime() - updatedAt > BUFFER_OBSERVATION_STALE_MS) {
+            return -1L;
+        }
+        return Math.max(0L, lastObservedBufferedDurationMs);
     }
 
     /**
-     * Injection point.
+     * Re-shapes ExoPlayer's buffered-duration input so its existing load-control decision
+     * observes the same target/resume hysteresis as the SABR adapter.
      */
-    public static int scaleByteLimit(int bytes) {
-        return Settings.PLAYBACK_BUFFER_SIZE.get().scaleByteLimit(bytes);
+    public static long adjustBufferedDurationUs(long bufferedDurationUs) {
+        // Capture the real player value before applying our load-control shim. This is
+        // the buffered-duration input used by ExoPlayer's shouldContinueLoading method.
+        if (bufferedDurationUs >= 0L) {
+            lastObservedBufferedDurationMs = bufferedDurationUs / 1000L;
+            lastObservedBufferUpdateMs = SystemClock.elapsedRealtime();
+        }
+
+        if (!Settings.SPOOF_VIDEO_STREAMS.get()) {
+            return bufferedDurationUs;
+        }
+
+        ThreadState current = state.get();
+        final long generation = playbackGeneration;
+        if (current.generation != generation) {
+            current.generation = generation;
+            current.holding = false;
+        }
+
+        final long targetUs = Math.max(500_000L,
+                SpoofVideoStreamsPatch.getVideoBufferTargetMs() * 1000L);
+        final long resumeUs = Math.max(100_000L,
+                Math.min(SpoofVideoStreamsPatch.getVideoBufferResumeMs(targetUs / 1000L) * 1000L,
+                        targetUs - 100_000L));
+
+        if (current.holding) {
+            if (bufferedDurationUs <= resumeUs) {
+                current.holding = false;
+            } else {
+                return FORCED_STOP_BUFFERED_US;
+            }
+        }
+
+        if (bufferedDurationUs >= targetUs) {
+            current.holding = true;
+            return FORCED_STOP_BUFFERED_US;
+        }
+
+        // Below the target, make the original load-control logic see a low buffer and continue
+        // loading, while preserving its independent byte-size safety checks.
+        return 0L;
     }
 }

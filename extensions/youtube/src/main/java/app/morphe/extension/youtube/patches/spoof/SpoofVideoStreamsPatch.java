@@ -5,6 +5,7 @@ import java.util.List;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.spoof.ClientType;
 import app.morphe.extension.youtube.patches.DisableVideoCodecsPatch;
+import app.morphe.extension.youtube.patches.VideoFormat;
 import app.morphe.extension.youtube.patches.DisableVideoCodecsPatch.VideoCodec;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -28,14 +29,29 @@ public class SpoofVideoStreamsPatch {
     }
 
     /**
-     * Injection point.
+     * Keeps YouTube's original Android stream client and codec selection by default.
+     * The previous Ibrahim build forced a visionOS/AV1-capable client and changed SABR
+     * stream selection. Existing installs are migrated to native mode once; users can
+     * still opt into stream spoofing manually in settings later.
      */
     public static void setClientOrderToUse() {
-        ClientType client = Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get();
+        if (!Settings.IBRAHIM_NATIVE_STREAMING_INITIALIZED.get()) {
+            Settings.SPOOF_VIDEO_STREAMS.save(false);
+            Settings.SPOOF_VIDEO_STREAMS_AV1.save(false);
+            Settings.IBRAHIM_NATIVE_STREAMING_INITIALIZED.save(true);
+        }
 
-        // Use the Android XR or visionOS client that has AV1 if user settings allow it.
-        // AVC cannot be forced with these clients because they use VP9 and AV1.
-        // VP9 blocks AV1, so the AV1 clients are not used.
+        final boolean spoofEnabled = Settings.SPOOF_VIDEO_STREAMS.get();
+        final boolean preferAv1 = spoofEnabled
+                && Settings.SPOOF_VIDEO_STREAMS_AV1.get()
+                && VideoFormat.hasSoftwareAv1Decoder();
+        app.morphe.extension.shared.spoof.requests.StreamingDataRequest.setPreferAv1Streams(preferAv1);
+
+        if (!spoofEnabled) {
+            return;
+        }
+
+        ClientType client = Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get();
         final VideoCodec codec = DisableVideoCodecsPatch.getVideoCodec();
         if (Settings.SPOOF_VIDEO_STREAMS_AV1.get() && codec == VideoCodec.DEFAULT) {
             if (client == ClientType.ANDROID_VR_DASH) {
@@ -51,15 +67,16 @@ public class SpoofVideoStreamsPatch {
             }
         }
 
-        List<ClientType> availableClients = List.of(
+        final List<ClientType> availableClients = List.of(
+                ClientType.VISIONOS_1_06_AV1,
+                ClientType.VISIONOS_1_03,
+                ClientType.ANDROID_XR_EXPERIMENTAL,
+                ClientType.ANDROID_XR_SABR,
+                ClientType.ANDROID_XR_DASH,
                 ClientType.TV_SABR,
+                ClientType.TV_SIMPLY,
                 ClientType.ANDROID_CREATOR
-                // If not signed in to Android VR, there may be playback issues.
-                // Only use it if the user has selected it.
-                // ClientType.ANDROID_VR_DASH
         );
-
-        app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch.setClientsToUse(
-                availableClients, client);
+        app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch.setClientsToUse(availableClients, client);
     }
 }

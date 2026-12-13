@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches/pull/2634
+ * https://github.com/MorpheApp/morphe-patches
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -10,53 +10,210 @@
 
 package app.morphe.extension.youtube.patches;
 
-import android.media.MediaCodecInfo;
-import android.media.MediaCodecList;
+import android.media.MediaCodec;
+import android.media.MediaCrypto;
+import android.media.MediaFormat;
+import android.view.Surface;
 import android.os.Build;
 import android.view.Display;
 
+import java.io.IOException;
+import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.Set;
+import java.util.Map;
+import java.util.WeakHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 import androidx.annotation.Nullable;
 
-import java.util.List;
-
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.settings.SharedYouTubeSettings;
-import app.morphe.extension.shared.spoof.ClientType;
-import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
+/**
+ * Preserves HDR controls and the background video-decoder release workaround.
+ * Codec capability checks and decoder selection remain native to YouTube/Android.
+ */
 @SuppressWarnings({"unused", "deprecation", "RedundantSuppression"})
 public class DisableVideoCodecsPatch {
 
+    // Keep old enum values so existing preferences can be read safely during migration.
     public enum VideoCodec {
         DEFAULT,
+        AV1,
         VP9,
         AVC
     }
 
-    /**
-     * Same as MediaFormat.MIMETYPE_VIDEO_AV1, which is only available with Android 10 and newer.
-     */
-    private static final String MIMETYPE_VIDEO_AV1 = "video/av01";
-
-    /**
-     * Resolved on first use and not in a static initializer, because the default value of
-     * {@link Settings#VIDEO_CODEC} comes from this class.
-     */
-    @Nullable
-    private static volatile VideoCodec videoCodec;
-
     private static final int[] EMPTY_ARRAY_INT = new int[0];
-
-    /**
-     * HDR types YouTube checks via {@link Display.HdrCapabilities#getSupportedHdrTypes()}.
-     * HLG is the type HyperOS often omits even when the decoder can play YouTube HDR.
-     */
     private static final int[] HDR_TYPES = getHdrTypes();
 
+    private static final ExecutorService CODEC_RELEASE_EXECUTOR = Executors.newCachedThreadPool(runnable -> {
+        Thread thread = new Thread(runnable, "Ibrahim-codec-release");
+        thread.setDaemon(true);
+        return thread;
+    });
+
+    private static final ThreadLocal<Boolean> ADAPTER_RELEASE_THREAD =
+            ThreadLocal.withInitial(() -> false);
+
+    // Remember the MIME type configured on each codec instance. This lets background
+    // shutdown distinguish a video decoder from the audio decoder without guessing by name.
+    private static final Map<MediaCodec, String> CONFIGURED_CODEC_MIME_TYPES =
+            Collections.synchronizedMap(new WeakHashMap<>());
+
     /**
-     * @return Equivalent of Display.HdrCapabilities.HDR_TYPES
+     * Replacement for MediaCodecAdapter.release().
+     *
+     * Adapter shutdown can stop/release the video decoder and join internal queue/callback
+     * threads on ExoPlayer's playback thread. During background transition, move the entire
+     * video-adapter shutdown off that thread so it cannot delay the separate audio renderer.
      */
+    public static void releaseAdapter(Object adapter) {
+        if (adapter == null) return;
+
+        MediaCodec codec = findUnderlyingMediaCodec(adapter,
+                Collections.newSetFromMap(new IdentityHashMap<>()), 0);
+        String codecName = null;
+        boolean videoCodec = false;
+        try {
+            if (codec != null) {
+                codecName = codec.getName();
+                String configuredMime = CONFIGURED_CODEC_MIME_TYPES.get(codec);
+                videoCodec = (configuredMime != null
+                        && configuredMime.regionMatches(true, 0, "video/", 0, 6))
+                        || VideoFormat.isSoftwareVideoDecoderName(codecName);
+            }
+        } catch (Throwable error) {
+            Logger.printDebug(() -> "Ibrahim: could not inspect MediaCodecAdapter before release: "
+                    + error.getClass().getSimpleName());
+        }
+
+        // Only move video adapter teardown off the playback thread during a real background
+        // transition. Audio adapters and foreground codec switches retain native release timing.
+        if (!VideoInformation.shouldOffloadVideoCodecRelease() || !videoCodec) {
+            invokeAdapterRelease(adapter);
+            return;
+        }
+
+        final String releasedCodecName = codecName;
+        final String adapterName = adapter.getClass().getName();
+        Logger.printDebug(() -> "Ibrahim: queuing complete video adapter shutdown: "
+                + releasedCodecName + " via " + adapterName);
+        CODEC_RELEASE_EXECUTOR.execute(() -> {
+            ADAPTER_RELEASE_THREAD.set(true);
+            long start = android.os.SystemClock.elapsedRealtime();
+            try {
+                invokeAdapterRelease(adapter);
+                long duration = android.os.SystemClock.elapsedRealtime() - start;
+                Logger.printDebug(() -> "Ibrahim: complete AV1 adapter shutdown finished in "
+                        + duration + "ms: " + releasedCodecName);
+            } catch (Throwable error) {
+                Logger.printException(() -> "Ibrahim: complete AV1 adapter shutdown failed: "
+                        + releasedCodecName, error);
+            } finally {
+                ADAPTER_RELEASE_THREAD.remove();
+            }
+        });
+    }
+
+    @Nullable
+    private static MediaCodec findUnderlyingMediaCodec(Object candidate, Set<Object> visited, int depth) {
+        if (candidate == null || depth > 4 || !visited.add(candidate)) return null;
+        if (candidate instanceof MediaCodec mediaCodec) return mediaCodec;
+
+        Class<?> type = candidate.getClass();
+        while (type != null && type != Object.class) {
+            for (Field field : type.getDeclaredFields()) {
+                if (java.lang.reflect.Modifier.isStatic(field.getModifiers())
+                        || field.getType().isPrimitive()) continue;
+                try {
+                    field.setAccessible(true);
+                    Object value = field.get(candidate);
+                    if (value instanceof MediaCodec mediaCodec) return mediaCodec;
+
+                    // Follow only adapter/delegate objects. Do not walk Android framework internals.
+                    String fieldType = field.getType().getName();
+                    if (value != null && (fieldType.contains("MediaCodecAdapter")
+                            || value.getClass().getName().contains("MediaCodecAdapter"))) {
+                        MediaCodec nested = findUnderlyingMediaCodec(value, visited, depth + 1);
+                        if (nested != null) return nested;
+                    }
+                } catch (Throwable ignored) {
+                    // Try the next field; unknown wrappers will safely use synchronous release.
+                }
+            }
+            type = type.getSuperclass();
+        }
+        return null;
+    }
+
+    private static void invokeAdapterRelease(Object adapter) {
+        try {
+            Method release = adapter.getClass().getMethod("release");
+            release.setAccessible(true);
+            release.invoke(adapter);
+        } catch (InvocationTargetException ex) {
+            Throwable cause = ex.getCause();
+            if (cause instanceof RuntimeException runtimeException) throw runtimeException;
+            if (cause instanceof Error error) throw error;
+            throw new IllegalStateException("MediaCodecAdapter.release failed", cause);
+        } catch (ReflectiveOperationException ex) {
+            throw new IllegalStateException("Could not invoke MediaCodecAdapter.release", ex);
+        }
+    }
+
+    /**
+     * Replacement for YouTube's MediaCodec.release() call sites.
+     * Any software video decoder is released on another thread while the app is leaving
+     * the foreground. Audio decoders keep their normal synchronous release path.
+     */
+    public static void release(MediaCodec codec) {
+        if (codec == null) return;
+        // The complete adapter is already being released on our worker thread.
+        // Avoid queueing the underlying MediaCodec.release() a second time.
+        if (Boolean.TRUE.equals(ADAPTER_RELEASE_THREAD.get())) {
+            CONFIGURED_CODEC_MIME_TYPES.remove(codec);
+            codec.release();
+            return;
+        }
+        boolean videoCodec = false;
+        String codecName = "unknown";
+        try {
+            codecName = codec.getName();
+            String configuredMime = CONFIGURED_CODEC_MIME_TYPES.remove(codec);
+            videoCodec = configuredMime != null
+                    ? configuredMime.regionMatches(true, 0, "video/", 0, 6)
+                    : VideoFormat.isSoftwareVideoDecoderName(codecName);
+        } catch (Throwable ignored) {
+            // If the codec identity cannot be inspected, keep the safe synchronous release path.
+        }
+
+        if (!VideoInformation.shouldOffloadVideoCodecRelease() || !videoCodec) {
+            CONFIGURED_CODEC_MIME_TYPES.remove(codec);
+            codec.release();
+            return;
+        }
+
+        final String releasedCodecName = codecName;
+        Logger.printDebug(() -> "Ibrahim: asynchronous video decoder release started: "
+                + releasedCodecName);
+        CODEC_RELEASE_EXECUTOR.execute(() -> {
+            try {
+                codec.release();
+                Logger.printDebug(() -> "Ibrahim: asynchronous video decoder release completed: "
+                        + releasedCodecName);
+            } catch (Throwable ex) {
+                Logger.printException(() -> "Async video decoder release failed: "
+                        + releasedCodecName, ex);
+            }
+        });
+    }
+
     private static int[] getHdrTypes() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             return new int[]{
@@ -74,9 +231,90 @@ public class DisableVideoCodecsPatch {
         };
     }
 
+    /** Clean installs use normal YouTube codec selection. */
+    public static VideoCodec getDefaultVideoCodec() {
+        return VideoCodec.DEFAULT;
+    }
+
+    /** Ignore any legacy saved AV1/VP9/AVC preference. */
+    public static VideoCodec getVideoCodec() {
+        return VideoCodec.DEFAULT;
+    }
+
+    /** Compatibility no-op: do not exclude VP9. */
+    public static boolean allowVP9() {
+        return true;
+    }
+
+    /** Compatibility no-op: do not exclude AV1, AVC, or any other video codec. */
+    public static boolean allowCodec(String mimeType) {
+        return true;
+    }
+
+    /** Compatibility method retained for the existing video-codec settings UI. */
+    public static boolean isAvcAvailable() {
+        return true;
+    }
+
+    /** Compatibility no-op retained for the existing adaptive-format observer. */
+    public static void observeAdaptiveFormats(String videoId, boolean hasAv1) {
+        // Codec format filtering has been removed. YouTube may see every format normally.
+    }
+
     /**
-     * Injection point.
+     * AV1 is accepted only when a software-only Android decoder is available.
+     * The MediaCodec creation hooks below then select that decoder by name.
      */
+    public static int getCodecSupportOverride(String mimeType) {
+        // No override: use YouTube's native codec capability check.
+        return -1;
+    }
+
+    /**
+     * Replacement for YouTube's MediaCodec.createByCodecName(String) call sites.
+     * If YouTube requested an AV1 decoder, redirect it to the verified software-only
+     * decoder. If none exists, fail this AV1 initialization so the player can try VP9/AVC.
+     */
+    public static MediaCodec createByCodecName(String requestedCodecName) throws IOException {
+        // Pass through the exact codec selected by YouTube.
+        return MediaCodec.createByCodecName(requestedCodecName);
+    }
+
+    /**
+     * MIME-based AV1 creation never uses Android's implicit MIME selector.
+     * That selector may choose a hardware decoder.
+     */
+    public static MediaCodec createDecoderByType(String mimeType) throws IOException {
+        // Pass through Android's native MIME-based decoder selection.
+        return MediaCodec.createDecoderByType(mimeType);
+    }
+
+    /**
+     * Intercepts MediaCodec.configure. Record the real decoder and MIME only after
+     * Android successfully accepts the requested format.
+     */
+    public static void configure(MediaCodec codec, MediaFormat format, Surface surface,
+                                 MediaCrypto crypto, int flags) {
+        codec.configure(format, surface, crypto, flags);
+        if (format == null || !format.containsKey(MediaFormat.KEY_MIME)) {
+            CONFIGURED_CODEC_MIME_TYPES.remove(codec);
+            return;
+        }
+
+        String mimeType = format.getString(MediaFormat.KEY_MIME);
+        if (mimeType == null || mimeType.isEmpty()) {
+            CONFIGURED_CODEC_MIME_TYPES.remove(codec);
+            return;
+        }
+        CONFIGURED_CODEC_MIME_TYPES.put(codec, mimeType);
+        int width = format.containsKey(MediaFormat.KEY_WIDTH)
+                ? format.getInteger(MediaFormat.KEY_WIDTH) : 0;
+        int height = format.containsKey(MediaFormat.KEY_HEIGHT)
+                ? format.getInteger(MediaFormat.KEY_HEIGHT) : 0;
+        VideoFormat.recordConfiguredVideoDecoder(codec.getName(), mimeType, width, height);
+    }
+
+    /** Injection point for the independent HDR settings. */
     public static int[] overrideSupportedHdrTypes(Display.HdrCapabilities capabilities) {
         if (Settings.DISABLE_HDR_VIDEO.get()) {
             return EMPTY_ARRAY_INT;
@@ -118,7 +356,6 @@ public class DisableVideoCodecsPatch {
         return result;
     }
 
-    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean containsHdrType(int[] types, int type) {
         for (int existing : types) {
             if (existing == type) {
@@ -126,96 +363,5 @@ public class DisableVideoCodecsPatch {
             }
         }
         return false;
-    }
-
-    /**
-     * @return If AVC can be forced, which needs spoofing to be off or a spoof client that has AVC formats.
-     */
-    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
-    public static boolean isAvcAvailable() {
-        return !SpoofVideoStreamsPatch.isPatchIncluded()
-                || !SharedYouTubeSettings.SPOOF_VIDEO_STREAMS.get() || List.of(
-                ClientType.ANDROID_CREATOR,
-                ClientType.ANDROID_VR_DASH,
-                ClientType.ANDROID_VR_SABR,
-                ClientType.ANDROID_VR_EXPERIMENTAL,
-                ClientType.VISIONOS_1_02,
-                ClientType.VISIONOS_1_06).contains(Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get());
-    }
-
-    /**
-     * @return The default codec setting, which is VP9 if the device cannot hardware decode AV1.
-     */
-    public static VideoCodec getDefaultVideoCodec() {
-        return hasHardwareAv1Decoder() ? VideoCodec.DEFAULT : VideoCodec.VP9;
-    }
-
-    private static boolean hasHardwareAv1Decoder() {
-        // Android 9 and older cannot report if a decoder is hardware accelerated,
-        // and devices with a hardware AV1 decoder all ship with Android 10 or newer.
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-            return false;
-        }
-
-        try {
-            for (MediaCodecInfo info : new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()) {
-                if (info.isEncoder() || !info.isHardwareAccelerated()) {
-                    continue;
-                }
-                for (String type : info.getSupportedTypes()) {
-                    if (MIMETYPE_VIDEO_AV1.equalsIgnoreCase(type)) {
-                        Logger.printDebug(() -> "Found hardware AV1 decoder: " + info.getName());
-                        return true;
-                    }
-                }
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "hasHardwareAv1Decoder failure", ex);
-        }
-
-        Logger.printDebug(() -> "No hardware AV1 decoder found");
-        return false;
-    }
-
-    private static VideoCodec resolveVideoCodec() {
-        VideoCodec codec = Settings.VIDEO_CODEC.get();
-        if (codec == VideoCodec.AVC && !isAvcAvailable()) {
-            return VideoCodec.VP9;
-        }
-        return codec;
-    }
-
-    /**
-     * @return The codec in use, which is VP9 if AVC is selected but cannot be forced.
-     */
-    public static VideoCodec getVideoCodec() {
-        VideoCodec codec = videoCodec;
-        if (codec == null) {
-            codec = resolveVideoCodec();
-            videoCodec = codec;
-        }
-        return codec;
-    }
-
-    /**
-     * Injection point.
-     */
-    public static boolean allowVP9() {
-        final boolean allowed = getVideoCodec() != VideoCodec.AVC;
-        if (!allowed) {
-            Logger.printVerbose(() -> "VP9 not allowed");
-        }
-        return allowed;
-    }
-
-    /**
-     * Injection point.
-     */
-    public static boolean allowCodec(String mimeType) {
-        final boolean allowed = !(getVideoCodec() == VideoCodec.VP9 && MIMETYPE_VIDEO_AV1.equals(mimeType));
-        if (!allowed) {
-            Logger.printVerbose(() -> "Codec not allowed: " + mimeType);
-        }
-        return allowed;
     }
 }

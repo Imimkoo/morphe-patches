@@ -10,7 +10,11 @@
 
 package app.morphe.extension.youtube.patches;
 
+import android.app.Activity;
+import android.app.Application;
+import android.content.Context;
 import android.icu.text.NumberFormat;
+import android.os.Bundle;
 
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
@@ -28,6 +32,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.BaseVideoInformation;
 import app.morphe.extension.shared.patches.ExoPlayerInterface;
 import app.morphe.extension.shared.patches.components.ContextInterface;
+import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
 import app.morphe.extension.youtube.patches.originaltitles.RestoreOriginalTitlesPatch;
 import app.morphe.extension.youtube.patches.playback.speed.RememberPlaybackSpeedPatch;
 import app.morphe.extension.youtube.patches.voiceovertranslation.VoiceOverTranslationPatch;
@@ -117,6 +122,58 @@ public final class VideoInformation extends BaseVideoInformation {
 
     private static WeakReference<PlaybackController> mdxPlayerDirectorRef = new WeakReference<>(null);
     private static WeakReference<ExoPlayerInterface> exoPlayerImplRef = new WeakReference<>(null);
+
+    // Keep only lifecycle state needed for decoder diagnostics. Do not mutate ExoPlayer
+    // track-selection parameters on background/foreground transitions: that can trigger
+    // renderer re-selection and stall the audio playback pipeline.
+    private static volatile boolean activityLifecycleCallbacksRegistered;
+    private static volatile boolean leavingForeground;
+
+    // Snapshot the native ExoPlayer intent at the exact background transition.
+    // Unknown state is treated as "do not offload" to avoid racing a paused player.
+    private static volatile boolean playbackIntentAtBackgroundKnown;
+    private static volatile boolean playbackIntentAtBackground;
+
+    /** True from the moment an activity pauses until the app is started/resumed again. */
+    public static boolean isLeavingForeground() {
+        return leavingForeground;
+    }
+
+    /**
+     * Offload video decoder teardown only when the native player still intended to play
+     * as the app left the foreground. A manually paused player must keep ordered,
+     * synchronous teardown; unknown player state also takes the synchronous path.
+     */
+    public static boolean shouldOffloadVideoCodecRelease() {
+        return leavingForeground && playbackIntentAtBackgroundKnown && playbackIntentAtBackground;
+    }
+
+    private static void capturePlaybackIntentBeforeBackground() {
+        playbackIntentAtBackgroundKnown = false;
+        playbackIntentAtBackground = false;
+
+        ExoPlayerInterface player = exoPlayerImplRef == null ? null : exoPlayerImplRef.get();
+        if (player == null) {
+            Logger.printDebug(() -> "Ibrahim: ExoPlayer playWhenReady unavailable at background transition");
+            return;
+        }
+
+        try {
+            // Activity lifecycle callbacks run on the application's main looper.
+            // ExoPlayer's application-facing state is read here; no renderer/track mutation occurs.
+            final boolean playWhenReady = player.patch_getPlayWhenReady();
+            playbackIntentAtBackground = playWhenReady;
+            playbackIntentAtBackgroundKnown = true;
+            Logger.printDebug(() -> "Ibrahim: background playWhenReady snapshot = " + playWhenReady);
+        } catch (Throwable error) {
+            Logger.printDebug(() -> "Ibrahim: could not read background playWhenReady: "
+                    + error.getClass().getSimpleName());
+        }
+    }
+
+    /** Last video ID whose buffer session was initialized; retained across audio-only recreation. */
+    private static volatile String lastBufferSessionVideoId = "";
+    private static volatile long lastBufferSessionPositionMs = -1L;
 
     /**
      * Information of the video loaded by one of the two players.
@@ -297,12 +354,34 @@ public final class VideoInformation extends BaseVideoInformation {
     }
 
     /**
+     * Reset stream readers and buffer hysteresis only when the active video really changes.
+     * YouTube recreates the video player when returning from background audio-only playback;
+     * resetting the same video's stream session there can interrupt audio and lose buffer state.
+     */
+    private static void updateBufferSessionForCurrentVideo() {
+        try {
+            String videoId = getStartingOrPlayingVideoId();
+            if (videoId == null || videoId.isEmpty() || videoId.equals(lastBufferSessionVideoId)) {
+                return;
+            }
+            lastBufferSessionVideoId = videoId;
+            lastBufferSessionPositionMs = -1L;
+            Logger.printDebug(() -> "Starting new Ibrahim buffer session for video: " + videoId);
+            SpoofVideoStreamsPatch.onPlaybackStarted();
+
+        } catch (Exception ex) {
+            Logger.printException(() -> "Could not update Ibrahim video buffer session", ex);
+        }
+    }
+
+    /**
      * Injection point.
      *
      * @param playerController player controller object.
      */
     public static void initialize(PlaybackController playerController) {
         try {
+            registerActivityLifecycleCallbacks();
             Logger.printDebug(() -> "newVideoStarted");
 
             WeakReference<PlaybackController> playerControllerRef =
@@ -313,6 +392,7 @@ public final class VideoInformation extends BaseVideoInformation {
                 pendingPlayerControllerRef = null;
                 startPlayerVideo(regularPlayerVideo, playerControllerRef);
             }
+            updateBufferSessionForCurrentVideo();
             // playbackSpeed = DEFAULT_PLAYBACK_SPEED; // Captured at video start, interferes otherwise.
             playbackSpeedFormattedString = "";
             final float audioPitchOverride = RememberPlaybackSpeedPatch.getPlaybackAudioPitchOverride();
@@ -339,6 +419,81 @@ public final class VideoInformation extends BaseVideoInformation {
         }
     }
 
+    /** Called about once per second with the current playback position. */
+    public static void videoTimeChanged(long positionMs) {
+        updateBufferSessionForCurrentVideo();
+
+        // A rewind/restart of the same video is a new buffer timeline. Returning from
+        // background audio normally moves forward, so it deliberately does not reset.
+        long previousPositionMs = lastBufferSessionPositionMs;
+        if (previousPositionMs >= 0L && positionMs + 2000L < previousPositionMs) {
+            Logger.printDebug(() -> "Resetting Ibrahim buffer timeline after backward seek");
+            SpoofVideoStreamsPatch.onPlaybackStarted();
+
+        }
+        lastBufferSessionPositionMs = positionMs;
+        SpoofVideoStreamsPatch.onPlaybackTime(positionMs);
+    }
+
+    public static boolean isExoPlayerInitialized() {
+        return exoPlayerImplRef != null && exoPlayerImplRef.get() != null;
+    }
+
+    /**
+     * Watches actual app foreground/background transitions. Only the video track type is
+     * disabled in background mode, preserving the active media item, position and audio track.
+     */
+    /**
+     * Tracks foreground state only for codec teardown diagnostics.
+     *
+     * Intentionally does not disable/re-enable video tracks. Calling
+     * setTrackSelectionParameters() here causes renderer re-selection on ExoPlayer's
+     * playback thread and can interrupt otherwise continuous audio.
+     */
+    private static void registerActivityLifecycleCallbacks() {
+        synchronized (VideoInformation.class) {
+            if (activityLifecycleCallbacksRegistered) return;
+            try {
+                Context context = Utils.getContext();
+                Context appContext = context == null ? null : context.getApplicationContext();
+                if (!(appContext instanceof Application application)) return;
+
+                application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
+                    @Override
+                    public void onActivityCreated(Activity activity, Bundle state) {}
+
+                    @Override
+                    public void onActivityStarted(Activity activity) {
+                        leavingForeground = false;
+                    }
+
+                    @Override
+                    public void onActivityResumed(Activity activity) {
+                        leavingForeground = false;
+                    }
+
+                    @Override
+                    public void onActivityPaused(Activity activity) {
+                        capturePlaybackIntentBeforeBackground();
+                        leavingForeground = true;
+                    }
+
+                    @Override
+                    public void onActivityStopped(Activity activity) {}
+
+                    @Override
+                    public void onActivitySaveInstanceState(Activity activity, Bundle state) {}
+
+                    @Override
+                    public void onActivityDestroyed(Activity activity) {}
+                });
+                activityLifecycleCallbacksRegistered = true;
+            } catch (Exception ex) {
+                Logger.printException(() -> "Could not register Ibrahim playback lifecycle callbacks", ex);
+            }
+        }
+    }
+
     /**
      * Injection point.
      *
@@ -360,6 +515,7 @@ public final class VideoInformation extends BaseVideoInformation {
     public static void initializeExoPlayer(ExoPlayerInterface exoPlayerInterface) {
         try {
             exoPlayerImplRef = new WeakReference<>(Objects.requireNonNull(exoPlayerInterface));
+            registerActivityLifecycleCallbacks();
         } catch (Exception ex) {
             Logger.printException(() -> "initializeExoPlayer failure", ex);
         }

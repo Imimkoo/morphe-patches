@@ -560,6 +560,7 @@ val videoInformationPatch = patch(
         onCreateHook(EXTENSION_CLASS, "initialize")
         videoSpeedChangedHook(EXTENSION_CLASS, "videoSpeedChanged")
         userSelectedPlaybackSpeedHook(EXTENSION_CLASS, "userSelectedPlaybackSpeed")
+        videoTimeHook(EXTENSION_CLASS, "videoTimeChanged")
 
         onCreateHook(EXTENSION_ADD_ON_API_CLASS_DESCRIPTOR, "newVideoStarted")
         videoTimeHook(EXTENSION_ADD_ON_API_CLASS_DESCRIPTOR, "videoTimeChanged")
@@ -626,6 +627,17 @@ internal fun addExoPlayerHooks(extensionClass: String) {
                 invoke-direct { v0, p1, p2 }, $playbackParametersConstructorReference
                 invoke-virtual { p0, v0 }, $setPlaybackParametersReference
                 return-void
+            """
+        )
+
+        // Read the canonical ExoPlayer play intent without touching tracks or renderers.
+        addPatchInterface(
+            EXTENSION_EXOPLAYER_INTERFACE,
+            "patch_getPlayWhenReady",
+            """
+                invoke-interface { p0 }, Landroidx/media3/common/Player;->getPlayWhenReady()Z
+                move-result v0
+                return v0
             """
         )
     }

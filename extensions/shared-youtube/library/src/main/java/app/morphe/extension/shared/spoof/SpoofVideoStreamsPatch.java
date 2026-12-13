@@ -53,8 +53,9 @@ public class SpoofVideoStreamsPatch {
         }
     }
 
-    private static final boolean SPOOF_VIDEO_STREAMS = isPatchIncluded()
-            && SharedYouTubeSettings.SPOOF_VIDEO_STREAMS.get();
+    private static boolean isSpoofVideoStreamsEnabled() {
+        return isPatchIncluded() && SharedYouTubeSettings.SPOOF_VIDEO_STREAMS.get();
+    }
 
     @NonNull
     private static volatile Locale localeOverride = AppLanguage.DEFAULT.getLocale();
@@ -165,7 +166,7 @@ public class SpoofVideoStreamsPatch {
 
         StreamingDataRequest.setClientOrderToUse(availableClients, client);
 
-        if (SPOOF_VIDEO_STREAMS) {
+        if (isSpoofVideoStreamsEnabled()) {
             Utils.runOnBackgroundThread(StreamingDataRequest::prepareClients);
         }
     }
@@ -182,11 +183,11 @@ public class SpoofVideoStreamsPatch {
     }
 
     public static boolean spoofingToClientWithNoMultiAudioStreams() {
-        return SPOOF_VIDEO_STREAMS && !preferredClient.supportsMultiAudioTracks;
+        return isSpoofVideoStreamsEnabled() && !preferredClient.supportsMultiAudioTracks;
     }
 
     public static boolean spoofingToClientWithSABROrSpoofingDisabled() {
-        return !SPOOF_VIDEO_STREAMS || preferredClient.requireSABR;
+        return !isSpoofVideoStreamsEnabled() || preferredClient.requireSABR;
     }
 
     /**
@@ -291,7 +292,34 @@ public class SpoofVideoStreamsPatch {
      * Injection point.
      */
     public static boolean isSpoofingEnabled() {
-        return SPOOF_VIDEO_STREAMS;
+        return isSpoofVideoStreamsEnabled();
+    }
+
+    /** Playback clock hooks shared by SABR clients, independent of the selected spoof client. */
+    public static void onPlaybackStarted() {
+        if (isSpoofVideoStreamsEnabled()) {
+            SabrReadaheadLimit.onPlaybackStarted();
+        }
+    }
+
+    public static void onPlaybackTime(long positionMs) {
+        if (isSpoofVideoStreamsEnabled()) {
+            SabrReadaheadLimit.onPlaybackTime(positionMs);
+        }
+    }
+
+    /** Shared time targets for the SABR and ExoPlayer buffer adapters. */
+    public static long getVideoBufferTargetMs() {
+        return SabrReadaheadLimit.getConfiguredVideoTargetMs();
+    }
+
+    /** Live SABR buffered-ahead estimate; -1 when the current player path cannot report it. */
+    public static long getVideoBufferedAheadMs() {
+        return SabrReadaheadLimit.getBufferedAheadMs();
+    }
+
+    public static long getVideoBufferResumeMs(long targetMs) {
+        return SabrReadaheadLimit.getConfiguredVideoResumeMs(targetMs);
     }
 
     /**
@@ -299,7 +327,7 @@ public class SpoofVideoStreamsPatch {
      * Only invoked when playing a live stream on an Apple client.
      */
     public static boolean fixHLSCurrentTime(boolean original) {
-        if (SPOOF_VIDEO_STREAMS) {
+        if (isSpoofVideoStreamsEnabled()) {
             return false;
         }
         return original;
@@ -311,7 +339,7 @@ public class SpoofVideoStreamsPatch {
      * Fix audio stuttering in YouTube Music.
      */
     public static boolean disableSABR(@Nullable String videoId) {
-        if (!SPOOF_VIDEO_STREAMS) {
+        if (!isSpoofVideoStreamsEnabled()) {
             return false;
         }
         final boolean useSABR = StreamingDataRequest.playerClientUsesSABR(videoId);
@@ -323,7 +351,7 @@ public class SpoofVideoStreamsPatch {
      * @return If SABR is turned off for the streams last given to the player.
      */
     public static boolean disableSABR() {
-        return SPOOF_VIDEO_STREAMS && !StreamingDataRequest.getLastSpoofedClientUseSABR();
+        return isSpoofVideoStreamsEnabled() && !StreamingDataRequest.getLastSpoofedClientUseSABR();
     }
 
     /**
@@ -335,7 +363,7 @@ public class SpoofVideoStreamsPatch {
             Logger.printDebug(() -> "usePlaybackStartFeatureFlag is set on");
         }
 
-        if (SPOOF_VIDEO_STREAMS) {
+        if (isSpoofVideoStreamsEnabled()) {
             return false;
         }
         return original;
@@ -350,7 +378,7 @@ public class SpoofVideoStreamsPatch {
             Logger.printDebug(() -> "useReelItemWatchResponse is set on");
         }
 
-        if (SPOOF_VIDEO_STREAMS) {
+        if (isSpoofVideoStreamsEnabled()) {
             return false;
         }
         return original;
@@ -365,7 +393,7 @@ public class SpoofVideoStreamsPatch {
             Logger.printDebug(() -> "useMediaSessionFeatureFlag is set on");
         }
 
-        if (SPOOF_VIDEO_STREAMS) {
+        if (isSpoofVideoStreamsEnabled()) {
             return false;
         }
         return original;
@@ -380,7 +408,7 @@ public class SpoofVideoStreamsPatch {
      * @param body Body of the request, or null if it has none.
      */
     public static void fetchStreams(String url, Map<String, String> requestHeaders, @Nullable byte[] body) {
-        if (SPOOF_VIDEO_STREAMS) {
+        if (isSpoofVideoStreamsEnabled()) {
             try {
                 if (!Utils.isNetworkConnected()) {
                     return;
@@ -451,7 +479,7 @@ public class SpoofVideoStreamsPatch {
 
     @Nullable
     public static byte[] getStreamingData(String videoId, @Nullable Object playerProto) {
-        if (SPOOF_VIDEO_STREAMS) {
+        if (isSpoofVideoStreamsEnabled()) {
             if (Boolean.TRUE.equals(keepStreamsOnThread.get())) {
                 Logger.printDebug(() -> "Keeping the streams of the player response: " + videoId);
                 return null;
@@ -503,7 +531,7 @@ public class SpoofVideoStreamsPatch {
      * @return If the Onesie response is not checked, and is not used.
      */
     public static boolean skipOnesieCompatibilityCheck(@Nullable String videoId) {
-        if (!SPOOF_VIDEO_STREAMS || !StreamingDataRequest.playerClientUsesSABR(videoId)) {
+        if (!isSpoofVideoStreamsEnabled() || !StreamingDataRequest.playerClientUsesSABR(videoId)) {
             return false;
         }
         Logger.printDebug(() -> "Skipping the Onesie response of: " + videoId);
@@ -517,7 +545,7 @@ public class SpoofVideoStreamsPatch {
      * and the streams fetched before are not given to the player again.
      */
     public static void onReloadPlayerResponse() {
-        if (SPOOF_VIDEO_STREAMS) {
+        if (isSpoofVideoStreamsEnabled()) {
             Logger.printDebug(() -> "Player response reload requested");
             StreamingDataRequest.onPlayerResponseReloadRequested();
         }
@@ -532,7 +560,7 @@ public class SpoofVideoStreamsPatch {
      */
     @Nullable
     public static byte[] getPlayerConfig(String videoId, @Nullable byte[] appPlayerConfig) {
-        if (SPOOF_VIDEO_STREAMS) {
+        if (isSpoofVideoStreamsEnabled()) {
             try {
                 StreamingDataRequest request = StreamingDataRequest.getRequestForVideoId(videoId);
                 if (request != null) {
@@ -564,7 +592,7 @@ public class SpoofVideoStreamsPatch {
      * Called after {@link #getPlayerConfig(String, byte[])}.
      */
     public static boolean hasAndroidMedia(String videoId) {
-        if (SPOOF_VIDEO_STREAMS) {
+        if (isSpoofVideoStreamsEnabled()) {
             try {
                 StreamingDataRequest request = StreamingDataRequest.getRequestForVideoId(videoId);
                 if (request != null) {
@@ -587,7 +615,7 @@ public class SpoofVideoStreamsPatch {
      */
     @Nullable
     public static byte[] removeVideoPlaybackPostBody(Uri uri, int method, byte[] postData) {
-        if (SPOOF_VIDEO_STREAMS) {
+        if (isSpoofVideoStreamsEnabled()) {
             try {
                 final int methodPost = 2;
                 if (method == methodPost) {
@@ -616,7 +644,7 @@ public class SpoofVideoStreamsPatch {
      * @return The request to start.
      */
     public static MediaHttpRequest onMediaRequest(MediaHttpRequest request, Object callbacks) {
-        if (!SPOOF_VIDEO_STREAMS) {
+        if (!isSpoofVideoStreamsEnabled()) {
             return request;
         }
         try {
@@ -659,7 +687,7 @@ public class SpoofVideoStreamsPatch {
      * Called with each chunk of a media response, before native code reads it.
      */
     public static void onMediaResponseChunk(Object callbacks, @Nullable ByteBuffer chunk) {
-        if (!SPOOF_VIDEO_STREAMS || chunk == null) {
+        if (!isSpoofVideoStreamsEnabled() || chunk == null) {
             return;
         }
         try {
@@ -684,7 +712,7 @@ public class SpoofVideoStreamsPatch {
     public static boolean isPlainStreamRequest(@Nullable String url) {
         try {
             // Saved videos use plain streams of other clients, even if spoofing is off.
-            if ((!SPOOF_VIDEO_STREAMS && SharedYouTubeSettings.DOWNLOAD_MODE.get() != DownloadMode.IN_APP)
+            if ((!isSpoofVideoStreamsEnabled() && SharedYouTubeSettings.DOWNLOAD_MODE.get() != DownloadMode.IN_APP)
                     || url == null || !url.contains(STREAM_URL_PATH)) {
                 return false;
             }
@@ -876,7 +904,7 @@ public class SpoofVideoStreamsPatch {
      */
     public static String appendSpoofedClient(String videoFormat) {
         try {
-            if (SPOOF_VIDEO_STREAMS && SharedYouTubeSettings.SPOOF_VIDEO_STREAMS_STATS_FOR_NERDS.get()
+            if (isSpoofVideoStreamsEnabled() && SharedYouTubeSettings.SPOOF_VIDEO_STREAMS_STATS_FOR_NERDS.get()
                     && Utils.isNotEmpty(videoFormat)) {
                 // Force LTR layout, to match the same LTR video time/length layout YouTube uses for all languages.
                 return "\u202D" + videoFormat + "\u2009(" // u202D = left to right override
