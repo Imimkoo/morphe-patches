@@ -1,6 +1,9 @@
 name: Build Morphe MPP
 
 on:
+  pull_request:
+    branches:
+      - main
   push:
     branches:
       - ibrahim/fix-paused-av1-vp9-lifecycle
