@@ -271,6 +271,7 @@ public class DisableVideoCodecsPatch {
             }
         }
         if (candidates.isEmpty()) {
+            VideoFormat.recordAv1Failure(VideoInformation.getStartingOrPlayingVideoId());
             throw new IOException("No software-only AV1 decoder is available; hardware AV1 is disabled.");
         }
 
@@ -287,6 +288,7 @@ public class DisableVideoCodecsPatch {
             }
         }
 
+        VideoFormat.recordAv1Failure(VideoInformation.getStartingOrPlayingVideoId());
         IOException failure = new IOException(
                 "All available software-only AV1 decoders failed to initialize; hardware AV1 remains disabled.");
         if (lastFailure != null) failure.initCause(lastFailure);
