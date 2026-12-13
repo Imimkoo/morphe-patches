@@ -10,7 +10,6 @@
 
 package app.morphe.patches.youtube.video.codecs
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
@@ -30,8 +29,8 @@ private const val EXTENSION_CLASS =
 
 
 val disableVideoCodecsPatch = patch(
-    name = "HDR controls and software AV1 decoder preference",
-    description = "Redirects AV1 MediaCodec creation to a software-only Android decoder when available. Other codecs retain their normal decoder path.",
+    name = "HDR controls and background video decoder release",
+    description = "Leaves codec capability and decoder selection native to YouTube/Android; protects background video-decoder teardown for audio continuity.",
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -47,51 +46,6 @@ val disableVideoCodecsPatch = patch(
                 SwitchPreference("morphe_force_hdr_video", summary = true),
             )
         )
-
-        CodecSupportCheckFingerprint.method.addInstructionsWithLabels(
-            0,
-            """
-                invoke-static { p2 }, $EXTENSION_CLASS->getCodecSupportOverride(Ljava/lang/String;)I
-                move-result v0
-                if-ltz v0, :default
-                return v0
-                :default
-                nop
-            """
-        )
-
-        // Intercept the actual MediaCodec construction calls. For AV1, the extension
-        // creates the exact software-only decoder by name and refuses hardware fallback.
-        var mediaCodecCreationHookCount = 0
-        MediaCodecCreateByCodecNameFingerprint.matchAllMethodIndicesForEach { index ->
-            val register = when (val instruction = getInstruction<Instruction>(index)) {
-                is FiveRegisterInstruction -> instruction.registerC
-                is RegisterRangeInstruction -> instruction.startRegister
-                else -> throw IllegalStateException("Unsupported MediaCodec call instruction: ${instruction.opcode}")
-            }
-            mediaCodecCreationHookCount++
-            replaceInstruction(
-                index,
-                "invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->createByCodecName(Ljava/lang/String;)Landroid/media/MediaCodec;"
-            )
-        }
-
-        MediaCodecCreateDecoderByTypeFingerprint.matchAllMethodIndicesForEach { index ->
-            val register = when (val instruction = getInstruction<Instruction>(index)) {
-                is FiveRegisterInstruction -> instruction.registerC
-                is RegisterRangeInstruction -> instruction.startRegister
-                else -> throw IllegalStateException("Unsupported MediaCodec call instruction: ${instruction.opcode}")
-            }
-            mediaCodecCreationHookCount++
-            replaceInstruction(
-                index,
-                "invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->createDecoderByType(Ljava/lang/String;)Landroid/media/MediaCodec;"
-            )
-        }
-
-        check(mediaCodecCreationHookCount > 0) {
-            "Could not locate a MediaCodec decoder creation call in this YouTube version; refusing an AV1 patch without a real decoder hook."
-        }
 
         // Capture the codec/MIME Android actually accepts during configure().
         // This is diagnostic-only: if a target player uses a wrapper with no direct call,
