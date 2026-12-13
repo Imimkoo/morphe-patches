@@ -820,6 +820,7 @@ public class Settings extends SharedYouTubeSettings {
     /** One-time migration to the preferred non-TV AV1 client profile. */
     public static final BooleanSetting IBRAHIM_AV1_PROFILE_INITIALIZED = new BooleanSetting("morphe_ibrahim_av1_profile_initialized", FALSE, false, false);
     public static final BooleanSetting IBRAHIM_WELCOME_SHOWN = new BooleanSetting("ibrahim_welcome_contact_shown", FALSE, false, false);
+    public static final BooleanSetting IBRAHIM_NATIVE_PLAYBACK_MIGRATED = new BooleanSetting("morphe_ibrahim_native_playback_migrated", FALSE, false, false);
     public static final BooleanSetting SPOOF_VIDEO_STREAMS_AV1 = new BooleanSetting("morphe_spoof_video_streams_av1", TRUE, true,
             "morphe_spoof_video_streams_av1_user_dialog_message", new SpoofClientAv1Availability());
 
