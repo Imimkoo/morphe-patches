@@ -5,6 +5,7 @@ on:
   pull_request:
     branches:
       - main
+      - dev
   push:
     branches:
       - ibrahim/fix-paused-av1-vp9-lifecycle
@@ -57,8 +58,8 @@ jobs:
       - name: Upload MPP
         uses: actions/upload-artifact@v4
         with:
-          name: Morphe-2.4.0-dev.6-AV1-Sticky-Fix
-          path: dist/Morphe-2.4.0-dev.6-AV1-Sticky-Fix.mpp
+          name: Morphe-2.4.0-dev.6-Ibrahim-Background-Audio-Video
+          path: dist/Morphe-2.4.0-dev.6-Ibrahim-Background-Audio-Video.mpp
           if-no-files-found: error
           retention-days: 14
 
