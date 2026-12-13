@@ -10,6 +10,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
+import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
+import app.morphe.patches.youtube.video.information.videoInformationPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -18,14 +21,16 @@ private const val PLAYBACK_BUFFER_CLASS_DESCRIPTOR =
     "Lapp/morphe/extension/youtube/patches/PlaybackBufferPatch;"
 
 val playbackBufferPatch = patch(
-    name = "Ibrahim player buffer telemetry",
-    description = "Shows YouTube's reported buffer duration without changing its loading or playback decisions."
+    name = "Ibrahim player HUD",
+    description = "Displays read-only codec and buffer telemetry in the player; YouTube retains full playback control."
 ) {
-    dependsOn(sharedExtensionPatch)
+    dependsOn(sharedExtensionPatch, videoInformationPatch, playerOverlayButtonsHookPatch)
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
+        addPlayerBottomButton("Lapp/morphe/extension/youtube/videoplayer/IbrahimVideoControlButton;")
+
         ShouldContinueLoadingFingerprint.let {
             it.method.apply {
                 findInstructionIndicesReversedOrThrow(
