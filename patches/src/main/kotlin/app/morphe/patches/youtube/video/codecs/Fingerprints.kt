@@ -112,6 +112,39 @@ internal object MediaCodecConfigureFingerprint : Fingerprint(
 )
 
 /**
+ * Media3 adapter release call sites. This wraps the entire adapter shutdown (queueing thread,
+ * callback thread, optional stop, and MediaCodec release), not just the final codec.release().
+ */
+internal object Media3MediaCodecAdapterReleaseFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(
+            definingClass = "Landroidx/media3/exoplayer/mediacodec/MediaCodecAdapter;",
+            name = "release",
+            returnType = "V",
+            parameters = listOf()
+        )
+    ),
+    custom = { _, classDef ->
+        !classDef.type.startsWith("Lapp/morphe/")
+    }
+)
+
+/** Legacy ExoPlayer 2 adapter release call sites, retained for compatible YouTube builds. */
+internal object LegacyMediaCodecAdapterReleaseFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(
+            definingClass = "Lcom/google/android/exoplayer2/mediacodec/MediaCodecAdapter;",
+            name = "release",
+            returnType = "V",
+            parameters = listOf()
+        )
+    ),
+    custom = { _, classDef ->
+        !classDef.type.startsWith("Lapp/morphe/")
+    }
+)
+
+/**
  * Direct MediaCodec.release() call sites. The extension releases software AV1 decoders
  * off the playback thread so audio does not stall while the video decoder shuts down.
  */
