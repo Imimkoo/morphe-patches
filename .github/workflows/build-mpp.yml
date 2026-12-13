@@ -55,3 +55,6 @@ jobs:
           path: dist/Morphe-2.4.0-dev.6-AV1-Sticky-Fix.mpp
           if-no-files-found: error
           retention-days: 14
+
+      - name: Confirm requested target version
+        run: echo 'Building Morphe 2.4.0-dev.6'
