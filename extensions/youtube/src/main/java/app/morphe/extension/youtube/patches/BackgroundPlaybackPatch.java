@@ -91,11 +91,21 @@ public class BackgroundPlaybackPatch {
     }
 
     private static void handleScreenOff(Context context) {
-        // Ibrahim background-audio policy:
-        // Screen-off is a video-visibility change, never a playback command.
-        // Do not dispatch KEYCODE_MEDIA_PAUSE and do not queue a deferred pause.
-        pendingAutoPause = false;
-        Logger.printDebug(() -> "Ibrahim: screen turned off; keep audio playing until the user presses Pause.");
+        AutoPauseOnLockMode mode = Settings.AUTO_PAUSE_ON_LOCK.get();
+        if (mode == AutoPauseOnLockMode.OFF) {
+            return;
+        }
+
+        if (mode == AutoPauseOnLockMode.EXCEPT_WIRELESS_AUDIO && isWirelessAudioConnected(context)) {
+            return;
+        }
+
+        VideoState currentState = VideoState.getCurrent();
+        if (currentState == VideoState.PLAYING) {
+            sendPause(context);
+        } else {
+            pendingAutoPause = true;
+        }
     }
 
     private static void sendPause(Context context) {
@@ -219,9 +229,7 @@ public class BackgroundPlaybackPatch {
         // resumes the video if it was playing when the app returns to the foreground.
         BackgroundPlaybackSetting setting = backgroundPlaybackSetting;
         try {
-            return setting != null
-                    && !setting.patch_isBackgroundPlaybackAllowed()
-                    && VideoInformation.wasPlaybackIntendedWhenLeavingForeground();
+            return setting != null && !setting.patch_isBackgroundPlaybackAllowed();
         } catch (Exception ex) {
             Logger.printException(() -> "isAutomaticForegroundPlaybackAllowed failure", ex);
             return false;
