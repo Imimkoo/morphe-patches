@@ -1,4 +1,5 @@
 name: Build Morphe MPP
+# Build the patch package as a standalone MPP artifact.
 
 on:
   pull_request:
