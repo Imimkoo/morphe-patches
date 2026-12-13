@@ -51,7 +51,12 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
         // AbstractPreferenceFragment.onCreate() reads getPreferenceScreen() right after initialize().
         // While the password dialog is showing it must not be null.
         if (getPreferenceScreen() == null) {
-            setPreferenceScreen(getPreferenceManager().createPreferenceScreen(activity));
+            PreferenceScreen placeholder = getPreferenceManager().createPreferenceScreen(activity);
+            // Match the root key declared by morphe_prefs.xml. addPreferencesFromResource()
+            // reuses this screen; without the key PreferenceTranslations rejects the root
+            // before it can translate the settings tree into Arabic.
+            placeholder.setKey("morphe_settings_root_screen_sort_by_key");
+            setPreferenceScreen(placeholder);
         }
 
         IbrahimAccessGate.requestAccess(
