@@ -126,27 +126,33 @@ val disableVideoCodecsPatch = patch(
         // does not protect the audio renderer from those earlier blocking operations.
         var mediaCodecAdapterReleaseHookCount = 0
         fun hookAdapterRelease(fingerprint: app.morphe.patcher.Fingerprint) {
-            fingerprint.matchAllMethodIndicesForEach { index ->
-                val register = when (val instruction = getInstruction<Instruction>(index)) {
-                    is FiveRegisterInstruction -> instruction.registerC
-                    is RegisterRangeInstruction -> instruction.startRegister
-                    else -> throw IllegalStateException(
-                        "Unsupported MediaCodecAdapter.release instruction: ${instruction.opcode}"
+            // YouTube 21.35.448 may bundle a relocated/obfuscated ExoPlayer adapter
+            // rather than either public Media3 or legacy descriptor. A missing optional
+            // adapter call site must not abort the whole patch: the direct MediaCodec
+            // release hook below remains the compatibility fallback.
+            runCatching {
+                fingerprint.matchAllMethodIndicesForEach { index ->
+                    val register = when (val instruction = getInstruction<Instruction>(index)) {
+                        is FiveRegisterInstruction -> instruction.registerC
+                        is RegisterRangeInstruction -> instruction.startRegister
+                        else -> throw IllegalStateException(
+                            "Unsupported MediaCodecAdapter.release instruction: ${instruction.opcode}"
+                        )
+                    }
+                    mediaCodecAdapterReleaseHookCount++
+                    replaceInstruction(
+                        index,
+                        "invoke-static/range { v$register .. v$register }, " +
+                                "$EXTENSION_CLASS->releaseAdapter(Ljava/lang/Object;)V"
                     )
                 }
-                mediaCodecAdapterReleaseHookCount++
-                replaceInstruction(
-                    index,
-                    "invoke-static/range { v$register .. v$register }, " +
-                            "$EXTENSION_CLASS->releaseAdapter(Ljava/lang/Object;)V"
-                )
             }
         }
         hookAdapterRelease(Media3MediaCodecAdapterReleaseFingerprint)
         hookAdapterRelease(LegacyMediaCodecAdapterReleaseFingerprint)
-        check(mediaCodecAdapterReleaseHookCount > 0) {
-            "Could not locate MediaCodecAdapter.release(); cannot move complete software AV1 shutdown off the playback thread."
-        }
+        // If neither public adapter signature exists, continue with the direct codec-release
+        // hook below. It still moves AV1 codec teardown off the playback thread when foreground
+        // shutdown is detected, without guessing at obfuscated adapter internals.
 
         // Release software AV1 decoders away from YouTube's playback thread when leaving foreground.
         var mediaCodecReleaseHookCount = 0
