@@ -82,6 +82,41 @@ public class StreamingDataRequest {
 
     private static volatile ClientType[] clientOrderToUse = ClientType.values();
 
+    private static volatile boolean preferAv1Streams;
+    private static volatile String lastSelectedStreamDiagnostic = "لم يتم اختيار Stream بعد.";
+
+    public static String getLastSelectedStreamDiagnostic() {
+        return lastSelectedStreamDiagnostic;
+    }
+
+    private static void recordSelectedStream(StreamData streamData, ClientType client, boolean hasAv1) {
+        try {
+            PlayerResponse response = PlayerResponse.parseFrom(streamData.streamingData());
+            List<String> videoMimes = new ArrayList<>();
+            if (response.hasStreamingData()) {
+                for (Format format : response.getStreamingData().getAdaptiveFormatsList()) {
+                    String mimeType = format.getMimeType();
+                    if (mimeType != null && mimeType.toLowerCase(java.util.Locale.ROOT).startsWith("video/")
+                            && !videoMimes.contains(mimeType)) {
+                        videoMimes.add(mimeType);
+                    }
+                }
+            }
+            lastSelectedStreamDiagnostic = "Stream client: " + client.name()
+                    + "\nAV1 stream present: " + hasAv1
+                    + "\nVideo MIME formats: " + (videoMimes.isEmpty() ? "unknown" : String.join(", ", videoMimes));
+        } catch (InvalidProtocolBufferException ex) {
+            lastSelectedStreamDiagnostic = "Stream client: " + client.name() + " | could not parse stream formats";
+            Logger.printException(() -> "Could not record selected stream diagnostic", ex);
+        }
+    }
+
+    /** Enabled only when AV1 spoofing and a software-only AV1 decoder are both available. */
+    public static void setPreferAv1Streams(boolean prefer) {
+        preferAv1Streams = prefer;
+        Logger.printDebug(() -> "Prefer AV1 stream across spoof clients: " + prefer);
+    }
+
     public static void setClientOrderToUse(List<ClientType> availableClients, ClientType preferredClient) {
         List<ClientType> orderToUse = buildClientOrder(availableClients, preferredClient);
 
@@ -212,6 +247,22 @@ public class StreamingDataRequest {
      */
     private static final Map<String, ClientType> playerClients = Collections.synchronizedMap(
             Utils.createSizeRestrictedMap(50));
+
+    /**
+     * Last client that supplied an AV1 video stream for each video. A returning foreground
+     * player tries this client first so background audio-only recreation does not silently
+     * switch the video back to another client/codec.
+     */
+    private static final Map<String, ClientType> preferredAv1Clients = Collections.synchronizedMap(
+            Utils.createSizeRestrictedMap(50));
+
+    /** Last AV1 response per video, reused when returning from background audio-only playback. */
+    private record Av1Snapshot(StreamData stream, @Nullable String authorization, long time) {
+    }
+
+    private static final long AV1_SNAPSHOT_MAX_AGE_MS = 30 * 60 * 1000L;
+    private static final Map<String, Av1Snapshot> av1Snapshots = Collections.synchronizedMap(
+            Utils.createSizeRestrictedMap(20));
 
     /**
      * If the last TV SABR response built on the thread is of a live stream, which is fetched again with TV DASH.
@@ -441,6 +492,7 @@ public class StreamingDataRequest {
      * started again, the Mobile Web client is used again with a new session of the website.
      */
     public static void onWebClientFailed(String videoId, String reason) {
+        av1Snapshots.remove(videoId);
         Logger.printDebug(() -> "Mobile Web cannot play: " + videoId + " reason: " + reason);
         synchronized (cache) {
             StreamingDataRequest request = cache.get(videoId);
@@ -459,6 +511,7 @@ public class StreamingDataRequest {
      * This does not know the video, but a reload is rare.
      */
     public static void onPlayerResponseReloadRequested() {
+        av1Snapshots.clear();
         playerResponseReloadCount.incrementAndGet();
     }
 
@@ -962,6 +1015,41 @@ public class StreamingDataRequest {
         return false;
     }
 
+    private static boolean hasAv1AdaptiveFormat(StreamData streamData) {
+        if (streamData == null) return false;
+        try {
+            PlayerResponse response = PlayerResponse.parseFrom(streamData.streamingData());
+            if (!response.hasStreamingData()) return false;
+            for (Format format : response.getStreamingData().getAdaptiveFormatsList()) {
+                String mimeType = format.getMimeType();
+                if (mimeType != null && mimeType.toLowerCase(java.util.Locale.ROOT).contains("av01")) {
+                    return true;
+                }
+            }
+        } catch (InvalidProtocolBufferException ex) {
+            Logger.printException(() -> "Could not inspect spoofed stream codecs", ex);
+        }
+        return false;
+    }
+
+    /** Returns true when a response actually contains a video track to optimize. */
+    private static boolean hasVideoAdaptiveFormat(StreamData streamData) {
+        if (streamData == null) return false;
+        try {
+            PlayerResponse response = PlayerResponse.parseFrom(streamData.streamingData());
+            if (!response.hasStreamingData()) return false;
+            for (Format format : response.getStreamingData().getAdaptiveFormatsList()) {
+                String mimeType = format.getMimeType();
+                if (mimeType != null && mimeType.toLowerCase(java.util.Locale.ROOT).startsWith("video/")) {
+                    return true;
+                }
+            }
+        } catch (InvalidProtocolBufferException ex) {
+            Logger.printException(() -> "Could not inspect video tracks in spoofed stream", ex);
+        }
+        return false;
+    }
+
     private static StreamData fetch(String videoId, Map<String, String> playerHeaders,
                                     boolean includeVideoDetails, ClientType[] clientOrder, boolean isDownload) {
         if (!Utils.isNetworkConnected()) {
@@ -971,24 +1059,58 @@ public class StreamingDataRequest {
 
         final boolean debugEnabled = Logger.isDebugEnabled();
         final long fetchStartTime = System.currentTimeMillis();
+        final boolean seekAv1 = preferAv1Streams && !isDownload;
         String authorization = playerHeaders.get(AUTHORIZATION_HEADER);
 
-        // Retry with different client if empty response body is received.
+        if (seekAv1) {
+            Av1Snapshot snapshot = av1Snapshots.get(videoId);
+            if (snapshot != null && Objects.equals(snapshot.authorization(), authorization)
+                    && System.currentTimeMillis() - snapshot.time() < AV1_SNAPSHOT_MAX_AGE_MS) {
+                Logger.printDebug(() -> "Reusing last AV1 stream for: " + videoId);
+                recordSelectedStream(snapshot.stream(), snapshot.stream().client(), true);
+                return snapshot.stream();
+            }
+            av1Snapshots.remove(videoId);
+        }
+
+        ClientType[] clientsToTry = clientOrder;
+        if (seekAv1) {
+            ClientType previousAv1Client = preferredAv1Clients.get(videoId);
+            if (previousAv1Client != null && !skipClient(previousAv1Client)) {
+                for (int index = 0; index < clientOrder.length; index++) {
+                    if (clientOrder[index] == previousAv1Client && index > 0) {
+                        ClientType[] reordered = new ClientType[clientOrder.length];
+                        reordered[0] = previousAv1Client;
+                        System.arraycopy(clientOrder, 0, reordered, 1, index);
+                        System.arraycopy(clientOrder, index + 1, reordered, index + 1,
+                                clientOrder.length - index - 1);
+                        clientsToTry = reordered;
+                        Logger.printDebug(() -> "Retrying last successful AV1 stream client first for "
+                                + videoId + ": " + previousAv1Client);
+                        break;
+                    }
+                }
+            }
+        }
+        StreamData firstPlayableFallback = null;
+        ClientType firstPlayableFallbackClient = null;
+        int firstPlayableFallbackAttempt = Integer.MAX_VALUE;
+
+        // When AV1 is requested, do not stop at the first valid VP9/AVC response.
+        // Check the configured AV1-capable clients and keep the first playable response
+        // as a safety fallback if none of them supplies an AV1 adaptive format.
         int i = 0;
-        for (ClientType clientType : clientOrder) {
+        for (ClientType clientType : clientsToTry) {
             if (skipClient(clientType)) {
                 continue;
             }
 
-            // Show an error if the last client type fails, or if debug is enabled then show for all attempts.
-            // A download reports its own failure, so it never adds a toast of its own here.
-            final boolean showErrorToast = ((++i == clientOrder.length) || debugEnabled) && !isDownload;
+            final boolean showErrorToast = ((++i == clientsToTry.length) || debugEnabled) && !isDownload;
 
             if (clientType.requireJS) {
                 JavaScriptManager.warmUpInBackground();
             }
             if (clientType.isWebClient()) {
-                // The website makes the streaming session while the player request is made.
                 MwebSiteSession.start(videoId);
             }
 
@@ -1021,23 +1143,57 @@ public class StreamingDataRequest {
                     : resultClientType + " gave no playable streams") + (isDownload ? " (download)" : ""));
 
             if (streamingData != null) {
-                // Stats for nerds and the SABR choice describe what is playing,
-                // so the client is set when the streams are given to the player, and not here.
-                if (!isDownload) {
-                    // The first attempt is with the default client.
-                    PreferredClientCheck.onStreamsFetched(videoId, i == 1, clientType);
+                boolean hasAv1 = hasAv1AdaptiveFormat(streamingData);
+                boolean hasVideo = hasVideoAdaptiveFormat(streamingData);
+                if (hasAv1 && !isDownload) {
+                    preferredAv1Clients.put(videoId, resultClientType);
+                    av1Snapshots.put(videoId, new Av1Snapshot(streamingData, authorization,
+                            System.currentTimeMillis()));
+                }
+                // Background audio-only responses have no video codec to optimize. Accept
+                // them immediately instead of probing every spoof client for an AV1 video
+                // track that is intentionally absent; this avoids delaying audio handoff.
+                if (!seekAv1 || hasAv1 || !hasVideo) {
+                    recordSelectedStream(streamingData, resultClientType, hasAv1);
+                    if (!isDownload) {
+                        PreferredClientCheck.onStreamsFetched(videoId, i == 1, resultClientType);
+                    }
+
+                    if (resultClientType.requireJS) {
+                        Logger.printDebug(() -> "End of fetch for JavaScript required client"
+                                + ", video: " + videoId
+                                + ", hash: " + JavaScriptManager.getJavaScriptHash()
+                                + ", variant: " + JavaScriptManager.getJavaScriptVariant()
+                                + ", took: " + (System.currentTimeMillis() - fetchStartTime) + "ms");
+                    }
+                    if (hasAv1) {
+                        Logger.printDebug(() -> "Selected AV1 stream from spoof client: "
+                                + resultClientType + ", videoId: " + videoId);
+                    }
+                    return streamingData;
                 }
 
-                if (clientType.requireJS) {
-                    Logger.printDebug(() -> "End of fetch for JavaScript required client" +
-                            ", video: " + videoId +
-                            ", hash: " + JavaScriptManager.getJavaScriptHash() +
-                            ", variant: " + JavaScriptManager.getJavaScriptVariant() +
-                            ", took: " + (System.currentTimeMillis() - fetchStartTime) + "ms");
+                if (firstPlayableFallback == null) {
+                    firstPlayableFallback = streamingData;
+                    firstPlayableFallbackClient = resultClientType;
+                    firstPlayableFallbackAttempt = i;
                 }
-
-                return streamingData;
+                Logger.printDebug(() -> "Playable response from " + resultClientType
+                        + " has no AV1 format; trying the next configured client: " + videoId);
             }
+        }
+
+        if (firstPlayableFallback != null) {
+            final StreamData fallback = firstPlayableFallback;
+            final ClientType fallbackClient = firstPlayableFallbackClient;
+            final int fallbackAttempt = firstPlayableFallbackAttempt;
+            Logger.printDebug(() -> "No configured client supplied AV1; using first playable fallback: "
+                    + fallbackClient + ", videoId: " + videoId);
+            recordSelectedStream(fallback, fallbackClient, hasAv1AdaptiveFormat(fallback));
+            if (!isDownload) {
+                PreferredClientCheck.onStreamsFetched(videoId, fallbackAttempt == 1, fallbackClient);
+            }
+            return fallback;
         }
 
         if (isDownload) {
