@@ -1,5 +1,5 @@
 name: Build Morphe MPP
-# Build the patch package as a standalone MPP artifact.
+# Build the MPP package from the exact branch/PR source.
 
 on:
   pull_request:
@@ -23,11 +23,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
@@ -39,31 +39,25 @@ jobs:
           yes | sdkmanager --licenses >/dev/null
           sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Build patches
+      - name: Build MPP
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon --stacktrace :patches:build
+          ./gradlew --no-daemon --stacktrace :patches:buildAndroid -PpatchesName="Morphe Test Build"
 
-      - name: Prepare MPP artifact
+      - name: Verify MPP artifact
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p dist
-          artifact="$(find patches/build/libs -maxdepth 1 -type f -name '*.jar' -print -quit)"
-          test -n "$artifact"
-          cp "$artifact" "dist/Morphe-2.4.0-dev.6-Ibrahim-Background-Audio-Video.mpp"
-          unzip -t "dist/Morphe-2.4.0-dev.6-Ibrahim-Background-Audio-Video.mpp"
+          test -s patches/build/libs/patches-2.4.0-dev.6.mpp
+          unzip -t patches/build/libs/patches-2.4.0-dev.6.mpp
 
       - name: Upload MPP
         uses: actions/upload-artifact@v4
         with:
-          name: Morphe-2.4.0-dev.6-Ibrahim-Background-Audio-Video
-          path: dist/Morphe-2.4.0-dev.6-Ibrahim-Background-Audio-Video.mpp
+          name: Morphe-2.4.0-dev.6-PR22-Ibrahim
+          path: patches/build/libs/patches-2.4.0-dev.6.mpp
           if-no-files-found: error
           retention-days: 14
-
-      - name: Confirm requested target version
-        run: echo 'Building Morphe 2.4.0-dev.6'
