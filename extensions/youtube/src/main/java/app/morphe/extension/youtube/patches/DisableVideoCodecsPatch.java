@@ -18,9 +18,14 @@ import android.os.Build;
 import android.view.Display;
 
 import java.io.IOException;
+import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.Set;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Collections;
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.concurrent.ExecutorService;
@@ -53,10 +58,107 @@ public class DisableVideoCodecsPatch {
         return thread;
     });
 
+    private static final ThreadLocal<Boolean> ADAPTER_RELEASE_THREAD =
+            ThreadLocal.withInitial(() -> false);
+
     // Remember the MIME type configured on each codec instance. This lets background
     // shutdown distinguish a video decoder from the audio decoder without guessing by name.
     private static final Map<MediaCodec, String> CONFIGURED_CODEC_MIME_TYPES =
             Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
+     * Replacement for MediaCodecAdapter.release().
+     *
+     * The asynchronous Media3 adapter shuts down its input queueing and callback HandlerThreads,
+     * then can stop and release the MediaCodec. Those operations all happen inside adapter.release()
+     * and can block ExoPlayer's playback thread. Run the complete AV1 adapter shutdown away from
+     * that thread, irrespective of Activity callback ordering.
+     */
+    public static void releaseAdapter(Object adapter) {
+        if (adapter == null) return;
+
+        MediaCodec codec = findUnderlyingMediaCodec(adapter,
+                Collections.newSetFromMap(new IdentityHashMap<>()), 0);
+        String codecName = null;
+        boolean softwareAv1 = false;
+        try {
+            if (codec != null) {
+                codecName = codec.getName();
+                softwareAv1 = VideoFormat.isSoftwareAv1DecoderName(codecName);
+            }
+        } catch (Throwable error) {
+            Logger.printDebug(() -> "Ibrahim: could not inspect MediaCodecAdapter before release: "
+                    + error.getClass().getSimpleName());
+        }
+
+        if (!softwareAv1) {
+            invokeAdapterRelease(adapter);
+            return;
+        }
+
+        final String releasedCodecName = codecName;
+        final String adapterName = adapter.getClass().getName();
+        Logger.printDebug(() -> "Ibrahim: queuing complete AV1 adapter shutdown: "
+                + releasedCodecName + " via " + adapterName);
+        CODEC_RELEASE_EXECUTOR.execute(() -> {
+            ADAPTER_RELEASE_THREAD.set(true);
+            long start = android.os.SystemClock.elapsedRealtime();
+            try {
+                invokeAdapterRelease(adapter);
+                long duration = android.os.SystemClock.elapsedRealtime() - start;
+                Logger.printDebug(() -> "Ibrahim: complete AV1 adapter shutdown finished in "
+                        + duration + "ms: " + releasedCodecName);
+            } finally {
+                ADAPTER_RELEASE_THREAD.remove();
+            }
+        });
+    }
+
+    @Nullable
+    private static MediaCodec findUnderlyingMediaCodec(Object candidate, Set<Object> visited, int depth) {
+        if (candidate == null || depth > 4 || !visited.add(candidate)) return null;
+        if (candidate instanceof MediaCodec mediaCodec) return mediaCodec;
+
+        Class<?> type = candidate.getClass();
+        while (type != null && type != Object.class) {
+            for (Field field : type.getDeclaredFields()) {
+                if (java.lang.reflect.Modifier.isStatic(field.getModifiers())
+                        || field.getType().isPrimitive()) continue;
+                try {
+                    field.setAccessible(true);
+                    Object value = field.get(candidate);
+                    if (value instanceof MediaCodec mediaCodec) return mediaCodec;
+
+                    // Follow only adapter/delegate objects. Do not walk Android framework internals.
+                    String fieldType = field.getType().getName();
+                    if (value != null && (fieldType.contains("MediaCodecAdapter")
+                            || value.getClass().getName().contains("MediaCodecAdapter"))) {
+                        MediaCodec nested = findUnderlyingMediaCodec(value, visited, depth + 1);
+                        if (nested != null) return nested;
+                    }
+                } catch (Throwable ignored) {
+                    // Try the next field; unknown wrappers will safely use synchronous release.
+                }
+            }
+            type = type.getSuperclass();
+        }
+        return null;
+    }
+
+    private static void invokeAdapterRelease(Object adapter) {
+        try {
+            Method release = adapter.getClass().getMethod("release");
+            release.setAccessible(true);
+            release.invoke(adapter);
+        } catch (InvocationTargetException ex) {
+            Throwable cause = ex.getCause();
+            if (cause instanceof RuntimeException runtimeException) throw runtimeException;
+            if (cause instanceof Error error) throw error;
+            throw new IllegalStateException("MediaCodecAdapter.release failed", cause);
+        } catch (ReflectiveOperationException ex) {
+            throw new IllegalStateException("Could not invoke MediaCodecAdapter.release", ex);
+        }
+    }
 
     /**
      * Replacement for YouTube's MediaCodec.release() call sites.
@@ -65,6 +167,13 @@ public class DisableVideoCodecsPatch {
      */
     public static void release(MediaCodec codec) {
         if (codec == null) return;
+        // The complete adapter is already being released on our worker thread.
+        // Avoid queueing the underlying MediaCodec.release() a second time.
+        if (Boolean.TRUE.equals(ADAPTER_RELEASE_THREAD.get())) {
+            CONFIGURED_CODEC_MIME_TYPES.remove(codec);
+            codec.release();
+            return;
+        }
         boolean videoCodec = false;
         String codecName = "unknown";
         try {
