@@ -24,8 +24,6 @@ import java.lang.reflect.Method;
 import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Set;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.concurrent.ExecutorService;
@@ -37,8 +35,8 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
- * Preserves HDR controls and routes AV1 decoder creation to a verified software-only
- * Android MediaCodec. AV1 hardware decoders are never used through the hooked paths.
+ * Preserves HDR controls and the background video-decoder release workaround.
+ * Codec capability checks and decoder selection remain native to YouTube/Android.
  */
 @SuppressWarnings({"unused", "deprecation", "RedundantSuppression"})
 public class DisableVideoCodecsPatch {
@@ -264,10 +262,8 @@ public class DisableVideoCodecsPatch {
      * The MediaCodec creation hooks below then select that decoder by name.
      */
     public static int getCodecSupportOverride(String mimeType) {
-        if (!"video/av01".equalsIgnoreCase(mimeType)) {
-            return -1;
-        }
-        return VideoFormat.hasSoftwareAv1Decoder() ? 1 : 0;
+        // No override: use YouTube's native codec capability check.
+        return -1;
     }
 
     /**
@@ -276,11 +272,7 @@ public class DisableVideoCodecsPatch {
      * decoder. If none exists, fail this AV1 initialization so the player can try VP9/AVC.
      */
     public static MediaCodec createByCodecName(String requestedCodecName) throws IOException {
-        if (VideoFormat.isAv1DecoderName(requestedCodecName)) {
-            // Do not inherit YouTube's requested AV1 implementation: always apply
-            // Ibrahim's ranked software-only list (platform C2 first, dav1d fallback).
-            return createSoftwareAv1Decoder(null);
-        }
+        // Pass through the exact codec selected by YouTube.
         return MediaCodec.createByCodecName(requestedCodecName);
     }
 
@@ -289,10 +281,8 @@ public class DisableVideoCodecsPatch {
      * That selector may choose a hardware decoder.
      */
     public static MediaCodec createDecoderByType(String mimeType) throws IOException {
-        if (!"video/av01".equalsIgnoreCase(mimeType)) {
-            return MediaCodec.createDecoderByType(mimeType);
-        }
-        return createSoftwareAv1Decoder(null);
+        // Pass through Android's native MIME-based decoder selection.
+        return MediaCodec.createDecoderByType(mimeType);
     }
 
     /**
@@ -319,46 +309,6 @@ public class DisableVideoCodecsPatch {
                 ? format.getInteger(MediaFormat.KEY_HEIGHT) : 0;
         VideoFormat.recordConfiguredVideoDecoder(codec.getName(), mimeType, width, height);
     }
-
-    /**
-     * Try every verified software-only AV1 decoder in priority order.
-     * A failed software implementation falls through to the next software one;
-     * hardware AV1 is never used as a fallback.
-     */
-    private static MediaCodec createSoftwareAv1Decoder(String preferredName) throws IOException {
-        String[] available = VideoFormat.getSoftwareAv1DecoderNames();
-        List<String> candidates = new ArrayList<>();
-        if (preferredName != null && VideoFormat.isSoftwareAv1DecoderName(preferredName)) {
-            candidates.add(preferredName);
-        }
-        for (String name : available) {
-            if (VideoFormat.isSoftwareAv1DecoderName(name) && !candidates.contains(name)) {
-                candidates.add(name);
-            }
-        }
-        if (candidates.isEmpty()) {
-            throw new IOException("No software-only AV1 decoder is available; hardware AV1 is disabled.");
-        }
-
-        Exception lastFailure = null;
-        for (String name : candidates) {
-            try {
-                MediaCodec codec = MediaCodec.createByCodecName(name);
-                VideoFormat.recordAv1DecoderCreated(codec.getName());
-                Logger.printDebug(() -> "Created software-only AV1 decoder: " + codec.getName());
-                return codec;
-            } catch (IOException | RuntimeException ex) {
-                lastFailure = ex;
-                Logger.printException(() -> "Software AV1 decoder creation failed: " + name, ex);
-            }
-        }
-
-        IOException failure = new IOException(
-                "All available software-only AV1 decoders failed to initialize; hardware AV1 remains disabled.");
-        if (lastFailure != null) failure.initCause(lastFailure);
-        throw failure;
-    }
-
 
     /** Injection point for the independent HDR settings. */
     public static int[] overrideSupportedHdrTypes(Display.HdrCapabilities capabilities) {
