@@ -173,15 +173,18 @@ public final class VideoInformation extends BaseVideoInformation {
     private static Boolean readPlayerPlaybackIntent(@Nullable ExoPlayerInterface player) {
         if (player == null) return null;
 
-        // Direct injected interface avoids reflection over a changing/obfuscated implementation.
+        // Reflection avoids a hard symbolic dependency on androidx.media3.common.Player.
+        // Some YouTube 21.35.448 builds do not package that interface, so an injected
+        // invoke-interface reference crashes during Activity.onPause().
         try {
-            return player.patch_getPlayWhenReady();
+            Object value = player.getClass().getMethod("getPlayWhenReady").invoke(player);
+            if (value instanceof Boolean) return (Boolean) value;
         } catch (Exception ex) {
-            Logger.printDebug(() -> "Ibrahim could not read ExoPlayer playWhenReady: "
+            Logger.printDebug(() -> "Ibrahim could not reflect ExoPlayer playWhenReady: "
                     + ex.getClass().getSimpleName());
         }
 
-        // Compatibility fallback for player wrappers that do not expose getPlayWhenReady().
+        // Fallback for player wrappers that do not expose getPlayWhenReady().
         try {
             Object value = player.getClass().getMethod("isPlaying").invoke(player);
             if (value instanceof Boolean) return (Boolean) value;
