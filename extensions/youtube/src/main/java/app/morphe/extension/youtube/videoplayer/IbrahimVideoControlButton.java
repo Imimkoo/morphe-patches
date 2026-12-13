@@ -128,8 +128,8 @@ public final class IbrahimVideoControlButton {
         activity.getWindow().getDecorView().post(() -> {
             if (activity.isFinishing() || activity.isDestroyed()) return;
             new AlertDialog.Builder(activity)
-                    .setTitle("Ibrahim")
-                    .setMessage("مرحبًا بك في إعدادات إبراهيم للفيديو.")
+                    .setTitle("مرحبًا إبراهيم")
+                    .setMessage("مرحبًا بك في إعدادات إبراهيم للفيديو.\nرقم التواصل: 01099684558")
                     .setPositiveButton("ابدأ", null)
                     .show();
         });
