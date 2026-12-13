@@ -31,6 +31,8 @@ import java.util.WeakHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import androidx.annotation.Nullable;
+
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -108,6 +110,9 @@ public class DisableVideoCodecsPatch {
                 long duration = android.os.SystemClock.elapsedRealtime() - start;
                 Logger.printDebug(() -> "Ibrahim: complete AV1 adapter shutdown finished in "
                         + duration + "ms: " + releasedCodecName);
+            } catch (Throwable error) {
+                Logger.printException(() -> "Ibrahim: complete AV1 adapter shutdown failed: "
+                        + releasedCodecName, error);
             } finally {
                 ADAPTER_RELEASE_THREAD.remove();
             }
