@@ -632,6 +632,9 @@ public final class VideoInformation extends BaseVideoInformation {
                 if (preferredVideoMimeTypes.length == 0) {
                     preferredVideoMimeTypes = getLastConfiguredVideoMimeType();
                 }
+                if (preferredVideoMimeTypes == null || preferredVideoMimeTypes.length == 0) {
+                    preferredVideoMimeTypes = VideoFormat.mimeTypesForVideo(getStartingOrPlayingVideoId());
+                }
                 if (preferredVideoMimeTypes.length > 0) {
                     backgroundVideoMimeTypesByPlayer.put(playerObject, preferredVideoMimeTypes.clone());
                     lastBackgroundVideoMimeTypes = preferredVideoMimeTypes.clone();
