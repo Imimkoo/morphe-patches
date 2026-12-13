@@ -31,6 +31,14 @@ public class SpoofVideoStreamsPatch {
      * Injection point.
      */
     public static void setClientOrderToUse() {
+        // One-time migration from Ibrahim's former forced visionOS/AV1 profile.
+        // Only the old spoof switches are reset; the rest of the user's settings and access gate stay intact.
+        if (!Settings.IBRAHIM_NATIVE_PLAYBACK_MIGRATED.get()) {
+            Settings.SPOOF_VIDEO_STREAMS.save(false);
+            Settings.SPOOF_VIDEO_STREAMS_AV1.save(false);
+            Settings.IBRAHIM_NATIVE_PLAYBACK_MIGRATED.save(true);
+        }
+
         ClientType client = Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get();
 
         // Use the Android XR or visionOS client that has AV1 if user settings allow it.
