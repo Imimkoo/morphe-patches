@@ -331,7 +331,7 @@ public final class VideoInformation extends BaseVideoInformation {
             lastBufferSessionPositionMs = -1L;
             Logger.printDebug(() -> "Starting new Ibrahim buffer session for video: " + videoId);
             SpoofVideoStreamsPatch.onPlaybackStarted();
-            PlaybackBufferPatch.onPlaybackStarted();
+
         } catch (Exception ex) {
             Logger.printException(() -> "Could not update Ibrahim video buffer session", ex);
         }
@@ -392,7 +392,7 @@ public final class VideoInformation extends BaseVideoInformation {
         if (previousPositionMs >= 0L && positionMs + 2000L < previousPositionMs) {
             Logger.printDebug(() -> "Resetting Ibrahim buffer timeline after backward seek");
             SpoofVideoStreamsPatch.onPlaybackStarted();
-            PlaybackBufferPatch.onPlaybackStarted();
+
         }
         lastBufferSessionPositionMs = positionMs;
         SpoofVideoStreamsPatch.onPlaybackTime(positionMs);
