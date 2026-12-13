@@ -173,10 +173,9 @@ public final class VideoInformation extends BaseVideoInformation {
     private static Boolean readPlayerPlaybackIntent(@Nullable ExoPlayerInterface player) {
         if (player == null) return null;
 
-        // Media3 Player.getPlayWhenReady() reports intent even while the stream buffers.
+        // Direct injected interface avoids reflection over a changing/obfuscated implementation.
         try {
-            Object value = player.getClass().getMethod("getPlayWhenReady").invoke(player);
-            if (value instanceof Boolean) return (Boolean) value;
+            return player.patch_getPlayWhenReady();
         } catch (Exception ex) {
             Logger.printDebug(() -> "Ibrahim could not read ExoPlayer playWhenReady: "
                     + ex.getClass().getSimpleName());

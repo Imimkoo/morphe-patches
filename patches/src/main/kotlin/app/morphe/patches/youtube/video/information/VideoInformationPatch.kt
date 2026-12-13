@@ -643,6 +643,17 @@ internal fun addExoPlayerHooks(extensionClass: String) {
                 return-void
             """
         )
+
+        // Read the canonical Media3 play intent before YouTube's background handoff.
+        addPatchInterface(
+            EXTENSION_EXOPLAYER_INTERFACE,
+            "patch_getPlayWhenReady",
+            """
+                invoke-interface { p0 }, Landroidx/media3/common/Player;->getPlayWhenReady()Z
+                move-result v0
+                return v0
+            """
+        )
     }
 }
 
