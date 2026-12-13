@@ -53,8 +53,9 @@ public class SpoofVideoStreamsPatch {
         }
     }
 
-    private static final boolean SPOOF_VIDEO_STREAMS = isPatchIncluded()
-            && SharedYouTubeSettings.SPOOF_VIDEO_STREAMS.get();
+    private static boolean isSpoofVideoStreamsEnabled() {
+        return isPatchIncluded() && SharedYouTubeSettings.SPOOF_VIDEO_STREAMS.get();
+    }
 
     @NonNull
     private static volatile Locale localeOverride = AppLanguage.DEFAULT.getLocale();
