@@ -294,33 +294,6 @@ public class SpoofVideoStreamsPatch {
         return SPOOF_VIDEO_STREAMS;
     }
 
-    /** Playback clock hooks shared by SABR clients, independent of the selected spoof client. */
-    public static void onPlaybackStarted() {
-        if (SPOOF_VIDEO_STREAMS) {
-            SabrReadaheadLimit.onPlaybackStarted();
-        }
-    }
-
-    public static void onPlaybackTime(long positionMs) {
-        if (SPOOF_VIDEO_STREAMS) {
-            SabrReadaheadLimit.onPlaybackTime(positionMs);
-        }
-    }
-
-    /** Shared time targets for the SABR and ExoPlayer buffer adapters. */
-    public static long getVideoBufferTargetMs() {
-        return SabrReadaheadLimit.getConfiguredVideoTargetMs();
-    }
-
-    /** Live SABR buffered-ahead estimate; -1 when the current player path cannot report it. */
-    public static long getVideoBufferedAheadMs() {
-        return SabrReadaheadLimit.getBufferedAheadMs();
-    }
-
-    public static long getVideoBufferResumeMs(long targetMs) {
-        return SabrReadaheadLimit.getConfiguredVideoResumeMs(targetMs);
-    }
-
     /**
      * Injection point.
      * Only invoked when playing a live stream on an Apple client.
