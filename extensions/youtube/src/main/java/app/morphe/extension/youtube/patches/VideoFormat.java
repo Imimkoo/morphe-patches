@@ -41,6 +41,10 @@ public final class VideoFormat {
     private static volatile String lastCreatedAv1DecoderName;
     private static volatile String lastConfiguredVideoDecoderDiagnostic = "لم يتم تهيئة مفكك فيديو بعد.";
 
+    // A failed AV1 attempt is remembered per video so a real failure can use VP9/AVC.
+    private static final java.util.Set<String> AV1_FAILED_VIDEOS =
+            Collections.synchronizedSet(new java.util.HashSet<String>());
+
     /** Last successfully configured video format per video, retained across audio-only playback. */
     private static final Map<String, PlaybackCodecProfile> PLAYBACK_PROFILES =
             Collections.synchronizedMap(new LinkedHashMap<String, PlaybackCodecProfile>(32, 0.75f, true) {
@@ -459,11 +463,42 @@ public final class VideoFormat {
         int rank = codecRankForMime(mimeType);
         String videoId = VideoInformation.getStartingOrPlayingVideoId();
         if (rank > 0 && videoId != null && !videoId.isEmpty()) {
+            PlaybackCodecProfile old = PLAYBACK_PROFILES.get(videoId);
+            boolean keepAv1 = old != null
+                    && old.codecRank == 3
+                    && rank != 3
+                    && hasSoftwareAv1Decoder()
+                    && !AV1_FAILED_VIDEOS.contains(videoId);
+            if (keepAv1) {
+                Logger.printDebug(() -> "Keeping AV1 profile, ignoring transient downgrade for " + videoId);
+                return;
+            }
+            if (rank == 3) AV1_FAILED_VIDEOS.remove(videoId);
             PLAYBACK_PROFILES.put(videoId, new PlaybackCodecProfile(rank, width, height));
             Logger.printDebug(() -> "Saved codec profile for video " + videoId + ": "
                     + mimeType + " " + width + "x" + height);
         }
         Logger.printDebug(() -> "Configured video decoder: " + diagnostic);
+    }
+
+    public static void recordAv1Failure(@Nullable String videoId) {
+        if (videoId != null && !videoId.isEmpty()) {
+            AV1_FAILED_VIDEOS.add(videoId);
+            Logger.printDebug(() -> "Recorded AV1 decoder failure for video " + videoId);
+        }
+    }
+
+    @NonNull
+    public static String[] mimeTypesForVideo(@Nullable String videoId) {
+        if (videoId == null) return new String[0];
+        PlaybackCodecProfile profile = PLAYBACK_PROFILES.get(videoId);
+        if (profile == null) return new String[0];
+        switch (profile.codecRank) {
+            case 3: return new String[]{"video/av01"};
+            case 2: return new String[]{"video/x-vnd.on2.vp9"};
+            case 1: return new String[]{"video/avc"};
+            default: return new String[0];
+        }
     }
 
     @NonNull
