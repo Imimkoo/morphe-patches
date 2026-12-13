@@ -69,13 +69,13 @@ public final class VideoFormat {
     /**
      * Injection point.
      */
-    public static List<FormatInterface> hookAdaptiveFormats(@Nullable String videoId, @NonNull List<FormatInterface> adaptiveFormats) {
-        List<FormatInterface> formats = prioritizeCodecs(videoId, adaptiveFormats);
-        DisableVideoCodecsPatch.observeAdaptiveFormats(videoId, false);
-
-        return Utils.isNotEmpty(videoId) && !"zzzzzzzzzzz".equals(videoId) && !formats.isEmpty()
-                ? privateHookAdaptiveFormats(videoId, formats)
-                : formats;
+    /**
+     * Keep YouTube's own adaptive-format order and availability unchanged.
+     * This class only retains the codec diagnostic used by the Ibrahim player HUD.
+     */
+    public static List<FormatInterface> hookAdaptiveFormats(@Nullable String videoId,
+                                                              @NonNull List<FormatInterface> adaptiveFormats) {
+        return adaptiveFormats;
     }
 
     private static List<FormatInterface> privateHookAdaptiveFormats(@NonNull String videoId, @NonNull List<FormatInterface> adaptiveFormats) {
