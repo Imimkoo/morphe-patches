@@ -2,10 +2,6 @@ name: Build Morphe MPP
 # Build the MPP package from the exact branch/PR source.
 
 on:
-  pull_request:
-    branches:
-      - main
-      - dev
   push:
     branches:
       - ibrahim/fix-paused-av1-vp9-lifecycle
