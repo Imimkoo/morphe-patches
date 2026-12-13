@@ -15,8 +15,6 @@ import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreferen
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.spoof.spoofVideoStreamsPatch
-import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
-import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
 import app.morphe.patches.youtube.misc.extension.hooks.YouTubeApplicationInitFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_31_or_greater
@@ -28,8 +26,6 @@ import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.YouTubeActivityOnCreateFingerprint
-import app.morphe.patches.youtube.video.buffer.playbackBufferPatch
-import app.morphe.patches.youtube.video.information.videoInformationPatch
 
 val spoofVideoStreamsPatch = spoofVideoStreamsPatch(
     extensionClass = "Lapp/morphe/extension/youtube/patches/spoof/SpoofVideoStreamsPatch;",
@@ -38,10 +34,15 @@ val spoofVideoStreamsPatch = spoofVideoStreamsPatch(
         YouTubeActivityOnCreateFingerprint,
         YouTubeApplicationInitFingerprint
     ),
-    fixParsePlaybackResponseFeatureFlag = { true },
-    fixMediaSessionFeatureFlag = { is_20_39_or_greater },
+    fixParsePlaybackResponseFeatureFlag = {
+        true
+    },
+    fixMediaSessionFeatureFlag = {
+        is_20_39_or_greater
+    },
     fixReelItemWatchResponseFeatureFlag = {
-        // Flag has existed since at least 20.05, but only recently has it been causing issues.
+        // Flag has existed since at least 20.05,
+        // but only recently has been causing issues.
         is_20_31_or_greater
     },
     // 21.11 and 21.12 do not have the cuepoint list class, and pass the cuepoint list as bytes.
@@ -49,18 +50,17 @@ val spoofVideoStreamsPatch = spoofVideoStreamsPatch(
 
     block = {
         compatibleWith(COMPATIBILITY_YOUTUBE)
+
         dependsOn(
             sharedExtensionPatch,
             userAgentClientSpoofPatch,
             settingsPatch,
-            versionCheckPatch,
-            videoInformationPatch,
-            playbackBufferPatch,
-            playerOverlayButtonsHookPatch
+            versionCheckPatch
         )
     },
 
     executeBlock = {
+
         PreferenceScreen.MISC.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_spoof_video_streams_screen",
@@ -73,6 +73,7 @@ val spoofVideoStreamsPatch = spoofVideoStreamsPatch(
                     ),
                     ListPreference("morphe_spoof_video_streams_client_type"),
                     NonInteractivePreference(
+                        // Requires a key and title but the actual text is chosen at runtime.
                         key = "morphe_spoof_video_streams_about",
                         summaryKey = null,
                         tag = "app.morphe.extension.youtube.settings.preference.SpoofVideoStreamsSideEffectsPreference"
@@ -93,8 +94,5 @@ val spoofVideoStreamsPatch = spoofVideoStreamsPatch(
                 )
             )
         )
-
-        // This is only a live readout; it never changes the player's buffer or codec choices.
-        addPlayerBottomButton("Lapp/morphe/extension/youtube/videoplayer/IbrahimVideoControlButton;")
     }
 )
