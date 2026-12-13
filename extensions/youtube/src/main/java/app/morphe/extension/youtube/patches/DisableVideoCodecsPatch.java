@@ -69,10 +69,9 @@ public class DisableVideoCodecsPatch {
     /**
      * Replacement for MediaCodecAdapter.release().
      *
-     * The asynchronous Media3 adapter shuts down its input queueing and callback HandlerThreads,
-     * then can stop and release the MediaCodec. Those operations all happen inside adapter.release()
-     * and can block ExoPlayer's playback thread. Run the complete AV1 adapter shutdown away from
-     * that thread, irrespective of Activity callback ordering.
+     * Adapter shutdown can stop/release the video decoder and join internal queue/callback
+     * threads on ExoPlayer's playback thread. During background transition, move the entire
+     * video-adapter shutdown off that thread so it cannot delay the separate audio renderer.
      */
     public static void releaseAdapter(Object adapter) {
         if (adapter == null) return;
@@ -80,25 +79,30 @@ public class DisableVideoCodecsPatch {
         MediaCodec codec = findUnderlyingMediaCodec(adapter,
                 Collections.newSetFromMap(new IdentityHashMap<>()), 0);
         String codecName = null;
-        boolean softwareAv1 = false;
+        boolean videoCodec = false;
         try {
             if (codec != null) {
                 codecName = codec.getName();
-                softwareAv1 = VideoFormat.isSoftwareAv1DecoderName(codecName);
+                String configuredMime = CONFIGURED_CODEC_MIME_TYPES.get(codec);
+                videoCodec = (configuredMime != null
+                        && configuredMime.regionMatches(true, 0, "video/", 0, 6))
+                        || VideoFormat.isSoftwareVideoDecoderName(codecName);
             }
         } catch (Throwable error) {
             Logger.printDebug(() -> "Ibrahim: could not inspect MediaCodecAdapter before release: "
                     + error.getClass().getSimpleName());
         }
 
-        if (!softwareAv1) {
+        // Only move video adapter teardown off the playback thread during a real background
+        // transition. Audio adapters and foreground codec switches retain native release timing.
+        if (!VideoInformation.isLeavingForeground() || !videoCodec) {
             invokeAdapterRelease(adapter);
             return;
         }
 
         final String releasedCodecName = codecName;
         final String adapterName = adapter.getClass().getName();
-        Logger.printDebug(() -> "Ibrahim: queuing complete AV1 adapter shutdown: "
+        Logger.printDebug(() -> "Ibrahim: queuing complete video adapter shutdown: "
                 + releasedCodecName + " via " + adapterName);
         CODEC_RELEASE_EXECUTOR.execute(() -> {
             ADAPTER_RELEASE_THREAD.set(true);
