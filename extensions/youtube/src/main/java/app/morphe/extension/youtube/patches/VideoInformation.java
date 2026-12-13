@@ -15,6 +15,8 @@ import android.app.Application;
 import android.content.Context;
 import android.icu.text.NumberFormat;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
@@ -149,6 +151,14 @@ public final class VideoInformation extends BaseVideoInformation {
     private static volatile boolean backgroundPlaybackActive;
 
     private static volatile boolean leavingForeground;
+
+    // Foreground restoration can race YouTube's recreation of its audio-only player.
+    // Retry video-track re-selection across the activity/player resume window.
+    private static final Handler FOREGROUND_VIDEO_RESTORE_HANDLER =
+            new Handler(Looper.getMainLooper());
+    private static volatile int foregroundVideoRestoreGeneration;
+    private static final long[] FOREGROUND_VIDEO_RESTORE_DELAYS_MS =
+            new long[]{0L, 300L, 800L, 1600L, 2800L};
 
     /** True from the moment an activity pauses until the app is started/resumed again. */
     public static boolean isLeavingForeground() {
@@ -465,6 +475,9 @@ public final class VideoInformation extends BaseVideoInformation {
                     @Override
                     public void onActivityResumed(Activity activity) {
                         leavingForeground = false;
+                        if (!backgroundPlaybackActive) {
+                            scheduleForegroundVideoRestore();
+                        }
                     }
 
                     @Override
@@ -554,9 +567,16 @@ public final class VideoInformation extends BaseVideoInformation {
      * package/API surface, and a direct Player type reference can crash class resolution.
      */
     public static void setVideoTrackDisabled(Object playerObject, boolean disabled) {
+        setVideoTrackDisabled(playerObject, disabled, false);
+    }
+
+    /**
+     * Foreground restoration also handles a replacement ExoPlayer whose selection parameters
+     * were inherited from the previous audio-only player and therefore are not in our identity set.
+     */
+    private static void setVideoTrackDisabled(Object playerObject, boolean disabled, boolean forceRestore) {
         if (playerObject == null) return;
-        if (!disabled && !playersWithVideoTrackDisabled.contains(playerObject)) {
-            // A distinct audio-only replacement was never changed; leave its audio parameters alone.
+        if (!disabled && !forceRestore && !playersWithVideoTrackDisabled.contains(playerObject)) {
             return;
         }
         try {
@@ -586,6 +606,22 @@ public final class VideoInformation extends BaseVideoInformation {
             Method getParameters = playerObject.getClass().getMethod("getTrackSelectionParameters");
             Object parameters = getParameters.invoke(playerObject);
             if (parameters == null) return;
+
+            // Skip repeated restore attempts once this player already has video selection enabled.
+            // The parameters flag is independent of whether track groups have finished preparing.
+            if (!disabled && forceRestore) {
+                try {
+                    Method isTrackTypeDisabled = parameters.getClass()
+                            .getMethod("isTrackTypeDisabled", int.class);
+                    if (!Boolean.TRUE.equals(isTrackTypeDisabled.invoke(parameters, 2))) {
+                        playersWithVideoTrackDisabled.remove(playerObject);
+                        backgroundVideoMimeTypesByPlayer.remove(playerObject);
+                        return;
+                    }
+                } catch (NoSuchMethodException ignored) {
+                    // Older/relocated implementations may not expose this read-only accessor.
+                }
+            }
 
             // Change only TRACK_TYPE_VIDEO (2); audio selection, renderer and playback stay active.
             Object builder = parameters.getClass().getMethod("buildUpon").invoke(parameters);
@@ -686,8 +722,15 @@ public final class VideoInformation extends BaseVideoInformation {
     }
 
     private static void setBackgroundPlaybackActive(boolean background) {
-        if (backgroundPlaybackActive == background) return;
+        if (backgroundPlaybackActive == background) {
+            if (!background) scheduleForegroundVideoRestore();
+            return;
+        }
         backgroundPlaybackActive = background;
+        if (background) {
+            // Invalidate pending foreground retries before disabling video.
+            foregroundVideoRestoreGeneration++;
+        }
         Utils.runOnMainThreadNowOrLater(() -> {
             for (WeakReference<ExoPlayerInterface> reference : exoPlayerInstances) {
                 ExoPlayerInterface player = reference.get();
@@ -696,7 +739,12 @@ public final class VideoInformation extends BaseVideoInformation {
                     continue;
                 }
                 try {
-                    player.patch_setVideoTrackDisabled(background);
+                    if (background) {
+                        player.patch_setVideoTrackDisabled(true);
+                    } else {
+                        // Force restore even if YouTube recreated its player while audio-only.
+                        setVideoTrackDisabled(player, false, true);
+                    }
                 } catch (Exception ex) {
                     Logger.printException(() -> "Could not toggle background video track", ex);
                 }
@@ -704,6 +752,41 @@ public final class VideoInformation extends BaseVideoInformation {
             Logger.printDebug(() -> "Ibrahim background playback: video track disabled="
                     + background + "; audio track remains enabled");
         });
+        if (!background) scheduleForegroundVideoRestore();
+    }
+
+    /**
+     * Re-enable only video track selection after returning from the background. YouTube can
+     * replace its ExoPlayer after the first activity callback, so retry during player recreation.
+     * The repeated calls are idempotent and never call prepare(), seekTo(), or pause the audio track.
+     */
+    private static void scheduleForegroundVideoRestore() {
+        final int generation = ++foregroundVideoRestoreGeneration;
+        for (long delayMs : FOREGROUND_VIDEO_RESTORE_DELAYS_MS) {
+            FOREGROUND_VIDEO_RESTORE_HANDLER.postDelayed(() -> {
+                if (generation != foregroundVideoRestoreGeneration
+                        || leavingForeground || backgroundPlaybackActive) {
+                    return;
+                }
+                restoreForegroundVideoTracks();
+            }, delayMs);
+        }
+    }
+
+    private static void restoreForegroundVideoTracks() {
+        for (WeakReference<ExoPlayerInterface> reference : exoPlayerInstances) {
+            ExoPlayerInterface player = reference.get();
+            if (player == null) {
+                exoPlayerInstances.remove(reference);
+                continue;
+            }
+            try {
+                setVideoTrackDisabled(player, false, true);
+            } catch (Throwable error) {
+                Logger.printDebug(() -> "Ibrahim foreground video restore retry failed: "
+                        + error.getClass().getSimpleName());
+            }
+        }
     }
 
     /**
@@ -750,6 +833,9 @@ public final class VideoInformation extends BaseVideoInformation {
                         }
                     }
                 });
+            } else {
+                // A replacement player may be created after onActivityStarted/onActivityResumed.
+                scheduleForegroundVideoRestore();
             }
         } catch (Exception ex) {
             Logger.printException(() -> "initializeExoPlayer failure", ex);
