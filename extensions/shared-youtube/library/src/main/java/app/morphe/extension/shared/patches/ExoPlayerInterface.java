@@ -7,4 +7,7 @@ public interface ExoPlayerInterface {
     // Method is added during patching.
     void patch_setPlaybackParameters(float speed, float pitch);
 
+    // Native Player intent: false means playback is paused, even if it is ready.
+    boolean patch_getPlayWhenReady();
+
 }

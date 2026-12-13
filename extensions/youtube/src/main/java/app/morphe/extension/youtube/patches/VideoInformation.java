@@ -129,9 +129,46 @@ public final class VideoInformation extends BaseVideoInformation {
     private static volatile boolean activityLifecycleCallbacksRegistered;
     private static volatile boolean leavingForeground;
 
+    // Snapshot the native ExoPlayer intent at the exact background transition.
+    // Unknown state is treated as "do not offload" to avoid racing a paused player.
+    private static volatile boolean playbackIntentAtBackgroundKnown;
+    private static volatile boolean playbackIntentAtBackground;
+
     /** True from the moment an activity pauses until the app is started/resumed again. */
     public static boolean isLeavingForeground() {
         return leavingForeground;
+    }
+
+    /**
+     * Offload video decoder teardown only when the native player still intended to play
+     * as the app left the foreground. A manually paused player must keep ordered,
+     * synchronous teardown; unknown player state also takes the synchronous path.
+     */
+    public static boolean shouldOffloadVideoCodecRelease() {
+        return leavingForeground && playbackIntentAtBackgroundKnown && playbackIntentAtBackground;
+    }
+
+    private static void capturePlaybackIntentBeforeBackground() {
+        playbackIntentAtBackgroundKnown = false;
+        playbackIntentAtBackground = false;
+
+        ExoPlayerInterface player = exoPlayerImplRef == null ? null : exoPlayerImplRef.get();
+        if (player == null) {
+            Logger.printDebug(() -> "Ibrahim: ExoPlayer playWhenReady unavailable at background transition");
+            return;
+        }
+
+        try {
+            // Activity lifecycle callbacks run on the application's main looper.
+            // ExoPlayer's application-facing state is read here; no renderer/track mutation occurs.
+            final boolean playWhenReady = player.patch_getPlayWhenReady();
+            playbackIntentAtBackground = playWhenReady;
+            playbackIntentAtBackgroundKnown = true;
+            Logger.printDebug(() -> "Ibrahim: background playWhenReady snapshot = " + playWhenReady);
+        } catch (Throwable error) {
+            Logger.printDebug(() -> "Ibrahim: could not read background playWhenReady: "
+                    + error.getClass().getSimpleName());
+        }
     }
 
     /** Last video ID whose buffer session was initialized; retained across audio-only recreation. */
@@ -437,6 +474,7 @@ public final class VideoInformation extends BaseVideoInformation {
 
                     @Override
                     public void onActivityPaused(Activity activity) {
+                        capturePlaybackIntentBeforeBackground();
                         leavingForeground = true;
                     }
 

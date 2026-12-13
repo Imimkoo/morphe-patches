@@ -630,6 +630,16 @@ internal fun addExoPlayerHooks(extensionClass: String) {
             """
         )
 
+        // Read the canonical ExoPlayer play intent without touching tracks or renderers.
+        addPatchInterface(
+            EXTENSION_EXOPLAYER_INTERFACE,
+            "patch_getPlayWhenReady",
+            """
+                invoke-interface { p0 }, Landroidx/media3/common/Player;->getPlayWhenReady()Z
+                move-result v0
+                return v0
+            """
+        )
     }
 }
 

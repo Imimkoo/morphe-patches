@@ -95,7 +95,7 @@ public class DisableVideoCodecsPatch {
 
         // Only move video adapter teardown off the playback thread during a real background
         // transition. Audio adapters and foreground codec switches retain native release timing.
-        if (!VideoInformation.isLeavingForeground() || !videoCodec) {
+        if (!VideoInformation.shouldOffloadVideoCodecRelease() || !videoCodec) {
             invokeAdapterRelease(adapter);
             return;
         }
@@ -193,7 +193,7 @@ public class DisableVideoCodecsPatch {
             // If the codec identity cannot be inspected, keep the safe synchronous release path.
         }
 
-        if (!VideoInformation.isLeavingForeground() || !videoCodec) {
+        if (!VideoInformation.shouldOffloadVideoCodecRelease() || !videoCodec) {
             CONFIGURED_CODEC_MIME_TYPES.remove(codec);
             codec.release();
             return;
