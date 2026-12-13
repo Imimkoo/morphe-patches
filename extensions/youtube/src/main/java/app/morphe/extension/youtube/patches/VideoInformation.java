@@ -48,6 +48,7 @@ import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.Event;
 import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
+import app.morphe.extension.youtube.shared.VideoState;
 
 /**
  * Hooking class for the current playing video.
@@ -153,6 +154,64 @@ public final class VideoInformation extends BaseVideoInformation {
     /** True from the moment an activity pauses until the app is started/resumed again. */
     public static boolean isLeavingForeground() {
         return leavingForeground;
+    }
+
+    // Snapshot the user's playback intent before YouTube changes player/renderer state.
+    // getPlayWhenReady() distinguishes a user pause from a temporary buffering state.
+    private static volatile boolean playbackIntentCaptured;
+    private static volatile boolean playbackIntentBeforeBackground = true;
+
+    /**
+     * The native foreground-resume workaround must never turn a user pause into playback.
+     * If no reliable snapshot was available, preserve YouTube's original behavior.
+     */
+    public static boolean wasPlaybackIntendedWhenLeavingForeground() {
+        return !playbackIntentCaptured || playbackIntentBeforeBackground;
+    }
+
+    @Nullable
+    private static Boolean readPlayerPlaybackIntent(@Nullable ExoPlayerInterface player) {
+        if (player == null) return null;
+
+        // Media3 Player.getPlayWhenReady() reports intent even while the stream buffers.
+        try {
+            Object value = player.getClass().getMethod("getPlayWhenReady").invoke(player);
+            if (value instanceof Boolean) return (Boolean) value;
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "Ibrahim could not read ExoPlayer playWhenReady: "
+                    + ex.getClass().getSimpleName());
+        }
+
+        // Compatibility fallback for player wrappers that do not expose getPlayWhenReady().
+        try {
+            Object value = player.getClass().getMethod("isPlaying").invoke(player);
+            if (value instanceof Boolean) return (Boolean) value;
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "Ibrahim could not read ExoPlayer isPlaying: "
+                    + ex.getClass().getSimpleName());
+        }
+        return null;
+    }
+
+    private static void capturePlaybackIntentWhenLeavingForeground() {
+        ExoPlayerInterface activePlayer = exoPlayerImplRef == null ? null : exoPlayerImplRef.get();
+        Boolean shouldPlay = readPlayerPlaybackIntent(activePlayer);
+
+        // The player status hook is the fallback if the current ExoPlayer wrapper is unavailable.
+        if (shouldPlay == null) {
+            VideoState state = VideoState.getCurrent();
+            if (state != null) {
+                shouldPlay = state == VideoState.PLAYING;
+            }
+        }
+
+        playbackIntentCaptured = shouldPlay != null;
+        // Unknown state keeps legacy background playback behavior rather than blocking audio.
+        playbackIntentBeforeBackground = shouldPlay == null || shouldPlay;
+        final boolean capturedIntent = playbackIntentBeforeBackground;
+        final boolean known = playbackIntentCaptured;
+        Logger.printDebug(() -> "Ibrahim foreground-exit playback intent: "
+                + (known ? (capturedIntent ? "PLAYING" : "PAUSED") : "UNKNOWN"));
     }
 
     /** Last video ID whose buffer session was initialized; retained across audio-only recreation. */
@@ -470,6 +529,8 @@ public final class VideoInformation extends BaseVideoInformation {
                     @Override
                     public void onActivityPaused(Activity activity) {
                         leavingForeground = true;
+                        // Snapshot play/pause before YouTube can hand off or rebuild the player.
+                        capturePlaybackIntentWhenLeavingForeground();
                         // Capture the active video MIME before YouTube can recreate its
                         // audio-only player or clear the old player's selected video tracks.
                         captureBackgroundVideoCodecPreferences();
@@ -688,6 +749,11 @@ public final class VideoInformation extends BaseVideoInformation {
     private static void setBackgroundPlaybackActive(boolean background) {
         if (backgroundPlaybackActive == background) return;
         backgroundPlaybackActive = background;
+
+        // Changing TrackSelectionParameters can recreate renderers. Do not do it for a
+        // user-paused item: the selected video/audio pair and the paused playWhenReady
+        // state must remain untouched when the Activity leaves the foreground.
+        final boolean shouldSuppressVideo = !background || wasPlaybackIntendedWhenLeavingForeground();
         Utils.runOnMainThreadNowOrLater(() -> {
             for (WeakReference<ExoPlayerInterface> reference : exoPlayerInstances) {
                 ExoPlayerInterface player = reference.get();
@@ -695,6 +761,7 @@ public final class VideoInformation extends BaseVideoInformation {
                     exoPlayerInstances.remove(reference);
                     continue;
                 }
+                if (!shouldSuppressVideo) continue;
                 try {
                     player.patch_setVideoTrackDisabled(background);
                 } catch (Exception ex) {
@@ -702,7 +769,10 @@ public final class VideoInformation extends BaseVideoInformation {
                 }
             }
             Logger.printDebug(() -> "Ibrahim background playback: video track disabled="
-                    + background + "; audio track remains enabled");
+                    + (background && shouldSuppressVideo)
+                    + "; preserved user playback intent="
+                    + wasPlaybackIntendedWhenLeavingForeground()
+                    + "; audio track remains enabled");
         });
     }
 
@@ -740,9 +810,9 @@ public final class VideoInformation extends BaseVideoInformation {
 
             // Any player created while audio is already playing in background must also
             // have its video renderer disabled, while its separate audio renderer remains active.
-            if (backgroundPlaybackActive) {
+            if (backgroundPlaybackActive && wasPlaybackIntendedWhenLeavingForeground()) {
                 Utils.runOnMainThreadNowOrLater(() -> {
-                    if (backgroundPlaybackActive) {
+                    if (backgroundPlaybackActive && wasPlaybackIntendedWhenLeavingForeground()) {
                         try {
                             player.patch_setVideoTrackDisabled(true);
                         } catch (Exception ex) {

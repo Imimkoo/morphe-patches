@@ -77,7 +77,8 @@ public class DisableVideoCodecsPatch {
             // If the codec identity cannot be inspected, keep the safe synchronous release path.
         }
 
-        if (!VideoInformation.isLeavingForeground() || !videoCodec) {
+        if (!VideoInformation.isLeavingForeground() || !videoCodec
+                || !VideoInformation.wasPlaybackIntendedWhenLeavingForeground()) {
             CONFIGURED_CODEC_MIME_TYPES.remove(codec);
             codec.release();
             return;
@@ -150,10 +151,21 @@ public class DisableVideoCodecsPatch {
      * The MediaCodec creation hooks below then select that decoder by name.
      */
     public static int getCodecSupportOverride(String mimeType) {
-        if (!"video/av01".equalsIgnoreCase(mimeType)) {
-            return -1;
+        if ("video/av01".equalsIgnoreCase(mimeType)) {
+            return VideoFormat.hasSoftwareAv1Decoder() ? 1 : 0;
         }
-        return VideoFormat.hasSoftwareAv1Decoder() ? 1 : 0;
+
+        // A spoofed client may report VP9 as unavailable even though the phone has
+        // a real Qualcomm hardware decoder. Override that false negative only when
+        // Android confirms a hardware decoder for this exact MIME type.
+        if (mimeType != null && ("video/x-vnd.on2.vp9".equalsIgnoreCase(mimeType)
+                || "video/vp9".equalsIgnoreCase(mimeType))) {
+            final boolean hardwareAvailable = VideoFormat.hasHardwareDecoderForMime(mimeType);
+            Logger.printDebug(() -> "Ibrahim VP9 hardware decoder available=" + hardwareAvailable
+                    + " for MIME " + mimeType);
+            return hardwareAvailable ? 1 : -1;
+        }
+        return -1;
     }
 
     /**
@@ -175,10 +187,26 @@ public class DisableVideoCodecsPatch {
      * That selector may choose a hardware decoder.
      */
     public static MediaCodec createDecoderByType(String mimeType) throws IOException {
-        if (!"video/av01".equalsIgnoreCase(mimeType)) {
-            return MediaCodec.createDecoderByType(mimeType);
+        if ("video/av01".equalsIgnoreCase(mimeType)) {
+            return createSoftwareAv1Decoder(null);
         }
-        return createSoftwareAv1Decoder(null);
+
+        // Keep Android's preferred decoder selection for VP9/AVC; on this device that
+        // should select the Qualcomm hardware implementation when it supports the stream.
+        MediaCodec decoder = MediaCodec.createDecoderByType(mimeType);
+        if (mimeType != null && mimeType.regionMatches(true, 0, "video/", 0, 6)) {
+            final String selectedName;
+            try {
+                selectedName = decoder.getName();
+            } catch (Exception ignored) {
+                Logger.printDebug(() -> "Ibrahim created video decoder for " + mimeType
+                        + " (decoder name unavailable)");
+                return decoder;
+            }
+            Logger.printDebug(() -> "Ibrahim selected video decoder: " + selectedName
+                    + " for " + mimeType);
+        }
+        return decoder;
     }
 
     /**
@@ -187,7 +215,27 @@ public class DisableVideoCodecsPatch {
      */
     public static void configure(MediaCodec codec, MediaFormat format, Surface surface,
                                  MediaCrypto crypto, int flags) {
-        codec.configure(format, surface, crypto, flags);
+        try {
+            codec.configure(format, surface, crypto, flags);
+        } catch (RuntimeException ex) {
+            final String codecName;
+            try {
+                codecName = codec.getName();
+            } catch (Exception ignored) {
+                // Preserve the original configure exception if diagnostic lookup fails.
+                Logger.printException(() -> "Ibrahim MediaCodec.configure failed; decoder name unavailable", ex);
+                throw ex;
+            }
+            final String mime = format == null ? "unknown"
+                    : String.valueOf(format.getString(MediaFormat.KEY_MIME));
+            final int width = format != null && format.containsKey(MediaFormat.KEY_WIDTH)
+                    ? format.getInteger(MediaFormat.KEY_WIDTH) : 0;
+            final int height = format != null && format.containsKey(MediaFormat.KEY_HEIGHT)
+                    ? format.getInteger(MediaFormat.KEY_HEIGHT) : 0;
+            Logger.printException(() -> "Ibrahim MediaCodec.configure failed: decoder="
+                    + codecName + ", MIME=" + mime + ", size=" + width + "x" + height, ex);
+            throw ex;
+        }
         if (format == null || !format.containsKey(MediaFormat.KEY_MIME)) {
             CONFIGURED_CODEC_MIME_TYPES.remove(codec);
             return;

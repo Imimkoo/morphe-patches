@@ -273,6 +273,34 @@ public final class VideoFormat {
     }
 
     /**
+     * Returns true only when Android exposes a hardware-accelerated decoder for the
+     * requested MIME type. Used to avoid advertising VP9 support based on the much
+     * more limited software-only decoder on devices that have no suitable hardware.
+     */
+    public static boolean hasHardwareDecoderForMime(@Nullable String mimeType) {
+        if (mimeType == null || mimeType.isEmpty()
+                || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            return false;
+        }
+        try {
+            for (MediaCodecInfo info : new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()) {
+                if (info.isEncoder() || !info.isHardwareAccelerated()) continue;
+                for (String supportedType : info.getSupportedTypes()) {
+                    if (mimeType.equalsIgnoreCase(supportedType)) {
+                        final String decoderName = info.getName();
+                        Logger.printDebug(() -> "Ibrahim detected hardware decoder "
+                                + decoderName + " for " + mimeType);
+                        return true;
+                    }
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "Could not enumerate hardware decoders for " + mimeType, ex);
+        }
+        return false;
+    }
+
+    /**
      * Selects a software-only AV1 decoder using the complete requested MediaFormat.
      * This checks the actual profile/size/rate constraints instead of assuming that
      * every decoder advertising video/av01 can handle every AV1 stream.

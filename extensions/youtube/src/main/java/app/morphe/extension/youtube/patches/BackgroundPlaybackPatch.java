@@ -229,7 +229,9 @@ public class BackgroundPlaybackPatch {
         // resumes the video if it was playing when the app returns to the foreground.
         BackgroundPlaybackSetting setting = backgroundPlaybackSetting;
         try {
-            return setting != null && !setting.patch_isBackgroundPlaybackAllowed();
+            return setting != null
+                    && !setting.patch_isBackgroundPlaybackAllowed()
+                    && VideoInformation.wasPlaybackIntendedWhenLeavingForeground();
         } catch (Exception ex) {
             Logger.printException(() -> "isAutomaticForegroundPlaybackAllowed failure", ex);
             return false;
