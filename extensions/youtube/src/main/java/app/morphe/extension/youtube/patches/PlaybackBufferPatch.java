@@ -1,64 +1,34 @@
-/*
- * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches/pull/3386
- *
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
- */
-
 package app.morphe.extension.youtube.patches;
 
-import app.morphe.extension.youtube.settings.Settings;
+import android.os.SystemClock;
 
+/**
+ * Read-only ExoPlayer buffer telemetry for the Ibrahim player HUD.
+ * The observed duration is returned unchanged so YouTube keeps its own load-control policy.
+ */
 @SuppressWarnings("unused")
-public class PlaybackBufferPatch {
+public final class PlaybackBufferPatch {
+    private static final long STALE_AFTER_MS = 3000L;
+    private static volatile long lastBufferedDurationMs = -1L;
+    private static volatile long lastUpdatedAtMs = -1L;
 
-    public enum PlaybackBufferSize {
-        DEFAULT(1),
-        LOW(2),
-        MEDIUM(4),
-        MAXIMUM(8);
+    private PlaybackBufferPatch() {}
 
-        /**
-         * Upper limit for the buffer memory, regardless of the selected size.
-         */
-        private static final int MAX_BYTE_LIMIT = 128 * 1024 * 1024;
-
-        private final int multiplier;
-
-        PlaybackBufferSize(int multiplier) {
-            this.multiplier = multiplier;
+    /** Injection point: observe the original value and pass it through without modification. */
+    public static long observeBufferedDurationUs(long bufferedDurationUs) {
+        if (bufferedDurationUs >= 0L) {
+            lastBufferedDurationMs = bufferedDurationUs / 1000L;
+            lastUpdatedAtMs = SystemClock.elapsedRealtime();
         }
-
-        public long scaleBufferedDurationUs(long bufferedUs) {
-            if (this == DEFAULT) {
-                return bufferedUs;
-            }
-            return bufferedUs / multiplier;
-        }
-
-        public int scaleByteLimit(int bytes) {
-            if (this == DEFAULT) {
-                return bytes;
-            }
-
-            final long scaled = (long) bytes * multiplier;
-            return (int) Math.min(scaled, Math.max(bytes, MAX_BYTE_LIMIT));
-        }
+        return bufferedDurationUs;
     }
 
-    /**
-     * Injection point.
-     * <p>
-     * Dividing the buffered duration is the same as multiplying the duration limits.
-     */
-    public static long scaleBufferedDurationUs(long bufferedUs) {
-        return Settings.PLAYBACK_BUFFER_SIZE.get().scaleBufferedDurationUs(bufferedUs);
-    }
-
-    /**
-     * Injection point.
-     */
-    public static int scaleByteLimit(int bytes) {
-        return Settings.PLAYBACK_BUFFER_SIZE.get().scaleByteLimit(bytes);
+    /** Returns -1 when the value is absent or no longer fresh enough to be called live. */
+    public static long getLastObservedBufferedDurationMs() {
+        long updatedAt = lastUpdatedAtMs;
+        if (updatedAt < 0L || SystemClock.elapsedRealtime() - updatedAt > STALE_AFTER_MS) {
+            return -1L;
+        }
+        return Math.max(0L, lastBufferedDurationMs);
     }
 }

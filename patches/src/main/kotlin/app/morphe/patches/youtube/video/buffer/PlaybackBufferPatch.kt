@@ -1,8 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches/pull/3386
- *
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Read-only telemetry for Ibrahim's player overlay.
  */
 
 package app.morphe.patches.youtube.video.buffer
@@ -11,10 +9,10 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.patch
-import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.settings.PreferenceScreen
-import app.morphe.patches.youtube.misc.settings.settingsPatch
+import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
+import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
+import app.morphe.patches.youtube.video.information.videoInformationPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -22,21 +20,16 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 private const val PLAYBACK_BUFFER_CLASS_DESCRIPTOR =
     "Lapp/morphe/extension/youtube/patches/PlaybackBufferPatch;"
 
-val playbackBufferPatch = patch( // TODO: Make this an internal patch of "Video quality" patch?
-    name = "Playback buffer",
-    description = "Adds an option to change the video playback buffer size."
+val playbackBufferPatch = patch(
+    name = "Ibrahim player HUD",
+    description = "Displays read-only codec and buffer telemetry in the player; YouTube retains full playback control."
 ) {
-    dependsOn(
-        sharedExtensionPatch,
-        settingsPatch
-    )
+    dependsOn(sharedExtensionPatch, videoInformationPatch, playerOverlayButtonsHookPatch)
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.VIDEO.addPreferences(
-            ListPreference("morphe_playback_buffer_size")
-        )
+        addPlayerBottomButton("Lapp/morphe/extension/youtube/videoplayer/IbrahimVideoControlButton;")
 
         ShouldContinueLoadingFingerprint.let {
             it.method.apply {
@@ -48,26 +41,11 @@ val playbackBufferPatch = patch( // TODO: Make this an internal patch of "Video 
                     addInstructions(
                         bufferedIndex + 1,
                         """
-                            invoke-static/range { v$register .. v${register + 1} }, $PLAYBACK_BUFFER_CLASS_DESCRIPTOR->scaleBufferedDurationUs(J)J
+                            invoke-static/range { v$register .. v${register + 1} }, $PLAYBACK_BUFFER_CLASS_DESCRIPTOR->observeBufferedDurationUs(J)J
                             move-result-wide v$register
                         """
                     )
                 }
-            }
-        }
-
-        TracksSelectedFingerprint.let {
-            it.method.apply {
-                val limitIndex = it.instructionMatches.last().index
-                val register = getInstruction<TwoRegisterInstruction>(limitIndex).registerA
-
-                addInstructions(
-                    limitIndex + 1,
-                    """
-                        invoke-static/range { v$register .. v$register }, $PLAYBACK_BUFFER_CLASS_DESCRIPTOR->scaleByteLimit(I)I
-                        move-result v$register
-                    """
-                )
             }
         }
     }

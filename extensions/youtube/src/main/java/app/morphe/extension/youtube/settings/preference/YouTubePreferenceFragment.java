@@ -17,6 +17,7 @@ import android.preference.PreferenceScreen;
 import android.widget.Toolbar;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.settings.IbrahimAccessGate;
 import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.NewSettingsIndicator;
@@ -33,14 +34,48 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
      * The main PreferenceScreen used to display the current set of preferences.
      */
     private PreferenceScreen preferenceScreen;
+    private boolean settingsContentInitialized;
 
     /**
      * Initializes the preference fragment.
      */
     @Override
     protected void initialize() {
-        super.initialize();
+        Activity activity = getActivity();
+        if (IbrahimAccessGate.isAdvancedSettingsUnlocked()) {
+            initializeSettingsContent();
+            return;
+        }
+        if (activity == null) return;
 
+        // AbstractPreferenceFragment.onCreate() reads getPreferenceScreen() right after initialize().
+        // While the password dialog is showing it must not be null.
+        if (getPreferenceScreen() == null) {
+            PreferenceScreen placeholder = getPreferenceManager().createPreferenceScreen(activity);
+            // Match the root key declared by morphe_prefs.xml. addPreferencesFromResource()
+            // reuses this screen; without the key PreferenceTranslations rejects the root
+            // before it can translate the settings tree into Arabic.
+            placeholder.setKey("morphe_settings_root_screen_sort_by_key");
+            setPreferenceScreen(placeholder);
+        }
+
+        IbrahimAccessGate.requestAccess(
+                activity,
+                "إعدادات متقدمة",
+                IbrahimAccessGate.PASSWORD,
+                () -> {
+                    IbrahimAccessGate.setAdvancedSettingsUnlocked(true);
+                    initializeSettingsContent();
+                    initializeSearchIfUnlocked();
+                },
+                activity::finish
+        );
+    }
+
+    private void initializeSettingsContent() {
+        if (settingsContentInitialized) return;
+        super.initialize();
+        settingsContentInitialized = true;
         try {
             preferenceScreen = getPreferenceScreen();
             sortPreferenceGroups(preferenceScreen);
@@ -83,6 +118,21 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
         }
     }
 
+    private void initializeSearchIfUnlocked() {
+        if (!settingsContentInitialized || !IbrahimAccessGate.isAdvancedSettingsUnlocked()) return;
+        if (YouTubeActivityHook.searchViewController != null) {
+            // The toolbar search can be wired before authentication, but its index is built
+            // only after the protected settings tree has been created.
+            YouTubeActivityHook.searchViewController.initializeSearchData();
+        }
+    }
+
+    @Override
+    public void onDestroy() {
+        IbrahimAccessGate.setAdvancedSettingsUnlocked(false);
+        super.onDestroy();
+    }
+
     /**
      * Called when the fragment starts.
      */
@@ -91,10 +141,7 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
         super.onStart();
         try {
             // Initialize search controller if needed.
-            if (YouTubeActivityHook.searchViewController != null) {
-                // Trigger search data collection after fragment is ready.
-                YouTubeActivityHook.searchViewController.initializeSearchData();
-            }
+            initializeSearchIfUnlocked();
         } catch (Exception ex) {
             Logger.printException(() -> "onStart failure", ex);
         }

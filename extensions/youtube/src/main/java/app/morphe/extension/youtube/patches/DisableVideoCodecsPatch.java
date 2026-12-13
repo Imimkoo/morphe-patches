@@ -10,10 +10,14 @@
 
 package app.morphe.extension.youtube.patches;
 
+import android.media.MediaCodec;
 import android.media.MediaCodecInfo;
+import android.media.MediaCrypto;
 import android.media.MediaCodecList;
+import android.media.MediaFormat;
 import android.os.Build;
 import android.view.Display;
+import android.view.Surface;
 
 import androidx.annotation.Nullable;
 
@@ -217,5 +221,32 @@ public class DisableVideoCodecsPatch {
             Logger.printVerbose(() -> "Codec not allowed: " + mimeType);
         }
         return allowed;
+    }
+
+    /**
+     * Read-only diagnostic wrapper used by Ibrahim's HUD.
+     * The decoder configuration itself is delegated unchanged to Android.
+     */
+    public static void configure(MediaCodec codec, MediaFormat format, Surface surface,
+                                 MediaCrypto crypto, int flags) {
+        codec.configure(format, surface, crypto, flags);
+
+        if (format == null) {
+            return;
+        }
+        final String mimeType = format.getString(MediaFormat.KEY_MIME);
+        if (mimeType == null || mimeType.isEmpty()) {
+            return;
+        }
+
+        final int width = format.containsKey(MediaFormat.KEY_WIDTH)
+                ? format.getInteger(MediaFormat.KEY_WIDTH) : 0;
+        final int height = format.containsKey(MediaFormat.KEY_HEIGHT)
+                ? format.getInteger(MediaFormat.KEY_HEIGHT) : 0;
+        try {
+            VideoFormat.recordConfiguredVideoDecoder(codec.getName(), mimeType, width, height);
+        } catch (Exception ex) {
+            Logger.printException(() -> "Could not read configured video codec for Ibrahim HUD", ex);
+        }
     }
 }
