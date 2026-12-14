@@ -30,7 +30,10 @@ import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.function.BooleanSupplier;
 
 import app.morphe.extension.shared.Logger;
@@ -342,22 +345,20 @@ public class PlayerOverlayButton {
                 button.setY(positionY);
             }
 
-            Drawable sourceButtonBackground = source.getBackground();
-            Drawable.ConstantState newConstantState = sourceButtonBackground != null
-                    ? sourceButtonBackground.getConstantState()
-                    : null;
-            if (sourceBackgroundSnapshot != newConstantState) {
-                // Use newDrawable() instead of mutate() so each button gets a
-                // fully independent Drawable instance with its own hotspot/ripple
-                // state. mutate() only isolates color/alpha state but still shares
-                // the ConstantState hotspot, causing the ripple to fire on every
-                // button that references the same source drawable simultaneously.
-                Drawable newBackground = newConstantState != null
-                        ? newConstantState.newDrawable().mutate()
-                        : sourceButtonBackground;
-                setBackground.setBackground(
-                        HidePlayerOverlayButtonsPatch.applyControlButtonsBackgroundOpacity(newBackground));
-                sourceBackgroundSnapshot = newConstantState;
+            if (!customBackgroundButtons.contains(button)) {
+                Drawable sourceButtonBackground = source.getBackground();
+                Drawable.ConstantState newConstantState = sourceButtonBackground != null
+                        ? sourceButtonBackground.getConstantState()
+                        : null;
+                if (sourceBackgroundSnapshot != newConstantState) {
+                    // Keep independently owned backgrounds for ordinary overlay buttons.
+                    Drawable newBackground = newConstantState != null
+                            ? newConstantState.newDrawable().mutate()
+                            : sourceButtonBackground;
+                    setBackground.setBackground(
+                            HidePlayerOverlayButtonsPatch.applyControlButtonsBackgroundOpacity(newBackground));
+                    sourceBackgroundSnapshot = newConstantState;
+                }
             }
 
             applyIconShadow(button);
@@ -388,6 +389,8 @@ public class PlayerOverlayButton {
 
     private static WeakReference<View> ytSourceButtonRef = new WeakReference<>(null);
     private static final List<PlayerOverlayButtonController> buttonControllers = new ArrayList<>();
+    private static final Set<View> customBackgroundButtons =
+            Collections.newSetFromMap(new WeakHashMap<>());
 
     /** ConstantState of the fullscreen button background the opacity was last applied to. */
     @Nullable
@@ -629,6 +632,13 @@ public class PlayerOverlayButton {
         buttonControllers.add(new PlayerOverlayButtonController(textOverlay, isEnabled, textOverlay::setBackground));
 
         return textOverlay;
+    }
+
+    /** Applies a persistent custom background that is not replaced by the source button style. */
+    public static void setCustomBackground(View button, Drawable background) {
+        if (button == null || background == null) return;
+        customBackgroundButtons.add(button);
+        button.setBackground(background);
     }
 
     /**

@@ -15,7 +15,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
-import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -23,13 +22,16 @@ import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/DisableVideoCodecsPatch;"
 
+
 val disableVideoCodecsPatch = patch(
-    name = "Disable video codecs",
-    description = "Adds options to disable or force HDR, and to disable VP9 or AV1 codecs.",
+    name = "HDR controls and software AV1 capability advertisement",
+    description = "Advertises software AV1 availability to YouTube when present; YouTube and Android retain native format and decoder selection.",
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -43,37 +45,48 @@ val disableVideoCodecsPatch = patch(
             noTitleUnsortedPreferenceCategory(
                 SwitchPreference("morphe_disable_hdr_video"),
                 SwitchPreference("morphe_force_hdr_video", summary = true),
-            ),
-            ListPreference(
-                key = "morphe_video_codec",
-                tag = "app.morphe.extension.youtube.settings.preference.VideoCodecListPreference"
             )
-        )
-
-        Vp9CapabilityFingerprint.method.addInstructionsWithLabels(
-            0,
-            """
-                invoke-static {}, $EXTENSION_CLASS->allowVP9()Z
-                move-result v0
-                if-nez v0, :default
-                return v0
-                :default
-                nop
-            """
         )
 
         CodecSupportCheckFingerprint.method.addInstructionsWithLabels(
             0,
             """
-                invoke-static { p2 }, $EXTENSION_CLASS->allowCodec(Ljava/lang/String;)Z
+                invoke-static { p2 }, $EXTENSION_CLASS->getCodecSupportOverride(Ljava/lang/String;)I
                 move-result v0
-                if-nez v0, :default
+                if-ltz v0, :default
                 return v0
                 :default
                 nop
             """
         )
 
+        // Read-only telemetry: call the original MediaCodec.configure() operation,
+        // then record the codec Android actually configured. No decoder is replaced.
+        var mediaCodecConfigureHookCount = 0
+        MediaCodecConfigureFingerprint.matchAllMethodIndicesForEach { index ->
+            val instruction = getInstruction<Instruction>(index)
+            val replacement = when (instruction) {
+                is FiveRegisterInstruction ->
+                    "invoke-static { v${instruction.registerC}, v${instruction.registerD}, " +
+                            "v${instruction.registerE}, v${instruction.registerF}, v${instruction.registerG} }, " +
+                            "$EXTENSION_CLASS->configure(Landroid/media/MediaCodec;Landroid/media/MediaFormat;" +
+                            "Landroid/view/Surface;Landroid/media/MediaCrypto;I)V"
+                is RegisterRangeInstruction -> {
+                    val startRegister = instruction.startRegister
+                    "invoke-static/range { v$startRegister .. v${startRegister + 4} }, " +
+                            "$EXTENSION_CLASS->configure(Landroid/media/MediaCodec;Landroid/media/MediaFormat;" +
+                            "Landroid/view/Surface;Landroid/media/MediaCrypto;I)V"
+                }
+                else -> throw IllegalStateException("Unsupported MediaCodec configure instruction: ${instruction.opcode}")
+            }
+            mediaCodecConfigureHookCount++
+            replaceInstruction(index, replacement)
+        }
+        check(mediaCodecConfigureHookCount > 0) {
+            "Could not locate a direct MediaCodec.configure() call; live codec telemetry cannot be guaranteed."
+        }
+
+        // Keep HDR capability handling independent of codec selection.
         HDRCapabilityFingerprint.matchAllMethodIndicesForEach { index ->
             val instruction = getInstruction<FiveRegisterInstruction>(index)
             val register = instruction.registerC

@@ -10,16 +10,28 @@
 
 package app.morphe.extension.youtube.patches;
 
+import android.app.Activity;
+import android.app.Application;
+import android.content.Context;
 import android.icu.text.NumberFormat;
+import android.os.Bundle;
 
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
+import java.lang.reflect.Method;
 import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.Set;
+import java.util.WeakHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -28,6 +40,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.BaseVideoInformation;
 import app.morphe.extension.shared.patches.ExoPlayerInterface;
 import app.morphe.extension.shared.patches.components.ContextInterface;
+import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
 import app.morphe.extension.youtube.patches.originaltitles.RestoreOriginalTitlesPatch;
 import app.morphe.extension.youtube.patches.playback.speed.RememberPlaybackSpeedPatch;
 import app.morphe.extension.youtube.patches.voiceovertranslation.VoiceOverTranslationPatch;
@@ -117,6 +130,10 @@ public final class VideoInformation extends BaseVideoInformation {
 
     private static WeakReference<PlaybackController> mdxPlayerDirectorRef = new WeakReference<>(null);
     private static WeakReference<ExoPlayerInterface> exoPlayerImplRef = new WeakReference<>(null);
+
+    /** Last video ID whose buffer session was initialized; retained across audio-only recreation. */
+    private static volatile String lastBufferSessionVideoId = "";
+    private static volatile long lastBufferSessionPositionMs = -1L;
 
     /**
      * Information of the video loaded by one of the two players.
@@ -297,6 +314,27 @@ public final class VideoInformation extends BaseVideoInformation {
     }
 
     /**
+     * Reset stream readers and buffer hysteresis only when the active video really changes.
+     * YouTube recreates the video player when returning from background audio-only playback;
+     * resetting the same video's stream session there can interrupt audio and lose buffer state.
+     */
+    private static void updateBufferSessionForCurrentVideo() {
+        try {
+            String videoId = getStartingOrPlayingVideoId();
+            if (videoId == null || videoId.isEmpty() || videoId.equals(lastBufferSessionVideoId)) {
+                return;
+            }
+            lastBufferSessionVideoId = videoId;
+            lastBufferSessionPositionMs = -1L;
+            Logger.printDebug(() -> "Starting new Ibrahim buffer session for video: " + videoId);
+            SpoofVideoStreamsPatch.onPlaybackStarted();
+            PlaybackBufferPatch.onPlaybackStarted();
+        } catch (Exception ex) {
+            Logger.printException(() -> "Could not update Ibrahim video buffer session", ex);
+        }
+    }
+
+    /**
      * Injection point.
      *
      * @param playerController player controller object.
@@ -313,6 +351,7 @@ public final class VideoInformation extends BaseVideoInformation {
                 pendingPlayerControllerRef = null;
                 startPlayerVideo(regularPlayerVideo, playerControllerRef);
             }
+            updateBufferSessionForCurrentVideo();
             // playbackSpeed = DEFAULT_PLAYBACK_SPEED; // Captured at video start, interferes otherwise.
             playbackSpeedFormattedString = "";
             final float audioPitchOverride = RememberPlaybackSpeedPatch.getPlaybackAudioPitchOverride();
@@ -339,6 +378,30 @@ public final class VideoInformation extends BaseVideoInformation {
         }
     }
 
+    /** Called about once per second with the current playback position. */
+    public static void videoTimeChanged(long positionMs) {
+        updateBufferSessionForCurrentVideo();
+
+        // A rewind/restart of the same video is a new buffer timeline. Returning from
+        // background audio normally moves forward, so it deliberately does not reset.
+        long previousPositionMs = lastBufferSessionPositionMs;
+        if (previousPositionMs >= 0L && positionMs + 2000L < previousPositionMs) {
+            Logger.printDebug(() -> "Resetting Ibrahim buffer timeline after backward seek");
+            SpoofVideoStreamsPatch.onPlaybackStarted();
+            PlaybackBufferPatch.onPlaybackStarted();
+        }
+        lastBufferSessionPositionMs = positionMs;
+        SpoofVideoStreamsPatch.onPlaybackTime(positionMs);
+    }
+
+    public static boolean isExoPlayerInitialized() {
+        return exoPlayerImplRef != null && exoPlayerImplRef.get() != null;
+    }
+
+    /**
+     * Watches actual app foreground/background transitions. Only the video track type is
+     * disabled in background mode, preserving the active media item, position and audio track.
+     */
     /**
      * Injection point.
      *
@@ -359,6 +422,7 @@ public final class VideoInformation extends BaseVideoInformation {
      */
     public static void initializeExoPlayer(ExoPlayerInterface exoPlayerInterface) {
         try {
+            // Keep this reference for the existing playback-parameter controls.
             exoPlayerImplRef = new WeakReference<>(Objects.requireNonNull(exoPlayerInterface));
         } catch (Exception ex) {
             Logger.printException(() -> "initializeExoPlayer failure", ex);
