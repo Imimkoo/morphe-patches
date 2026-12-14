@@ -63,7 +63,7 @@ private const val ORIGINAL_USER_ICON_STYLE_NAME = "original"
 private const val CUSTOM_USER_ICON_STYLE_NAME = "custom"
 
 // The icon the app uses when no icon style was selected.
-private const val DEFAULT_ICON_STYLE_NAME = "black"
+private const val DEFAULT_ICON_STYLE_NAME = "original"
 
 // Derived from the bundled styles so a new style cannot be missing here.
 private val iconStyleValues = buildMap {
@@ -178,11 +178,12 @@ internal fun baseCustomBrandingPatch(
         }
     }
 
-    val customName by stringOption(
+    val customNameOption by stringOption(
         key = "customName",
         title = "App name",
-        description = "Custom app name."
+        description = "Custom app name. Defaults to Ibrahim."
     )
+    val customName = customNameOption?.takeIf { it.isNotBlank() } ?: "Ibrahim"
 
     val customIcon by folderOption(
         key = "customIcon",
