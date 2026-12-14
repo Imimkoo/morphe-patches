@@ -308,10 +308,10 @@ Second \"item\" text"</string>
   <string name="morphe_native_playlist_queue_watch_mix">চাওক</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">On-the-go ত Morphe সক্ৰিয় কৰক</string>
+  <string name="morphe_on_the_go_title">On-the-go ত Ibrahim সক্ৰিয় কৰক</string>
   <string name="morphe_on_the_go_ai_hint">অডিঅ’ মোড আৰু কাস্টম কণ্ট্ৰলৰ বাবে প্লেয়াৰ মেনুৰ পৰা এটা On-the-go চৰ্টকাট যোগ কৰক</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">প্লেয়াৰৰ flyout \'on-the-go\' ই Morphe ৰ কাস্টম প্লেয়াৰ কন্ট্ৰলবোৰ মুকলি কৰে</string>
+  <string name="morphe_on_the_go_summary">প্লেয়াৰৰ flyout \'on-the-go\' ই Ibrahim ৰ কাস্টম প্লেয়াৰ কন্ট্ৰলবোৰ মুকলি কৰে</string>
   <string name="morphe_on_the_go_audio_mode">অডিঅ\' মোডলৈ পৰিবৰ্তন কৰক</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">যাত্ৰাৰ সময়ত</string>
@@ -447,7 +447,7 @@ Second \"item\" text"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">কিউৰ পৰা আঁতৰ কৰা হৈছে</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">কিউটো %s ত সংৰক্ষণ কৰা হৈছে</string>
   <string name="morphe_queue_manager_open_queue">কিউ খোলক</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe কিউ</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim কিউ</string>
   <string name="morphe_queue_manager_remove_from_queue">কিউৰ পৰা আঁতৰ কৰক</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">আঁতৰাওক আৰু কিউ খোলক</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">আঁতৰাওক আৰু ভিডিঅ\'টো পুনৰ লোড কৰক</string>
@@ -696,7 +696,7 @@ Settingsত প্ৰৱেশ কৰিবলৈ, তলত দিয়াৰ 
   <string name="morphe_navigation_bar_style_entry_4">অস্বচ্ছ</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">এই শৈলীটো আপোনাৰ ডিভাইচ বা YouTube সংস্কৰণৰ দ্বাৰা সমৰ্থিত নহ\'ব পাৰে, আৰু ই লেআউটৰ সমস্যা বা ক্ৰেচৰ কাৰণ হ\'ব পাৰে</string>
   <string name="morphe_show_search_button_title">সন্ধান বুটামটো দেখুৱাওক</string>
-  <string name="morphe_show_settings_button_type_summary">সক্ৰিয় কৰিলে, টেপ কৰিলে Morphe ছেটিংছ আৰু লং প্ৰেছ কৰিলে YouTube ছেটিংছ খোলকৈ আহে, সলনি কৰিবলৈ নিষ্ক্ৰিয় কৰক</string>
+  <string name="morphe_show_settings_button_type_summary">সক্ৰিয় কৰিলে, টেপ কৰিলে Ibrahim ছেটিংছ আৰু লং প্ৰেছ কৰিলে YouTube ছেটিংছ খোলকৈ আহে, সলনি কৰিবলৈ নিষ্ক্ৰিয় কৰক</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">পাছত চাম বুটামটো দেখুৱাওক</string>
   <string name="morphe_swap_create_with_notifications_button_title">Create বুটামটো Notifications বুটামটোৰ সৈতে সলনি কৰক</string>
@@ -1136,13 +1136,13 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_native_queue_thumbnail_button_summary">ফিড ভিডিঅ’ৰ থাম্বনেইলত এটা কিউ বুটনে দেখা যায়। ইয়াত টেপ কৰিলে ভিডিঅ’টো কিউৰ শেষত যোগ হয়, আৰু টেপ কৰি ধৰি ৰাখিলে ভিডিঅ’টো পিছত প্লে হয়</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">থাম্বনেইল কিউ একচনসমূহ সলনি কৰক</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">কিউ বুটনেটেপ কৰিলে ভিডিঅ’টো পিছত প্লে হয়, আৰু টেপ কৰি ধৰি ৰাখিলে ভিডিঅ’টো কিউৰ শেষত যোগ হয়</string>
-  <string name="morphe_queue_flyout_title">Morphe কিউত যোগ কৰক</string>
+  <string name="morphe_queue_flyout_title">Ibrahim কিউত যোগ কৰক</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">কিউত পৰৱৰ্তীটো বজাওক প্ৰকাৰ</string>
   <string name="morphe_queue_type_entry_1">ডিফল্ট</string>
   <string name="morphe_queue_type_entry_2">নেটিভ কিউ</string>
-  <string name="morphe_queue_type_entry_3">Morphe কিউ</string>
-  <string name="morphe_queue_type_entry_4">Morphe কিউ ক্লায়েন্ট সাইড</string>
+  <string name="morphe_queue_type_entry_3">Ibrahim কিউ</string>
+  <string name="morphe_queue_type_entry_4">Ibrahim কিউ ক্লায়েন্ট সাইড</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">ডিভাইচ লেআউট</string>
   <string name="morphe_change_form_factor_ai_hint">এপটো টেবলেট, টিভি বা কাৰ সংস্কৰণৰ দৰে দেখুৱাওক</string>
@@ -1391,7 +1391,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_comments_preview_comment_summary">কমেন্ট সেকচনটো খোলাৰ আগতে ভিডিঅ\'টোৰ তলত থকা কমেন্ট প্ৰিভিউটো লুকুৱাই ৰাখে</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">প্ৰিভিউ কমেন্ট কাৰ্ডবোৰ লুকুৱাওক</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">কমেন্ট বুটামত প্ৰদৰ্শিত স্লাইডিং কাৰ্ড আৰু পেজ ইনডিকেটৰটো লুকুৱাই ৰাখে</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Morphe ৰ দ্বাৰা মন্তব্যটো লুকাই ৰখা হৈছে…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Ibrahim ৰ দ্বাৰা মন্তব্যটো লুকাই ৰখা হৈছে…</string>
   <string name="morphe_hide_comments_section_title">মন্তব্য বিভাগ লুকুৱাওক</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">হোম ফিডত কমেণ্ট সেকচনটো লুকুৱাই থোৱক</string>
   <string name="morphe_hide_comments_topics_title">\'Topics\' লুকুৱাও</string>
@@ -1978,8 +1978,8 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_splash_screen_duration_title">ষ্টাৰ্টআপ এনিমেশ্যনৰ সময়সীমা</string>
   <string name="morphe_splash_screen_duration_summary">গ্লো এনিমেশ্যনটো কিমান সময় চলিব। ইয়াৰ পৰা আঁতৰি যাবলৈ এনিমেশ্যনটোত ট্যাপ কৰক</string>
   <string name="morphe_splash_screen_style_entry_6">গ্লো</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">এই ডিভাইচটোৱে গ্লো স্প্ল্যাশ স্ক্ৰীনক সমৰ্থন নকৰে</string>
   <string name="morphe_theme_color_change_foreground_title">ফৰগ্ৰাউণ্ডৰ ৰং সলনি কৰক</string>
   <string name="morphe_theme_color_change_foreground_summary">পাঠ আৰু আইকনৰ বাবে থিমৰ ৰং ব্যৱহাৰ কৰক</string>
@@ -2226,7 +2226,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_ghost_play_view_history_summary_count">ডিভাইচত %1$s খন ভিডিঅ’ সংৰক্ষিত হৈ আছে (%2$s) — চাবলৈ বা পুনৰ আৰম্ভ কৰিবলৈ ট্যাপ কৰক</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">YouTube snackbar-ত বাৰ্তাসমূহ দেখুৱাওক</string>
-  <string name="morphe_native_snackbar_summary">প্লেয়াৰ বুটামৰ নিশ্চিতকৰণৰ দৰে Morphe বাৰ্তাসমূহ পপ-আপৰ পৰিৱৰ্তে YouTube snackbar-ত দেখুৱা হয়</string>
+  <string name="morphe_native_snackbar_summary">প্লেয়াৰ বুটামৰ নিশ্চিতকৰণৰ দৰে Ibrahim বাৰ্তাসমূহ পপ-আপৰ পৰিৱৰ্তে YouTube snackbar-ত দেখুৱা হয়</string>
   <string name="morphe_restore_old_settings_menus_title">পুৰণি YouTube ছেটিংছ স্ক্ৰীনটো পুনৰুদ্ধাৰ কৰক</string>
   <string name="morphe_settings_screen_07_seekbar_title">ছিকবাৰ (Seekbar)</string>
   <string name="morphe_seekbar_screen_summary">ভিডিঅ\' প্ৰগ্ৰেছ বাৰৰ ৰূপ আৰু ব্যৱহাৰ কাস্টমাইজ কৰক</string>

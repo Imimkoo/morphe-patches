@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">برای اعمال این تغییر، برنامه را راه‌اندازی مجدد کنید</string>
   <string name="morphe_settings_restart">راه‌اندازی مجدد</string>
   <string name="morphe_settings_import">واردکردن</string>
-  <string name="morphe_settings_import_reset">تنظیمات Morphe به پیش‌فرض بازنشانی شد</string>
+  <string name="morphe_settings_import_reset">تنظیمات Ibrahim به پیش‌فرض بازنشانی شد</string>
   <string name="morphe_settings_import_success">%s تنظیم وارد شد</string>
   <string name="morphe_settings_import_failure_parse">واردکردن ناموفق بود: %s</string>
   <string name="morphe_settings_navigate_up">بازگشت به بالا</string>
   <string name="morphe_settings_search_hint">جست‌وجوی تنظیمات</string>
   <string name="morphe_settings_search_bar_hint">جست‌وجوی %s</string>
-  <string name="morphe_settings_search_idle_description">جستجوی تنظیمات Morphe</string>
+  <string name="morphe_settings_search_idle_description">جستجوی تنظیمات Ibrahim</string>
   <string name="morphe_settings_screen_info_title">درباره</string>
   <string name="morphe_settings_search_no_results_title">نتیجه‌ای برای «%s» پیدا نشد</string>
   <string name="morphe_settings_search_no_results_summary">کلیدواژهٔ دیگری را امتحان کنید</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">نمایش سابقهٔ جست‌وجوی تنظیمات</string>
   <string name="morphe_settings_search_bar_title">نمایش نوار جستجو در تنظیمات</string>
   <string name="morphe_settings_search_bar_summary">صفحه تنظیمات به جای نام تنظیمات و دکمه جستجو، یک نوار جستجو به همراه دکمه‌های زبان و درباره نمایش می‌دهد</string>
-  <string name="morphe_settings_name_title">نام تنظیمات Morphe</string>
+  <string name="morphe_settings_name_title">نام تنظیمات Ibrahim</string>
   <string name="morphe_settings_name_default_item">پیش‌فرض</string>
   <string name="morphe_settings_name_entry_2">موارد اضافی</string>
   <string name="morphe_settings_name_entry_3">ریزتنظیمات</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">حذف نقطه از تمام تنظیمات و گزینه‌های جدید</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">تمام تنظیمات به‌عنوان دیده‌شده علامت‌گذاری شوند؟</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">نقطه از تمام تنظیمات و گزینه‌های جدید حذف می‌شود. تنظیماتی که در به‌روزرسانی‌های آینده اضافه می‌شوند، همچنان هایلایت خواهند شد.</string>
-  <string name="morphe_show_menu_icons_title">نمایش آیکون‌های تنظیمات Morphe</string>
+  <string name="morphe_show_menu_icons_title">نمایش آیکون‌های تنظیمات Ibrahim</string>
   <string name="morphe_settings_menu_copy_path">کپی شد: %s</string>
-  <string name="morphe_language_title">زبان Morphe</string>
+  <string name="morphe_language_title">زبان Ibrahim</string>
   <string name="morphe_language_ai_hint">استفاده از برنامه با زبانی متفاوت از زبان گوشی</string>
   <string name="morphe_language_user_dialog_message">"ترجمهٔ برخی زبان‌ها ممکن است ناقص یا ناتمام باشد.
 
-برای ترجمهٔ زبان‌های جدید یا بهبود ترجمه‌های موجود، به morphe.software/translate بروید"</string>
+برای ترجمهٔ زبان‌های جدید یا بهبود ترجمه‌های موجود، به translation page بروید"</string>
   <string name="morphe_language_DEFAULT">زبان برنامه</string>
   <string name="morphe_pref_import_export_title">واردکردن / صادرکردن</string>
-  <string name="morphe_pref_import_export_summary">تنظیمات Morphe را وارد یا صادر کنید</string>
+  <string name="morphe_pref_import_export_summary">تنظیمات Ibrahim را وارد یا صادر کنید</string>
   <string name="morphe_settings_import_file">واردکردن از فایل</string>
   <string name="morphe_settings_import_file_success">تنظیمات با موفقیت وارد شد؛ برای اعمال، روی ذخیره ضربه بزنید</string>
   <string name="morphe_settings_import_file_failed">واردکردن تنظیمات ناموفق بود</string>
@@ -104,7 +104,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_version">نسخه</string>
   <string name="morphe_settings_about_prerelease">پیش‌انتشار</string>
   <string name="morphe_settings_about_update_available">به‌روزرسانی موجود است: %s</string>
-  <string name="morphe_settings_about_update_hint">برای به‌روزرسانی پچ‌های خود، از Morphe برای پچ کردن مجدد این برنامه استفاده کنید</string>
+  <string name="morphe_settings_about_update_hint">برای به‌روزرسانی پچ‌های خود، از Ibrahim برای پچ کردن مجدد این برنامه استفاده کنید</string>
   <string name="morphe_settings_about_links_header">پیوندهای رسمی</string>
   <string name="morphe_settings_about_links_website">وب‌سایت</string>
   <string name="morphe_settings_about_links_donate">کمک مالی</string>
@@ -145,12 +145,12 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_disabled">غیرفعال</string>
   <string name="morphe_debug_level_entry_debug">اشکال‌زدایی</string>
   <string name="morphe_debug_level_entry_verbose">با جزئیات</string>
-  <string name="morphe_debug_toast_on_error_title">نمایش پیام کوتاه هنگام خطای Morphe</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"خاموش‌کردن پیام‌های کوتاه خطا، همهٔ اعلان‌های خطای Morphe را پنهان می‌کند.
+  <string name="morphe_debug_toast_on_error_title">نمایش پیام کوتاه هنگام خطای Ibrahim</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"خاموش‌کردن پیام‌های کوتاه خطا، همهٔ اعلان‌های خطای Ibrahim را پنهان می‌کند.
 
 از هیچ رویداد غیرمنتظره‌ای مطلع نخواهید شد"</string>
   <string name="morphe_debug_export_logs_title">صادرکردن گزارش‌های اشکال‌زدایی</string>
-  <string name="morphe_debug_export_logs_summary">گزارش‌های اشکال‌زدایی Morphe را صادر کنید</string>
+  <string name="morphe_debug_export_logs_summary">گزارش‌های اشکال‌زدایی Ibrahim را صادر کنید</string>
   <string name="morphe_debug_export_logs_success">گزارش‌های اشکال‌زدایی با موفقیت صادر شدند</string>
   <string name="morphe_debug_export_logs_failed">صادرکردن گزارش‌های اشکال‌زدایی ناموفق بود</string>
   <string name="morphe_debug_logs_search_hint">جست‌وجوی گزارش‌های اشکال‌زدایی…</string>
@@ -224,7 +224,7 @@ Second \"item\" text"</string>
 
 لطفاً MicroG را به جدیدترین نسخهٔ %2$s به‌روزرسانی کنید"</string>
   <string name="gms_core_dialog_ignore_text">نادیده‌گرفتن</string>
-  <string name="gms_core_dialog_conflict_message">"MicroG نصب‌شده توسط Morphe توصیه نمی‌شود:
+  <string name="gms_core_dialog_conflict_message">"MicroG نصب‌شده توسط Ibrahim توصیه نمی‌شود:
 
 %s
 
@@ -278,7 +278,7 @@ Second \"item\" text"</string>
   <string name="morphe_patches_update_notice_entry_stable">نسخه‌های پایدار</string>
   <string name="morphe_patches_update_notice_entry_dev">نسخه‌های پایدار و توسعه‌دهنده</string>
   <string name="morphe_patches_update_notice_dialog_title">پچ‌های جدید در دسترس‌اند</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (فعلی: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (فعلی: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ ویژگی‌های جدید</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 رفع باگ‌ها</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 سایر تغییرات</string>
@@ -351,7 +351,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_indexing">در حال آماده‌سازی جستجوی هوش مصنوعی… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">دانلود ناموفق بود. اتصال خود را بررسی و دوباره تلاش کنید.</string>
   <string name="morphe_settings_assistant_model_no_space">فضای ذخیره‌سازی کافی نیست. برای دانلود به %s فضای خالی نیاز است.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe هنوز نمی‌تواند این کار را انجام دهد</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim هنوز نمی‌تواند این کار را انجام دهد</string>
   <string name="morphe_settings_assistant_reason_match">مطابق با «%s» است</string>
   <string name="morphe_settings_assistant_linked_reason">در بالا توسط %s ذکر شده است</string>
   <string name="morphe_settings_assistant_more">تنظیمات دیگری که ممکن است مفید باشد</string>

@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">I-restart ang aplikasyon upang magkabisa ang pagbabagong ito</string>
   <string name="morphe_settings_restart">I-restart</string>
   <string name="morphe_settings_import">I-import</string>
-  <string name="morphe_settings_import_reset">Ibinalik sa default ang mga pagpipilian sa Morphe</string>
+  <string name="morphe_settings_import_reset">Ibinalik sa default ang mga pagpipilian sa Ibrahim</string>
   <string name="morphe_settings_import_success">Na-import ang %s na setting</string>
   <string name="morphe_settings_import_failure_parse">Nabigong ma-import: %s</string>
   <string name="morphe_settings_navigate_up">Mag-navigate pataas</string>
   <string name="morphe_settings_search_hint">Maghanap sa mga pagpipilian</string>
   <string name="morphe_settings_search_bar_hint">%s Hanapin</string>
-  <string name="morphe_settings_search_idle_description">Maghanap sa mga pagpipilian ng Morphe</string>
+  <string name="morphe_settings_search_idle_description">Maghanap sa mga pagpipilian ng Ibrahim</string>
   <string name="morphe_settings_screen_info_title">Tungkol</string>
   <string name="morphe_settings_search_no_results_title">Walang mahanap na resulta para sa \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Subukan ang ibang keyword</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Ipakita ang pagpipilian ng kasaysayan sa paghahanap</string>
   <string name="morphe_settings_search_bar_title">Ipakita ang search bar sa mga setting</string>
   <string name="morphe_settings_search_bar_summary">Ang screen ng Settings ay nagpapakita ng search bar na may mga button na Language at About, sa halip na ang pangalan ng settings at isang search button</string>
-  <string name="morphe_settings_name_title">Pangalan ng mga setting ng Morphe</string>
+  <string name="morphe_settings_name_title">Pangalan ng mga setting ng Ibrahim</string>
   <string name="morphe_settings_name_default_item">Default</string>
   <string name="morphe_settings_name_entry_2">Mga dagdag</string>
   <string name="morphe_settings_name_entry_3">Mga pagsasaayos</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Alisin ang tuldok mula sa lahat ng bagong setting at opsyon</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Markahan ang lahat ng setting bilang nakita na?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Aalisin ang tuldok mula sa lahat ng bagong setting at opsyon. Ang mga setting na idaragdag sa mga susunod na update ay mananatiling highlighted.</string>
-  <string name="morphe_show_menu_icons_title">Ipakita ang mga icon ng pagpipilian ng Morphe</string>
+  <string name="morphe_show_menu_icons_title">Ipakita ang mga icon ng pagpipilian ng Ibrahim</string>
   <string name="morphe_settings_menu_copy_path">Kinopya: %s</string>
-  <string name="morphe_language_title">Wika ng Morphe</string>
+  <string name="morphe_language_title">Wika ng Ibrahim</string>
   <string name="morphe_language_ai_hint">Gamitin ang app sa wikang iba sa ginagamit ng telepono</string>
   <string name="morphe_language_user_dialog_message">"Maaaring nawawala o hindi kumpleto ang mga pagsasalin-wika para sa ilang mga wika.
 
-Upang isalin ang mga bagong wika o pagbutihin ang mga kasalukuyang pagsasalin, bisitahin ang morphe.software/translate"</string>
+Upang isalin ang mga bagong wika o pagbutihin ang mga kasalukuyang pagsasalin, bisitahin ang translation page"</string>
   <string name="morphe_language_DEFAULT">Wika ng aplikasyon</string>
   <string name="morphe_pref_import_export_title">I-import / I-export</string>
-  <string name="morphe_pref_import_export_summary">I-import / I-export ang mga pagpipilian sa Morphe</string>
+  <string name="morphe_pref_import_export_summary">I-import / I-export ang mga pagpipilian sa Ibrahim</string>
   <string name="morphe_settings_import_file">Mag-import mula sa file</string>
   <string name="morphe_settings_import_file_success">Matagumpay na na-import ang mga setting, i-tap ang I-save upang ilapat</string>
   <string name="morphe_settings_import_file_failed">Nabigong mai-import ang mga setting</string>
@@ -104,7 +104,7 @@ I-export ang mga setting sa isang file para ma-save ang lahat, o kopyahin nang w
   <string name="morphe_settings_about_version">Bersyon</string>
   <string name="morphe_settings_about_prerelease">Pre-release</string>
   <string name="morphe_settings_about_update_available">May available na update: %s</string>
-  <string name="morphe_settings_about_update_hint">Para i-update ang iyong mga patch, gamitin ang Morphe para i-repatch ang app na ito</string>
+  <string name="morphe_settings_about_update_hint">Para i-update ang iyong mga patch, gamitin ang Ibrahim para i-repatch ang app na ito</string>
   <string name="morphe_settings_about_links_header">Mga opisyal na link</string>
   <string name="morphe_settings_about_links_website">Website</string>
   <string name="morphe_settings_about_links_donate">Magbigay</string>
@@ -145,12 +145,12 @@ I-export ang mga setting sa isang file para ma-save ang lahat, o kopyahin nang w
   <string name="morphe_debug_level_entry_disabled">Nakapatay</string>
   <string name="morphe_debug_level_entry_debug">Debug</string>
   <string name="morphe_debug_level_entry_verbose">Detalyado</string>
-  <string name="morphe_debug_toast_on_error_title">Ipakita ang abiso sa pagkakamali sa Morphe</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Itinatago ang lahat ng abiso ng pagkakamali sa Morphe kung nakapatay ang mga abiso ng pagkakamali.
+  <string name="morphe_debug_toast_on_error_title">Ipakita ang abiso sa pagkakamali sa Ibrahim</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Itinatago ang lahat ng abiso ng pagkakamali sa Ibrahim kung nakapatay ang mga abiso ng pagkakamali.
 
 Hindi ka aabisuhan ng anumang mga hindi inaasahang pangyayari"</string>
   <string name="morphe_debug_export_logs_title">I-export ang mga log ng debug</string>
-  <string name="morphe_debug_export_logs_summary">I-export ang mga log ng debug ng Morphe</string>
+  <string name="morphe_debug_export_logs_summary">I-export ang mga log ng debug ng Ibrahim</string>
   <string name="morphe_debug_export_logs_success">Matagumpay na na-export ang mga log ng debug</string>
   <string name="morphe_debug_export_logs_failed">Nabigong i-export ang mga log ng debug</string>
   <string name="morphe_debug_logs_search_hint">Maghanap ng mga debug log…</string>
@@ -224,7 +224,7 @@ Nawala ang pag-uugali noong mas maaga sa paghahanap, kaya maaaring kasangkot ang
 
 Mangyaring i-update ang MicroG sa pinakabagong bersyon v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">Huwag pansinin</string>
-  <string name="gms_core_dialog_conflict_message">"Ang naka-install na MicroG ay hindi inirerekomenda ng Morphe:
+  <string name="gms_core_dialog_conflict_message">"Ang naka-install na MicroG ay hindi inirerekomenda ng Ibrahim:
 
 %s
 
@@ -277,7 +277,7 @@ Kung hindi nagbago ang pag-optimize sa baterya, maaaring makaranas ka ng:
   <string name="morphe_patches_update_notice_entry_stable">Mga stable na release</string>
   <string name="morphe_patches_update_notice_entry_dev">Mga stable at dev release</string>
   <string name="morphe_patches_update_notice_dialog_title">Magagamit ang mga bagong patch</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (kasalukuyan: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (kasalukuyan: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Mga bagong feature</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Mga bug fix</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Iba pang mga pagbabago</string>
@@ -350,7 +350,7 @@ Kung hindi nagbago ang pag-optimize sa baterya, maaaring makaranas ka ng:
   <string name="morphe_settings_assistant_model_indexing">Inihahanda ang AI search… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Nabigo ang pag-download. Suriin ang iyong koneksyon at subukan muli.</string>
   <string name="morphe_settings_assistant_model_no_space">Hindi sapat ang storage. Ang pag-download ay nangangailangan ng %s na bakante.</string>
-  <string name="morphe_settings_assistant_no_match">Hindi pa iyan kayang gawin ng Morphe</string>
+  <string name="morphe_settings_assistant_no_match">Hindi pa iyan kayang gawin ng Ibrahim</string>
   <string name="morphe_settings_assistant_reason_match">Tumutugma sa “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Binanggit ni %s sa itaas</string>
   <string name="morphe_settings_assistant_more">Iba pang mga setting na maaaring makatulong</string>

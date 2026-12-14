@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Genstart appen, for at ændringen træder i kraft</string>
   <string name="morphe_settings_restart">Genstart</string>
   <string name="morphe_settings_import">Importer</string>
-  <string name="morphe_settings_import_reset">Morphe-indstillinger nulstillet til standard</string>
+  <string name="morphe_settings_import_reset">Ibrahim-indstillinger nulstillet til standard</string>
   <string name="morphe_settings_import_success">%s indstillinger importeret</string>
   <string name="morphe_settings_import_failure_parse">Import mislykkedes: %s</string>
   <string name="morphe_settings_navigate_up">Naviger op</string>
   <string name="morphe_settings_search_hint">Søg i indstillinger</string>
   <string name="morphe_settings_search_bar_hint">%s Søg</string>
-  <string name="morphe_settings_search_idle_description">Søg i Morphe-indstillinger</string>
+  <string name="morphe_settings_search_idle_description">Søg i Ibrahim-indstillinger</string>
   <string name="morphe_settings_screen_info_title">Om</string>
   <string name="morphe_settings_search_no_results_title">Ingen resultater fundet for \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Prøv et andet søgeord</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Vis indstillingssøgehistorik</string>
   <string name="morphe_settings_search_bar_title">Vis søgefelt i indstillinger</string>
   <string name="morphe_settings_search_bar_summary">Indstillingsskærmen viser en søgelinje med knapperne Sprog og Om i stedet for indstillingsnavnet og en søgeknap</string>
-  <string name="morphe_settings_name_title">Morphe indstillingsnavn</string>
+  <string name="morphe_settings_name_title">Ibrahim indstillingsnavn</string>
   <string name="morphe_settings_name_default_item">Standard</string>
   <string name="morphe_settings_name_entry_2">Ekstra</string>
   <string name="morphe_settings_name_entry_3">Justeringer</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Fjern prikken fra alle nye indstillinger og valgmuligheder</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Marker alle indstillinger som set?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Prikken fjernes fra alle nye indstillinger og valgmuligheder. Indstillinger tilføjet af fremtidige opdateringer vil stadig blive fremhævet.</string>
-  <string name="morphe_show_menu_icons_title">Vis Morphe-indstillingsikoner</string>
+  <string name="morphe_show_menu_icons_title">Vis Ibrahim-indstillingsikoner</string>
   <string name="morphe_settings_menu_copy_path">Kopieret: %s</string>
-  <string name="morphe_language_title">Morphe-sprog</string>
+  <string name="morphe_language_title">Ibrahim-sprog</string>
   <string name="morphe_language_ai_hint">Brug appen på et andet sprog end telefonen</string>
   <string name="morphe_language_user_dialog_message">"Oversættelser for nogle sprog kan mangle eller være ufuldstændige.
 
-For at oversætte nye sprog eller forbedre de eksisterende oversættelser, besøg morphe.software/translate"</string>
+For at oversætte nye sprog eller forbedre de eksisterende oversættelser, besøg translation page"</string>
   <string name="morphe_language_DEFAULT">App-sprog</string>
   <string name="morphe_pref_import_export_title">Importér/Eksportér</string>
-  <string name="morphe_pref_import_export_summary">Importér/Eksportér Morphe-indstillinger</string>
+  <string name="morphe_pref_import_export_summary">Importér/Eksportér Ibrahim-indstillinger</string>
   <string name="morphe_settings_import_file">Importér fra fil</string>
   <string name="morphe_settings_import_file_success">Indstillinger importeret med succes, tryk på Gem for at anvende</string>
   <string name="morphe_settings_import_file_failed">Importering af indstillinger mislykkedes</string>
@@ -104,7 +104,7 @@ Eksporter indstillingerne til en fil for at gemme dem alle, eller kopier uden de
   <string name="morphe_settings_about_version">Version</string>
   <string name="morphe_settings_about_prerelease">Præ-udgivelse</string>
   <string name="morphe_settings_about_update_available">Opdatering tilgængelig: %s</string>
-  <string name="morphe_settings_about_update_hint">For at opdatere dine patches, skal du bruge Morphe til at patche denne app igen</string>
+  <string name="morphe_settings_about_update_hint">For at opdatere dine patches, skal du bruge Ibrahim til at patche denne app igen</string>
   <string name="morphe_settings_about_links_header">Officielle links</string>
   <string name="morphe_settings_about_links_website">Website</string>
   <string name="morphe_settings_about_links_donate">Donér</string>
@@ -145,12 +145,12 @@ Eksporter indstillingerne til en fil for at gemme dem alle, eller kopier uden de
   <string name="morphe_debug_level_entry_disabled">Deaktiveret</string>
   <string name="morphe_debug_level_entry_debug">Fejlfinding</string>
   <string name="morphe_debug_level_entry_verbose">Detaljeret</string>
-  <string name="morphe_debug_toast_on_error_title">Vis toastbesked ved Morphe-fejl</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Hvis du deaktiverer fejl-toasts, skjules alle Morphe-fejlmeddelelser.
+  <string name="morphe_debug_toast_on_error_title">Vis toastbesked ved Ibrahim-fejl</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Hvis du deaktiverer fejl-toasts, skjules alle Ibrahim-fejlmeddelelser.
 
 Du modtager ikke notifikationer om uventede hændelser"</string>
   <string name="morphe_debug_export_logs_title">Eksportér fejlfindingslogfiler</string>
-  <string name="morphe_debug_export_logs_summary">Eksportér Morphe fejlfindingslogfiler</string>
+  <string name="morphe_debug_export_logs_summary">Eksportér Ibrahim fejlfindingslogfiler</string>
   <string name="morphe_debug_export_logs_success">Fejlfindingslogge eksporteret med succes</string>
   <string name="morphe_debug_export_logs_failed">Kunne ikke eksportere logfiler</string>
   <string name="morphe_debug_logs_search_hint">Søg efter fejlfindingslogfiler</string>
@@ -224,7 +224,7 @@ Adfærden forsvandt tidligere i søgningen, så mere end ét flag kan være invo
 
 Opdater venligst MicroG til den nyeste version v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">Ignorer</string>
-  <string name="gms_core_dialog_conflict_message">"Den installerede MicroG anbefales ikke af Morphe:
+  <string name="gms_core_dialog_conflict_message">"Den installerede MicroG anbefales ikke af Ibrahim:
 
 %s
 
@@ -278,7 +278,7 @@ Hvis du ønsker den mest problemfrie oplevelse, så &lt;b&gt;afinstaller&lt;/b&g
   <string name="morphe_patches_update_notice_entry_stable">Stabile udgivelser</string>
   <string name="morphe_patches_update_notice_entry_dev">Stabile og dev-udgivelser</string>
   <string name="morphe_patches_update_notice_dialog_title">Nye patches tilgængelige</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (nuværende: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (nuværende: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Nye funktioner</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Fejlrettelser</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Andre ændringer</string>
@@ -351,7 +351,7 @@ Hvis du ønsker den mest problemfrie oplevelse, så &lt;b&gt;afinstaller&lt;/b&g
   <string name="morphe_settings_assistant_model_indexing">Forbereder AI-søgning… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Download mislykkedes. Kontroller din forbindelse og prøv igen.</string>
   <string name="morphe_settings_assistant_model_no_space">Ikke nok lagerplads. Downloaden kræver %s ledig.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe kan ikke gøre det endnu</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim kan ikke gøre det endnu</string>
   <string name="morphe_settings_assistant_reason_match">Matcher „%s“</string>
   <string name="morphe_settings_assistant_linked_reason">Nævnt af %s ovenfor</string>
   <string name="morphe_settings_assistant_more">Andre indstillinger, der kan hjælpe</string>

@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">بۆ ئەوەی ئەم گۆڕانکارییە کار بکات، ئەپەکە دووبارە دەستپێبکەرەوە</string>
   <string name="morphe_settings_restart">دووبارە دەستپێکردنەوە</string>
   <string name="morphe_settings_import">هاوردەکردن</string>
-  <string name="morphe_settings_import_reset">ڕێکخستنەکانی Morphe گەڕێنرانەوە بۆ بنەڕەت</string>
+  <string name="morphe_settings_import_reset">ڕێکخستنەکانی Ibrahim گەڕێنرانەوە بۆ بنەڕەت</string>
   <string name="morphe_settings_import_success">ڕێکخستنەکانی %s هاوردەکران</string>
   <string name="morphe_settings_import_failure_parse">هاوردەکردن سەرکەوتوو نەبوو: %s</string>
   <string name="morphe_settings_navigate_up">گەڕانەوە بۆ سەرەوە</string>
   <string name="morphe_settings_search_hint">گەڕان لە ڕێکخستنەکاندا</string>
   <string name="morphe_settings_search_bar_hint">گەڕان بۆ %s</string>
-  <string name="morphe_settings_search_idle_description">گەڕان لە ڕێکخستنەکانی Morphe-دا</string>
+  <string name="morphe_settings_search_idle_description">گەڕان لە ڕێکخستنەکانی Ibrahim-دا</string>
   <string name="morphe_settings_screen_info_title">دەربارە</string>
   <string name="morphe_settings_search_no_results_title">هیچ ئەنجامێک نەدۆزرایەوە بۆ \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">وشەیەکی تر تاقی بکەرەوە</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">پیشاندانی مێژووی گەڕانی ڕێکخستنەکان</string>
   <string name="morphe_settings_search_bar_title">نیشاندانی شریتی گەڕان لە ڕێکخستنەکان</string>
   <string name="morphe_settings_search_bar_summary">شاشەی ڕێکخستنەکان شریتی گەڕانێک پیشان دەدات لەگەڵ دوگمەکانی زمان و دەربارە، لە جیاتی ناوی ڕێکخستنەکان و دوگمەی گەڕان</string>
-  <string name="morphe_settings_name_title">ناوی ڕێکخستنەکانی Morphe</string>
+  <string name="morphe_settings_name_title">ناوی ڕێکخستنەکانی Ibrahim</string>
   <string name="morphe_settings_name_default_item">بنەڕەت</string>
   <string name="morphe_settings_name_entry_2">زیادەکان</string>
   <string name="morphe_settings_name_entry_3">گۆڕانکارییەکان</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">خاڵەکە لە هەموو ڕێکخستن و بژاردە نوێیەکان لابدە</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">هەموو ڕێکخستنەکان وەک بینراو نیشان بدە؟</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">خاڵەکە لە هەموو ڕێکخستن و بژاردە نوێیەکان لادەبرێت. ئەو ڕێکخستنانەی لە نوێکارییەکانی داهاتوودا زیاد دەکرێن هێشتا نیشان دەدرێن.</string>
-  <string name="morphe_show_menu_icons_title">نیشاندانی نیشانەکانی ڕێکخستنەکانی Morphe</string>
+  <string name="morphe_show_menu_icons_title">نیشاندانی نیشانەکانی ڕێکخستنەکانی Ibrahim</string>
   <string name="morphe_settings_menu_copy_path">کۆپی کرا: %s</string>
   <string name="morphe_language_title">زمانی مورفە</string>
   <string name="morphe_language_ai_hint">بەکارهێنانی ئەپەکە بە زمانێک جیاواز لە زمانی مۆبایلەکە</string>
   <string name="morphe_language_user_dialog_message">"وەرگێڕانی هەندێک زمان ڕەنگە نەبێت یان تەواو نەبێت.
 
-بۆ وەرگێڕانی زمانی نوێ یان باشترکردنی وەرگێڕانە ئێستاکان، سەردانی morphe.software/translate بکە"</string>
+بۆ وەرگێڕانی زمانی نوێ یان باشترکردنی وەرگێڕانە ئێستاکان، سەردانی translation page بکە"</string>
   <string name="morphe_language_DEFAULT">زمانی ئەپ</string>
   <string name="morphe_pref_import_export_title">هاوردەکردن / هەناردەکردن</string>
-  <string name="morphe_pref_import_export_summary">هاوردەکردن / هەناردەکردنی ڕێکخستنەکانی Morphe</string>
+  <string name="morphe_pref_import_export_summary">هاوردەکردن / هەناردەکردنی ڕێکخستنەکانی Ibrahim</string>
   <string name="morphe_settings_import_file">هاوردەکردن لە فایل</string>
   <string name="morphe_settings_import_file_success">ڕێکخستنەکان بە سەرکەوتوویی هاوردەکران، کلیک لەسەر Save بکە بۆ جێبەجێکردن</string>
   <string name="morphe_settings_import_file_failed">هاوردەکردنی ڕێکخستنەکان سەرکەوتوو نەبوو</string>
@@ -104,7 +104,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_version">وەشان</string>
   <string name="morphe_settings_about_prerelease">پێش بڵاوکردنەوە</string>
   <string name="morphe_settings_about_update_available">نوێکردنەوە بەردەستە: %s</string>
-  <string name="morphe_settings_about_update_hint">بۆ نوێکردنەوەی پاتچەکانت، Morphe بەکاربهێنە بۆ دووبارەکردنەوەی پاتچی ئەم ئەپە</string>
+  <string name="morphe_settings_about_update_hint">بۆ نوێکردنەوەی پاتچەکانت، Ibrahim بەکاربهێنە بۆ دووبارەکردنەوەی پاتچی ئەم ئەپە</string>
   <string name="morphe_settings_about_links_header">سەرچاوەکانی ڕەسمی</string>
   <string name="morphe_settings_about_links_website">وێب سایت</string>
   <string name="morphe_settings_about_links_donate">بەخشین</string>
@@ -145,12 +145,12 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_disabled">لەکارخراو</string>
   <string name="morphe_debug_level_entry_debug">دیبگ</string>
   <string name="morphe_debug_level_entry_verbose">زۆر ورد</string>
-  <string name="morphe_debug_toast_on_error_title">نیشاندانی نامەی تۆست لە کاتی هەڵەی Morphe</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"کوژاندنەوەی نامەکانی هەڵە (toast) هەموو ئاگادارکردنەوەکانی هەڵەی Morphe دەشارێتەوە.
+  <string name="morphe_debug_toast_on_error_title">نیشاندانی نامەی تۆست لە کاتی هەڵەی Ibrahim</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"کوژاندنەوەی نامەکانی هەڵە (toast) هەموو ئاگادارکردنەوەکانی هەڵەی Ibrahim دەشارێتەوە.
 
 لە هیچ ڕووداوێکی چاوەڕواننەکراو ئاگادار ناکرێیتەوە"</string>
   <string name="morphe_debug_export_logs_title">هەناردەکردنی لۆگەکانی دیباگ</string>
-  <string name="morphe_debug_export_logs_summary">هەناردەکردنی لۆگەکانی دیباگی Morphe</string>
+  <string name="morphe_debug_export_logs_summary">هەناردەکردنی لۆگەکانی دیباگی Ibrahim</string>
   <string name="morphe_debug_export_logs_success">لۆگەکانی دیباگ بە سەرکەوتوویی هەناردەکران</string>
   <string name="morphe_debug_export_logs_failed">هەناردەکردنی لۆگەکانی دیباگ سەرکەوتوو نەبوو</string>
   <string name="morphe_debug_logs_search_hint">گەڕان لە تۆمارەکانی دیباگ...</string>
@@ -224,7 +224,7 @@ Second \"item\" text"</string>
 
 تکایە MicroG نوێ بکەرەوە بۆ نوێترین وەشان v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">پشتگوێخستن</string>
-  <string name="gms_core_dialog_conflict_message">"ئەو MicroGـەی دامەزراوە لەلایەن Morphe پێشنیار نەکراوە:
+  <string name="gms_core_dialog_conflict_message">"ئەو MicroGـەی دامەزراوە لەلایەن Ibrahim پێشنیار نەکراوە:
 
 %s
 
@@ -278,7 +278,7 @@ Second \"item\" text"</string>
   <string name="morphe_patches_update_notice_entry_stable">بۆشانی جێگیرەکان</string>
   <string name="morphe_patches_update_notice_entry_dev">بۆشاندنەکانی جێگیر و گەشەپێدەر</string>
   <string name="morphe_patches_update_notice_dialog_title">پینەی نوێ بەردەستە</string>
-  <string name="morphe_patches_update_notice_dialog_message">پاتچەکانی Morphe &lt;b&gt;%1$s&lt;/b&gt; (ئێستا: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">پاتچەکانی Ibrahim &lt;b&gt;%1$s&lt;/b&gt; (ئێستا: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ تایبەتمەندییەکانی نوێ</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 چاککردنی کەلەکەکان</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 گۆڕانکارییەکانی تر</string>
@@ -351,7 +351,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_indexing">ئامادەکردنی گەڕانی AI... %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">داگرتنی هەڵە بوو. گرێدانی تۆڕەکەت بپشکنە و دووبارە هەوڵ بدەوە.</string>
   <string name="morphe_settings_assistant_model_no_space">بۆردی کۆگا پێویستە %s بەتاڵ بێت.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe هێشتا ناتوانێت ئەوە بکات</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim هێشتا ناتوانێت ئەوە بکات</string>
   <string name="morphe_settings_assistant_reason_match">گونجاوە لەگەڵ “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">لە لایەن %s لە سەرەوە ئاماژەی پێکراوە</string>
   <string name="morphe_settings_assistant_more">ڕێکخستنەکانی تر کە ڕەنگە یارمەتیدەر بن</string>

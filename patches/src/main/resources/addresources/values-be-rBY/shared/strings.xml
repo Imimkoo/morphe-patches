@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Перазапусціце праграму, каб гэтыя змены ўступілі ў сілу</string>
   <string name="morphe_settings_restart">Перазагрузіць</string>
   <string name="morphe_settings_import">Імпартаваць</string>
-  <string name="morphe_settings_import_reset">Налады Morphe скінуты да стандартных</string>
+  <string name="morphe_settings_import_reset">Налады Ibrahim скінуты да стандартных</string>
   <string name="morphe_settings_import_success">Імпартавана %s налад</string>
   <string name="morphe_settings_import_failure_parse">Імпарт не ўдаўся: %s</string>
   <string name="morphe_settings_navigate_up">Перайсці ўверх</string>
   <string name="morphe_settings_search_hint">Пошук па наладах</string>
   <string name="morphe_settings_search_bar_hint">Пошук %s</string>
-  <string name="morphe_settings_search_idle_description">Пошук у наладках Morphe</string>
+  <string name="morphe_settings_search_idle_description">Пошук у наладках Ibrahim</string>
   <string name="morphe_settings_screen_info_title">Пра праграму</string>
   <string name="morphe_settings_search_no_results_title">Па \'%s\' нічога не знойдзена</string>
   <string name="morphe_settings_search_no_results_summary">Спрабуйце іншае ключавое слова</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Паказваць гісторыю пошуку па настуроўках</string>
   <string name="morphe_settings_search_bar_title">Паказваць панэль пошуку ў наладках</string>
   <string name="morphe_settings_search_bar_summary">Экран наладзілаў паказвае панэль пошуку з кнопкамі \"Мова\" і \"Пра праграму\" замест назвы наладзілаў і кнопкі пошуку</string>
-  <string name="morphe_settings_name_title">Назва налад Morphe</string>
+  <string name="morphe_settings_name_title">Назва налад Ibrahim</string>
   <string name="morphe_settings_name_default_item">Звычайны</string>
   <string name="morphe_settings_name_entry_2">Дадатковае</string>
   <string name="morphe_settings_name_entry_3">Твікі</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Выдаліць крапку з усіх новых налад і опцый</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Пазначыць усе налады як праглядзеныя?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Крапка выдалена з усіх новых налад і опцый. Налады, дададзеныя ў будучых абнаўленнях, будуць пазначаны.</string>
-  <string name="morphe_show_menu_icons_title">Паказваць іконкі настуроўкаў Morphe</string>
+  <string name="morphe_show_menu_icons_title">Паказваць іконкі настуроўкаў Ibrahim</string>
   <string name="morphe_settings_menu_copy_path">Скопіявана: %s</string>
-  <string name="morphe_language_title">Мова Morphe</string>
+  <string name="morphe_language_title">Мова Ibrahim</string>
   <string name="morphe_language_ai_hint">Выкарыстоўвайце праграму на іншай мове, чым на тэлефоне</string>
   <string name="morphe_language_user_dialog_message">"Пераклады для некаторых моў могуць адсутнічаць або быць няпоўнымі.
 
-Каб перакласці новыя мовы або палепшыць існуючыя пераклады, наведзіцеся па адрасе morphe.software/translate"</string>
+Каб перакласці новыя мовы або палепшыць існуючыя пераклады, наведзіцеся па адрасе translation page"</string>
   <string name="morphe_language_DEFAULT">Мова праграмы</string>
   <string name="morphe_pref_import_export_title">Імпарт / Экспарт</string>
-  <string name="morphe_pref_import_export_summary">Імпартаваць / Экспартаваць налады Morphe</string>
+  <string name="morphe_pref_import_export_summary">Імпартаваць / Экспартаваць налады Ibrahim</string>
   <string name="morphe_settings_import_file">Імпартаваць з файла</string>
   <string name="morphe_settings_import_file_success">Налады паспяхова імпартаваны, націсніце \"Захаваць\", каб прымяніць іх</string>
   <string name="morphe_settings_import_file_failed">Не ўдалося імпартаваць налады</string>
@@ -104,7 +104,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_version">Версія</string>
   <string name="morphe_settings_about_prerelease">Прэрэліз</string>
   <string name="morphe_settings_about_update_available">Даступна абнаўленне: %s</string>
-  <string name="morphe_settings_about_update_hint">Каб абнавіць патчы, выкарыстайце Morphe для паўторнага патчавання гэтай праграмы</string>
+  <string name="morphe_settings_about_update_hint">Каб абнавіць патчы, выкарыстайце Ibrahim для паўторнага патчавання гэтай праграмы</string>
   <string name="morphe_settings_about_links_header">Афіцыйныя спасылкі</string>
   <string name="morphe_settings_about_links_website">Вебсайт</string>
   <string name="morphe_settings_about_links_donate">Ахвяраваць</string>
@@ -145,12 +145,12 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_disabled">Адключана</string>
   <string name="morphe_debug_level_entry_debug">Адладка</string>
   <string name="morphe_debug_level_entry_verbose">Падрабязна</string>
-  <string name="morphe_debug_toast_on_error_title">Паказваць паведамленне пры памылцы Morphe</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Выключаючы паведамленні аб памылках, вы схаваеце ўсе паведамленні аб памылках Morphe.
+  <string name="morphe_debug_toast_on_error_title">Паказваць паведамленне пры памылцы Ibrahim</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Выключаючы паведамленні аб памылках, вы схаваеце ўсе паведамленні аб памылках Ibrahim.
 
 Вы не будзеце атрымліваць паведамленні аб любых нечаканых падзеях"</string>
   <string name="morphe_debug_export_logs_title">Экспартаваць лагі адладкі</string>
-  <string name="morphe_debug_export_logs_summary">Экспартаваць логі адладкі Morphe</string>
+  <string name="morphe_debug_export_logs_summary">Экспартаваць логі адладкі Ibrahim</string>
   <string name="morphe_debug_export_logs_success">Логі адладкі паспяхова экспартаваны</string>
   <string name="morphe_debug_export_logs_failed">Не ўдалося экспартаваць логі адладкі</string>
   <string name="morphe_debug_logs_search_hint">Пошук у логах адладкі…</string>
@@ -224,7 +224,7 @@ Second \"item\" text"</string>
 
 Калі ласка, абнавіце MicroG да апошняй версіі v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">Ігнараваць</string>
-  <string name="gms_core_dialog_conflict_message">"Усталяваны MicroG не рэкамендуецца Morphe:
+  <string name="gms_core_dialog_conflict_message">"Усталяваны MicroG не рэкамендуецца Ibrahim:
 
 %s
 
@@ -278,7 +278,7 @@ Second \"item\" text"</string>
   <string name="morphe_patches_update_notice_entry_stable">Стабільныя рэлізы</string>
   <string name="morphe_patches_update_notice_entry_dev">Стабільныя і распрацоўчыя версіі</string>
   <string name="morphe_patches_update_notice_dialog_title">Даступныя новыя патчы</string>
-  <string name="morphe_patches_update_notice_dialog_message">Патчы Morphe &lt;b&gt;%1$s&lt;/b&gt; ( бягучыя: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Патчы Ibrahim &lt;b&gt;%1$s&lt;/b&gt; ( бягучыя: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Новыя функцыі</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Выпраўленне памылак</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Іншыя змены</string>
@@ -296,7 +296,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_quality_default_mobile_title">Якасць відэа па змаўчанні ў мабільнай сетцы</string>
   <!-- Shared strings -->
   <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">Пра Morphe</string>
+  <string name="morphe_about_screen_title">Пра Ibrahim</string>
   <string name="morphe_ads_screen_title">Рэклама</string>
   <string name="morphe_misc_screen_title">Разнастайнае</string>
   <string name="morphe_navigation_bar_screen_title">Панэль навігацыі</string>
@@ -351,7 +351,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_indexing">Падрыхтоўка пошуку ШІ… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Загрузка памылка. Праверце падключэнне і паспрабуйце зноў.</string>
   <string name="morphe_settings_assistant_model_no_space">Недастаткова месца ў памяці. Для загрузкі патрабуецца %s вольнага месца.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe пакуль не ўмее гэтага рабіць</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim пакуль не ўмее гэтага рабіць</string>
   <string name="morphe_settings_assistant_reason_match">Адпавядае \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Згадана %s вышэй</string>
   <string name="morphe_settings_assistant_more">Іншыя налады, якія могуць дапамагчы</string>

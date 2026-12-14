@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Ushbu o\'zgarish kuchga kirishi uchun ilovani qayta ishga tushiring</string>
   <string name="morphe_settings_restart">Qayta ishga tushirish</string>
   <string name="morphe_settings_import">Import</string>
-  <string name="morphe_settings_import_reset">Morphe sozlamalari standart holatga qaytarildi</string>
+  <string name="morphe_settings_import_reset">Ibrahim sozlamalari standart holatga qaytarildi</string>
   <string name="morphe_settings_import_success">%s ta sozlama import qilindi</string>
   <string name="morphe_settings_import_failure_parse">Import xatosi: %s</string>
   <string name="morphe_settings_navigate_up">Yuqoriga qaytish</string>
   <string name="morphe_settings_search_hint">Sozlamalarni qidirish</string>
   <string name="morphe_settings_search_bar_hint">%s Qidiruv</string>
-  <string name="morphe_settings_search_idle_description">Morphe sozlamalarini qidirish</string>
+  <string name="morphe_settings_search_idle_description">Ibrahim sozlamalarini qidirish</string>
   <string name="morphe_settings_screen_info_title">Biz haqimizda</string>
   <string name="morphe_settings_search_no_results_title">\'%s\' uchun natijalar topilmadi</string>
   <string name="morphe_settings_search_no_results_summary">Boshqa kalit so\'zni sinab ko\'ring</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Sozlamalar qidiruv tarixini ko\'rsatish</string>
   <string name="morphe_settings_search_bar_title">Sozlamalarda qidiruv satrini ko\'rsatish</string>
   <string name="morphe_settings_search_bar_summary">Sozlamalar ekrani sozlamalar nomi va qidiruv tugmasi o\'rniga Til va Haqida tugmalari bilan qidiruv satrini ko\'rsatmoqda</string>
-  <string name="morphe_settings_name_title">Morphe sozlamalari nomi</string>
+  <string name="morphe_settings_name_title">Ibrahim sozlamalari nomi</string>
   <string name="morphe_settings_name_default_item">Standart</string>
   <string name="morphe_settings_name_entry_2">Qo\'shimchalar</string>
   <string name="morphe_settings_name_entry_3">Tuzatishlar</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Barcha yangi sozlamalar va opsiyalardan nuqtani olib tashlash</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Barcha sozlamalarni ko\'rilgan deb belgilashni xohlaysizmi?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Barcha yangi sozlamalar va opsiyalardan nuqta olib tashlanadi. Kelgusidagi yangilanishlar orqali qo\'shilgan sozlamalar baribir belgilanadi.</string>
-  <string name="morphe_show_menu_icons_title">Morphe sozlamalari belgilarini ko\'rsatish</string>
+  <string name="morphe_show_menu_icons_title">Ibrahim sozlamalari belgilarini ko\'rsatish</string>
   <string name="morphe_settings_menu_copy_path">Nusxalandi: %s</string>
-  <string name="morphe_language_title">Morphe tili</string>
+  <string name="morphe_language_title">Ibrahim tili</string>
   <string name="morphe_language_ai_hint">Ilovadan telefon tilidan boshqacha tilda foydalaning</string>
   <string name="morphe_language_user_dialog_message">"Ba'zi tillar uchun tarjimalar yo'q yoki chala bo'lishi mumkin.
 
-Yangi tillarni tarjima qilish yoki mavjud tarjimalarni yaxshilash uchun morphe.software/translate sahifasiga tashrif buyuring"</string>
+Yangi tillarni tarjima qilish yoki mavjud tarjimalarni yaxshilash uchun translation page sahifasiga tashrif buyuring"</string>
   <string name="morphe_language_DEFAULT">Ilova tili</string>
   <string name="morphe_pref_import_export_title">Import / Eksport</string>
-  <string name="morphe_pref_import_export_summary">Morphe sozlamalarini import / eksport qilish</string>
+  <string name="morphe_pref_import_export_summary">Ibrahim sozlamalarini import / eksport qilish</string>
   <string name="morphe_settings_import_file">Fayldan import qilish</string>
   <string name="morphe_settings_import_file_success">Sozlamalar muvaffaqiyatli import qilindi, tatbiq qilish uchun Saqlashni bosing</string>
   <string name="morphe_settings_import_file_failed">Sozlamalarni import qilishda xato yuz berdi</string>
@@ -104,7 +104,7 @@ Barcha sozlamalarni saqlash uchun ularni faylga eksport qiling yoki eng katta so
   <string name="morphe_settings_about_version">Versiya</string>
   <string name="morphe_settings_about_prerelease">Pre-reliz</string>
   <string name="morphe_settings_about_update_available">Yangilanish mavjud: %s</string>
-  <string name="morphe_settings_about_update_hint">Patchlaringizni yangilash uchun Morphe yordamida ushbu ilovani qayta patchlang</string>
+  <string name="morphe_settings_about_update_hint">Patchlaringizni yangilash uchun Ibrahim yordamida ushbu ilovani qayta patchlang</string>
   <string name="morphe_settings_about_links_header">Rasmiy havolalar</string>
   <string name="morphe_settings_about_links_website">Veb-sayt</string>
   <string name="morphe_settings_about_links_donate">Homiylik qilish</string>
@@ -145,12 +145,12 @@ Barcha sozlamalarni saqlash uchun ularni faylga eksport qiling yoki eng katta so
   <string name="morphe_debug_level_entry_disabled">O\'chirilgan</string>
   <string name="morphe_debug_level_entry_debug">Debug</string>
   <string name="morphe_debug_level_entry_verbose">Batafsil</string>
-  <string name="morphe_debug_toast_on_error_title">Morphe xatosi yuz berganda toast-xabarnomani ko\'rsatish</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Xatolik toastlarini o'chirish barcha Morphe xatolik bildirishnomalarini yashiradi.
+  <string name="morphe_debug_toast_on_error_title">Ibrahim xatosi yuz berganda toast-xabarnomani ko\'rsatish</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Xatolik toastlarini o'chirish barcha Ibrahim xatolik bildirishnomalarini yashiradi.
 
 Sizga hech qanday kutilmagan voqealar haqida xabar berilmaydi"</string>
   <string name="morphe_debug_export_logs_title">Debug loglarini eksport qilish</string>
-  <string name="morphe_debug_export_logs_summary">Morphe debug loglarini eksport qilish</string>
+  <string name="morphe_debug_export_logs_summary">Ibrahim debug loglarini eksport qilish</string>
   <string name="morphe_debug_export_logs_success">Debug loglari muvaffaqiyatli eksport qilindi</string>
   <string name="morphe_debug_export_logs_failed">Debug loglarini eksport qilishda xato yuz berdi</string>
   <string name="morphe_debug_logs_search_hint">Debug jurnallarini qidir…</string>
@@ -224,7 +224,7 @@ Xatti-harakat qidiruvda avvalroq yo'qolgan edi, shuning uchun bir nechta bayroq 
 
 Iltimos, MicroG-ni so'nggi v%2$s versiyasiga yangilang"</string>
   <string name="gms_core_dialog_ignore_text">E\'tiborsiz qoldirish</string>
-  <string name="gms_core_dialog_conflict_message">"O'rnatilgan MicroG Morphe tomonidan tavsiya etilmaydi:
+  <string name="gms_core_dialog_conflict_message">"O'rnatilgan MicroG Ibrahim tomonidan tavsiya etilmaydi:
 
 %s
 
@@ -278,7 +278,7 @@ Agar siz eng muammosiz tajribani xohlasangiz, unda buni &lt;b&gt;o'chirib tashla
   <string name="morphe_patches_update_notice_entry_stable">Barqaror versiyalar</string>
   <string name="morphe_patches_update_notice_entry_dev">Barqaror va ishchi versiyalar</string>
   <string name="morphe_patches_update_notice_dialog_title">Yangi patchlar mavjud</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (hozirgi: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (hozirgi: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Yangi imkoniyatlar</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Xatoliklar tuzatildi</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Boshqa o\'zgarishlar</string>
@@ -351,7 +351,7 @@ Agar siz eng muammosiz tajribani xohlasangiz, unda buni &lt;b&gt;o'chirib tashla
   <string name="morphe_settings_assistant_model_indexing">AI qidiruv tayyorlanmoqda… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Yuklab olish amalga oshmadi. Aloqani tekshiring va qaytadan urinib ko‘ring.</string>
   <string name="morphe_settings_assistant_model_no_space">Xotira yetarli emas. Yuklab olish uchun %s bo‘sh joy kerak.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe hali buni bajara olmaydi</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim hali buni bajara olmaydi</string>
   <string name="morphe_settings_assistant_reason_match">“%s” bilan mos keladi</string>
   <string name="morphe_settings_assistant_linked_reason">Yuqorida %s tomonidan tilga olingan</string>
   <string name="morphe_settings_assistant_more">Yordam berishi mumkin bo‘lgan boshqa sozlamalar</string>

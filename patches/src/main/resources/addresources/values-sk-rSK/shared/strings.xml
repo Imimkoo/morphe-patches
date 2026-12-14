@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Restartujte aplikáciu, aby sa táto zmena prejavila</string>
   <string name="morphe_settings_restart">Reštartovať</string>
   <string name="morphe_settings_import">Importovať</string>
-  <string name="morphe_settings_import_reset">Nastavenia Morphe boli obnovené na predvolené</string>
+  <string name="morphe_settings_import_reset">Nastavenia Ibrahim boli obnovené na predvolené</string>
   <string name="morphe_settings_import_success">Importovaných %s nastavení</string>
   <string name="morphe_settings_import_failure_parse">Importovanie zlyhalo: %s</string>
   <string name="morphe_settings_navigate_up">Späť</string>
   <string name="morphe_settings_search_hint">Nastavenia vyhľadávania</string>
   <string name="morphe_settings_search_bar_hint">%s Hľadať</string>
-  <string name="morphe_settings_search_idle_description">Hľadať v nastaveniach Morphe</string>
+  <string name="morphe_settings_search_idle_description">Hľadať v nastaveniach Ibrahim</string>
   <string name="morphe_settings_screen_info_title">O aplikácii</string>
   <string name="morphe_settings_search_no_results_title">Nenašli sa žiadne výsledky pre \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Skúste iné kľúčové slovo</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Zobraziť históriu vyhľadávania v nastaveniach</string>
   <string name="morphe_settings_search_bar_title">Zobrazovať vyhľadávací panel v nastaveniach</string>
   <string name="morphe_settings_search_bar_summary">K dispozícii je obrazovka nastavení s vyhľadávacím panelom s tlačidlami Jazyk a O aplikácii namiesto názvu nastavení a tlačidla vyhľadávania</string>
-  <string name="morphe_settings_name_title">Názov nastavenia Morphe</string>
+  <string name="morphe_settings_name_title">Názov nastavenia Ibrahim</string>
   <string name="morphe_settings_name_default_item">Predvolený</string>
   <string name="morphe_settings_name_entry_2">Rozšírenia</string>
   <string name="morphe_settings_name_entry_3">Vylepšenia</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Odstrániť bod zo všetkých nových nastavení a možností</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Označiť všetky nastavenia ako videné?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Bod bude odstránený zo všetkých nových nastavení a možností. Nastavenia pridané v budúcich aktualizáciách zostanú zvýraznené.</string>
-  <string name="morphe_show_menu_icons_title">Zobraziť ikony nastavení Morphe</string>
+  <string name="morphe_show_menu_icons_title">Zobraziť ikony nastavení Ibrahim</string>
   <string name="morphe_settings_menu_copy_path">Kopírované: %s</string>
-  <string name="morphe_language_title">Jazyk Morphe</string>
+  <string name="morphe_language_title">Jazyk Ibrahim</string>
   <string name="morphe_language_ai_hint">Používať aplikáciu v inom jazyku ako v telefóne</string>
   <string name="morphe_language_user_dialog_message">"Preklady pre niektoré jazyky sa môžu byť neúplné.
 
-Ak chcete prekladať nové jazyky alebo vylepšiť existujúce preklady, navštívte morphe.software/translate"</string>
+Ak chcete prekladať nové jazyky alebo vylepšiť existujúce preklady, navštívte translation page"</string>
   <string name="morphe_language_DEFAULT">Jazyk aplikácie</string>
   <string name="morphe_pref_import_export_title">Importovať / Exportovať</string>
-  <string name="morphe_pref_import_export_summary">Importovať / Exportovať nastavenia Morphe</string>
+  <string name="morphe_pref_import_export_summary">Importovať / Exportovať nastavenia Ibrahim</string>
   <string name="morphe_settings_import_file">Importovať zo súboru</string>
   <string name="morphe_settings_import_file_success">Nastavenia boli úspešne importované, klepnite na Uložiť, aby ste ich aplikovali</string>
   <string name="morphe_settings_import_file_failed">Nepodarilo sa importovať nastavenia</string>
@@ -104,7 +104,7 @@ Exportujte nastavenia do súboru, aby ste ich zachovali všetky, alebo kopírujt
   <string name="morphe_settings_about_version">Verzia</string>
   <string name="morphe_settings_about_prerelease">Predbežná verzia</string>
   <string name="morphe_settings_about_update_available">Aktualizácia je k dispozícii: %s</string>
-  <string name="morphe_settings_about_update_hint">Ak chcete aktualizovať svoje záplaty, použite Morphe na opätovné zaplátovanie tejto aplikácie</string>
+  <string name="morphe_settings_about_update_hint">Ak chcete aktualizovať svoje záplaty, použite Ibrahim na opätovné zaplátovanie tejto aplikácie</string>
   <string name="morphe_settings_about_links_header">Oficiálne odkazy</string>
   <string name="morphe_settings_about_links_website">Webová stránka</string>
   <string name="morphe_settings_about_links_donate">Prispieť</string>
@@ -145,12 +145,12 @@ Exportujte nastavenia do súboru, aby ste ich zachovali všetky, alebo kopírujt
   <string name="morphe_debug_level_entry_disabled">Vypnutý</string>
   <string name="morphe_debug_level_entry_debug">Ladenie</string>
   <string name="morphe_debug_level_entry_verbose">Podrobné</string>
-  <string name="morphe_debug_toast_on_error_title">Zobraziť oznámenie v prípade chyby Morphe</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Vypnutím chybových upozornení skryjete všetky notifikácie Morphe o chybách.
+  <string name="morphe_debug_toast_on_error_title">Zobraziť oznámenie v prípade chyby Ibrahim</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Vypnutím chybových upozornení skryjete všetky notifikácie Ibrahim o chybách.
 
 Nebudete informovaný o žiadnych nečakaných udalostiach"</string>
   <string name="morphe_debug_export_logs_title">Exportovať záznamy ladenia</string>
-  <string name="morphe_debug_export_logs_summary">Exportovať záznamy ladenia Morphe</string>
+  <string name="morphe_debug_export_logs_summary">Exportovať záznamy ladenia Ibrahim</string>
   <string name="morphe_debug_export_logs_success">Záznamy ladenia boli exportované</string>
   <string name="morphe_debug_export_logs_failed">Nepodarilo sa exportovať záznamy ladenia</string>
   <string name="morphe_debug_logs_search_hint">Vyhľadávanie v záznamoch ladenia…</string>
@@ -224,7 +224,7 @@ Správanie sa počas hľadania stratilo, takže môže byť zapojených viac pre
 
 Prosím, aktualizujte MicroG na najnovšiu verziu v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">Ignorovať</string>
-  <string name="gms_core_dialog_conflict_message">"Inštalovaný MicroG nie je odporúčaný aplikáciou Morphe:
+  <string name="gms_core_dialog_conflict_message">"Inštalovaný MicroG nie je odporúčaný aplikáciou Ibrahim:
 
 %s
 
@@ -278,7 +278,7 @@ Ak sa chcete vyvarovať zbytočným problémom, potom toto radšej &lt;b&gt;odin
   <string name="morphe_patches_update_notice_entry_stable">Stabilné vydania</string>
   <string name="morphe_patches_update_notice_entry_dev">Stabilné a vývojové vydania</string>
   <string name="morphe_patches_update_notice_dialog_title">Sú dostupné nové záplaty</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (aktuálne: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (aktuálne: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Nové funkcie</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Opravy chýb</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Ďalšie zmeny</string>
@@ -351,7 +351,7 @@ Ak sa chcete vyvarovať zbytočným problémom, potom toto radšej &lt;b&gt;odin
   <string name="morphe_settings_assistant_model_indexing">Príprava AI vyhľadávania… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Stiahnutie zlyhalo. Skontrolujte pripojenie a skúste to znova.</string>
   <string name="morphe_settings_assistant_model_no_space">Nedostatočný úložný priestor. Na stiahnutie je potrebných %s voľného miesta.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe to zatiaľ neumie</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim to zatiaľ neumie</string>
   <string name="morphe_settings_assistant_reason_match">Zodpovedá výrazu „%s“</string>
   <string name="morphe_settings_assistant_linked_reason">Spomenuté vyššie používateľom %s</string>
   <string name="morphe_settings_assistant_more">Ďalšie nastavenia, ktoré môžu pomôcť</string>

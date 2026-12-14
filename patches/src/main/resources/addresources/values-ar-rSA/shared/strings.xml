@@ -82,7 +82,7 @@ Second \"item\" text"</string>
   <string name="morphe_language_ai_hint">استخدام التطبيق بلغة مختلفة عن لغة الهاتف</string>
   <string name="morphe_language_user_dialog_message">"قد تكون ترجمات بعض اللغات مفقودة أو غير مكتملة.
 
-لترجمة لغات جديدة أو تحسين الترجمات الحالية، تفضل بزيارة morphe.software/translate"</string>
+لترجمة لغات جديدة أو تحسين الترجمات الحالية، تفضل بزيارة translation page"</string>
   <string name="morphe_language_DEFAULT">لغة التطبيق</string>
   <string name="morphe_pref_import_export_title">استيراد / تصدير</string>
   <string name="morphe_pref_import_export_summary">استيراد / تصدير إعدادات إبراهيم</string>

@@ -308,10 +308,10 @@ Carpeta d'exportació: %s"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Veure</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Activeu Morphe a on sigui</string>
+  <string name="morphe_on_the_go_title">Activeu Ibrahim a on sigui</string>
   <string name="morphe_on_the_go_ai_hint">Afegeix un accés directe \"Sobre la marxa\" al menú del reproductor per al mode d\'àudio i els controls personalitzats</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">El desplegable del reproductor \"a on sigui\" obre els controls personalitzats del reproductor de Morphe</string>
+  <string name="morphe_on_the_go_summary">El desplegable del reproductor \"a on sigui\" obre els controls personalitzats del reproductor de Ibrahim</string>
   <string name="morphe_on_the_go_audio_mode">Passa al mode d\'àudio</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">A on sigui</string>
@@ -447,7 +447,7 @@ Info: Potser no funcioni en les retransmissions en directe"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Eliminat de la cua</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Cua desada a %s</string>
   <string name="morphe_queue_manager_open_queue">Obre la cua</string>
-  <string name="morphe_queue_manager_playlist_title">Cua de Morphe</string>
+  <string name="morphe_queue_manager_playlist_title">Cua de Ibrahim</string>
   <string name="morphe_queue_manager_remove_from_queue">Elimina de la cua</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Elimina i obre la cua</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Elimina i recarrega el vídeo</string>
@@ -696,7 +696,7 @@ Per accedir a la Configuració, activa el botó de Configuració a través de Na
   <string name="morphe_navigation_bar_style_entry_4">Opac</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">És possible que el vostre dispositiu o la versió de YouTube no admetin aquest estil, i això pot causar problemes de disposició o errors</string>
   <string name="morphe_show_search_button_title">Mostra el botó de Cerca</string>
-  <string name="morphe_show_settings_button_type_summary">Quan està activat, tocar obre els ajustos de Morphe i mantenir premut obre els ajustos de YouTube, desactiva per intercanviar</string>
+  <string name="morphe_show_settings_button_type_summary">Quan està activat, tocar obre els ajustos de Ibrahim i mantenir premut obre els ajustos de YouTube, desactiva per intercanviar</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Mostrar el botó Veure més tard</string>
   <string name="morphe_swap_create_with_notifications_button_title">Intercanvia el botó de Crear amb el de Notificacions</string>
@@ -1136,13 +1136,13 @@ Els canvis inclouen:
   <string name="morphe_native_queue_thumbnail_button_summary">Es mostra un botó de la cua a les miniatures dels vídeos del feed. Si hi toques, el vídeo s\'afegeix al final de la cua; si mantens premut, el vídeo es reprodueix a continuació</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Intercanvia les accions de la cua a la miniatura</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Si toques el botó de la cua, el vídeo es reprodueix a continuació; si mantens premut, el vídeo s\'afegeix al final de la cua</string>
-  <string name="morphe_queue_flyout_title">Afegir a la cua de Morphe</string>
+  <string name="morphe_queue_flyout_title">Afegir a la cua de Ibrahim</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Tipus de Reproduir a continuació a la cua</string>
   <string name="morphe_queue_type_entry_1">Per defecte</string>
   <string name="morphe_queue_type_entry_2">Cua nativa</string>
-  <string name="morphe_queue_type_entry_3">Cua de Morphe</string>
-  <string name="morphe_queue_type_entry_4">Cua de Morphe del costat del client</string>
+  <string name="morphe_queue_type_entry_3">Cua de Ibrahim</string>
+  <string name="morphe_queue_type_entry_4">Cua de Ibrahim del costat del client</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Disseny del dispositiu</string>
   <string name="morphe_change_form_factor_ai_hint">Fes que l\'aplicació tingui l\'aspecte de la versió per a tauleta, TV o cotxe</string>
@@ -1391,7 +1391,7 @@ Configuració → Reproducció (o Reproducció automàtica) → Reproducció aut
   <string name="morphe_hide_comments_preview_comment_summary">Amaga la vista prèvia del comentari sota el vídeo abans d\'obrir la secció de comentaris</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Amagar les targetes de vista prèvia dels comentaris</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Amaga les targetes lliscants i l\'indicador de pàgina que apareixen al botó de comentaris</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Comentari ocult per Morphe…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Comentari ocult per Ibrahim…</string>
   <string name="morphe_hide_comments_section_title">Amagar secció de comentaris</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Ocultar la secció de comentaris al feed de l\'Inici</string>
   <string name="morphe_hide_comments_topics_title">Ocultar \"Temes\"</string>
@@ -1978,8 +1978,8 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <string name="morphe_splash_screen_duration_title">Durada de l\'animació d\'inici</string>
   <string name="morphe_splash_screen_duration_summary">Quant de temps es reprodueix l\'animació de resplendor. Toqueu l\'animació per saltar-la</string>
   <string name="morphe_splash_screen_style_entry_6">Resplendor</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">La pantalla d\'inici Resplendor no és compatible amb aquest dispositiu</string>
   <string name="morphe_theme_color_change_foreground_title">Canvia el color del primer pla</string>
   <string name="morphe_theme_color_change_foreground_summary">Utilitza el color del tema per al text i les icones</string>
@@ -2226,7 +2226,7 @@ La llista es descarrega des de GitHub i els vídeos es filtren al vostre disposi
   <string name="morphe_ghost_play_view_history_summary_count">%1$s vídeos emmagatzimats al dispositiu (%2$s): toca per veure\'ls o reprendre\'ls</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Mostrar els missatges a la barra de notificacions de YouTube</string>
-  <string name="morphe_native_snackbar_summary">Els missatges de Morphe, com la confirmació d\'un botó del reproductor, es mostren a la barra de notificacions de YouTube en lloc d\'una finestra emergent</string>
+  <string name="morphe_native_snackbar_summary">Els missatges de Ibrahim, com la confirmació d\'un botó del reproductor, es mostren a la barra de notificacions de YouTube en lloc d\'una finestra emergent</string>
   <string name="morphe_restore_old_settings_menus_title">Restaurar la pantalla de configuració antiga de YouTube</string>
   <string name="morphe_settings_screen_07_seekbar_title">Barra de cerca</string>
   <string name="morphe_seekbar_screen_summary">Personalitza l\'aparença i el comportament de la barra de progressió del vídeo</string>

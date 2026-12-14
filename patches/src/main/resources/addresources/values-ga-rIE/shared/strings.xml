@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Atosaigh an aip chun go dtiocfaidh an t-athrú seo i bhfeidhm.</string>
   <string name="morphe_settings_restart">Atosaigh</string>
   <string name="morphe_settings_import">Iompórtáil</string>
-  <string name="morphe_settings_import_reset">Athshocraigh socruithe Morphe go réamhshocrú</string>
+  <string name="morphe_settings_import_reset">Athshocraigh socruithe Ibrahim go réamhshocrú</string>
   <string name="morphe_settings_import_success">Socruithe %s allmhairithe</string>
   <string name="morphe_settings_import_failure_parse">Theip ar allmhairiú: %s</string>
   <string name="morphe_settings_navigate_up">Nascleanúint suas</string>
   <string name="morphe_settings_search_hint">Socruithe cuardaigh</string>
   <string name="morphe_settings_search_bar_hint">Cuardaigh %s</string>
-  <string name="morphe_settings_search_idle_description">Cuardaigh socruithe Morphe</string>
+  <string name="morphe_settings_search_idle_description">Cuardaigh socruithe Ibrahim</string>
   <string name="morphe_settings_screen_info_title">Maidir</string>
   <string name="morphe_settings_search_no_results_title">Níor aimsíodh aon torthaí do \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Bain triail as eochairfhocal eile</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Taispeáin stair cuardaigh na socruithe</string>
   <string name="morphe_settings_search_bar_title">Taispeáin an barra cuardaigh sna socruithe</string>
   <string name="morphe_settings_search_bar_summary">Taispeánann scáileán na socruithe barra cuardaigh le cnaipí don Teanga agus don rannán \'Maidir le\', in áit ainm an tsocraithe agus cnaipe cuardaigh</string>
-  <string name="morphe_settings_name_title">Ainm socruithe Morphe</string>
+  <string name="morphe_settings_name_title">Ainm socruithe Ibrahim</string>
   <string name="morphe_settings_name_default_item">Réamhshocrú</string>
   <string name="morphe_settings_name_entry_2">Breiseáin</string>
   <string name="morphe_settings_name_entry_3">Coigeartuithe</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Bain an ponc ó gach socrú agus rogha nua</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Marcáil gach socrú mar rud feicthe?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Baintear an ponc ó gach socrú agus rogha nua. Fanann socruithe a chuirtear leis trí nuashonruithe amach anseo aibhsithe.</string>
-  <string name="morphe_show_menu_icons_title">Taispeáin deilbhíní socruithe Morphe</string>
+  <string name="morphe_show_menu_icons_title">Taispeáin deilbhíní socruithe Ibrahim</string>
   <string name="morphe_settings_menu_copy_path">Cóipeáilte: %s</string>
-  <string name="morphe_language_title">Teanga Morphe</string>
+  <string name="morphe_language_title">Teanga Ibrahim</string>
   <string name="morphe_language_ai_hint">Úsáid an aip i dteanga dhifriúil ón teanga atá ar an bhfón</string>
   <string name="morphe_language_user_dialog_message">"D’fhéadfadh aistriúcháin do roinnt teangacha a bheith ar iarraidh nó neamhiomlán.
 
-Chun teangacha nua a aistriú nó chun na haistriúcháin atá ann cheana a fheabhsú, tabhair cuairt ar morphe.software/translate"</string>
+Chun teangacha nua a aistriú nó chun na haistriúcháin atá ann cheana a fheabhsú, tabhair cuairt ar translation page"</string>
   <string name="morphe_language_DEFAULT">Teanga an aip</string>
   <string name="morphe_pref_import_export_title">Iompórtáil / Easpórtáil</string>
-  <string name="morphe_pref_import_export_summary">Socruithe Morphe a Iompórtáil / Easpórtáil</string>
+  <string name="morphe_pref_import_export_summary">Socruithe Ibrahim a Iompórtáil / Easpórtáil</string>
   <string name="morphe_settings_import_file">Iompórtáil ó chomhad</string>
   <string name="morphe_settings_import_file_success">D’éirigh le hiompórtáil na socruithe, tapáil Sábháil le cur i bhfeidhm</string>
   <string name="morphe_settings_import_file_failed">Theip ar shocruithe a iompórtáil</string>
@@ -104,7 +104,7 @@ Easpórtáil na socruithe chuig comhad chun iad go léir a shábháil, nó déan
   <string name="morphe_settings_about_version">Leagan</string>
   <string name="morphe_settings_about_prerelease">Réamh-eisiúint</string>
   <string name="morphe_settings_about_update_available">Nuashonrú ar fáil: %s</string>
-  <string name="morphe_settings_about_update_hint">Chun do phaistí a nuashonrú, bain úsáid as Morphe chun an aip seo a phaisteáil arís</string>
+  <string name="morphe_settings_about_update_hint">Chun do phaistí a nuashonrú, bain úsáid as Ibrahim chun an aip seo a phaisteáil arís</string>
   <string name="morphe_settings_about_links_header">Naisc oifigiúla</string>
   <string name="morphe_settings_about_links_website">Suíomh Gréasáin</string>
   <string name="morphe_settings_about_links_donate">Tabhair Síntiús</string>
@@ -145,12 +145,12 @@ Easpórtáil na socruithe chuig comhad chun iad go léir a shábháil, nó déan
   <string name="morphe_debug_level_entry_disabled">Díchumasaithe</string>
   <string name="morphe_debug_level_entry_debug">Dífhabhtaigh</string>
   <string name="morphe_debug_level_entry_verbose">Foclach</string>
-  <string name="morphe_debug_toast_on_error_title">Taispeáin tósta ar earráid Morphe</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Má mhúchann tú fógraí earráide, cuirfear gach fógra earráide ó Morphe i bhfolach.
+  <string name="morphe_debug_toast_on_error_title">Taispeáin tósta ar earráid Ibrahim</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Má mhúchann tú fógraí earráide, cuirfear gach fógra earráide ó Ibrahim i bhfolach.
 
 Ní chuirfear in iúl duit faoi aon imeachtaí gan choinne."</string>
   <string name="morphe_debug_export_logs_title">Easpórtáil logaí dífhabhtaithe</string>
-  <string name="morphe_debug_export_logs_summary">Export Morphe debug logs</string>
+  <string name="morphe_debug_export_logs_summary">Export Ibrahim debug logs</string>
   <string name="morphe_debug_export_logs_success">Easpórtáladh logaí dífhabhtaithe go rathúil</string>
   <string name="morphe_debug_export_logs_failed">Theip ar logaí dífhabhtaithe a onnmhairiú</string>
   <string name="morphe_debug_logs_search_hint">Cuardaigh logaí dífhabhtaithe…</string>
@@ -224,7 +224,7 @@ D’imigh an t-iompar níos luaithe sa chuardach, mar sin d’fhéadfadh níos m
 
 Déan MicroG a nuashonrú go dtí an leagan is déanaí, v%2$s, le do thoil."</string>
   <string name="gms_core_dialog_ignore_text">Déan neamhaird</string>
-  <string name="gms_core_dialog_conflict_message">"Ní mholann Morphe an MicroG atá suiteáilte:
+  <string name="gms_core_dialog_conflict_message">"Ní mholann Ibrahim an MicroG atá suiteáilte:
 
 %s
 
@@ -278,7 +278,7 @@ Más mian leat an taithí is saoire, ansin &lt;b&gt;díshuiteáil&lt;/b&gt; seo 
   <string name="morphe_patches_update_notice_entry_stable">Eisiúintí cobhsaí</string>
   <string name="morphe_patches_update_notice_entry_dev">Eisiúintí cobhsaí agus forbartha</string>
   <string name="morphe_patches_update_notice_dialog_title">Paistí nua ar fáil</string>
-  <string name="morphe_patches_update_notice_dialog_message">Paistí Morphe &lt;b&gt;%1$s&lt;/b&gt; (reatha: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Paistí Ibrahim &lt;b&gt;%1$s&lt;/b&gt; (reatha: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Gnéithe nua</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Ceartúcháin ar fhabhtanna</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Athruithe eile</string>
@@ -351,7 +351,7 @@ Más mian leat an taithí is saoire, ansin &lt;b&gt;díshuiteáil&lt;/b&gt; seo 
   <string name="morphe_settings_assistant_model_indexing">Cuardach AI á ullmhú… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Theip ar an íoslódáil. Seiceáil do nasc agus bain triail as arís.</string>
   <string name="morphe_settings_assistant_model_no_space">Gan dóthain stórála. Tá %s de spás saor ag teastáil don íoslódáil.</string>
-  <string name="morphe_settings_assistant_no_match">Ní féidir le Morphe é sin a dhéanamh go fóill</string>
+  <string name="morphe_settings_assistant_no_match">Ní féidir le Ibrahim é sin a dhéanamh go fóill</string>
   <string name="morphe_settings_assistant_reason_match">Meaitseálann “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Luaite ag %s thuas</string>
   <string name="morphe_settings_assistant_more">Socruithe eile a d’fhéadfadh cabhrú</string>

@@ -220,10 +220,10 @@ Second \"item\" text"</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Morphe-ஐ பயணத்தின் போது இயக்கவும்</string>
+  <string name="morphe_on_the_go_title">Ibrahim-ஐ பயணத்தின் போது இயக்கவும்</string>
   <string name="morphe_on_the_go_ai_hint">ஆடியோ பயன்முறை மற்றும் தனிப்பயன் கட்டுப்பாடுகளுக்காக பிளேயர் மெனுவில் On-the-go குறுக்குவழியைச் சேர்க்கவும்</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">பிளேயர் flyout \'பயணத்தின் போது\' Morphe-ன் தனிப்பயன் பிளேயர் கட்டுப்பாடுகளைத் திறக்கிறது</string>
+  <string name="morphe_on_the_go_summary">பிளேயர் flyout \'பயணத்தின் போது\' Ibrahim-ன் தனிப்பயன் பிளேயர் கட்டுப்பாடுகளைத் திறக்கிறது</string>
   <string name="morphe_on_the_go_audio_mode">ஆடியோ பயன்முறைக்கு மாறவும்</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">பயணத்தின் போது</string>
@@ -408,7 +408,7 @@ Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வ�
   <string name="morphe_navigation_bar_glass_round_summary">கண்ணாடி மினி பிளேயரைப் போன்ற மூலைகளுக்குப் பதிலாக, கண்ணாடி வழிசெலுத்தல் பட்டையின் முனைகளை வட்டமாக்குகிறது</string>
   <string name="morphe_navigation_bar_glass_size_title">கண்ணாடி நேவிகேஷன் பார் அளவு</string>
   <string name="morphe_navigation_bar_glass_size_summary">கண்ணாடி நேவிகேஷன் பாரின் உயரம், அகலம் மற்றும் பொத்தான் இடைவெளியை முன்னோட்டத்துடன் சரிசெய்யவும். திரையின் அகலத்திற்குள் பொருந்தாத பொத்தான்கள் மறைக்கப்படும்</string>
-  <string name="morphe_show_settings_button_type_summary">இயக்குவதற்கு, தட்டினால் Morphe அமைப்புகள் திறக்கும் மற்றும் நீண்ட நேரம் அழுத்தினால் YouTube அமைப்புகள் திறக்கும், இதை மாற்ற முடக்கவும்</string>
+  <string name="morphe_show_settings_button_type_summary">இயக்குவதற்கு, தட்டினால் Ibrahim அமைப்புகள் திறக்கும் மற்றும் நீண்ட நேரம் அழுத்தினால் YouTube அமைப்புகள் திறக்கும், இதை மாற்ற முடக்கவும்</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">\'பின்னாளும் பாருங்கள்\' பொத்தானைக் காட்டு</string>
   <string name="morphe_swap_create_with_notifications_button_summary">அறிவிப்புகள் பொத்தானை வழிசெலுத்தல் பட்டிற்கும், உருவாக்கு பொத்தானை கருவிப்பட்டிற்கும் மாற்றுகிறது. மாற்றங்கள் நடைமுறைக்கு வரவில்லை என்றால், மறைநிலை பயன்முறைக்கு மாற முயற்சிக்கவும்</string>
@@ -1194,8 +1194,8 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_seekbar_custom_color_ai_hint">வீடியோ முன்னேற்றப் பட்டையின் நிறம், இது இயல்பாக சிவப்பு நிறத்தில் இருக்கும்</string>
   <string name="morphe_splash_screen_duration_title">தொடக்க அனிமேஷன் கால அளவு</string>
   <string name="morphe_splash_screen_duration_summary">ஒளி அனிமேஷன் எவ்வளவு நேரம் இயங்க வேண்டும். அதைத் தவிர்க்க அனிமேஷனைத் தட்டவும்</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <!-- layout.widesearchbar.wideSearchBarPatch -->
   <!-- misc.aislist.aiSListPatch -->
@@ -1364,7 +1364,7 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_ghost_play_view_history_summary_count">சாதனத்தில் %1$s வீடியோக்கள் சேமிக்கப்பட்டுள்ளன (%2$s) — பார்க்க அல்லது மீண்டும் தொடர தட்டவும்</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">YouTube snackbar-இல் செய்திகளைக் காட்டு</string>
-  <string name="morphe_native_snackbar_summary">பிளேயர் பொத்தானின் உறுதிப்படுத்தல் போன்ற Morphe செய்திகள், பாப்-அப்-க்கு பதிலாக YouTube snackbar-இல் காட்டப்படும்</string>
+  <string name="morphe_native_snackbar_summary">பிளேயர் பொத்தானின் உறுதிப்படுத்தல் போன்ற Ibrahim செய்திகள், பாப்-அப்-க்கு பதிலாக YouTube snackbar-இல் காட்டப்படும்</string>
   <string name="morphe_seekbar_screen_summary">வீடியோ முன்னேற்றப் பட்டையின் தோற்றம் மற்றும் செயல்பாட்டைத் தனிப்பயனாக்கவும்</string>
   <string name="morphe_swipe_controls_screen_summary">பிரகாசம், சத்தம் மற்றும் வேகத்தை மாற்ற அல்லது தேட வீடியோ பிளேயரில் ஸ்வைப் செய்யவும்</string>
   <string name="morphe_gestures_screen_title">சைகைகள்</string>

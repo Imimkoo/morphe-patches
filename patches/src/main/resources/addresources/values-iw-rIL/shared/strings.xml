@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">יש להפעיל מחדש את היישום כדי שהשינוי ייכנס לתוקף</string>
   <string name="morphe_settings_restart">הפעלה מחדש</string>
   <string name="morphe_settings_import">ייבוא</string>
-  <string name="morphe_settings_import_reset">הגדרות Morphe אופסו לברירת מחדל</string>
+  <string name="morphe_settings_import_reset">הגדרות Ibrahim אופסו לברירת מחדל</string>
   <string name="morphe_settings_import_success">יובאו %s הגדרות</string>
   <string name="morphe_settings_import_failure_parse">ייבוא נכשל: %s</string>
   <string name="morphe_settings_navigate_up">ניווט למעלה</string>
   <string name="morphe_settings_search_hint">חפש בהגדרות</string>
   <string name="morphe_settings_search_bar_hint">חיפוש %s</string>
-  <string name="morphe_settings_search_idle_description">חיפוש הגדרות Morphe</string>
+  <string name="morphe_settings_search_idle_description">חיפוש הגדרות Ibrahim</string>
   <string name="morphe_settings_screen_info_title">אודות</string>
   <string name="morphe_settings_search_no_results_title">לא נמצאו תוצאות עבור \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">נסה מילת מפתח אחרת</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">הצג הגדרות היסטוריית חיפוש</string>
   <string name="morphe_settings_search_bar_title">הצג שורת חיפוש בהגדרות</string>
   <string name="morphe_settings_search_bar_summary">מסך ההגדרות מציג שורת חיפוש עם כפתורי שפה ו\"אודות\", במקום את שם ההגדרות וכפתור חיפוש</string>
-  <string name="morphe_settings_name_title">שם ההגדרות של Morphe</string>
+  <string name="morphe_settings_name_title">שם ההגדרות של Ibrahim</string>
   <string name="morphe_settings_name_default_item">ברירת מחדל</string>
   <string name="morphe_settings_name_entry_2">תוספות</string>
   <string name="morphe_settings_name_entry_3">התאמות</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">הסר את הנקודה מכל ההגדרות והאפשרויות החדשות</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">סמן את כל ההגדרות כנצפות?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">הנקודה מוסרת מכל ההגדרות והאפשרויות החדשות. הגדרות שיוספו בעדכונים עתידיים עדיין יסומנו.</string>
-  <string name="morphe_show_menu_icons_title">הצג סמלי הגדרות Morphe</string>
+  <string name="morphe_show_menu_icons_title">הצג סמלי הגדרות Ibrahim</string>
   <string name="morphe_settings_menu_copy_path">הועתק: %s</string>
-  <string name="morphe_language_title">שפת Morphe</string>
+  <string name="morphe_language_title">שפת Ibrahim</string>
   <string name="morphe_language_ai_hint">השתמש באפליקציה בשפה שונה מזו של הטלפון</string>
   <string name="morphe_language_user_dialog_message">"תרגומים עבור שפות מסוימות עשויים להיות חסרים או לא מלאים.
 
-כדי לתרגם שפות חדשות או לשפר את התרגומים הקיימים, בקר ב-morphe.software/translate"</string>
+כדי לתרגם שפות חדשות או לשפר את התרגומים הקיימים, בקר ב-translation page"</string>
   <string name="morphe_language_DEFAULT">שפת היישום</string>
   <string name="morphe_pref_import_export_title">ייבוא / ייצוא</string>
-  <string name="morphe_pref_import_export_summary">ייבוא / ייצוא הגדרות Morphe</string>
+  <string name="morphe_pref_import_export_summary">ייבוא / ייצוא הגדרות Ibrahim</string>
   <string name="morphe_settings_import_file">ייבוא מתוך קובץ</string>
   <string name="morphe_settings_import_file_success">ההגדרות יובאו בהצלחה, הקש על שמירה כדי להחיל</string>
   <string name="morphe_settings_import_file_failed">נכשל ייבוא הגדרות</string>
@@ -104,7 +104,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_version">גרסה</string>
   <string name="morphe_settings_about_prerelease">גרסת Pre-release</string>
   <string name="morphe_settings_about_update_available">עדכון זמין: %s</string>
-  <string name="morphe_settings_about_update_hint">כדי לעדכן את הפאצ\'ים שלך, השתמש ב-Morphe כדי להחיל את הפאצ\'ים מחדש על אפליקציה זו</string>
+  <string name="morphe_settings_about_update_hint">כדי לעדכן את הפאצ\'ים שלך, השתמש ב-Ibrahim כדי להחיל את הפאצ\'ים מחדש על אפליקציה זו</string>
   <string name="morphe_settings_about_links_header">קישורים רשמיים</string>
   <string name="morphe_settings_about_links_website">אתר אינטרנט</string>
   <string name="morphe_settings_about_links_donate">תרומה</string>
@@ -145,12 +145,12 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_disabled">מושבת</string>
   <string name="morphe_debug_level_entry_debug">ניפוי באגים</string>
   <string name="morphe_debug_level_entry_verbose">מפורט</string>
-  <string name="morphe_debug_toast_on_error_title">הצג הודעה קופצת בעת שגיאת Morphe</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"השבתת הודעות שגיאה קופצות מסתירה את כל הודעות השגיאה של Morphe.
+  <string name="morphe_debug_toast_on_error_title">הצג הודעה קופצת בעת שגיאת Ibrahim</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"השבתת הודעות שגיאה קופצות מסתירה את כל הודעות השגיאה של Ibrahim.
 
 לא תקבל הודעה על אירועים בלתי צפויים"</string>
   <string name="morphe_debug_export_logs_title">ייצוא יומני איתור באגים</string>
-  <string name="morphe_debug_export_logs_summary">ייצוא יומני איתור באגים Morphe</string>
+  <string name="morphe_debug_export_logs_summary">ייצוא יומני איתור באגים Ibrahim</string>
   <string name="morphe_debug_export_logs_success">יומני איתור הבאגים יוצאו בהצלחה</string>
   <string name="morphe_debug_export_logs_failed">נכשל לייצא יומני איתור באגים</string>
   <string name="morphe_debug_logs_search_hint">חפש ביומני איתור באגים…</string>
@@ -224,7 +224,7 @@ Second \"item\" text"</string>
 
 אנא עדכן את MicroG לגרסה האחרונה v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">התעלם</string>
-  <string name="gms_core_dialog_conflict_message">"גרסת ה-MicroG המותקנת אינה מומלצת על ידי Morphe:
+  <string name="gms_core_dialog_conflict_message">"גרסת ה-MicroG המותקנת אינה מומלצת על ידי Ibrahim:
 
 %s
 
@@ -278,7 +278,7 @@ Second \"item\" text"</string>
   <string name="morphe_patches_update_notice_entry_stable">גרסאות יציבות</string>
   <string name="morphe_patches_update_notice_entry_dev">גרסאות יציבות וגרסאות פיתוח</string>
   <string name="morphe_patches_update_notice_dialog_title">תיקונים חדשים זמינים</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (נוכחי: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (נוכחי: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ תכונות חדשות</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 תיקוני באגים</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 שינויים אחרים</string>
@@ -351,7 +351,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_indexing">מכין חיפוש AI... %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">ההורדה נכשלה. בדוק את החיבור ונסה שוב.</string>
   <string name="morphe_settings_assistant_model_no_space">אין מספיק מקום באחסון. ההורדה דורשת %s פנוי.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe עדיין לא יכול לעשות זאת</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim עדיין לא יכול לעשות זאת</string>
   <string name="morphe_settings_assistant_reason_match">תואם ל-“%s”</string>
   <string name="morphe_settings_assistant_linked_reason">הוזכר על ידי %s למעלה</string>
   <string name="morphe_settings_assistant_more">הגדרות נוספות שעשויות לעזור</string>

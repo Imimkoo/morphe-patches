@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Riavvia l\'app affinché questa modifica abbia effetto</string>
   <string name="morphe_settings_restart">Riavvia</string>
   <string name="morphe_settings_import">Importa</string>
-  <string name="morphe_settings_import_reset">Reimposta le impostazioni di Morphe ai valori predefiniti</string>
+  <string name="morphe_settings_import_reset">Reimposta le impostazioni di Ibrahim ai valori predefiniti</string>
   <string name="morphe_settings_import_success">Importate %s impostazioni</string>
   <string name="morphe_settings_import_failure_parse">Importazione non riuscita: %s</string>
   <string name="morphe_settings_navigate_up">Torna su</string>
   <string name="morphe_settings_search_hint">Cerca impostazioni</string>
   <string name="morphe_settings_search_bar_hint">Cerca in %s</string>
-  <string name="morphe_settings_search_idle_description">Cerca impostazioni Morphe</string>
+  <string name="morphe_settings_search_idle_description">Cerca impostazioni Ibrahim</string>
   <string name="morphe_settings_screen_info_title">A proposito</string>
   <string name="morphe_settings_search_no_results_title">Nessun risultato trovato per \"%s\"</string>
   <string name="morphe_settings_search_no_results_summary">Prova con un\'altra parola chiave</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Mostra la cronologia di ricerca delle impostazioni</string>
   <string name="morphe_settings_search_bar_title">Mostra barra di ricerca nelle impostazioni</string>
   <string name="morphe_settings_search_bar_summary">La schermata delle impostazioni mostra una barra di ricerca con i pulsanti Lingua e Informazioni, invece del nome delle impostazioni e di un pulsante di ricerca</string>
-  <string name="morphe_settings_name_title">Nome impostazioni Morphe</string>
+  <string name="morphe_settings_name_title">Nome impostazioni Ibrahim</string>
   <string name="morphe_settings_name_default_item">Predefinita</string>
   <string name="morphe_settings_name_entry_2">Extra</string>
   <string name="morphe_settings_name_entry_3">Regolazioni</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Rimuove il punto da tutte le nuove impostazioni e opzioni</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Segnare tutte le impostazioni come viste?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Il punto viene rimosso da tutte le nuove impostazioni e opzioni. Le impostazioni aggiunte da aggiornamenti futuri rimarranno comunque evidenziate.</string>
-  <string name="morphe_show_menu_icons_title">Mostra le icone delle impostazioni di Morphe</string>
+  <string name="morphe_show_menu_icons_title">Mostra le icone delle impostazioni di Ibrahim</string>
   <string name="morphe_settings_menu_copy_path">Copiato: %s</string>
-  <string name="morphe_language_title">Lingua di Morphe</string>
+  <string name="morphe_language_title">Lingua di Ibrahim</string>
   <string name="morphe_language_ai_hint">Usa l\'app in una lingua diversa da quella del telefono</string>
   <string name="morphe_language_user_dialog_message">"Le traduzioni per alcune lingue potrebbero mancare o essere incomplete.
 
-Per tradurre nuove lingue o migliorare le traduzioni esistenti, visita morphe.software/translate"</string>
+Per tradurre nuove lingue o migliorare le traduzioni esistenti, visita translation page"</string>
   <string name="morphe_language_DEFAULT">Lingua dell\'app</string>
   <string name="morphe_pref_import_export_title">Importa/Esporta</string>
-  <string name="morphe_pref_import_export_summary">Importa/Esporta le impostazioni di Morphe</string>
+  <string name="morphe_pref_import_export_summary">Importa/Esporta le impostazioni di Ibrahim</string>
   <string name="morphe_settings_import_file">Importa da file</string>
   <string name="morphe_settings_import_file_success">Impostazioni importate correttamente, tocca Salva per applicare</string>
   <string name="morphe_settings_import_file_failed">Impossibile importare le impostazioni</string>
@@ -104,7 +104,7 @@ Esporta le impostazioni in un file per salvarle tutte, oppure copia senza le imp
   <string name="morphe_settings_about_version">Versione</string>
   <string name="morphe_settings_about_prerelease">Anteprima</string>
   <string name="morphe_settings_about_update_available">Aggiornamento disponibile: %s</string>
-  <string name="morphe_settings_about_update_hint">Per aggiornare le modifiche, usa Morphe per modificare nuovamente l\'app</string>
+  <string name="morphe_settings_about_update_hint">Per aggiornare le modifiche, usa Ibrahim per modificare nuovamente l\'app</string>
   <string name="morphe_settings_about_links_header">Link ufficiali</string>
   <string name="morphe_settings_about_links_website">Sito web</string>
   <string name="morphe_settings_about_links_donate">Dona</string>
@@ -145,12 +145,12 @@ Esporta le impostazioni in un file per salvarle tutte, oppure copia senza le imp
   <string name="morphe_debug_level_entry_disabled">Disattivato</string>
   <string name="morphe_debug_level_entry_debug">Debug</string>
   <string name="morphe_debug_level_entry_verbose">Dettagliato</string>
-  <string name="morphe_debug_toast_on_error_title">Mostra notifica per errore di Morphe</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Disabilitare i messaggi di errore nasconderà tutte le notifiche di errore di Morphe.
+  <string name="morphe_debug_toast_on_error_title">Mostra notifica per errore di Ibrahim</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Disabilitare i messaggi di errore nasconderà tutte le notifiche di errore di Ibrahim.
 
 Non sarai notificato di eventi imprevisti"</string>
   <string name="morphe_debug_export_logs_title">Esporta i registri di debug</string>
-  <string name="morphe_debug_export_logs_summary">Esporta i registri di debug Morphe</string>
+  <string name="morphe_debug_export_logs_summary">Esporta i registri di debug Ibrahim</string>
   <string name="morphe_debug_export_logs_success">Registri di debug esportati con successo</string>
   <string name="morphe_debug_export_logs_failed">Esportazione dei registri di debug non riuscita</string>
   <string name="morphe_debug_logs_search_hint">Cerca registro di debug…</string>
@@ -224,7 +224,7 @@ Il comportamento è scomparso in una fase precedente della ricerca, quindi potre
 
 Aggiorna MicroG all'ultima versione v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">Ignora</string>
-  <string name="gms_core_dialog_conflict_message">"Il MicroG installato non è consigliato da Morphe:
+  <string name="gms_core_dialog_conflict_message">"Il MicroG installato non è consigliato da Ibrahim:
 
 %s
 
@@ -278,7 +278,7 @@ Se desideri un'esperienza più stabile, allora &lt;b&gt;disinstalla&lt;/b&gt; qu
   <string name="morphe_patches_update_notice_entry_stable">Versioni stabili</string>
   <string name="morphe_patches_update_notice_entry_dev">Versioni stabili e dev</string>
   <string name="morphe_patches_update_notice_dialog_title">Nuove patch disponibili</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (attuale: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (attuale: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Nuove funzionalità</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Correzioni di bug</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Altri cambiamenti</string>
@@ -351,7 +351,7 @@ Se desideri un'esperienza più stabile, allora &lt;b&gt;disinstalla&lt;/b&gt; qu
   <string name="morphe_settings_assistant_model_indexing">Preparazione ricerca AI… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Download fallito. Controlla la connessione e riprova.</string>
   <string name="morphe_settings_assistant_model_no_space">Spazio di archiviazione insufficiente. Il download richiede %s liberi.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe non può ancora farlo</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim non può ancora farlo</string>
   <string name="morphe_settings_assistant_reason_match">Corrisponde a “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Menzionato da %s sopra</string>
   <string name="morphe_settings_assistant_more">Altre impostazioni che potrebbero aiutare</string>

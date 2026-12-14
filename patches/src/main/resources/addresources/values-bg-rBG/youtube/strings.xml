@@ -308,10 +308,10 @@ Second \"item\" text"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Гледане</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Активирайте Morphe в движение</string>
+  <string name="morphe_on_the_go_title">Активирайте Ibrahim в движение</string>
   <string name="morphe_on_the_go_ai_hint">Добавете клавиш за бърз достъп „В движение“ в менюто на плейъра за аудио режим и персонализирани контроли</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Изскачащият прозорец на плейъра „в движение“ отваря персонализираните контроли на плейъра на Morphe</string>
+  <string name="morphe_on_the_go_summary">Изскачащият прозорец на плейъра „в движение“ отваря персонализираните контроли на плейъра на Ibrahim</string>
   <string name="morphe_on_the_go_audio_mode">Превключи в аудио режим</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">В движение</string>
@@ -447,7 +447,7 @@ Second \"item\" text"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Премахнато от опашката</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Опашката е запазена в %s</string>
   <string name="morphe_queue_manager_open_queue">Отваряне на опашката</string>
-  <string name="morphe_queue_manager_playlist_title">Опашка на Morphe</string>
+  <string name="morphe_queue_manager_playlist_title">Опашка на Ibrahim</string>
   <string name="morphe_queue_manager_remove_from_queue">Премахване от опашката</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Премахване от опашката и отваряне</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Премахване от опашката и презареждане на видеото</string>
@@ -696,7 +696,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_4">Непрозрачен</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Този стил може да не се поддържа от вашето устройство или версия на YouTube и може да причини проблеми с оформянето или сривове</string>
   <string name="morphe_show_search_button_title">Показване на бутона „Търсене“</string>
-  <string name="morphe_show_settings_button_type_summary">Когато е активирано, докосването отваря настройките на Morphe, а продължителното натискане отваря настройките на YouTube; деактивирайте, за да ги размените</string>
+  <string name="morphe_show_settings_button_type_summary">Когато е активирано, докосването отваря настройките на Ibrahim, а продължителното натискане отваря настройките на YouTube; деактивирайте, за да ги размените</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Показване на бутона „Гледайте по-късно\"</string>
   <string name="morphe_swap_create_with_notifications_button_title">Размяна на бутона \"Създаване\" с бутона \"Известия\"</string>
@@ -1136,13 +1136,13 @@ Second \"item\" text"</string>
   <string name="morphe_native_queue_thumbnail_button_summary">Върху миниатюрите на видеоклиповете във фийда се показва бутон за опашка. Докосването му добавя видеоклипа в края на опашката, а докосването и задържането му възпроизвежда видеоклипа следващия</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Размяна на действията за опашка върху миниатюрите</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Докосването на бутона за опашка възпроизвежда видеоклипа следващия, а докосването и задържането му добавя видеоклипа в края на опашката</string>
-  <string name="morphe_queue_flyout_title">Добавяне към опашката на Morphe</string>
+  <string name="morphe_queue_flyout_title">Добавяне към опашката на Ibrahim</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Пускане на следващо в опашката</string>
   <string name="morphe_queue_type_entry_1">По подразбиране</string>
   <string name="morphe_queue_type_entry_2">Родна опашка</string>
-  <string name="morphe_queue_type_entry_3">Morphe опашка</string>
-  <string name="morphe_queue_type_entry_4">Morphe опашка от страна на клиента</string>
+  <string name="morphe_queue_type_entry_3">Ibrahim опашка</string>
+  <string name="morphe_queue_type_entry_4">Ibrahim опашка от страна на клиента</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Оформление на устройството</string>
   <string name="morphe_change_form_factor_ai_hint">Направете приложението да изглежда като версията за таблет, телевизор или автомобил</string>
@@ -1391,7 +1391,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_summary">Скрива предвизнаглавията на коментарите под видеото преди отварянето на раздела с коментари</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Скриване на картите с предвизнагледи на коментари</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Скрива плъзящите се карти и индикатора за страница, изгледани върху бутона за коментари</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Коментарът е скрит от Morphe…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Коментарът е скрит от Ibrahim…</string>
   <string name="morphe_hide_comments_section_title">Скрийте раздел за коментари</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Скриване на коментарите в емисията на началната страница</string>
   <string name="morphe_hide_comments_topics_title">Скрий \"Теми\"</string>
@@ -1978,8 +1978,8 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_duration_title">Продължителност на анимацията при стартиране</string>
   <string name="morphe_splash_screen_duration_summary">Колко време продължава анимацията с блясък. Докоснете анимацията, за да я пропуснете.</string>
   <string name="morphe_splash_screen_style_entry_6">Сияние</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Блясък 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Блясък 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Блясък 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Блясък 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Екранът за зареждане с ефект на сияние не се поддържа от това устройство</string>
   <string name="morphe_theme_color_change_foreground_title">Промяна на цвета на предния план</string>
   <string name="morphe_theme_color_change_foreground_summary">Използвайте цвета на темата за текст и икони</string>
@@ -2226,7 +2226,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_view_history_summary_count">%1$s видеоклипа са съхранени на устройството (%2$s) — докоснете, за да ги прегледате или възобновите</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Показвай съобщенията в изскачащата лента на YouTube</string>
-  <string name="morphe_native_snackbar_summary">Съобщенията от Morphe, като например потвърждението при натискане на бутон в плейъра, се показват в изскачащата лента на YouTube вместо в изскачащ прозорец.</string>
+  <string name="morphe_native_snackbar_summary">Съобщенията от Ibrahim, като например потвърждението при натискане на бутон в плейъра, се показват в изскачащата лента на YouTube вместо в изскачащ прозорец.</string>
   <string name="morphe_restore_old_settings_menus_title">Възстановяване на старите менюта за настройки</string>
   <string name="morphe_settings_screen_07_seekbar_title">Лента на прогрес</string>
   <string name="morphe_seekbar_screen_summary">Персонализиране на външния вид и поведението на лентата за прогрес на видеото</string>

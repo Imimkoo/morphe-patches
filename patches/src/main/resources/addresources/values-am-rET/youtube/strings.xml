@@ -308,10 +308,10 @@ Second \"item\" text"</string>
   <string name="morphe_native_playlist_queue_watch_mix">ይመልከቱ</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Morphe በጉዞ ላይ ያግብሩት</string>
+  <string name="morphe_on_the_go_title">Ibrahim በጉዞ ላይ ያግብሩት</string>
   <string name="morphe_on_the_go_ai_hint">ለድምፅ ሁኔታ እና ለተበጁ ቁጥጥሮች በተጫዋቹ ሜኑ ውስጥ \'በጉዞ ላይ\' አቋራጭ አክል</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">የቪዲዮ ማጫወቻው \'በጉዞ ላይ\' የMorphe የ tùycustom ማጫወቻ ቁጥጥሮችን ይከፍታል</string>
+  <string name="morphe_on_the_go_summary">የቪዲዮ ማጫወቻው \'በጉዞ ላይ\' የIbrahim የ tùycustom ማጫወቻ ቁጥጥሮችን ይከፍታል</string>
   <string name="morphe_on_the_go_audio_mode">ወደ ኦዲዮ ሞድ ይቀይሩ</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">በጉዞ ላይ</string>
@@ -447,7 +447,7 @@ Second \"item\" text"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">ከተርታው ተወግዷል</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">ተርታው በ %s ተቀምጧል</string>
   <string name="morphe_queue_manager_open_queue">ተርታውን ይክፈቱ</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe Queue</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim Queue</string>
   <string name="morphe_queue_manager_remove_from_queue">ከተርታ ያስወግዱ</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">ያስወግዱ እና ተርታውን ይክፈቱ</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">ያስወግዱ እና ቪዲዮውን እንደገና ያስጫኑ</string>
@@ -696,7 +696,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_4">ደመቅ ያለ</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">ይህ ስታይል በመሳሪያዎ ወይም በYouTube ስሪት ላይ ላይደገፍ ይችላል፣ እና የንድፍ ችግሮችን ወይም መቋረጥን ሊያስከትል ይችላል</string>
   <string name="morphe_show_search_button_title">የፍለጋ ቁልፍን አሳይ</string>
-  <string name="morphe_show_settings_button_type_summary">ሲበራ፣ አንድ ጊዜ በመንካት የMorphe ቅንብሮችን እና ረዘም አድርጎ በመጫን የYouTube ቅንብሮችን ይከፍታል፤ ለመቀያየር ያጥፉት</string>
+  <string name="morphe_show_settings_button_type_summary">ሲበራ፣ አንድ ጊዜ በመንካት የIbrahim ቅንብሮችን እና ረዘም አድርጎ በመጫን የYouTube ቅንብሮችን ይከፍታል፤ ለመቀያየር ያጥፉት</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">\"በኋላ ይመልከቱ\" ቁልፍን አሳይ</string>
   <string name="morphe_swap_create_with_notifications_button_title">የመፍጠሪያውን ቁልፍ ከማሳወቂያዎች ቁልፍ ጋር ይቀያይሩ</string>
@@ -1136,13 +1136,13 @@ Second \"item\" text"</string>
   <string name="morphe_native_queue_thumbnail_button_summary">በፊድ ቪዲዮዎች ጥቃቅን ምስሎች ላይ የተርታ ቁልፍ ይታያል። እሱን በመንካት ቪዲዮውን የተርታው መጨረሻ ላይ ይጨምራል፣ ተጭኖ በመያዝ ደግሞ ቪዲዮውን ቀጥሎ ያጫውታል</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">የጥቃቅን ምስል ተርታ ተግባራትን ቀያይር</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">የተርታ ቁልፉን መንካት ቪዲዮውን ቀጥሎ ያጫውታል፣ ተጭኖ መያዝ ደግሞ ቪዲዮውን የተርታው መጨረሻ ላይ ይጨምራል</string>
-  <string name="morphe_queue_flyout_title">ወደ Morphe ተርታ አክል</string>
+  <string name="morphe_queue_flyout_title">ወደ Ibrahim ተርታ አክል</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">ቀጥሎ በቅደም ተከተል እንዲጫወት የሚደረግ ዓይነት</string>
   <string name="morphe_queue_type_entry_1">መደበኛ</string>
   <string name="morphe_queue_type_entry_2">የYouTube ተራ</string>
-  <string name="morphe_queue_type_entry_3">የMorphe ተራ</string>
-  <string name="morphe_queue_type_entry_4">የMorphe ተራ በደንበኛ በኩል</string>
+  <string name="morphe_queue_type_entry_3">የIbrahim ተራ</string>
+  <string name="morphe_queue_type_entry_4">የIbrahim ተራ በደንበኛ በኩል</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">የመሣሪያ አቀማመጥ</string>
   <string name="morphe_change_form_factor_ai_hint">መተግበሪያው እንደ ታብሌት፣ ቲቪ ወይም የመኪና ስሪት እንዲመስል ያድርጉ</string>
@@ -1391,7 +1391,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_summary">የአስተያየቶች ክፍል ከመከፈቱ በፊት በቪዲዮው ስር ያለውን የአስተያየት ቅድመ እይታ ይደብቃል</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">የቅድመ እይታ አስተያየት ካርዶችን ደብቅ</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">በአስተያየቶች ቁልፍ ላይ የሚታዩትን ተንሸራታች ካርዶች እና የገጽ አመላካቹን ይደብቃል</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">አስተያየቱ በ Morphe ተደብቋል…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">አስተያየቱ በ Ibrahim ተደብቋል…</string>
   <string name="morphe_hide_comments_section_title">የአስተያየቶች ክፍሉን ደብቅ</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">በመነሻ ፊድ ውስጥ የአስተያየቶችን ክፍል ደብቅ</string>
   <string name="morphe_hide_comments_topics_title">\'ርዕሶችን\' ደብቅ</string>
@@ -1978,8 +1978,8 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_duration_title">የመጀመሪያ አኒሜሽን ቆይታ</string>
   <string name="morphe_splash_screen_duration_summary">የብርሃን አኒሜሽኑ ለምን ያህል ጊዜ እንደሚጫወት። አኒሜሽኑን ለመዝለል ይጫኑት</string>
   <string name="morphe_splash_screen_style_entry_6">ብልጭታ</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">ይህ መሣሪያ የGlow ስፕላሽ ስክሪንን አይደግፍም</string>
   <string name="morphe_theme_color_change_foreground_title">የፊት ቀለም ይቀይሩ</string>
   <string name="morphe_theme_color_change_foreground_summary">ለጽሑፎች እና ለአዶዎች የጭብጥ ቀለሙን ይጠቀሙ</string>
@@ -2226,7 +2226,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_view_history_summary_count">%1$s ቪዲዮዎች በመሳሪያው ላይ ተቀምጠዋል (%2$s) — ለማየት ወይም ለመቀጠል ይጫኑ</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">መልእክቶችን በYouTube ስናክባር ላይ አሳይ</string>
-  <string name="morphe_native_snackbar_summary">የተጫዋች ቁልፍ ማረጋገጫን የመሳሰሉ የMorphe መልእክቶች ከፖፕአፕ ይልቅ በYouTube ስናክባር ላይ ይታያሉ</string>
+  <string name="morphe_native_snackbar_summary">የተጫዋች ቁልፍ ማረጋገጫን የመሳሰሉ የIbrahim መልእክቶች ከፖፕአፕ ይልቅ በYouTube ስናክባር ላይ ይታያሉ</string>
   <string name="morphe_restore_old_settings_menus_title">የድሮውን የYouTube ቅንብሮች ስክሪን መልስ</string>
   <string name="morphe_settings_screen_07_seekbar_title">ፈላጊ ባር</string>
   <string name="morphe_seekbar_screen_summary">የቪዲዮው የሂደት ባር ገጽታ እና ባህሪን ያበይሩ</string>

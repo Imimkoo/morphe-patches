@@ -308,10 +308,10 @@ Folder ng export: %s"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Manood</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">I-enable ang Morphe on-the-go</string>
+  <string name="morphe_on_the_go_title">I-enable ang Ibrahim on-the-go</string>
   <string name="morphe_on_the_go_ai_hint">Magdagdag ng shortcut na On-the-go sa player menu para sa audio mode at custom controls</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Ang player flyout na \'on-the-go\' ay nagbubukas ng mga custom player control ng Morphe</string>
+  <string name="morphe_on_the_go_summary">Ang player flyout na \'on-the-go\' ay nagbubukas ng mga custom player control ng Ibrahim</string>
   <string name="morphe_on_the_go_audio_mode">Lumipat sa audio mode</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Habang nasa biyahe</string>
@@ -447,7 +447,7 @@ Impormasyon: Maaaring hindi gumana sa mga live stream"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Inalis sa queue</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Na-save ang queue sa %s</string>
   <string name="morphe_queue_manager_open_queue">Buksan ang queue</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe Queue</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim Queue</string>
   <string name="morphe_queue_manager_remove_from_queue">Alisin sa queue</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Alisin at buksan ang queue</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Alisin at i-reload ang video</string>
@@ -696,7 +696,7 @@ Para ma-access ang Settings, i-enable ang Settings button sa pamamagitan ng Navi
   <string name="morphe_navigation_bar_style_entry_4">Opaque</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Maaaring hindi suportado ang istilong ito ng iyong device o bersyon ng YouTube, at maaaring magdulot ng mga isyu sa layout o crash</string>
   <string name="morphe_show_search_button_title">Ipakita ang Search button</string>
-  <string name="morphe_show_settings_button_type_summary">Kapag naka-enable, ang pag-tap ay magbubukas ng mga setting ng Morphe at ang long press ay magbubukas ng mga setting ng YouTube, i-disable para pagpalitin</string>
+  <string name="morphe_show_settings_button_type_summary">Kapag naka-enable, ang pag-tap ay magbubukas ng mga setting ng Ibrahim at ang long press ay magbubukas ng mga setting ng YouTube, i-disable para pagpalitin</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Ipakita ang button na Panoorin mamaya</string>
   <string name="morphe_swap_create_with_notifications_button_title">Pagpalitin ang button na Create sa button na Notifications</string>
@@ -1136,13 +1136,13 @@ Kasama sa mga pagbabago ang:
   <string name="morphe_native_queue_thumbnail_button_summary">May ipapakitang button ng queue sa mga thumbnail ng mga video sa feed. Kapag tinap ito, idaragdag ang video sa dulo ng queue, at kapag tinap at pinindot nang matagal, ipe-play ang video susunod</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Pagpalitin ang mga action ng thumbnail queue</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Kapag tinap ang button ng queue, ipe-play ang video susunod, at kapag tinap at pinindot nang matagal, idaragdag ang video sa dulo ng queue</string>
-  <string name="morphe_queue_flyout_title">Idagdag sa Morphe queue</string>
+  <string name="morphe_queue_flyout_title">Idagdag sa Ibrahim queue</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">I-play susunod sa pila</string>
   <string name="morphe_queue_type_entry_1">Default</string>
   <string name="morphe_queue_type_entry_2">Katutubong pila</string>
-  <string name="morphe_queue_type_entry_3">Pila ng Morphe</string>
-  <string name="morphe_queue_type_entry_4">Pila ng Morphe client-side</string>
+  <string name="morphe_queue_type_entry_3">Pila ng Ibrahim</string>
+  <string name="morphe_queue_type_entry_4">Pila ng Ibrahim client-side</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Layout ng device</string>
   <string name="morphe_change_form_factor_ai_hint">Gawing mukhang tablet, TV o bersyon ng kotse ang app</string>
@@ -1391,7 +1391,7 @@ Mga Setting → Playback (o Autoplay) → Autoplay ng susunod na video."</string
   <string name="morphe_hide_comments_preview_comment_summary">Itinatago ang pasilip na komento sa ilalim ng video bago buksan ang seksyon ng mga komento</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Itago ang mga preview comment card</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Itinatago ang mga sliding card at page indicator na naka-display sa button ng mga komento</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Nakatago ang komento ni Morphe…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Nakatago ang komento ni Ibrahim…</string>
   <string name="morphe_hide_comments_section_title">Itago ang seksyon ng mga komento</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Itago ang seksyon ng mga komento sa feed ng Bahay</string>
   <string name="morphe_hide_comments_topics_title">Itago ang \'Mga Paksa\'</string>
@@ -1978,8 +1978,8 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_splash_screen_duration_title">Tagal ng startup animation</string>
   <string name="morphe_splash_screen_duration_summary">Kung gaano katagal tutugtog ang glow animation. I-tap ang animation para laktawan ito</string>
   <string name="morphe_splash_screen_style_entry_6">Kislap</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Hindi suportado ng device na ito ang glow splash screen</string>
   <string name="morphe_theme_color_change_foreground_title">Baguhin ang kulay ng foreground</string>
   <string name="morphe_theme_color_change_foreground_summary">Gamitin ang kulay ng tema para sa teksto at mga icon</string>
@@ -2226,7 +2226,7 @@ Ang listahan ay idinada-download mula sa GitHub at ang mga video ay sinasala sa 
   <string name="morphe_ghost_play_view_history_summary_count">%1$s na video ang naka-store sa device (%2$s) — i-tap para tingnan o ituloy</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Ipakita ang mga mensahe sa YouTube snackbar</string>
-  <string name="morphe_native_snackbar_summary">Ang mga mensahe ng Morphe, tulad ng kumpirmasyon ng button ng manlalaro, ay ipinapakita sa YouTube snackbar imbes na popup</string>
+  <string name="morphe_native_snackbar_summary">Ang mga mensahe ng Ibrahim, tulad ng kumpirmasyon ng button ng manlalaro, ay ipinapakita sa YouTube snackbar imbes na popup</string>
   <string name="morphe_restore_old_settings_menus_title">Ibalik ang lumang screen ng mga setting ng YouTube</string>
   <string name="morphe_settings_screen_07_seekbar_title">Seekbar</string>
   <string name="morphe_seekbar_screen_summary">I-customize ang hitsura at gawi ng video progress bar</string>

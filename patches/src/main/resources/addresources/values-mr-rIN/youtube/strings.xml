@@ -308,10 +308,10 @@ Second \"item\" text"</string>
   <string name="morphe_native_playlist_queue_watch_mix">पहा</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">ऑन-द-गो वर Morphe सक्षम करा</string>
+  <string name="morphe_on_the_go_title">ऑन-द-गो वर Ibrahim सक्षम करा</string>
   <string name="morphe_on_the_go_ai_hint">ऑडिओ मोड आणि कस्टम कंट्रोल्ससाठी प्लेयर मेनूमध्ये \'ऑन-द-गो\' शॉर्टकट जोडा</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">प्लेयर फ्लायआउट \'ऑन-द-गो\' Morphe चे सानुकूल प्लेयर कंट्रोल्स उघडते</string>
+  <string name="morphe_on_the_go_summary">प्लेयर फ्लायआउट \'ऑन-द-गो\' Ibrahim चे सानुकूल प्लेयर कंट्रोल्स उघडते</string>
   <string name="morphe_on_the_go_audio_mode">ऑडिओ मोडवर स्विच करा</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">ऑन-द-गो</string>
@@ -447,7 +447,7 @@ Second \"item\" text"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">क्यू मधून काढले</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">क्यू %s वर जतन केली</string>
   <string name="morphe_queue_manager_open_queue">क्यू उघडा</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe Queue</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim Queue</string>
   <string name="morphe_queue_manager_remove_from_queue">क्यू मधून काढा</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">क्यू मधून काढा आणि उघडा</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">व्हिडिओ काढा आणि रीलोड करा</string>
@@ -1136,13 +1136,13 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_native_queue_thumbnail_button_summary">फीड व्हिडिओंच्या थंबनेल्सवर क्यू बटण दिसले जाते. त्यावर टॅप केल्यावर व्हिडिओ क्यूच्या शेवटी जोडला जातो आणि दाबून धरल्यास तो व्हिडिओ पुढचा प्ले होतो</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">थंबनेल क्यू ॲक्शन्स बदला</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">क्यू बटणावर टॅप केल्यास व्हिडिओ पुढचा प्ले होतो आणि दाबून धरल्यास व्हिडिओ क्यूच्या शेवटी जोडला जातो</string>
-  <string name="morphe_queue_flyout_title">Morphe रांगेत जोडा</string>
+  <string name="morphe_queue_flyout_title">Ibrahim रांगेत जोडा</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">रांगेत पुढील प्ले करा प्रकार</string>
   <string name="morphe_queue_type_entry_1">डिफॉल्ट</string>
   <string name="morphe_queue_type_entry_2">नेटिव्ह रांग</string>
-  <string name="morphe_queue_type_entry_3">Morphe रांग</string>
-  <string name="morphe_queue_type_entry_4">Morphe रांग क्लायंट साइड</string>
+  <string name="morphe_queue_type_entry_3">Ibrahim रांग</string>
+  <string name="morphe_queue_type_entry_4">Ibrahim रांग क्लायंट साइड</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">डिव्हाइस लेआउट</string>
   <string name="morphe_change_form_factor_ai_hint">ॲप टॅब्लेट, टीव्ही किंवा कार आवृत्तीसारखे दिसेल असे करा</string>
@@ -1391,7 +1391,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_hide_comments_preview_comment_summary">कमेंट्स विभाग उघडण्यापूर्वी व्हिडिओच्या खाली कमेंट प्रिव्ह्यू लपवते</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">प्रिव्ह्यू कमेंट कार्ड्स लपवा</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">कमेंट बटणावर दिसणारे स्लायडिंग कार्ड्स आणि पेज इंडिकेटर लपवते</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Morphe कडून लपवलेली टिप्पणी...</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Ibrahim कडून लपवलेली टिप्पणी...</string>
   <string name="morphe_hide_comments_section_title">टिप्पणी विभाग लपवा</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">होम फीडमध्ये कमेंट सेक्शन लपवा</string>
   <string name="morphe_hide_comments_topics_title">\'विषय\' लपवा</string>
@@ -1978,8 +1978,8 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_splash_screen_duration_title">स्टार्टअप ॲनिमेशन कालावधी</string>
   <string name="morphe_splash_screen_duration_summary">ग्लो ॲनिमेशन किती वेळ चालावे. ते वगळण्यासाठी ॲनिमेशनवर टॅप करा</string>
   <string name="morphe_splash_screen_style_entry_6">ग्लो</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">या डिव्हाइसद्वारे ग्लो स्प्लॅश स्क्रीनला सपोर्ट मिळत नाही</string>
   <string name="morphe_theme_color_change_foreground_title">अग्रभागाचा रंग बदला</string>
   <string name="morphe_theme_color_change_foreground_summary">मजकूर आणि चिन्हांसाठी थीम रंगाचा वापर करा</string>
@@ -2226,7 +2226,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_ghost_play_view_history_summary_count">डिवाइसवर %1$s व्हिडिओ साठवले आहेत (%2$s) — पाहण्यासाठी किंवा पुन्हा सुरू करण्यासाठी टॅप करा</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">YouTube स्नॅकबार्‌मध्ये संदेश दाखवा</string>
-  <string name="morphe_native_snackbar_summary">प्लेअर बटणची पुष्टी यांसारखे Morphe संदेश, पॉपअपऐवजी YouTube स्नॅकबारमध्ये दाखवले जातात</string>
+  <string name="morphe_native_snackbar_summary">प्लेअर बटणची पुष्टी यांसारखे Ibrahim संदेश, पॉपअपऐवजी YouTube स्नॅकबारमध्ये दाखवले जातात</string>
   <string name="morphe_restore_old_settings_menus_title">जुनी YouTube सेटिंग्ज स्क्रीन पुनर्संचयित करा</string>
   <string name="morphe_settings_screen_07_seekbar_title">सीकबार</string>
   <string name="morphe_seekbar_screen_summary">व्हिडिओ प्रोग्रेस बारचे स्वरूप आणि वर्तन कस्टमाइझ करा</string>

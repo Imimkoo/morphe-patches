@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Start de app opnieuw op om deze wijziging door te voeren</string>
   <string name="morphe_settings_restart">Opnieuw starten</string>
   <string name="morphe_settings_import">Importeren</string>
-  <string name="morphe_settings_import_reset">Morphe-instellingen zijn teruggezet naar de standaardinstellingen</string>
+  <string name="morphe_settings_import_reset">Ibrahim-instellingen zijn teruggezet naar de standaardinstellingen</string>
   <string name="morphe_settings_import_success">%s instellingen geïmporteerd</string>
   <string name="morphe_settings_import_failure_parse">Importeren mislukt: %s</string>
   <string name="morphe_settings_navigate_up">Omhoog navigeren</string>
   <string name="morphe_settings_search_hint">Zoekinstellingen</string>
   <string name="morphe_settings_search_bar_hint">%s Zoeken</string>
-  <string name="morphe_settings_search_idle_description">Zoek in Morphe-instellingen</string>
+  <string name="morphe_settings_search_idle_description">Zoek in Ibrahim-instellingen</string>
   <string name="morphe_settings_screen_info_title">Over</string>
   <string name="morphe_settings_search_no_results_title">Geen resultaten gevonden voor \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Probeer een ander trefwoord</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Zoekgeschiedenis instellingen weergeven</string>
   <string name="morphe_settings_search_bar_title">Toon zoekbalk in instellingen</string>
   <string name="morphe_settings_search_bar_summary">Instellingen-scherm toont een zoekbalk met knoppen voor Taal en Over, in plaats van de naam van de instelling en een zoekknop</string>
-  <string name="morphe_settings_name_title">Naam van Morphe-instellingen</string>
+  <string name="morphe_settings_name_title">Naam van Ibrahim-instellingen</string>
   <string name="morphe_settings_name_default_item">Standaard</string>
   <string name="morphe_settings_name_entry_2">Extra\'s</string>
   <string name="morphe_settings_name_entry_3">Aanpassingen</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Verwijder de stip van alle nieuwe instellingen en opties</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Alle instellingen als gezien markeren?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">De stip wordt verwijderd van alle nieuwe instellingen en opties. Instellingen die door toekomstige updates worden toegevoegd, blijven gemarkeerd.</string>
-  <string name="morphe_show_menu_icons_title">Pictogrammen voor Morphe-instellingen weergeven</string>
+  <string name="morphe_show_menu_icons_title">Pictogrammen voor Ibrahim-instellingen weergeven</string>
   <string name="morphe_settings_menu_copy_path">Gekopieerd: %s</string>
-  <string name="morphe_language_title">Morphe-taal</string>
+  <string name="morphe_language_title">Ibrahim-taal</string>
   <string name="morphe_language_ai_hint">Gebruik de app in een andere taal dan de telefoon</string>
   <string name="morphe_language_user_dialog_message">"Vertalingen voor sommige talen kunnen ontbreken of onvolledig zijn.
 
-Om nieuwe talen te vertalen of bestaande vertalingen te verbeteren, bezoek morphe.software/translate"</string>
+Om nieuwe talen te vertalen of bestaande vertalingen te verbeteren, bezoek translation page"</string>
   <string name="morphe_language_DEFAULT">App-taal</string>
   <string name="morphe_pref_import_export_title">Importeren / Exporteren</string>
-  <string name="morphe_pref_import_export_summary">Morphe-instellingen importeren / exporteren</string>
+  <string name="morphe_pref_import_export_summary">Ibrahim-instellingen importeren / exporteren</string>
   <string name="morphe_settings_import_file">Importeren uit bestand</string>
   <string name="morphe_settings_import_file_success">Instellingen succesvol geïmporteerd, tik op Opslaan om toe te passen</string>
   <string name="morphe_settings_import_file_failed">Het importeren van instellingen is mislukt</string>
@@ -104,7 +104,7 @@ Exporteer de instellingen naar een bestand om ze allemaal op te slaan, of kopiee
   <string name="morphe_settings_about_version">Versie</string>
   <string name="morphe_settings_about_prerelease">Pre-release</string>
   <string name="morphe_settings_about_update_available">Update beschikbaar: %s</string>
-  <string name="morphe_settings_about_update_hint">Om je patches bij te werken, gebruik Morphe om deze app opnieuw te patchen</string>
+  <string name="morphe_settings_about_update_hint">Om je patches bij te werken, gebruik Ibrahim om deze app opnieuw te patchen</string>
   <string name="morphe_settings_about_links_header">Officiële links</string>
   <string name="morphe_settings_about_links_website">Website</string>
   <string name="morphe_settings_about_links_donate">Doneren</string>
@@ -145,12 +145,12 @@ Exporteer de instellingen naar een bestand om ze allemaal op te slaan, of kopiee
   <string name="morphe_debug_level_entry_disabled">Uitgeschakeld</string>
   <string name="morphe_debug_level_entry_debug">Debuggen</string>
   <string name="morphe_debug_level_entry_verbose">Uitgebreid</string>
-  <string name="morphe_debug_toast_on_error_title">Toon toastmelding bij Morphe error</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Het uitschakelen van foutmeldingen verbergt alle Morphe-foutmeldingen.
+  <string name="morphe_debug_toast_on_error_title">Toon toastmelding bij Ibrahim error</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Het uitschakelen van foutmeldingen verbergt alle Ibrahim-foutmeldingen.
 
 Je wordt niet op de hoogte gesteld van onverwachte gebeurtenissen"</string>
   <string name="morphe_debug_export_logs_title">Foutopsporingslogboeken exporteren</string>
-  <string name="morphe_debug_export_logs_summary">Morphe-debuglogs exporteren</string>
+  <string name="morphe_debug_export_logs_summary">Ibrahim-debuglogs exporteren</string>
   <string name="morphe_debug_export_logs_success">Debuglogboeken succesvol geëxporteerd</string>
   <string name="morphe_debug_export_logs_failed">Exporteren van debuglogboeken is mislukt</string>
   <string name="morphe_debug_logs_search_hint">Zoek in foutopsporingslogboeken…</string>
@@ -224,7 +224,7 @@ Het gedrag verdween eerder in de zoektocht, dus er kan meer dan één flag bij b
 
 Update MicroG naar de nieuwste versie v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">Negeren</string>
-  <string name="gms_core_dialog_conflict_message">"De geïnstalleerde MicroG wordt niet aanbevolen door Morphe:
+  <string name="gms_core_dialog_conflict_message">"De geïnstalleerde MicroG wordt niet aanbevolen door Ibrahim:
 
 %s
 
@@ -278,7 +278,7 @@ Als je de meest probleemloze ervaring wilt, &lt;b&gt;verwijder&lt;/b&gt; dit dan
   <string name="morphe_patches_update_notice_entry_stable">Stabiele versies</string>
   <string name="morphe_patches_update_notice_entry_dev">Stabiele en dev-versies</string>
   <string name="morphe_patches_update_notice_dialog_title">Nieuwe patches beschikbaar</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (huidige: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (huidige: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Nieuwe functies</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Bugfixes</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Andere wijzigingen</string>
@@ -351,7 +351,7 @@ Als je de meest probleemloze ervaring wilt, &lt;b&gt;verwijder&lt;/b&gt; dit dan
   <string name="morphe_settings_assistant_model_indexing">AI-zoekopdracht voorbereiden… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Download mislukt. Controleer je verbinding en probeer het opnieuw.</string>
   <string name="morphe_settings_assistant_model_no_space">Onvoldoende opslagruimte. De download vereist %s vrije ruimte.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe kan dat nog niet</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim kan dat nog niet</string>
   <string name="morphe_settings_assistant_reason_match">Komt overeen met “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Bovenින් genoemd door %s</string>
   <string name="morphe_settings_assistant_more">Andere instellingen die kunnen helpen</string>

@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Bu dəyişikliyin təsir etməsi üçün tətbiqi yenidən başlat</string>
   <string name="morphe_settings_restart">Yenidən başlat</string>
   <string name="morphe_settings_import">İdxal et</string>
-  <string name="morphe_settings_import_reset">Morphe tənzimləmələr standarta təyin olundu</string>
+  <string name="morphe_settings_import_reset">Ibrahim tənzimləmələr standarta təyin olundu</string>
   <string name="morphe_settings_import_success">%s tənzimləmə idxal olundu</string>
   <string name="morphe_settings_import_failure_parse">İdxal uğursuz oldu: %s</string>
   <string name="morphe_settings_navigate_up">Yuxarı keç</string>
   <string name="morphe_settings_search_hint">Tənzimləmələri axtar</string>
   <string name="morphe_settings_search_bar_hint">%s Axtarış</string>
-  <string name="morphe_settings_search_idle_description">Morphe tənzimləmələrində axtar</string>
+  <string name="morphe_settings_search_idle_description">Ibrahim tənzimləmələrində axtar</string>
   <string name="morphe_settings_screen_info_title">Haqqında</string>
   <string name="morphe_settings_search_no_results_title">‘%s’ üçün nəticə tapılmadı</string>
   <string name="morphe_settings_search_no_results_summary">Başqa açar sözü yoxla</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Tənzimləmə axtarış tarixçəsin göstər</string>
   <string name="morphe_settings_search_bar_title">Tənzimləmələrdə axtarış zolağını göstər</string>
   <string name="morphe_settings_search_bar_summary">Ayarlar ekranında tənzimləmələrin adı və axtarış düyməsi əvəzinə, Dil və Haqqında düymələri olan axtarış paneli göstərilir</string>
-  <string name="morphe_settings_name_title">Morphe tənzimləmələrinin adı</string>
+  <string name="morphe_settings_name_title">Ibrahim tənzimləmələrinin adı</string>
   <string name="morphe_settings_name_default_item">İlkin</string>
   <string name="morphe_settings_name_entry_2">Əlavələr</string>
   <string name="morphe_settings_name_entry_3">İncə tənzimləmələr</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Bütün yeni tənzimləmələrdən və seçimlərdən nöqtəni sil</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Bütün tənzimləmələri görüldü kimi işarələsin?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Nöqtə bütün yeni tənzimləmələrdən və seçimlərdən silinir. Gələcək yeniləmələr tərəfindən əlavə edilən tənzimləmələr hələ də vurğulanır.</string>
-  <string name="morphe_show_menu_icons_title">Morphe tənzimləmə nişanların göstər</string>
+  <string name="morphe_show_menu_icons_title">Ibrahim tənzimləmə nişanların göstər</string>
   <string name="morphe_settings_menu_copy_path">Köçürüldü: %s</string>
-  <string name="morphe_language_title">Morphe dili</string>
+  <string name="morphe_language_title">Ibrahim dili</string>
   <string name="morphe_language_ai_hint">Tətbiqi telefondan fərqli dildə istifadə edin</string>
   <string name="morphe_language_user_dialog_message">"Bəzi dillər üçün tərcümələr yarımçıq və ya qüsurlu ola bilər.
 
-Yeni dilləri tərcümə etmək və ya mövcud tərcümələri təkmilləşdirmək üçün morphe.software/translate 'i ziyarət et"</string>
+Yeni dilləri tərcümə etmək və ya mövcud tərcümələri təkmilləşdirmək üçün translation page 'i ziyarət et"</string>
   <string name="morphe_language_DEFAULT">Tətbiq dili</string>
   <string name="morphe_pref_import_export_title">İdxal/İxrac et</string>
-  <string name="morphe_pref_import_export_summary">Morphe tənzimləmələrin idxal/ixrac et</string>
+  <string name="morphe_pref_import_export_summary">Ibrahim tənzimləmələrin idxal/ixrac et</string>
   <string name="morphe_settings_import_file">Fayldan idxal et</string>
   <string name="morphe_settings_import_file_success">Tənzimləmələr uğurla idxal olundu, tətbiq etmək üçün Saxla-ya toxun</string>
   <string name="morphe_settings_import_file_failed">Tənzimləmələri idxal etmək olmadı</string>
@@ -104,7 +104,7 @@ Hamısını saxlamaq üçün ayarları fayla ixrac edin və ya ən böyük ayarl
   <string name="morphe_settings_about_version">Versiya</string>
   <string name="morphe_settings_about_prerelease">İlkin buraxılış</string>
   <string name="morphe_settings_about_update_available">Yeniləmə var: %s</string>
-  <string name="morphe_settings_about_update_hint">Yamaqlarınızı yeniləmək məqsədilə bu tətbiqi yenidən yamaqlamaq üçün Morphe istifadə edin</string>
+  <string name="morphe_settings_about_update_hint">Yamaqlarınızı yeniləmək məqsədilə bu tətbiqi yenidən yamaqlamaq üçün Ibrahim istifadə edin</string>
   <string name="morphe_settings_about_links_header">Rəsmi bağlantılar</string>
   <string name="morphe_settings_about_links_website">Veb sayt</string>
   <string name="morphe_settings_about_links_donate">İanə et</string>
@@ -145,12 +145,12 @@ Hamısını saxlamaq üçün ayarları fayla ixrac edin və ya ən böyük ayarl
   <string name="morphe_debug_level_entry_disabled">Qapalıdı</string>
   <string name="morphe_debug_level_entry_debug">Sazlama</string>
   <string name="morphe_debug_level_entry_verbose">Ətraflı</string>
-  <string name="morphe_debug_toast_on_error_title">Morphe xətasında ani bildiriş göstər</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Xəta ani bildirişlərin qapatmaq, bütün Morphe xəta bildirişlərin gizlədir.
+  <string name="morphe_debug_toast_on_error_title">Ibrahim xətasında ani bildiriş göstər</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Xəta ani bildirişlərin qapatmaq, bütün Ibrahim xəta bildirişlərin gizlədir.
 
 Gözlənilməz hallardan xəbərdar olmayacaqsınız"</string>
   <string name="morphe_debug_export_logs_title">Sazlama qeydlərini köçür</string>
-  <string name="morphe_debug_export_logs_summary">Morphe sazlama qeydlərini köçür</string>
+  <string name="morphe_debug_export_logs_summary">Ibrahim sazlama qeydlərini köçür</string>
   <string name="morphe_debug_export_logs_success">Sazlama qeydləri uğurla köçürüldü</string>
   <string name="morphe_debug_export_logs_failed">Sazlama qeydlərin ixrac etmək olmadı</string>
   <string name="morphe_debug_logs_search_hint">Sazlama qeydlərini axtar…</string>
@@ -224,7 +224,7 @@ Davranış axtarışın əvvəlində itdi, buna görə də birdən çox nişanç
 
 Xahiş olunur, MicroG-ni ən son v%2$s versiyasına yeniləyin"</string>
   <string name="gms_core_dialog_ignore_text">Məhəl qoyma</string>
-  <string name="gms_core_dialog_conflict_message">"Quraşdırılmış MicroG Morphe tərəfindən tövsiyə edilmir:
+  <string name="gms_core_dialog_conflict_message">"Quraşdırılmış MicroG Ibrahim tərəfindən tövsiyə edilmir:
 
 %s
 
@@ -279,7 +279,7 @@ Batareya optimallaşmaları dəyişdirilməsə, görə bilərsiniz:
   <string name="morphe_patches_update_notice_entry_stable">Stabil buraxılışlar</string>
   <string name="morphe_patches_update_notice_entry_dev">Stabil və beta buraxılışlar</string>
   <string name="morphe_patches_update_notice_dialog_title">Yeni yamaqlar var</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Yamaqlar &lt;b&gt;%1$s&lt;/b&gt; (cari: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Yamaqlar &lt;b&gt;%1$s&lt;/b&gt; (cari: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Yeni xüsusiyyətlər</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Səhv düzəlişləri</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Digər dəyişikliklər</string>
@@ -352,7 +352,7 @@ Batareya optimallaşmaları dəyişdirilməsə, görə bilərsiniz:
   <string name="morphe_settings_assistant_model_indexing">Süni intellekt axtarışı hazırlanır… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Yükləmə alınmadı. Bağlantınızı yoxlayın və təkrar cəhd edin.</string>
   <string name="morphe_settings_assistant_model_no_space">Yaddaş kifayət deyil. Yükləmə üçün %s boş yer lazımdır.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe hələ bunu edə bilmir</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim hələ bunu edə bilmir</string>
   <string name="morphe_settings_assistant_reason_match">“%s” ilə uyğundur</string>
   <string name="morphe_settings_assistant_linked_reason">Yuxarıda %s tərəfindən qeyd edilib</string>
   <string name="morphe_settings_assistant_more">Kömək edə biləcək digər tənzimləmələr</string>

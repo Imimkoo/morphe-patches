@@ -308,10 +308,10 @@ Second \"item\" text"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Үзэх</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Morphe-ийг явдал бүрд идэвхжүүлэх</string>
+  <string name="morphe_on_the_go_title">Ibrahim-ийг явдал бүрд идэвхжүүлэх</string>
   <string name="morphe_on_the_go_ai_hint">Тоглуулагчийн цэсэнд аудио горим болон тусгай удирдлагын \"Явдал зуурын\" товчлуур нэмэх</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Тоглуулагчийн \'явдал бүрд\' цонх нь Morphe-ийн тоглуулагчийн тусгай удирдлагыг нээнэ</string>
+  <string name="morphe_on_the_go_summary">Тоглуулагчийн \'явдал бүрд\' цонх нь Ibrahim-ийн тоглуулагчийн тусгай удирдлагыг нээнэ</string>
   <string name="morphe_on_the_go_audio_mode">Аудио горим руу шилжих</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Явдал бүрд</string>
@@ -447,7 +447,7 @@ Second \"item\" text"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Дарааллаас хассан</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Дарааллыг %s дотор хадгаллаа</string>
   <string name="morphe_queue_manager_open_queue">Дарааллыг нээх</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe дараалал</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim дараалал</string>
   <string name="morphe_queue_manager_remove_from_queue">Дарааллаас хасах</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Хасаад дарааллыг нээх</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Видеог устгаж, дахин ачаалах</string>
@@ -696,7 +696,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_4">Тунгалаг бус</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Энэхүү загварыг таны төхөөрөмж эсвэл YouTube-ийн хувилбар дэмжихгүй байж болох бөгөөд энэ нь бүтцийн алдаа эсвэл програм гацахад хүргэж болзошгүй</string>
   <string name="morphe_show_search_button_title">Хайлт товчийг харуулах</string>
-  <string name="morphe_show_settings_button_type_summary">Идэвхжүүлсэн үед товшихад Morphe-ийн тохиргоо, удаан дарахад YouTube-ийн тохиргоог нээнэ; солихын тулд идэвхгүй болгоно уу</string>
+  <string name="morphe_show_settings_button_type_summary">Идэвхжүүлсэн үед товшихад Ibrahim-ийн тохиргоо, удаан дарахад YouTube-ийн тохиргоог нээнэ; солихын тулд идэвхгүй болгоно уу</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">\"Дараа нь үзэх\" товчийг näyttэх</string>
   <string name="morphe_swap_create_with_notifications_button_title">\"Үүсгэх\" товчийг \"Мэдэгдэл\" товчтой сольно</string>
@@ -1136,13 +1136,13 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_native_queue_thumbnail_button_summary">Фэйд видеонуудын жижиг зургууд дээр дарааллын товч харагддаг. Үүнийг товшиход видеог дарааллын төгсгөлд нэмж, удаан дарвал видеог дараа нь тоглуулах болно</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Жижиг зургийн дарааллын үйлдлүүдийг солих</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Дарааллын товчийг товшиход видеог дараа нь тоглуулж, удаан дарвал видеог дарааллын төгсгөлд нэмнэ</string>
-  <string name="morphe_queue_flyout_title">Morphe дараалалд нэмэх</string>
+  <string name="morphe_queue_flyout_title">Ibrahim дараалалд нэмэх</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Дарааллын дараагийн төрөл</string>
   <string name="morphe_queue_type_entry_1">Үндсэн</string>
   <string name="morphe_queue_type_entry_2">Системийн дараалал</string>
-  <string name="morphe_queue_type_entry_3">Morphe дараалал</string>
-  <string name="morphe_queue_type_entry_4">Morphe queue клиент тал</string>
+  <string name="morphe_queue_type_entry_3">Ibrahim дараалал</string>
+  <string name="morphe_queue_type_entry_4">Ibrahim queue клиент тал</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Төхөөрөмжийн бүтэц</string>
   <string name="morphe_change_form_factor_ai_hint">Аппликейшнийг таблет, ТВ эсвэл автомашины хувилбарынх шиг харагдуулах</string>
@@ -1391,7 +1391,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_hide_comments_preview_comment_summary">Сэтгэгдлийн хэсгийг нээхээс өмнө видеоны доорх сэтгэгдлийн урьдчилан харагдлыг нуух</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Сэтгэгдлийн урьдчилан харагдах картуудыг нуух</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Сэтгэгдлийн товчлуур дээр гарч ирэх гүйдэг карт болон хуудасны заагчийг нуух</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Сэтгэгдлийг Morphe нуусан…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Сэтгэгдлийг Ibrahim нуусан…</string>
   <string name="morphe_hide_comments_section_title">Сэтгэгдлийн хэсгийг нуух</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Нүүр хуудасны feed дээрх сэтгэгдлийн хэсгийг нуух</string>
   <string name="morphe_hide_comments_topics_title">\'Сэдэв\'-ийг нуух</string>
@@ -1978,8 +1978,8 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_splash_screen_duration_title">Эхлэлийн хөдөлгөөний хугацаа</string>
   <string name="morphe_splash_screen_duration_summary">Гэрэлтсэн хөдөлгөөнийг хэр удаан тоглуулахыг заана. Алгасахын тулд хөдөлгөөнд дарна уу</string>
   <string name="morphe_splash_screen_style_entry_6">Гэрэлтэл</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Энэ төхөөрөмж Glow splash screen-ийг дэмжихгүй байна</string>
   <string name="morphe_theme_color_change_foreground_title">Урд талын өнгийг өөрчлөх</string>
   <string name="morphe_theme_color_change_foreground_summary">Текст болон дүрс тэмдэгтүүдэд сэдвийн өнгийг ашиглах</string>
@@ -2226,7 +2226,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_ghost_play_view_history_summary_count">Төхөөрөмж дээр %1$s видео хадгалагдсан (%2$s) — үзэх эсвэл үргэлжлүүлэхээр тов시лоорой</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Зурвасуудыг YouTube snackbar-т харуулах</string>
-  <string name="morphe_native_snackbar_summary">Тоглуулагчийн товчлуурын баталгаажуулалт зэрэг Morphe-ийн зурвасууд popup-ын оронд YouTube snackbar-т харагдана</string>
+  <string name="morphe_native_snackbar_summary">Тоглуулагчийн товчлуурын баталгаажуулалт зэрэг Ibrahim-ийн зурвасууд popup-ын оронд YouTube snackbar-т харагдана</string>
   <string name="morphe_restore_old_settings_menus_title">YouTube-ийн хуучин тохиргооны дэлгэцийг сэргээх</string>
   <string name="morphe_settings_screen_07_seekbar_title">Гүйлгээний зөвлүүр</string>
   <string name="morphe_seekbar_screen_summary">Видеоны явцын түүхийг харагдуулж, ажиллах байдлыг тохируулна уу</string>

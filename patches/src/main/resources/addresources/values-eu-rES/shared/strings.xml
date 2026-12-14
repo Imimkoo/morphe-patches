@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Aldaketa hau indarrean jartzeko, berrabiarazi aplikazioa</string>
   <string name="morphe_settings_restart">Berrabiarazi</string>
   <string name="morphe_settings_import">Importatu</string>
-  <string name="morphe_settings_import_reset">Morphe konfigurazioa lehenetsira berrezarri da</string>
+  <string name="morphe_settings_import_reset">Ibrahim konfigurazioa lehenetsira berrezarri da</string>
   <string name="morphe_settings_import_success">%s konfigurazioak inportatu dira</string>
   <string name="morphe_settings_import_failure_parse">Inportazioak huts egin du: %s</string>
   <string name="morphe_settings_navigate_up">Nabigatu gora</string>
   <string name="morphe_settings_search_hint">Bilatu ezarpenak</string>
   <string name="morphe_settings_search_bar_hint">%s Bilatu</string>
-  <string name="morphe_settings_search_idle_description">Bilatu Morphe-ren konfigurazioak</string>
+  <string name="morphe_settings_search_idle_description">Bilatu Ibrahim-ren konfigurazioak</string>
   <string name="morphe_settings_screen_info_title">Honi buruz</string>
   <string name="morphe_settings_search_no_results_title">Ez da emaitzarik aurkitu \'%s\'-rentzat</string>
   <string name="morphe_settings_search_no_results_summary">Saiatu beste gako-hitz bat</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Erakutsi ezarpenen bilaketa historia</string>
   <string name="morphe_settings_search_bar_title">Erakutsi bilaketa barra arauetan</string>
   <string name="morphe_settings_search_bar_summary">Konfigurazio-pantailak bilaketa-barra bat erakusten du Hizkuntza eta Ganera botoekin, konfigurazio-izenaren eta bilaketa-botoiaren ordez</string>
-  <string name="morphe_settings_name_title">Morphe konfigurazioen izena</string>
+  <string name="morphe_settings_name_title">Ibrahim konfigurazioen izena</string>
   <string name="morphe_settings_name_default_item">Lehenetsia</string>
   <string name="morphe_settings_name_entry_2">Osagarriak</string>
   <string name="morphe_settings_name_entry_3">Doiketak</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Kendu puntua konfigurazio eta aukera berri guztietatik</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Konfigurazio guztiak ikusitako gisa markatu?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Puntua konfigurazio eta aukera berri guztietatik kendu da. Etorkizuneko eguneratzeekin gehitako konfigurazioak nabarmenduta egongo dira.</string>
-  <string name="morphe_show_menu_icons_title">Erakutsi Morphe ezarpenen ikonoak</string>
+  <string name="morphe_show_menu_icons_title">Erakutsi Ibrahim ezarpenen ikonoak</string>
   <string name="morphe_settings_menu_copy_path">Kopiatuta: %s</string>
-  <string name="morphe_language_title">Morphe hizkuntza</string>
+  <string name="morphe_language_title">Ibrahim hizkuntza</string>
   <string name="morphe_language_ai_hint">Erabili aplikazioa telefonoak ez den hizkuntza batean</string>
   <string name="morphe_language_user_dialog_message">"Hizkuntza batzuen itzulpenak falta direla edo osatu gabe egon daitezke.
 
-Hizkuntza berriak itzultzeko edo dauden itzulpenak hobetzeko, bisitatu morphe.software/translate"</string>
+Hizkuntza berriak itzultzeko edo dauden itzulpenak hobetzeko, bisitatu translation page"</string>
   <string name="morphe_language_DEFAULT">Aplikazioaren hizkuntza</string>
   <string name="morphe_pref_import_export_title">Inportatu / Esportatu</string>
-  <string name="morphe_pref_import_export_summary">Inportatu / Esportatu Morphe ezarpenak</string>
+  <string name="morphe_pref_import_export_summary">Inportatu / Esportatu Ibrahim ezarpenak</string>
   <string name="morphe_settings_import_file">Importatu fitxategitik</string>
   <string name="morphe_settings_import_file_success">⚙️ Ezarpenak ondo inportatu dira, sakatu Gorde aplikatzeko</string>
   <string name="morphe_settings_import_file_failed">Ezarpenak inportatzeak huts egin du</string>
@@ -104,7 +104,7 @@ Esportatu konfigurazioa fitxategi batera dena gordetzeko, edo kopiatu konfiguraz
   <string name="morphe_settings_about_version">Bertsioa</string>
   <string name="morphe_settings_about_prerelease">Aurrebertsioa</string>
   <string name="morphe_settings_about_update_available">Eguneratzea eskuragarri: %s</string>
-  <string name="morphe_settings_about_update_hint">Patchak eguneratzeko, erabili Morphe aplikazio hau berriz patchatzeko</string>
+  <string name="morphe_settings_about_update_hint">Patchak eguneratzeko, erabili Ibrahim aplikazio hau berriz patchatzeko</string>
   <string name="morphe_settings_about_links_header">Esteka ofizialak</string>
   <string name="morphe_settings_about_links_website">Webgunea</string>
   <string name="morphe_settings_about_links_donate">Donatu</string>
@@ -145,12 +145,12 @@ Esportatu konfigurazioa fitxategi batera dena gordetzeko, edo kopiatu konfiguraz
   <string name="morphe_debug_level_entry_disabled">Desaktibatuta</string>
   <string name="morphe_debug_level_entry_debug">Debug</string>
   <string name="morphe_debug_level_entry_verbose">Verboso</string>
-  <string name="morphe_debug_toast_on_error_title">Erakutsi mezu laburra Morphe erroreetan</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Errore-toastak desaktibatzeak Morphe-ren errore-jakinarazpen guztiak ezkutatzen ditu.
+  <string name="morphe_debug_toast_on_error_title">Erakutsi mezu laburra Ibrahim erroreetan</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Errore-toastak desaktibatzeak Ibrahim-ren errore-jakinarazpen guztiak ezkutatzen ditu.
 
 Ez zaizu ustekabeko gertaerarik jakinaraziko"</string>
   <string name="morphe_debug_export_logs_title">Esportatu debug logak</string>
-  <string name="morphe_debug_export_logs_summary">Esportatu Morphe-ren debug logak</string>
+  <string name="morphe_debug_export_logs_summary">Esportatu Ibrahim-ren debug logak</string>
   <string name="morphe_debug_export_logs_success">Debug logak ondo esportatu dira</string>
   <string name="morphe_debug_export_logs_failed">Debug logak esportatzeak huts egin du</string>
   <string name="morphe_debug_logs_search_hint">Bilatu debug logetan…</string>
@@ -224,7 +224,7 @@ Jokabidea bilaketan goizago desagertu zen, beraz, bandera bat baino gehiago egon
 
 Mesedez, eguneratu MicroG azken bertsiora: v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">Baztertu</string>
-  <string name="gms_core_dialog_conflict_message">"Instalatuta dagoen MicroG bertsioa ez da Morphe-k gomendatzen:
+  <string name="gms_core_dialog_conflict_message">"Instalatuta dagoen MicroG bertsioa ez da Ibrahim-k gomendatzen:
 
 %s
 
@@ -278,7 +278,7 @@ Esperientzia arazorik gabeena nahi baduzu, &lt;b&gt;desinstalatu&lt;/b&gt; hau e
   <string name="morphe_patches_update_notice_entry_stable">Kaleratze egonkorrak</string>
   <string name="morphe_patches_update_notice_entry_dev">Kaleratze egonkorrak eta garapenduak</string>
   <string name="morphe_patches_update_notice_dialog_title">Patch berriak eskuragarriak dira</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (gaurora: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (gaurora: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Ezaugarri berriak</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Doiketak</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Beste aldaketak</string>
@@ -351,7 +351,7 @@ Esperientzia arazorik gabeena nahi baduzu, &lt;b&gt;desinstalatu&lt;/b&gt; hau e
   <string name="morphe_settings_assistant_model_indexing">AI bilaketa prestatzen ari da… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Deskarga huts egin du. Egiaztatu zure konexioa eta saiatu berriro.</string>
   <string name="morphe_settings_assistant_model_no_space">Ez dago biltegi nahikoa. Deskargari %s libre behar zaizkio.</string>
-  <string name="morphe_settings_assistant_no_match">Morphek ez du hori egin dezake oraindik</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahimk ez du hori egin dezake oraindik</string>
   <string name="morphe_settings_assistant_reason_match">“%s”rekin bat dator</string>
   <string name="morphe_settings_assistant_linked_reason">%s-k aialdean aipatuta</string>
   <string name="morphe_settings_assistant_more">Lagun ditzakezun beste konfigurazio batzuk</string>

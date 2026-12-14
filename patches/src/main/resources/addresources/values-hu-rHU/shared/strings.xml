@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Indítsa újra az alkalmazást, hogy a változás érvénybe lépjen</string>
   <string name="morphe_settings_restart">Újraindítás</string>
   <string name="morphe_settings_import">Importálás</string>
-  <string name="morphe_settings_import_reset">A Morphe beállításai visszaálltak az alapértelmezettre</string>
+  <string name="morphe_settings_import_reset">A Ibrahim beállításai visszaálltak az alapértelmezettre</string>
   <string name="morphe_settings_import_success">%s beállítás importálva</string>
   <string name="morphe_settings_import_failure_parse">Sikertelen importálás: %s</string>
   <string name="morphe_settings_navigate_up">Feljebb navigálás</string>
   <string name="morphe_settings_search_hint">Beállítások keresése</string>
   <string name="morphe_settings_search_bar_hint">%s keresése</string>
-  <string name="morphe_settings_search_idle_description">Morphe beállítások keresése</string>
+  <string name="morphe_settings_search_idle_description">Ibrahim beállítások keresése</string>
   <string name="morphe_settings_screen_info_title">Névjegy</string>
   <string name="morphe_settings_search_no_results_title">Nincs találat erre: „%s”</string>
   <string name="morphe_settings_search_no_results_summary">Próbáljon ki egy másik kulcsszót</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Beállítások keresési előzményeinek megjelenítése</string>
   <string name="morphe_settings_search_bar_title">Keresősáv megjelenítése a beállításokban</string>
   <string name="morphe_settings_search_bar_summary">A beállítások képernyőjén egy keresősáv jelenik meg a Nyelv és az Info gombokkal, a beállítások neve és a keresőgomb helyett</string>
-  <string name="morphe_settings_name_title">Morphe-beállításnév</string>
+  <string name="morphe_settings_name_title">Ibrahim-beállításnév</string>
   <string name="morphe_settings_name_default_item">Alapértelmezett</string>
   <string name="morphe_settings_name_entry_2">Extrák</string>
   <string name="morphe_settings_name_entry_3">Finomhangolás</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Távolítsa el a pontot az összes új beállításból és opcióból</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Összes beállítást láttaként jelöljük?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">A pont eltávolítva lett az összes új beállításból és opcióból. A jövőbeli frissítésekkel hozzáadott beállítások továbbra is ki vannak emelve.</string>
-  <string name="morphe_show_menu_icons_title">Morphe beállítás-ikonok megjelenítése</string>
+  <string name="morphe_show_menu_icons_title">Ibrahim beállítás-ikonok megjelenítése</string>
   <string name="morphe_settings_menu_copy_path">Másolva: %s</string>
-  <string name="morphe_language_title">Morphe nyelve</string>
+  <string name="morphe_language_title">Ibrahim nyelve</string>
   <string name="morphe_language_ai_hint">Használja az alkalmazást más nyelven, mint a telefon</string>
   <string name="morphe_language_user_dialog_message">"Egyes nyelvek fordításai hiányozhatnak vagy hiányosak lehetnek.
 
-Új nyelvek fordításához vagy a meglévő fordítások javításához látogasson el a morphe.software/translate oldalra."</string>
+Új nyelvek fordításához vagy a meglévő fordítások javításához látogasson el a translation page oldalra."</string>
   <string name="morphe_language_DEFAULT">Alkalmazás nyelve</string>
   <string name="morphe_pref_import_export_title">Importálás / exportálás</string>
-  <string name="morphe_pref_import_export_summary">Morphe beállítások importálása / exportálása</string>
+  <string name="morphe_pref_import_export_summary">Ibrahim beállítások importálása / exportálása</string>
   <string name="morphe_settings_import_file">Fájlból importálás</string>
   <string name="morphe_settings_import_file_success">A beállítások sikeresen importálva, koppintson a Mentés gombra a módosítások alkalmazásához</string>
   <string name="morphe_settings_import_file_failed">Hiba történt a beállítások importálásakor</string>
@@ -104,7 +104,7 @@ Exportálja a beállításokat fájlba az összes mentéséhez, vagy másolja ki
   <string name="morphe_settings_about_version">Verzió</string>
   <string name="morphe_settings_about_prerelease">Előzetes kiadás</string>
   <string name="morphe_settings_about_update_available">Frissítés elérhető: %s</string>
-  <string name="morphe_settings_about_update_hint">A javítások frissítéséhez használd a Morphe-t az alkalmazás újabb javításhoz</string>
+  <string name="morphe_settings_about_update_hint">A javítások frissítéséhez használd a Ibrahim-t az alkalmazás újabb javításhoz</string>
   <string name="morphe_settings_about_links_header">Hivatalos linkek</string>
   <string name="morphe_settings_about_links_website">Weboldal</string>
   <string name="morphe_settings_about_links_donate">Adományozás</string>
@@ -145,12 +145,12 @@ Exportálja a beállításokat fájlba az összes mentéséhez, vagy másolja ki
   <string name="morphe_debug_level_entry_disabled">Kikapcsolva</string>
   <string name="morphe_debug_level_entry_debug">Hibakeresés</string>
   <string name="morphe_debug_level_entry_verbose">Részletes</string>
-  <string name="morphe_debug_toast_on_error_title">Üzenet megjelenítése Morphe hiba esetén</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"A hibaüzenetek kikapcsolása elrejti az összes Morphe hibaértesítést.
+  <string name="morphe_debug_toast_on_error_title">Üzenet megjelenítése Ibrahim hiba esetén</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"A hibaüzenetek kikapcsolása elrejti az összes Ibrahim hibaértesítést.
 
 Nem fog értesülni semmilyen váratlan eseményről"</string>
   <string name="morphe_debug_export_logs_title">Hibakeresési naplók exportálása</string>
-  <string name="morphe_debug_export_logs_summary">Morphe hibakeresési naplók exportálása</string>
+  <string name="morphe_debug_export_logs_summary">Ibrahim hibakeresési naplók exportálása</string>
   <string name="morphe_debug_export_logs_success">A hibakeresési naplók sikeresen exportálva</string>
   <string name="morphe_debug_export_logs_failed">Nem sikerült exportálni a hibakeresési naplókat</string>
   <string name="morphe_debug_logs_search_hint">Keresés a hibakeresési naplókban…</string>
@@ -224,7 +224,7 @@ A viselkedés korábban eltűnt a keresés során, így több funkciókapcsoló 
 
 Kérjük, frissítse a MicroG-t a legújabb v%2$s verzióra"</string>
   <string name="gms_core_dialog_ignore_text">Mellőzés</string>
-  <string name="gms_core_dialog_conflict_message">"A telepített MicroG használatát a Morphe nem javasolja:
+  <string name="gms_core_dialog_conflict_message">"A telepített MicroG használatát a Ibrahim nem javasolja:
 
 %s
 
@@ -278,7 +278,7 @@ A problémamentes élményhez &lt;b&gt;távolítsa el&lt;/b&gt; ezt, és javíts
   <string name="morphe_patches_update_notice_entry_stable">Stabil kiadások</string>
   <string name="morphe_patches_update_notice_entry_dev">Stabil és fejlesztői kiadások</string>
   <string name="morphe_patches_update_notice_dialog_title">Új módosítások érhetők el</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (jelenleg: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (jelenleg: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Új funkciók</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Hibajavítások</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Egyéb változtatások</string>
@@ -351,7 +351,7 @@ A problémamentes élményhez &lt;b&gt;távolítsa el&lt;/b&gt; ezt, és javíts
   <string name="morphe_settings_assistant_model_indexing">AI keresés előkészítése… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">A letöltés sikertelen. Ellenorizze a kapcsolatot, majd próbálja újra.</string>
   <string name="morphe_settings_assistant_model_no_space">Nincs elég tárhely. A letöltéshez %s szabad helyre van szükség.</string>
-  <string name="morphe_settings_assistant_no_match">A Morphe még nem tudja ezt</string>
+  <string name="morphe_settings_assistant_no_match">A Ibrahim még nem tudja ezt</string>
   <string name="morphe_settings_assistant_reason_match">Megfelel a „%s” kifejezésnek</string>
   <string name="morphe_settings_assistant_linked_reason">A fentebb említette %s</string>
   <string name="morphe_settings_assistant_more">További beállítások, amelyek segíthetnek</string>

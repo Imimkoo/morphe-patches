@@ -308,10 +308,10 @@ Til að halda þessu virku við spilun í bakgrunni, stilltu rafhlutunotkun YouT
   <string name="morphe_native_playlist_queue_watch_mix">Horfa á</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Virkja Morphe á ferðinni</string>
+  <string name="morphe_on_the_go_title">Virkja Ibrahim á ferðinni</string>
   <string name="morphe_on_the_go_ai_hint">Bæta við „On-the-go“ flýtingu í spilarakjörum fyrir hljóðstillingar og sérsniðna stýringu</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Leikjaspilari \'í flugu\' opnar sérsniðnar stýringar Morphe</string>
+  <string name="morphe_on_the_go_summary">Leikjaspilari \'í flugu\' opnar sérsniðnar stýringar Ibrahim</string>
   <string name="morphe_on_the_go_audio_mode">Skipta yfir í hljóðtilstillingu</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Í flugu</string>
@@ -447,7 +447,7 @@ Athugið: Virkar ekki alltaf í beinum streymum"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Fjarlægt úr biðröð</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Biðröð vistuð í %s</string>
   <string name="morphe_queue_manager_open_queue">Opna biðröð</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe biðröð</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim biðröð</string>
   <string name="morphe_queue_manager_remove_from_queue">Fjarlægja úr biðröð</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Fjarlægja og opna biðröð</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Fjarlægja og endurhlaða myndskeiði</string>
@@ -696,7 +696,7 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Leiðsaga → Tæk
   <string name="morphe_navigation_bar_style_entry_4">Ógagnsætt</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Þessi stíll gæti ekki verið studdur af tækinu þínu eða YouTube-útgáfunni og getur valdið vandamálum í uppsetningu eða hruni</string>
   <string name="morphe_show_search_button_title">Sýna Leit-hnappinn</string>
-  <string name="morphe_show_settings_button_type_summary">Þegar virkt, opnar stutt ýtt Morphe-stillingar en langt ýtt YouTube-stillingar; slökktu á til að skipta</string>
+  <string name="morphe_show_settings_button_type_summary">Þegar virkt, opnar stutt ýtt Ibrahim-stillingar en langt ýtt YouTube-stillingar; slökktu á til að skipta</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Sýna hnapp fyrir Horfa síðar</string>
   <string name="morphe_swap_create_with_notifications_button_title">Skipta hnappinum Create út fyrir hnappinn Notifications</string>
@@ -1136,13 +1136,13 @@ Breytingar fela í sér:
   <string name="morphe_native_queue_thumbnail_button_summary">Hnappur biðröðar birtist á smámyndum myndbanda í feed-inu. Með því að smella á hann bætist myndbandið í lok biðröðarinnar og með því að smella og halda áfram spilar myndbandið næst</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Skipta um aðgerðir biðröðar á smámyndum</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Með því að smella á hnapp biðröðar spilar myndbandið næst og með því að smella og halda áfram bætist myndbandið í lok biðröðarinnar</string>
-  <string name="morphe_queue_flyout_title">Bæta í Morphe-biðröð</string>
+  <string name="morphe_queue_flyout_title">Bæta í Ibrahim-biðröð</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Gerð biðraðar fyrir \'Spila næst\'</string>
   <string name="morphe_queue_type_entry_1">Sjálfgefið</string>
   <string name="morphe_queue_type_entry_2">Innbyggð biðröð</string>
-  <string name="morphe_queue_type_entry_3">Morphe biðröð</string>
-  <string name="morphe_queue_type_entry_4">Morphe biðröð á biðlarahlið</string>
+  <string name="morphe_queue_type_entry_3">Ibrahim biðröð</string>
+  <string name="morphe_queue_type_entry_4">Ibrahim biðröð á biðlarahlið</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Útlit tækis</string>
   <string name="morphe_change_form_factor_ai_hint">Gerið appið að líta út eins og spjaldtölvu-, sjónvarps- eða bílutakmörkun</string>
@@ -1391,7 +1391,7 @@ Stillingar → Spilun (eða Sjálfvirk spilun) → Sjálfvirk spilun næsta mynd
   <string name="morphe_hide_comments_preview_comment_summary">Felur forskoðun athugasemda undir myndskeiði áður en athugasemdahlutinn opnast</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Fela forskoðunarkort fyrir athugasemdir</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Felur rennandi kort og síðutölvunareinkenni sem birtast á athugasemdbuttanum</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Athugasemd falin af Morphe…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Athugasemd falin af Ibrahim…</string>
   <string name="morphe_hide_comments_section_title">Fela athugasemdadeild</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Fela athugasemdahlutann á forsíðu</string>
   <string name="morphe_hide_comments_topics_title">Fela \"Efni\"</string>
@@ -1978,8 +1978,8 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_splash_screen_duration_title">Lengd ræsingarhreyfimyndar</string>
   <string name="morphe_splash_screen_duration_summary">Hversu lengi glóðarhreyfimyndin spilast. Ýttu á hreyfimyndina til að sleppa henni</string>
   <string name="morphe_splash_screen_style_entry_6">Glóð</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Glow-ræsiskjár er ekki studdur af þessu tæki</string>
   <string name="morphe_theme_color_change_foreground_title">Breyta framlitum</string>
   <string name="morphe_theme_color_change_foreground_summary">Nota þemalitinn fyrir texta og tákn</string>
@@ -2226,7 +2226,7 @@ Listinn er sóttur af GitHub og myndskeið eru síuð í tækinu þínu"</string
   <string name="morphe_ghost_play_view_history_summary_count">%1$s myndbönd geymd á tækinu (%2$s) — ýttu til að skoða eða halda áfram</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Sýna skilaboð í YouTube-snackbar</string>
-  <string name="morphe_native_snackbar_summary">Skilaboð frá Morphe, eins og staðfesting á hnappi spilara, birtast í YouTube-snackbar í stað sprettiglugga</string>
+  <string name="morphe_native_snackbar_summary">Skilaboð frá Ibrahim, eins og staðfesting á hnappi spilara, birtast í YouTube-snackbar í stað sprettiglugga</string>
   <string name="morphe_restore_old_settings_menus_title">Endurheimta gamla stillingaskjá YouTube</string>
   <string name="morphe_settings_screen_07_seekbar_title">Staðsetningarstika</string>
   <string name="morphe_seekbar_screen_summary">Sérsníddu útlit og hegðun framfarastikar myndbandsins</string>

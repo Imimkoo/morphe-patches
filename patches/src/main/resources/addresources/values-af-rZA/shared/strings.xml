@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Herstart die program sodat hierdie verandering in werking kan tree</string>
   <string name="morphe_settings_restart">Herbegin</string>
   <string name="morphe_settings_import">Invoer</string>
-  <string name="morphe_settings_import_reset">Morphe instellings is teruggesit na verstek</string>
+  <string name="morphe_settings_import_reset">Ibrahim instellings is teruggesit na verstek</string>
   <string name="morphe_settings_import_success">%s instellings ingevoer</string>
   <string name="morphe_settings_import_failure_parse">Invoer misluk: %s</string>
   <string name="morphe_settings_navigate_up">Gaan terug</string>
   <string name="morphe_settings_search_hint">Soek instellings</string>
   <string name="morphe_settings_search_bar_hint">%s Soek</string>
-  <string name="morphe_settings_search_idle_description">Soek Morphe-instellings</string>
+  <string name="morphe_settings_search_idle_description">Soek Ibrahim-instellings</string>
   <string name="morphe_settings_screen_info_title">Oor</string>
   <string name="morphe_settings_search_no_results_title">Geen resultate gevind vir \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Probeer \'n ander sleutelwoord</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Wys soekgeskiedenis</string>
   <string name="morphe_settings_search_bar_title">Wys soekbalk in instellings</string>
   <string name="morphe_settings_search_bar_summary">Instellingsskerm wys \'n soekbalk met Taal- en Oor-knoppies, in plaas van die instellingsnaam en \'n soekknoppie</string>
-  <string name="morphe_settings_name_title">Morphe-instellingsnaam</string>
+  <string name="morphe_settings_name_title">Ibrahim-instellingsnaam</string>
   <string name="morphe_settings_name_default_item">Verstek</string>
   <string name="morphe_settings_name_entry_2">Ekstras</string>
   <string name="morphe_settings_name_entry_3">Aanpassings</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Verwyder die kolletjie van alle nuwe instellings en opsies</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Merk alle instellings as gesien?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Die kolletjie word van alle nuwe instellings en opsies verwyder. Instellings wat deur toekomstige opdaterings bygevoeg word, word steeds uitgelig.</string>
-  <string name="morphe_show_menu_icons_title">Wys Morphe instellingsikone</string>
+  <string name="morphe_show_menu_icons_title">Wys Ibrahim instellingsikone</string>
   <string name="morphe_settings_menu_copy_path">Gekopieer: %s</string>
-  <string name="morphe_language_title">Morphe taal</string>
+  <string name="morphe_language_title">Ibrahim taal</string>
   <string name="morphe_language_ai_hint">Gebruik die toepassing in \'n ander taal as die foon</string>
   <string name="morphe_language_user_dialog_message">"Vertalings vir sommige tale is dalk ontbrekend of onvolledig.
 
-Om nuwe tale te vertaal of bestaande vertalings te verbeter, besoek morphe.software/translate"</string>
+Om nuwe tale te vertaal of bestaande vertalings te verbeter, besoek translation page"</string>
   <string name="morphe_language_DEFAULT">Program taal</string>
   <string name="morphe_pref_import_export_title">Invoer / Uitvoer</string>
-  <string name="morphe_pref_import_export_summary">Importeer / Voer Morphe instellings uit</string>
+  <string name="morphe_pref_import_export_summary">Importeer / Voer Ibrahim instellings uit</string>
   <string name="morphe_settings_import_file">Invoer vanaf vyl</string>
   <string name="morphe_settings_import_file_success">Instellings is suksesvol ingevoer, tik Stoor om toe te pas</string>
   <string name="morphe_settings_import_file_failed">Instellings kon nie ingevoer word nie</string>
@@ -104,7 +104,7 @@ Voer die instellings na 'n lêer uit om almal te stoor, of kopieer sonder die gr
   <string name="morphe_settings_about_version">Weergawe</string>
   <string name="morphe_settings_about_prerelease">Voor-vrystelling</string>
   <string name="morphe_settings_about_update_available">Opdatering beskikbaar: %s</string>
-  <string name="morphe_settings_about_update_hint">Om jou kollewerks op te dateer, gebruik Morphe om hierdie toepassing weer te kol</string>
+  <string name="morphe_settings_about_update_hint">Om jou kollewerks op te dateer, gebruik Ibrahim om hierdie toepassing weer te kol</string>
   <string name="morphe_settings_about_links_header">Amptelike skakels</string>
   <string name="morphe_settings_about_links_website">Webwerf</string>
   <string name="morphe_settings_about_links_donate">Skenk</string>
@@ -145,12 +145,12 @@ Voer die instellings na 'n lêer uit om almal te stoor, of kopieer sonder die gr
   <string name="morphe_debug_level_entry_disabled">Deaktiveer</string>
   <string name="morphe_debug_level_entry_debug">Foutopsporing</string>
   <string name="morphe_debug_level_entry_verbose">Uitbreidend</string>
-  <string name="morphe_debug_toast_on_error_title">Wys kennisgewing op Morphe-fout</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Die afskakeling van foutkennisgewings verberg alle Morphe-foutkennisgewings.
+  <string name="morphe_debug_toast_on_error_title">Wys kennisgewing op Ibrahim-fout</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Die afskakeling van foutkennisgewings verberg alle Ibrahim-foutkennisgewings.
 
 Jy sal nie van enige onverwagte gebeurtenisse in kennis gestel word nie"</string>
   <string name="morphe_debug_export_logs_title">Voer ontfoutingslogboeke uit</string>
-  <string name="morphe_debug_export_logs_summary">Voer Morphe ontfoutingslogboeke uit</string>
+  <string name="morphe_debug_export_logs_summary">Voer Ibrahim ontfoutingslogboeke uit</string>
   <string name="morphe_debug_export_logs_success">Ontfouting logboeke is suksesvol uitgevoer</string>
   <string name="morphe_debug_export_logs_failed">Ontfouting logboeke kon nie uitgevoer word nie</string>
   <string name="morphe_debug_logs_search_hint">Soek ontfoutingslogboeke…</string>
@@ -224,7 +224,7 @@ Die gedrag het vroeër in die soektog verdwyn, so meer as een kenmerk-vlag kan b
 
 Dateer asseblief MicroG op na die nuutste weergawe v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">Ignoreer</string>
-  <string name="gms_core_dialog_conflict_message">"Die geïnstalleerde MicroG word nie deur Morphe aanbeveel nie:
+  <string name="gms_core_dialog_conflict_message">"Die geïnstalleerde MicroG word nie deur Ibrahim aanbeveel nie:
 
 %s
 
@@ -278,7 +278,7 @@ As jy die mees probleemvrye ervaring wil hê, dan &lt;b&gt;deïnstalleer&lt;/b&g
   <string name="morphe_patches_update_notice_entry_stable">Stabiele vrystellings</string>
   <string name="morphe_patches_update_notice_entry_dev">Stabiele en dev-vrystellings</string>
   <string name="morphe_patches_update_notice_dialog_title">Nuwe regstellings beskikbaar</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Regstellings &lt;b&gt;%1$s&lt;/b&gt; (huidig: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Regstellings &lt;b&gt;%1$s&lt;/b&gt; (huidig: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Nuwe kenmerke</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Foutregstellings</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Ander veranderinge</string>
@@ -351,7 +351,7 @@ As jy die mees probleemvrye ervaring wil hê, dan &lt;b&gt;deïnstalleer&lt;/b&g
   <string name="morphe_settings_assistant_model_indexing">Berei KI-soektog voor… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Aflaai het misluk. Gaan jou verbinding na en probeer weer.</string>
   <string name="morphe_settings_assistant_model_no_space">Nie genoeg stoorplek nie. Die aflaai benodig %s vry.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe kan dit nog nie doen nie</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim kan dit nog nie doen nie</string>
   <string name="morphe_settings_assistant_reason_match">Klee met “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Bogenoemde is genoem deur %s</string>
   <string name="morphe_settings_assistant_more">Ander instellings wat dalk kan help</string>

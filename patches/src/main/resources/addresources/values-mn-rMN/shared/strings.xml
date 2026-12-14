@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Энэхүү өөрчлөлтийг хэрэгжүүлэхийн тулд аппликейшныг дахин ачааллана уу</string>
   <string name="morphe_settings_restart">Дахин ачаалах</string>
   <string name="morphe_settings_import">Импортлох</string>
-  <string name="morphe_settings_import_reset">Morphe тохиргоог анхны хэвээр сэргээлээ</string>
+  <string name="morphe_settings_import_reset">Ibrahim тохиргоог анхны хэвээр сэргээлээ</string>
   <string name="morphe_settings_import_success">%s тохиргоог импорт хийлээ</string>
   <string name="morphe_settings_import_failure_parse">Импортлж чадсангүй: %s</string>
   <string name="morphe_settings_navigate_up">Дээшээ шилжих</string>
   <string name="morphe_settings_search_hint">Тохиргоо хайх</string>
   <string name="morphe_settings_search_bar_hint">%s хайлт</string>
-  <string name="morphe_settings_search_idle_description">Morphe тохиргооноос хайх</string>
+  <string name="morphe_settings_search_idle_description">Ibrahim тохиргооноос хайх</string>
   <string name="morphe_settings_screen_info_title">Тухай</string>
   <string name="morphe_settings_search_no_results_title">\'%s\' гэсэн үр дүн олдсонгүй</string>
   <string name="morphe_settings_search_no_results_summary">Өөр түлхүүр үг туршаад үзнэ үү</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Тохиргооны хайлтын түүхийг харуулах</string>
   <string name="morphe_settings_search_bar_title">Тохиргооны хайлтын хэсгийг näyttэх</string>
   <string name="morphe_settings_search_bar_summary">Тохиргооны дэлгэц дээр тохиргооны нэр болон хайлтын товчлуурын оронд Хэл болон Тухай гэсэн товчлууруудтай хайлтын мөр харагдана</string>
-  <string name="morphe_settings_name_title">Morphe тохиргооны нэр</string>
+  <string name="morphe_settings_name_title">Ibrahim тохиргооны нэр</string>
   <string name="morphe_settings_name_default_item">Анхны</string>
   <string name="morphe_settings_name_entry_2">Нэмэлт</string>
   <string name="morphe_settings_name_entry_3">Засвар</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Бүх шинэ тохиргоо болон сонголтуудаас цэгийг устгах</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Бүх тохиргоог үзсэн гэж тэмдэглэх үү?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Бүх шинэ тохиргоо болон сонголтуудаас цэгийг устгалаа. Ирээдүйн шинэчлэлтээр нэмэгдсэн тохиргоонууд хэвээрээ тэмдэглэгдэнэ.</string>
-  <string name="morphe_show_menu_icons_title">Morphe тохиргооны дүржлэгүүдийг харуулах</string>
+  <string name="morphe_show_menu_icons_title">Ibrahim тохиргооны дүржлэгүүдийг харуулах</string>
   <string name="morphe_settings_menu_copy_path">Хууллагдлаа: %s</string>
-  <string name="morphe_language_title">Morphe хэл</string>
+  <string name="morphe_language_title">Ibrahim хэл</string>
   <string name="morphe_language_ai_hint">Аппликейшний хэлийг утасны хэлнээс өөрөөр ашиглах</string>
   <string name="morphe_language_user_dialog_message">"Зарим хэлний орчуулга дутуу эсвэл бүрэн бус байж болзошгүй.
 
-Шинэ хэл дээр орчуулах эсвэл байгаа орчуулгаа сайжруулахын тулд morphe.software/translate хаягаар зочилно уу"</string>
+Шинэ хэл дээр орчуулах эсвэл байгаа орчуулгаа сайжруулахын тулд translation page хаягаар зочилно уу"</string>
   <string name="morphe_language_DEFAULT">Аппликейшний хэл</string>
   <string name="morphe_pref_import_export_title">Импорт / Экспорт</string>
-  <string name="morphe_pref_import_export_summary">Morphe тохиргоог импортлох / экспортлох</string>
+  <string name="morphe_pref_import_export_summary">Ibrahim тохиргоог импортлох / экспортлох</string>
   <string name="morphe_settings_import_file">Файлаас импортлох</string>
   <string name="morphe_settings_import_file_success">Тохиргоог амжилттай импортлолоо, хэрэгжүүлэхийн тулд Хадгалах товчийг дарна уу</string>
   <string name="morphe_settings_import_file_failed">Тохиргоог импортлох үйлдэл амжилтгүй боллоо</string>
@@ -104,7 +104,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_version">Хувилбар</string>
   <string name="morphe_settings_about_prerelease">Туршилтын хувилбар</string>
   <string name="morphe_settings_about_update_available">Шинэчлэл боломжтой: %s</string>
-  <string name="morphe_settings_about_update_hint">Патчуудаа шинэчлэхийн тулд Morphe-г ашиглан энэ аппликейшнийг дахин патчлах хэрэгтэй</string>
+  <string name="morphe_settings_about_update_hint">Патчуудаа шинэчлэхийн тулд Ibrahim-г ашиглан энэ аппликейшнийг дахин патчлах хэрэгтэй</string>
   <string name="morphe_settings_about_links_header">Албан ёсны холбоосууд</string>
   <string name="morphe_settings_about_links_website">Вэбсайт</string>
   <string name="morphe_settings_about_links_donate">Хандивлах</string>
@@ -145,12 +145,12 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_disabled">Идэвхгүй болгосон</string>
   <string name="morphe_debug_level_entry_debug">Алдааг илрүүлэх</string>
   <string name="morphe_debug_level_entry_verbose">Дэлгэрэнгүй</string>
-  <string name="morphe_debug_toast_on_error_title">Morphe-ийн алдаа гарсан үед мэдэгдэл харуулах</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Алдааны мэдэгдлүүдийг унтрааснаар Morphe-ийн бүх алдааны мэдэгдлүүд нуугдана.
+  <string name="morphe_debug_toast_on_error_title">Ibrahim-ийн алдаа гарсан үед мэдэгдэл харуулах</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Алдааны мэдэгдлүүдийг унтрааснаар Ibrahim-ийн бүх алдааны мэдэгдлүүд нуугдана.
 
 Таныг гэнэтийн аливаа үйл явдлын талаар мэдэгдэхгүй байх болно"</string>
   <string name="morphe_debug_export_logs_title">Debug логуудыг экспортлох</string>
-  <string name="morphe_debug_export_logs_summary">Morphe-ийн алдааг засах логуудыг экспортлох</string>
+  <string name="morphe_debug_export_logs_summary">Ibrahim-ийн алдааг засах логуудыг экспортлох</string>
   <string name="morphe_debug_export_logs_success">Алдааг засах логуудыг амжилттай экспортлолоо</string>
   <string name="morphe_debug_export_logs_failed">Алдааг засах логуудыг экспортлоход алдаа гарлаа</string>
   <string name="morphe_debug_logs_search_hint">Алдааны лог хайх…</string>
@@ -224,7 +224,7 @@ Second \"item\" text"</string>
 
 MicroG-г хамгийн сүүлийн v%2$s хувилбар руу шинэчлэнэ үү"</string>
   <string name="gms_core_dialog_ignore_text">Үл тоомсорлох</string>
-  <string name="gms_core_dialog_conflict_message">"Суусан MicroG нь Morphe-ийн зөвлөсөн хувилбар биш байна:
+  <string name="gms_core_dialog_conflict_message">"Суусан MicroG нь Ibrahim-ийн зөвлөсөн хувилбар биш байна:
 
 %s
 
@@ -278,7 +278,7 @@ MicroG-ийн батерейны оновчлолыг идэвхгүй болг�
   <string name="morphe_patches_update_notice_entry_stable">Тогтвортой хувилбарууд</string>
   <string name="morphe_patches_update_notice_entry_dev">Тогтвортой болон хөгжүүлэлтийн хувилбарууд</string>
   <string name="morphe_patches_update_notice_dialog_title">Шинэ патчууд бэлэн боллоо</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (одоогийн: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (одоогийн: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Шинэ боломжууд</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Алдааны засварууд</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Бусад өөрчлөлтүүд</string>
@@ -296,7 +296,7 @@ MicroG-ийн батерейны оновчлолыг идэвхгүй болг�
   <string name="morphe_video_quality_default_mobile_title">Мобайл сүлжээний видеоны үндсэн чанар</string>
   <!-- Shared strings -->
   <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">Morphe-ийн тухай</string>
+  <string name="morphe_about_screen_title">Ibrahim-ийн тухай</string>
   <string name="morphe_ads_screen_title">Зар</string>
   <string name="morphe_misc_screen_title">Бусад</string>
   <string name="morphe_navigation_bar_screen_title">Навигацийн мөр</string>
@@ -351,7 +351,7 @@ MicroG-ийн батерейны оновчлолыг идэвхгүй болг�
   <string name="morphe_settings_assistant_model_indexing">AI хайлтыг бэлдэж байна… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Татаж авах үйлдэл амжилтгүй боллоо. Интернетийн холболтоо шалгаад дахин оролдоно уу.</string>
   <string name="morphe_settings_assistant_model_no_space">Хадгалах зай хангалтгүй. Татаж авахын тулд %s чөлөөтэй зай шаардлагатай.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe одоогоор үүнийг хийх боломжгүй</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim одоогоор үүнийг хийх боломжгүй</string>
   <string name="morphe_settings_assistant_reason_match">“%s”-тэй тохирч байна</string>
   <string name="morphe_settings_assistant_linked_reason">Дээр %s-аас дурдсан</string>
   <string name="morphe_settings_assistant_more">Тусламж болж магадгүй бусад тохиргоонууд</string>

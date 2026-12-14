@@ -308,10 +308,10 @@ Folder za izvoz: %s"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Gledaj</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Omogući Morphe u hodu</string>
+  <string name="morphe_on_the_go_title">Omogući Ibrahim u hodu</string>
   <string name="morphe_on_the_go_ai_hint">Dodajte prečicu \"U hodu\" u izborniku plejera za audio režim i prilagođene kontrole</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Flyout playera \"u hodu\" otvara prilagođene Morphe kontrole playera</string>
+  <string name="morphe_on_the_go_summary">Flyout playera \"u hodu\" otvara prilagođene Ibrahim kontrole playera</string>
   <string name="morphe_on_the_go_audio_mode">Prebacite na audio režim</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">U hodu</string>
@@ -447,7 +447,7 @@ Info: Možda neće raditi na prijenosima uživo"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Uklonjeno iz reda</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Red čekanja je sačuvan u %s</string>
   <string name="morphe_queue_manager_open_queue">Otvori red čekanja</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe red čekanja</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim red čekanja</string>
   <string name="morphe_queue_manager_remove_from_queue">Ukloni iz reda čekanja</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Ukloni i otvori red čekanja</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Ukloni i ponovo učitaj video</string>
@@ -696,7 +696,7 @@ Da biste pristupili Postavkama, omogućite gumb Postavke putem Navigacija $\righ
   <string name="morphe_navigation_bar_style_entry_4">Neprozirno</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Ovaj stil možda nije podržan od strane vašeg uređaja ili verzije YouTube-a, i može uzrokovati probleme s izgledom ili rušenje aplikacije</string>
   <string name="morphe_show_search_button_title">Prikaži dugme Pretraga</string>
-  <string name="morphe_show_settings_button_type_summary">Kada je omogućeno, dodir otvara Morphe postavke, a dugi pritisak YouTube postavke; onemogućite da zamijenite</string>
+  <string name="morphe_show_settings_button_type_summary">Kada je omogućeno, dodir otvara Ibrahim postavke, a dugi pritisak YouTube postavke; onemogućite da zamijenite</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Prikaži dugme Gledaj kasnije</string>
   <string name="morphe_swap_create_with_notifications_button_title">Zamijeni dugme \'Kreiraj\' sa dugmetom \'Obavještenja\'</string>
@@ -1136,13 +1136,13 @@ Promjene uključuju:
   <string name="morphe_native_queue_thumbnail_button_summary">Dugme za red čekanja prikazuje se na sličicama videa u feedu. Dodirivanjem dodaje video na kraj reda čekanja, a zadržavanjem dodira pokreće video sljedećim</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Zamijeni akcije reda čekanja na sličicama</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Dodirivanjem dugmeta za red čekanja video se pokreće sljedećim, a zadržavanjem dodira video se dodaje na kraj reda čekanja</string>
-  <string name="morphe_queue_flyout_title">Dodaj u Morphe red čekanja</string>
+  <string name="morphe_queue_flyout_title">Dodaj u Ibrahim red čekanja</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Vrsta \'Reprodukuj sljedeće u redu\'</string>
   <string name="morphe_queue_type_entry_1">Zadano</string>
   <string name="morphe_queue_type_entry_2">Izvorni red</string>
-  <string name="morphe_queue_type_entry_3">Morphe red čekanja</string>
-  <string name="morphe_queue_type_entry_4">Morphe red čekanja na strani klijenta</string>
+  <string name="morphe_queue_type_entry_3">Ibrahim red čekanja</string>
+  <string name="morphe_queue_type_entry_4">Ibrahim red čekanja na strani klijenta</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Izgled uređaja</string>
   <string name="morphe_change_form_factor_ai_hint">Učinite da aplikacija izgleda kao verzija za tablet, TV ili automobil</string>
@@ -1391,7 +1391,7 @@ Postavke → Reprodukcija (ili Automatsko puštanje) → Automatsko puštanje sl
   <string name="morphe_hide_comments_preview_comment_summary">Sakriva pregled komentara ispod videa prije otvaranja sekcije sa komentarima</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Sakrij kartice za pregled komentara</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Sakriva klizne kartice i indikator stranice koji se prikazuju na dugmetu za komentare</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Komentar je sakrio Morphe…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Komentar je sakrio Ibrahim…</string>
   <string name="morphe_hide_comments_section_title">Sakrij odjeljak s komentarima</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Sakrij odjeljak komentara u početnom feedu</string>
   <string name="morphe_hide_comments_topics_title">Sakrij \"Teme\"</string>
@@ -1978,8 +1978,8 @@ Da biste prikazali meni 'Audio Track', promijenite 'Spoof video streams' na bilo
   <string name="morphe_splash_screen_duration_title">Trajanje početne animacije</string>
   <string name="morphe_splash_screen_duration_summary">Koliko dugo traje animacija sjaja. Dodirnite animaciju da je preskočite</string>
   <string name="morphe_splash_screen_style_entry_6">Sjaj</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Svijetleći početni ekran nije podržan na ovom uređaju</string>
   <string name="morphe_theme_color_change_foreground_title">Promijeni boju prednjeg plana</string>
   <string name="morphe_theme_color_change_foreground_summary">Koristite boju teme za tekst i ikone</string>
@@ -2226,7 +2226,7 @@ Lista se preuzima sa GitHub-a, a videozapisi se filtriraju na vašem uređaju"</
   <string name="morphe_ghost_play_view_history_summary_count">%1$s videozapisa je sačuvano na uređaju (%2$s) — dodirnite za pregled ili nastavak</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Prikaži poruke u YouTube snackbaru</string>
-  <string name="morphe_native_snackbar_summary">Morphe poruke, kao što je potvrda dugmeta plejera, prikazuju se u YouTube snackbaru umjesto u popup prozoru</string>
+  <string name="morphe_native_snackbar_summary">Ibrahim poruke, kao što je potvrda dugmeta plejera, prikazuju se u YouTube snackbaru umjesto u popup prozoru</string>
   <string name="morphe_restore_old_settings_menus_title">Vratite stari ekran s postavkama YouTube-a</string>
   <string name="morphe_settings_screen_07_seekbar_title">Traka za traženje</string>
   <string name="morphe_seekbar_screen_summary">Prilagodite izgled i ponašanje trake napretka videa</string>

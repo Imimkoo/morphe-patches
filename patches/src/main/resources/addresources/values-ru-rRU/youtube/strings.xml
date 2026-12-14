@@ -308,10 +308,10 @@ Second \"item\" text"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Смотреть</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Включить режим Morphe \"В дороге\"</string>
+  <string name="morphe_on_the_go_title">Включить режим Ibrahim \"В дороге\"</string>
   <string name="morphe_on_the_go_ai_hint">Добавить в меню плеера ярлык «На ходу» для аудиорежима и пользовательских элементов управления</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Пункт \"В дороге\" в меню проигрывателя открывает элементы управления проигрывателем Morphe</string>
+  <string name="morphe_on_the_go_summary">Пункт \"В дороге\" в меню проигрывателя открывает элементы управления проигрывателем Ibrahim</string>
   <string name="morphe_on_the_go_audio_mode">Переключиться в аудиорежим</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">В дороге</string>
@@ -447,7 +447,7 @@ Second \"item\" text"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Удалено из очереди</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Очередь сохранена в %s</string>
   <string name="morphe_queue_manager_open_queue">Открыть очередь</string>
-  <string name="morphe_queue_manager_playlist_title">Очередь Morphe</string>
+  <string name="morphe_queue_manager_playlist_title">Очередь Ibrahim</string>
   <string name="morphe_queue_manager_remove_from_queue">Удалить из очереди</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Удалить из очереди и открыть</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Удалить из очереди и перезагрузить видео</string>
@@ -696,7 +696,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_4">Непрозрачный</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Этот стиль может не поддерживаться вашим устройством или версией YouTube, что может привести к проблемам с разметкой или сбоям</string>
   <string name="morphe_show_search_button_title">Показать кнопку \"Поиск\"</string>
-  <string name="morphe_show_settings_button_type_summary">При включении короткое нажатие открывает настройки Morphe, а длительное - настройки YouTube; отключите, чтобы поменять их местами</string>
+  <string name="morphe_show_settings_button_type_summary">При включении короткое нажатие открывает настройки Ibrahim, а длительное - настройки YouTube; отключите, чтобы поменять их местами</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Показать кнопку \"Смотреть позже\"</string>
   <string name="morphe_swap_create_with_notifications_button_title">Поменять местами кнопки \"Создать\" и \"Уведомления\"</string>
@@ -1136,13 +1136,13 @@ Second \"item\" text"</string>
   <string name="morphe_native_queue_thumbnail_button_summary">На миниатюрах видео в ленте отображается кнопка очереди. Нажатие на неё добавляет видео в конец очереди, а длительное нажатие - запускает воспроизведение видео следующим</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Поменять действия кнопки очереди на миниатюрах</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Нажатие на кнопку очереди запускает воспроизведение видео следующим, а длительное нажатие - добавляет видео в конец очереди</string>
-  <string name="morphe_queue_flyout_title">Добавить в очередь Morphe</string>
+  <string name="morphe_queue_flyout_title">Добавить в очередь Ibrahim</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Тип очереди для \"Воспроизвести следующим\"</string>
   <string name="morphe_queue_type_entry_1">По умолчанию</string>
   <string name="morphe_queue_type_entry_2">Системная очередь</string>
-  <string name="morphe_queue_type_entry_3">Очередь Morphe</string>
-  <string name="morphe_queue_type_entry_4">Клиентская очередь Morphe</string>
+  <string name="morphe_queue_type_entry_3">Очередь Ibrahim</string>
+  <string name="morphe_queue_type_entry_4">Клиентская очередь Ibrahim</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Макет устройства</string>
   <string name="morphe_change_form_factor_ai_hint">Сделайте так, чтобы приложение выглядело как версия для планшета, ТВ или автомобиля</string>
@@ -1391,7 +1391,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_summary">Скрывает превью комментариев под видео перед открытием раздела комментариев</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Скрыть превью комментариев</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Скрывает всплывающие карточки и индикатор страниц, отображаемые на кнопке комментариев</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Комментарий скрыт Morphe…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Комментарий скрыт Ibrahim…</string>
   <string name="morphe_hide_comments_section_title">Скрыть раздел комментариев</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Скрыть раздел комментариев в ленте главной страницы</string>
   <string name="morphe_hide_comments_topics_title">Скрыть \"Темы\"</string>
@@ -1978,8 +1978,8 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_duration_title">Длительность анимации запуска</string>
   <string name="morphe_splash_screen_duration_summary">Как долго длится анимация свечения. Нажмите на анимацию, чтобы пропустить её</string>
   <string name="morphe_splash_screen_style_entry_6">Свечение</string>
-  <string name="morphe_splash_screen_style_entry_7">Свечение Morphe 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Свечение Morphe 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Свечение Ibrahim 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Свечение Ibrahim 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Это устройство не поддерживает эффект свечения на заставке</string>
   <string name="morphe_theme_color_change_foreground_title">Изменить цвет переднего плана</string>
   <string name="morphe_theme_color_change_foreground_summary">Использовать цвет темы для текста и значков</string>
@@ -2226,7 +2226,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_view_history_summary_count">Сохранено видео на устройстве: %1$s (%2$s) - нажмите, чтобы посмотреть или продолжить</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Показывать сообщения во всплывающей панели YouTube</string>
-  <string name="morphe_native_snackbar_summary">Сообщения Morphe, например подтверждение нажатия кнопки воспроизведения, отображаются во всплывающей панели YouTube вместо всплывающего окна</string>
+  <string name="morphe_native_snackbar_summary">Сообщения Ibrahim, например подтверждение нажатия кнопки воспроизведения, отображаются во всплывающей панели YouTube вместо всплывающего окна</string>
   <string name="morphe_restore_old_settings_menus_title">Восстановить старое меню настроек YouTube</string>
   <string name="morphe_settings_screen_07_seekbar_title">Полоса прогресса</string>
   <string name="morphe_seekbar_screen_summary">Настройте внешний вид и поведение полосы прогресса</string>

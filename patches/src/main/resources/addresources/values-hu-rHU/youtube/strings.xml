@@ -308,10 +308,10 @@ Export mappa: %s"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Lejátszás</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Morphe aktiválása az utazás közben</string>
+  <string name="morphe_on_the_go_title">Ibrahim aktiválása az utazás közben</string>
   <string name="morphe_on_the_go_ai_hint">Adj hozzá egy „Utazás közben” gyorselérést a lejátszó menüjébe a hang módhoz és az egyedi vezérlőkhöz</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">A lejátszó „utazás közben” felugró ablakában megnyílnak a Morphe egyedi lejátszási vezérlői</string>
+  <string name="morphe_on_the_go_summary">A lejátszó „utazás közben” felugró ablakában megnyílnak a Ibrahim egyedi lejátszási vezérlői</string>
   <string name="morphe_on_the_go_audio_mode">Váltás audio módra</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Utazás közben</string>
@@ -447,7 +447,7 @@ Figyelem: Lehet, hogy az élő közvetítéseknél nem működik"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Eltávolítva a sorból</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">A sor mentve lett a(z) %s helyre</string>
   <string name="morphe_queue_manager_open_queue">Sor megnyitása</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe sor</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim sor</string>
   <string name="morphe_queue_manager_remove_from_queue">Eltávolítás a sorból</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Eltávolítás a sorból és a sor megnyitása</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Eltávolítás a sorból és videó újratöltése</string>
@@ -696,7 +696,7 @@ A Beállítások eléréséhez aktiválja a Beállítások gombot a Navigáció 
   <string name="morphe_navigation_bar_style_entry_4">Átlátszatlan</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Ezt a stílust nem támogatja az eszköz vagy a YouTube-verzió, ami elrendezési hibákat vagy összeomlást okozhat</string>
   <string name="morphe_show_search_button_title">Keresés gomb megjelenítése</string>
-  <string name="morphe_show_settings_button_type_summary">Ha engedélyezve van, az érintés megnyitja a Morphe beállításait, a hosszú nyomás pedig a YouTube beállításait; a váltáshoz kapcsold ki</string>
+  <string name="morphe_show_settings_button_type_summary">Ha engedélyezve van, az érintés megnyitja a Ibrahim beállításait, a hosszú nyomás pedig a YouTube beállításait; a váltáshoz kapcsold ki</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Később megnézem gomb megjelenítése</string>
   <string name="morphe_swap_create_with_notifications_button_title">Cserélje fel a Létrehozás gombot az Értesítések gombbal</string>
@@ -1136,13 +1136,13 @@ A változások ezeket tartalmazzák:
   <string name="morphe_native_queue_thumbnail_button_summary">A feed videóinak bélyegképein megjelenik egy sorba rendezés gomb. Egy érintéssel a videó a sor végére kerül, egy hosszú nyomással pedig a videó lesz a következő</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Bélyegképes sorba rendezési műveletek felcserélése</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Egy érintéssel a sorba rendezés gomb a videót játsza le következőként, egy hosszú nyomással pedig a videó a sor végére kerül</string>
-  <string name="morphe_queue_flyout_title">Hozzáadás a Morphe sorhoz</string>
+  <string name="morphe_queue_flyout_title">Hozzáadás a Ibrahim sorhoz</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Következő sorban lejátszás típusa</string>
   <string name="morphe_queue_type_entry_1">Alapértelmezett</string>
   <string name="morphe_queue_type_entry_2">Beépített sor</string>
-  <string name="morphe_queue_type_entry_3">Morphe sor</string>
-  <string name="morphe_queue_type_entry_4">Morphe klienstoldali sor</string>
+  <string name="morphe_queue_type_entry_3">Ibrahim sor</string>
+  <string name="morphe_queue_type_entry_4">Ibrahim klienstoldali sor</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Eszköz elrendezés</string>
   <string name="morphe_change_form_factor_ai_hint">Tegye úgy, hogy az alkalmazás úgy nézzen ki, mint a táblaszámítós, TV-s vagy autós verzió</string>
@@ -1391,7 +1391,7 @@ Beállítások → Lejátszás (vagy Automatikus lejátszás) → Következő vi
   <string name="morphe_hide_comments_preview_comment_summary">Elrejti a megjegyzések előnézetét a videó alatt a megjegyzések szekció megnyitása előtt</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Előnézeti megjegyzéskártyák elrejtése</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Elrejti a megjegyzések gombon megjelenő csúszó kártyákat és az oldaljelzőt</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">A megjegyzést Morphe… elrejtette</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">A megjegyzést Ibrahim… elrejtette</string>
   <string name="morphe_hide_comments_section_title">Megjegyzések elrejtése</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Megjegyzések szekció elrejtése a Kezdőlapon</string>
   <string name="morphe_hide_comments_topics_title">\'Témák\' elrejtése</string>
@@ -1978,8 +1978,8 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_splash_screen_duration_title">Indítási animáció időtartama</string>
   <string name="morphe_splash_screen_duration_summary">Meddig játssza le a ragyogási animációt. Koppints az animációra az átugrásához</string>
   <string name="morphe_splash_screen_style_entry_6">Ragyogás</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">A Glow indítóképernyőt ez az eszköz nem támogatja</string>
   <string name="morphe_theme_color_change_foreground_title">Előtérszín megváltoztatása</string>
   <string name="morphe_theme_color_change_foreground_summary">Használja a téma színét a szöveghez és az ikonokhoz</string>
@@ -2226,7 +2226,7 @@ A lista a GitHubról töltődik le, és a videók az eszközödön kerülnek sz�
   <string name="morphe_ghost_play_view_history_summary_count">%1$s videó mentve a készüléken (%2$s) — koppints a megtekintéshez vagy a folytatáshoz</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Üzenetek megjelenítése YouTube snackbarban</string>
-  <string name="morphe_native_snackbar_summary">Morphe üzenetek, például a lejátszó gomb megerősítése, a YouTube snackbarban jelennek meg felugró ablak helyett</string>
+  <string name="morphe_native_snackbar_summary">Ibrahim üzenetek, például a lejátszó gomb megerősítése, a YouTube snackbarban jelennek meg felugró ablak helyett</string>
   <string name="morphe_restore_old_settings_menus_title">Régi YouTube beállításképernyő visszaállítása</string>
   <string name="morphe_settings_screen_07_seekbar_title">Keresősáv</string>
   <string name="morphe_seekbar_screen_summary">Szabályozza a videó haladási sáv megjelenítését és működését</string>

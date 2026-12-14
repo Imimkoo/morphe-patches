@@ -308,10 +308,10 @@ Second \"item\" text"</string>
   <string name="morphe_native_playlist_queue_watch_mix">צפה</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">הפעל את Morphe בדרכים</string>
+  <string name="morphe_on_the_go_title">הפעל את Ibrahim בדרכים</string>
   <string name="morphe_on_the_go_ai_hint">הוסף קיצור דרך ל\"בדרכים\" בתפריט הנגן עבור מצב שמע ובקרות מותאמות אישית</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">תפריט הצפה של נגן \'בדרכים\' פותח את בקרות הנגן המותאמות של Morphe</string>
+  <string name="morphe_on_the_go_summary">תפריט הצפה של נגן \'בדרכים\' פותח את בקרות הנגן המותאמות של Ibrahim</string>
   <string name="morphe_on_the_go_audio_mode">עבור למצב שמע</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">בדרכים</string>
@@ -447,7 +447,7 @@ Second \"item\" text"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">הוסר מהתור</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">התור נשמר ב-%s</string>
   <string name="morphe_queue_manager_open_queue">פתח תור</string>
-  <string name="morphe_queue_manager_playlist_title">תור Morphe</string>
+  <string name="morphe_queue_manager_playlist_title">תור Ibrahim</string>
   <string name="morphe_queue_manager_remove_from_queue">הסר מהתור</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">הסר ופתח תור</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">הסר וטען מחדש וידאו</string>
@@ -696,7 +696,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_4">אטום</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">סגנון זה עשוי שלא להיות נתמך על ידי המכשיר שלך או גרסת ה-YouTube, ועלול לגרום לבעיות פריסה או לקריסות</string>
   <string name="morphe_show_search_button_title">הצג כפתור חיפוש</string>
-  <string name="morphe_show_settings_button_type_summary">כאשר מופעל, לחיצה קצרה תפתח את הגדרות Morphe ולחיצה ארוכה תפתח את הגדרות YouTube, בטל כדי להחליף ביניהם</string>
+  <string name="morphe_show_settings_button_type_summary">כאשר מופעל, לחיצה קצרה תפתח את הגדרות Ibrahim ולחיצה ארוכה תפתח את הגדרות YouTube, בטל כדי להחליף ביניהם</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">הצג לחצן צפייה מאוחר יותר</string>
   <string name="morphe_swap_create_with_notifications_button_title">החלף את כפתור \'יצירה\' בכפתור \'התראות\'</string>
@@ -1136,13 +1136,13 @@ Second \"item\" text"</string>
   <string name="morphe_native_queue_thumbnail_button_summary">כפתור תור מוצג בתמונות הממוזערות של סרטונים בפיד. הקשה עליו מוסיפה את הסרטון לסוף התור, והקשה והחזקה משמיעה את הסרטון הבא</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">החלף פעולות תור בתמונה ממוזערת</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">הקשה על כפתור התור משמיעה את הסרטון הבא, והקשה והחזקה מוסיפה את הסרטון לסוף התור</string>
-  <string name="morphe_queue_flyout_title">הוסף לתור Morphe</string>
+  <string name="morphe_queue_flyout_title">הוסף לתור Ibrahim</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">סוג \'נגן הבא בתור\'</string>
   <string name="morphe_queue_type_entry_1">ברירת מחדל</string>
   <string name="morphe_queue_type_entry_2">תור מקורי</string>
-  <string name="morphe_queue_type_entry_3">תור Morphe</string>
-  <string name="morphe_queue_type_entry_4">תור Morphe בצד הלקוח</string>
+  <string name="morphe_queue_type_entry_3">תור Ibrahim</string>
+  <string name="morphe_queue_type_entry_4">תור Ibrahim בצד הלקוח</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">פריסת מכשיר</string>
   <string name="morphe_change_form_factor_ai_hint">גרום לאפליקציה להיראות כמו גרסת הטאבלט, הטלוויזיה או הרכב</string>
@@ -1391,7 +1391,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_summary">מסתיר את התצוגה המקדימה של התגובה מתחת לסרטון לפני פתיחת סעיף התגובות</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">הסתר כרטיסי תצוגה מקדימה של תגובות</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">מסתיר את הכרטיסים הנחלקים ואת מחוון הדפים המוצגים על כפתור התגובות</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">התגובה הוסתרה על ידי Morphe…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">התגובה הוסתרה על ידי Ibrahim…</string>
   <string name="morphe_hide_comments_section_title">הסתר מדור תגובות</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">הסתר את מדור התגובות בפיד</string>
   <string name="morphe_hide_comments_topics_title">הסתר \'נושאים\'</string>
@@ -1978,8 +1978,8 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_duration_title">משך אנימציית ההפעלה</string>
   <string name="morphe_splash_screen_duration_summary">משך הזמן שבו אנימציית הזוהר פועלת. הקש על האנימציה כדי לדלג עליה</string>
   <string name="morphe_splash_screen_style_entry_6">זוהר</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">מסך פתיחה עם אפקט Glow אינו נתמך במכשיר זה</string>
   <string name="morphe_theme_color_change_foreground_title">שינוי צבע קדמה</string>
   <string name="morphe_theme_color_change_foreground_summary">השתמש בצבע הנושא לטקסט ואייקונים</string>
@@ -2226,7 +2226,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_view_history_summary_count">%1$s סרטונים נשמרו במכשיר (%2$s) — לחץ לצפייה או להמשכה</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">הצג הודעות ב-snackbar של YouTube</string>
-  <string name="morphe_native_snackbar_summary">הודעות Morphe, כמו אישור כפתור נגן, מוצגות ב-snackbar של YouTube במקום חלונית קופצת</string>
+  <string name="morphe_native_snackbar_summary">הודעות Ibrahim, כמו אישור כפתור נגן, מוצגות ב-snackbar של YouTube במקום חלונית קופצת</string>
   <string name="morphe_restore_old_settings_menus_title">שחזר את מסך הגדרות YouTube הישן</string>
   <string name="morphe_settings_screen_07_seekbar_title">סרגל ההתקדמות</string>
   <string name="morphe_seekbar_screen_summary">התאם אישית את המראה וההתנהגות של סרגל ההתקדמות של הסרטון</string>

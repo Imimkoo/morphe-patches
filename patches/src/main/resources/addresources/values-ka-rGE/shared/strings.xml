@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">გადატვირთეთ აპლიკაცია, რათა ეს ცვლილება ძალაში შევიდეს</string>
   <string name="morphe_settings_restart">გადატვირთვა</string>
   <string name="morphe_settings_import">იმპორტი</string>
-  <string name="morphe_settings_import_reset">Morphe-ის პარამეტრები განახლდა ნაგულისხმევზე</string>
+  <string name="morphe_settings_import_reset">Ibrahim-ის პარამეტრები განახლდა ნაგულისხმევზე</string>
   <string name="morphe_settings_import_success">იმპორტირებული %s პარამეტრები</string>
   <string name="morphe_settings_import_failure_parse">იმპორტი ვერ მოხერხდა: %s</string>
   <string name="morphe_settings_navigate_up">ზევით გადასვლა</string>
   <string name="morphe_settings_search_hint">პარამეტრების ძებნა</string>
   <string name="morphe_settings_search_bar_hint">ძებნა %s</string>
-  <string name="morphe_settings_search_idle_description">მოიძიეთ Morphe-ის პარამეტრები</string>
+  <string name="morphe_settings_search_idle_description">მოიძიეთ Ibrahim-ის პარამეტრები</string>
   <string name="morphe_settings_screen_info_title">შესახებ</string>
   <string name="morphe_settings_search_no_results_title">\'%s\'-ისთვის შედეგები ვერ მოიძებნა</string>
   <string name="morphe_settings_search_no_results_summary">სცადეთ სხვა საკვანძო სიტყვა</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">პარამეტრების ძიების ისტორიის ჩვენება</string>
   <string name="morphe_settings_search_bar_title">პარამეტრებში საძიებო პანელის ჩვენება</string>
   <string name="morphe_settings_search_bar_summary">პარამეტრების ეკრანზე ჩანს ძებნის ზოლი ენის და ინფორმაციის ღილაკებით, პარამეტრების სახელისა და ძებნის ღილაკის ნაცვლად</string>
-  <string name="morphe_settings_name_title">Morphe-ის პარამეტრების სახელი</string>
+  <string name="morphe_settings_name_title">Ibrahim-ის პარამეტრების სახელი</string>
   <string name="morphe_settings_name_default_item">ნაგულისხმები</string>
   <string name="morphe_settings_name_entry_2">დამატებითი</string>
   <string name="morphe_settings_name_entry_3">მორგვები</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">წაშალეთ წერტილი ყველა ახალი პარამეტრიდან და ოფციიდან</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">მონიშნოთ ყველა პარამეტრი, როგორც ნანახი?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">წერტილი იშლება ყველა ახალი პარამეტრიდან და ოფციიდან. მომავალი განახლებებით დამატებული პარამეტრები კვლავ იქნება მონიშნული.</string>
-  <string name="morphe_show_menu_icons_title">Morphe-ის პარამეტრების ხატულების ჩვენება</string>
+  <string name="morphe_show_menu_icons_title">Ibrahim-ის პარამეტრების ხატულების ჩვენება</string>
   <string name="morphe_settings_menu_copy_path">კოპირებულია: %s</string>
-  <string name="morphe_language_title">Morphe-ის ენა</string>
+  <string name="morphe_language_title">Ibrahim-ის ენა</string>
   <string name="morphe_language_ai_hint">გამოიყენეთ აპლიკაცია სხვა ენაზე, ვიდრე ტელეფონზეა დაყენებული logarithms</string>
   <string name="morphe_language_user_dialog_message">"ზოგიერთი ენის თარგმანები შესაძლოა იყოს ნაკლულები ან არასრული.
 
-ახალი ენების თარგმნისთვის ან არსებული თარგმანების გასაუმჯობესებლად, ეწვიეთ morphe.software/translate"</string>
+ახალი ენების თარგმნისთვის ან არსებული თარგმანების გასაუმჯობესებლად, ეწვიეთ translation page"</string>
   <string name="morphe_language_DEFAULT">აპლიკაციის ენა</string>
   <string name="morphe_pref_import_export_title">იმპორტი / ექსპორტი</string>
-  <string name="morphe_pref_import_export_summary">Morphe-ის პარამეტრების იმპორტი / ექსპორტი</string>
+  <string name="morphe_pref_import_export_summary">Ibrahim-ის პარამეტრების იმპორტი / ექსპორტი</string>
   <string name="morphe_settings_import_file">იმპორტი ფაილიდან</string>
   <string name="morphe_settings_import_file_success">პარამეტრები წარმატებით იმპორტირდა. გასააქტიურებლად დააჭირეთ „შენახვას“</string>
   <string name="morphe_settings_import_file_failed">პარამეტრების იმპორტი ვერ მოხერხდა</string>
@@ -104,7 +104,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_version">ვერსია</string>
   <string name="morphe_settings_about_prerelease">წინასწარი რელიზი</string>
   <string name="morphe_settings_about_update_available">ხელმისაწვდომია განახლება: %s</string>
-  <string name="morphe_settings_about_update_hint">პატჩების განაახლებად გამოიყენეთ Morphe ამ აპლიკაციის ხელახალი პატჩირებისთვის</string>
+  <string name="morphe_settings_about_update_hint">პატჩების განაახლებად გამოიყენეთ Ibrahim ამ აპლიკაციის ხელახალი პატჩირებისთვის</string>
   <string name="morphe_settings_about_links_header">ოფიციალური ბმულები</string>
   <string name="morphe_settings_about_links_website">ვებგვერდი</string>
   <string name="morphe_settings_about_links_donate">დონაცია</string>
@@ -145,12 +145,12 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_disabled">გამორთვებული</string>
   <string name="morphe_debug_level_entry_debug">დებაგი</string>
   <string name="morphe_debug_level_entry_verbose">დეტალური</string>
-  <string name="morphe_debug_toast_on_error_title">აჩვენეთ შეტყობინება Morphe-ის შეცდომისას</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"შეცდომის შეტყობინებების გამორთვა მალავს Morphe-ის ყველა შეცდომის შეტყობინებას.
+  <string name="morphe_debug_toast_on_error_title">აჩვენეთ შეტყობინება Ibrahim-ის შეცდომისას</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"შეცდომის შეტყობინებების გამორთვა მალავს Ibrahim-ის ყველა შეცდომის შეტყობინებას.
 
 თქვენ არ მიიღებთ შეტყობინებას არანაირი მოულოდნელი მოვლენის შესახებ"</string>
   <string name="morphe_debug_export_logs_title">გამართვის ლოგების ექსპორტი</string>
-  <string name="morphe_debug_export_logs_summary">Morphe-ის გამართვის ლოგების ექსპორტი</string>
+  <string name="morphe_debug_export_logs_summary">Ibrahim-ის გამართვის ლოგების ექსპორტი</string>
   <string name="morphe_debug_export_logs_success">გამართვის ლოგები წარმატებით იქნა ექსპორტირებული</string>
   <string name="morphe_debug_export_logs_failed">გამართვის ლოგების ექსპორტი ვერ მოხერხდა</string>
   <string name="morphe_debug_logs_search_hint">გამართვის ლოგების ძებნა…</string>
@@ -224,7 +224,7 @@ Second \"item\" text"</string>
 
 გთხოვთ, განაახლოთ MicroG უახლეს ვერსიაზე v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">იგნორირება</string>
-  <string name="gms_core_dialog_conflict_message">"ინსტალირებული MicroG არ არის რეკომენდებული Morphe-ს მიერ:
+  <string name="gms_core_dialog_conflict_message">"ინსტალირებული MicroG არ არის რეკომენდებული Ibrahim-ს მიერ:
 
 %s
 
@@ -278,7 +278,7 @@ MicroG-ისთვის ბატარეის ოპტიმიზაც�
   <string name="morphe_patches_update_notice_entry_stable">სტაბილური ვერსიები</string>
   <string name="morphe_patches_update_notice_entry_dev">სტაბილური და დეველოპერსიები</string>
   <string name="morphe_patches_update_notice_dialog_title">ხელმისაწვდომია ახალი პატჩები</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (მიმდინარე: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (მიმდინარე: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ ახალი ფუნქციები</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 შეცდომების გამოსწორება</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 სხვა ცვლილებები</string>
@@ -296,7 +296,7 @@ MicroG-ისთვის ბატარეის ოპტიმიზაც�
   <string name="morphe_video_quality_default_mobile_title">ვიდეოს ნაგულისხმევი ხარისხი მობილურ ქსელში</string>
   <!-- Shared strings -->
   <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">Morphe-ის შესახებ</string>
+  <string name="morphe_about_screen_title">Ibrahim-ის შესახებ</string>
   <string name="morphe_ads_screen_title">რეკლამები</string>
   <string name="morphe_misc_screen_title">სხვადასხვა</string>
   <string name="morphe_navigation_bar_screen_title">ნავიგაციის პანელი</string>
@@ -351,7 +351,7 @@ MicroG-ისთვის ბატარეის ოპტიმიზაც�
   <string name="morphe_settings_assistant_model_indexing">AI ძიების მომზადება... %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">ჩამოტვირთვა ვერ მოხერხდა. შეამოწმეთ თქვენი კავშირი და სცადეთ ხელახლა.</string>
   <string name="morphe_settings_assistant_model_no_space">საინფორმაციო მეხსიერება არ არის საკმარისი. ჩამოტვირთვისთვის საჭიროა %s თავისუფალი ადგილი.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe-ს ჯერჯერობით ამის გაკეთება არ შეუძლია</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim-ს ჯერჯერობით ამის გაკეთება არ შეუძლია</string>
   <string name="morphe_settings_assistant_reason_match">ესადაგება „%s“-ს</string>
   <string name="morphe_settings_assistant_linked_reason">ზემოთ ხსენებულია %s-ის მიერ</string>
   <string name="morphe_settings_assistant_more">სხვა პარამეტრები, რომლებიც შესაძლოა დაგეხმაროთ</string>

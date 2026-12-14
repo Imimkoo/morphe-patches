@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Ponovno zaženite aplikacijo, da bo ta sprememba začela veljati</string>
   <string name="morphe_settings_restart">Ponovni zagon</string>
   <string name="morphe_settings_import">Uvozi</string>
-  <string name="morphe_settings_import_reset">Nastavitve Morphe</string>
+  <string name="morphe_settings_import_reset">Nastavitve Ibrahim</string>
   <string name="morphe_settings_import_success">Uvoženih %s nastavitev</string>
   <string name="morphe_settings_import_failure_parse">Uvoz je spodletel: %s</string>
   <string name="morphe_settings_navigate_up">Pomakni se nazaj</string>
   <string name="morphe_settings_search_hint">Iskanje nastavitev</string>
   <string name="morphe_settings_search_bar_hint">Iskanje %s</string>
-  <string name="morphe_settings_search_idle_description">Iskanje nastavitev Morphe</string>
+  <string name="morphe_settings_search_idle_description">Iskanje nastavitev Ibrahim</string>
   <string name="morphe_settings_screen_info_title">O nas</string>
   <string name="morphe_settings_search_no_results_title">Ni rezultatov za \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Poskusite z drugo ključno besedo</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Prikaži zgodovino iskanj nastavitev</string>
   <string name="morphe_settings_search_bar_title">Prikaži vrstico za iskanje v nastavitvah</string>
   <string name="morphe_settings_search_bar_summary">Zaslon z nastavitvami prikazuje vrstico za iskanje s gumboma Jezik in O aplikaciji namesto imena nastavitev in gumba za iskanje</string>
-  <string name="morphe_settings_name_title">Ime nastavitev Morphe</string>
+  <string name="morphe_settings_name_title">Ime nastavitev Ibrahim</string>
   <string name="morphe_settings_name_default_item">Privzeto</string>
   <string name="morphe_settings_name_entry_2">Dodatki</string>
   <string name="morphe_settings_name_entry_3">Prilagoditve</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Odstrani pisanko iz vseh novih nastavitev in možnosti</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Označiti vse nastavitve kot videne?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Pisanka je odstranjena iz vseh novih nastavitev in možnosti. Nastavitve, dodane z prihodnjimi posodobitvami, bodo še vedno označene.</string>
-  <string name="morphe_show_menu_icons_title">Prikaži ikone nastavitev Morphe</string>
+  <string name="morphe_show_menu_icons_title">Prikaži ikone nastavitev Ibrahim</string>
   <string name="morphe_settings_menu_copy_path">Kopirano: %s</string>
-  <string name="morphe_language_title">Jezik Morphe</string>
+  <string name="morphe_language_title">Jezik Ibrahim</string>
   <string name="morphe_language_ai_hint">Uporabite aplikacijo v drugem jeziku kot na telefonu</string>
   <string name="morphe_language_user_dialog_message">"Prevodi za nekatere jezike morda manjkajo ali so nepopolni.
 
-Za prevajanje novih jezikov ali izboljšanje že obstoječih prevodov obiščite morphe.software/translate"</string>
+Za prevajanje novih jezikov ali izboljšanje že obstoječih prevodov obiščite translation page"</string>
   <string name="morphe_language_DEFAULT">Jezik aplikacije</string>
   <string name="morphe_pref_import_export_title">Uvozi/Izvozi</string>
-  <string name="morphe_pref_import_export_summary">Uvozi/Izvozi nastavitve Morphe</string>
+  <string name="morphe_pref_import_export_summary">Uvozi/Izvozi nastavitve Ibrahim</string>
   <string name="morphe_settings_import_file">Uvozi iz datoteke</string>
   <string name="morphe_settings_import_file_success">Nastavitve so bile uspešno uvožene, za uporabo kliknite Shrani</string>
   <string name="morphe_settings_import_file_failed">Uvoz nastavitev je spodletel</string>
@@ -104,7 +104,7 @@ Izvozi nastavitve v datoteko, da jih shraniš vse, ali pa kopiraj brez največji
   <string name="morphe_settings_about_version">Različica</string>
   <string name="morphe_settings_about_prerelease">Predizidba</string>
   <string name="morphe_settings_about_update_available">Na voljo je posodobitev: %s</string>
-  <string name="morphe_settings_about_update_hint">Če želite posodobiti svoje popravke, uporabite Morphe za ponovno popravitev te aplikacije</string>
+  <string name="morphe_settings_about_update_hint">Če želite posodobiti svoje popravke, uporabite Ibrahim za ponovno popravitev te aplikacije</string>
   <string name="morphe_settings_about_links_header">Uradne povezave</string>
   <string name="morphe_settings_about_links_website">Spletno mesto</string>
   <string name="morphe_settings_about_links_donate">Doniraj</string>
@@ -144,12 +144,12 @@ Izvozi nastavitve v datoteko, da jih shraniš vse, ali pa kopiraj brez največji
   <string name="morphe_debug_level_entry_disabled">Onemogočeno</string>
   <string name="morphe_debug_level_entry_debug">Razhroščevanje</string>
   <string name="morphe_debug_level_entry_verbose">Podroben</string>
-  <string name="morphe_debug_toast_on_error_title">Prikaži pojavno okno z napako Morphe</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Izklop napak toast skrije vsa obvestila o napakah Morphe.
+  <string name="morphe_debug_toast_on_error_title">Prikaži pojavno okno z napako Ibrahim</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Izklop napak toast skrije vsa obvestila o napakah Ibrahim.
 
 Ne boste obveščeni o nepredvidenih dogodkih"</string>
   <string name="morphe_debug_export_logs_title">Izvozi dnevnike za odpravljanje napak</string>
-  <string name="morphe_debug_export_logs_summary">Izvozi dnevnike za odpravljanje napak Morphe</string>
+  <string name="morphe_debug_export_logs_summary">Izvozi dnevnike za odpravljanje napak Ibrahim</string>
   <string name="morphe_debug_export_logs_success">Dnevniki za odpravljanje napak so uspešno izvoženi</string>
   <string name="morphe_debug_export_logs_failed">Izvoz dnevnikov za odpravljanje napak je spodletel</string>
   <string name="morphe_debug_logs_search_hint">Išči v zapisih za odpravljanje napak…</string>
@@ -223,7 +223,7 @@ Vedenje je med iskanjem izginilo že prej, zato je lahko vpletenih več zastavic
 
 Prosimo, posodobite MicroG na najnovejšo različico v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">Prezri</string>
-  <string name="gms_core_dialog_conflict_message">"Nameščeni MicroG ni priporočen s strani Morphe:
+  <string name="gms_core_dialog_conflict_message">"Nameščeni MicroG ni priporočen s strani Ibrahim:
 
 %s
 
@@ -277,7 +277,7 @@ Tapnite gumba Nadaljuj in dovolite spremembe optimizacij"</string>
   <string name="morphe_patches_update_notice_entry_stable">Stabilne različice</string>
   <string name="morphe_patches_update_notice_entry_dev">Stabilne in razvojne različice</string>
   <string name="morphe_patches_update_notice_dialog_title">Na voljo so nove posodobitve</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (trenutno: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (trenutno: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Nove funkcije</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Popravki napak</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Druge spremembe</string>
@@ -350,7 +350,7 @@ Tapnite gumba Nadaljuj in dovolite spremembe optimizacij"</string>
   <string name="morphe_settings_assistant_model_indexing">Priprava AI iskanja… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Prenos je odpovedal. Preverite svojo povezavo in poskusite znova.</string>
   <string name="morphe_settings_assistant_model_no_space">Ni dovolj prostega prostora. Za prenos je treba %s prostega prostora.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe tega še ne zna</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim tega še ne zna</string>
   <string name="morphe_settings_assistant_reason_match">Ustreza „%s“</string>
   <string name="morphe_settings_assistant_linked_reason">Omenjeno s strani %s zgoraj</string>
   <string name="morphe_settings_assistant_more">Druge nastavitve, ki bi lahko pomagale</string>

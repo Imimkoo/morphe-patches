@@ -308,10 +308,10 @@ Exportordner: %s"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Ansehen</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Morphe für unterwegs aktivieren</string>
+  <string name="morphe_on_the_go_title">Ibrahim für unterwegs aktivieren</string>
   <string name="morphe_on_the_go_ai_hint">Fügen Sie eine „Unterwegs“-Verknüpfung im Player-Menü für den Audiomodus und benutzerdefinierte Steuerelemente hinzu</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Player-Flyout „Unterwegs“ öffnet die benutzerdefinierten Player-Steuerungen von Morphe</string>
+  <string name="morphe_on_the_go_summary">Player-Flyout „Unterwegs“ öffnet die benutzerdefinierten Player-Steuerungen von Ibrahim</string>
   <string name="morphe_on_the_go_audio_mode">Zum Audiomodus wechseln</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Unterwegs</string>
@@ -447,7 +447,7 @@ Info: Funktioniert möglicherweise nicht bei Livestreams"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Aus der Warteschlange entfernt</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Warteschlange gespeichert unter %s</string>
   <string name="morphe_queue_manager_open_queue">Warteschlange öffnen</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe-Warteschlange</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim-Warteschlange</string>
   <string name="morphe_queue_manager_remove_from_queue">Aus der Warteschlange entfernen</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Aus der Warteschlange entfernen und Warteschlange öffnen</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Aus der Warteschlange entfernen und Video neu laden</string>
@@ -696,7 +696,7 @@ Um auf die Einstellungen zuzugreifen, aktiviere den Einstellungen-Button über N
   <string name="morphe_navigation_bar_style_entry_4">Undurchsichtig</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Dieser Stil wird möglicherweise von deinem Gerät oder deiner YouTube-Version nicht unterstützt und kann zu Layoutproblemen oder Abstürzen führen</string>
   <string name="morphe_show_search_button_title">Schaltfläche „Suche“ anzeigen</string>
-  <string name="morphe_show_settings_button_type_summary">Bei Aktivierung öffnet Tippen die Morphe-Einstellungen und Langdruck die YouTube-Einstellungen; zum Tauschen deaktivieren.</string>
+  <string name="morphe_show_settings_button_type_summary">Bei Aktivierung öffnet Tippen die Ibrahim-Einstellungen und Langdruck die YouTube-Einstellungen; zum Tauschen deaktivieren.</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Schaltfläche „Später ansehen“ anzeigen</string>
   <string name="morphe_swap_create_with_notifications_button_title">Erstellen-Schaltfläche mit Benachrichtigungsschaltfläche tauschen</string>
@@ -1136,13 +1136,13 @@ Folgende Änderungen werden vorgenommen:
   <string name="morphe_native_queue_thumbnail_button_summary">Auf den Thumbnails von Feed-Videos wird ein Warteschlangen-Button angezeigt. Durch Antippen wird das Video am Ende der Warteschlange hinzugefügt, durch Gedrückthalten wird es als nächstes abgespielt</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Warteschlangenaktionen für Thumbnails tauschen</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Durch Antippen des Warteschlangen-Buttons wird das Video als nächstes abgespielt, durch Gedrückthalten wird es am Ende der Warteschlange hinzugefügt</string>
-  <string name="morphe_queue_flyout_title">Zur Morphe-Warteschlange hinzufügen</string>
+  <string name="morphe_queue_flyout_title">Zur Ibrahim-Warteschlange hinzufügen</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Typ von \"Als Nächstes in der Warteschlange abspielen\"</string>
   <string name="morphe_queue_type_entry_1">Standard</string>
   <string name="morphe_queue_type_entry_2">Integrierte Warteschlange</string>
-  <string name="morphe_queue_type_entry_3">Morphe-Warteschlange</string>
-  <string name="morphe_queue_type_entry_4">Clientseitige Morphe-Warteschlange</string>
+  <string name="morphe_queue_type_entry_3">Ibrahim-Warteschlange</string>
+  <string name="morphe_queue_type_entry_4">Clientseitige Ibrahim-Warteschlange</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Geräte-Layout</string>
   <string name="morphe_change_form_factor_ai_hint">Lass die App wie die Tablet-, TV- oder Auto-Version aussehen</string>
@@ -1391,7 +1391,7 @@ Einstellungen → Wiedergabe (oder Automatische Wiedergabe) → Nächstes Video 
   <string name="morphe_hide_comments_preview_comment_summary">Blendet die Kommentarvorschau unter dem Video aus, bevor der Kommentarbereich geöffnet wird</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Vorschaukarten der Kommentare ausblenden</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Blendet die auf der Schaltfläche \"Kommentare\" angezeigten Gleitkarten und die Seitenanzeige aus</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Kommentar von Morphe ausgeblendet…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Kommentar von Ibrahim ausgeblendet…</string>
   <string name="morphe_hide_comments_section_title">Kommentarbereich ausblenden</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Kommentarbereich im Starseiten-Feed ausblenden</string>
   <string name="morphe_hide_comments_topics_title">\"Themen\" ausblenden</string>
@@ -1978,8 +1978,8 @@ Um das Menü anzuzeigen, ändere \"Video-Streams vortäuschen\" in einen beliebi
   <string name="morphe_splash_screen_duration_title">Dauer der Startanimation</string>
   <string name="morphe_splash_screen_duration_summary">Wie lange die Glow-Animation abgespielt wird. Tippe auf die Animation, um sie zu überspringen</string>
   <string name="morphe_splash_screen_style_entry_6">Glow</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Glow-Splash-Screen wird von diesem Gerät nicht unterstützt</string>
   <string name="morphe_theme_color_change_foreground_title">Vordergrundfarbe ändern</string>
   <string name="morphe_theme_color_change_foreground_summary">Verwende die Themenfarbe für Text und Symbole</string>
@@ -2226,7 +2226,7 @@ Die Liste wird von GitHub heruntergeladen und Videos werden auf deinem Gerät ge
   <string name="morphe_ghost_play_view_history_summary_count">%1$s Videos auf dem Gerät gespeichert (%2$s) – zum Ansehen oder Fortsetzen tippen</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Nachrichten in YouTube-Snackbar anzeigen</string>
-  <string name="morphe_native_snackbar_summary">Morphe-Nachrichten, wie die Bestätigung einer Player-Schaltfläche, werden anstelle eines Popups in der YouTube-Snackbar angezeigt</string>
+  <string name="morphe_native_snackbar_summary">Ibrahim-Nachrichten, wie die Bestätigung einer Player-Schaltfläche, werden anstelle eines Popups in der YouTube-Snackbar angezeigt</string>
   <string name="morphe_restore_old_settings_menus_title">Alte YouTube-Einstellungen wiederherstellen</string>
   <string name="morphe_settings_screen_07_seekbar_title">Fortschrittsbalken</string>
   <string name="morphe_seekbar_screen_summary">Passe das Erscheinungsbild und das Verhalten des Videofortschrittsbalkens an</string>

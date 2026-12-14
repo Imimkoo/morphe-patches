@@ -308,10 +308,10 @@ Foldera eksportê: %s"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Temaşe bike</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Morphe li ser rê çalak bike</string>
+  <string name="morphe_on_the_go_title">Ibrahim li ser rê çalak bike</string>
   <string name="morphe_on_the_go_ai_hint">Di menuyê yê playerê de ji bo moda audio û kontrolên taybet, kurtkêyeke \"Li ser rê\" zêde bike</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Flyout-a player-î ya \'li ser rê\' kontrolên player-a taybet a Morphe vedike</string>
+  <string name="morphe_on_the_go_summary">Flyout-a player-î ya \'li ser rê\' kontrolên player-a taybet a Ibrahim vedike</string>
   <string name="morphe_on_the_go_audio_mode">Biguherîne ser moda deng</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Li ser rê</string>
@@ -447,7 +447,7 @@ Agahî: Dibe ku li ser weşanên zindî nexebite"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Ji lîsteyê hate derxistin</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Lîste li %s hatî parastin</string>
   <string name="morphe_queue_manager_open_queue">Lîsteyê vekirin</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe Queue</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim Queue</string>
   <string name="morphe_queue_manager_remove_from_queue">Ji lîsteyê derxe</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Derxe û lîsteyê veke</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Derxe û vîdyoyê ji nû ve bar bike</string>
@@ -696,7 +696,7 @@ Ji bo gihîştina Mîhengên, bi rêya Navîgasyon → Toolbar → Buttona Mîhe
   <string name="morphe_navigation_bar_style_entry_4">Tije</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Dibe ku ev şêwaz ji aliyê cîhaza we an versiyona YouTube ve neyê piştgirîkirin, û dibe sedema pirsgirêkên layoutê an têkçûnê</string>
   <string name="morphe_show_search_button_title">Bişkoja Search nîşan bide</string>
-  <string name="morphe_show_settings_button_type_summary">Dema çalak be, tikandin mîhengên Morphe vedike û pêl girtin mîhengên YouTube vedike; neçalak bike ji bo guhertinê</string>
+  <string name="morphe_show_settings_button_type_summary">Dema çalak be, tikandin mîhengên Ibrahim vedike û pêl girtin mîhengên YouTube vedike; neçalak bike ji bo guhertinê</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Kurtika \'Paşê temaşe bike\' nîşan bide</string>
   <string name="morphe_swap_create_with_notifications_button_title">Bişkoja Create bi bişkoja Notifications biguherîne</string>
@@ -1136,13 +1136,13 @@ Guherînên ku tê de hene:
   <string name="morphe_native_queue_thumbnail_button_summary">Bijmêya rêzê li ser thumbnailên vîdyoyên feedê tê nîşandan. Bi lêdanê vîdyoyê lê dohra rêzê zêde dike, û bi lêdan û girtinê vîdyoyê wekî ya din lîstik dike</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Çalakiyên rêza thumbnailan biguherîne</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Bi lêdana bijmêya rêzê vîdyo wekî ya din lîstik dike, û bi lêdan û girtinê vîdyoyê lê dohra rêzê zêde dike</string>
-  <string name="morphe_queue_flyout_title">Li rêza Morphe zêde bike</string>
+  <string name="morphe_queue_flyout_title">Li rêza Ibrahim zêde bike</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Cureyê \'Play next in queue\'</string>
   <string name="morphe_queue_type_entry_1">Bixweber</string>
   <string name="morphe_queue_type_entry_2">Rêza xwerû</string>
-  <string name="morphe_queue_type_entry_3">Rêza Morphe</string>
-  <string name="morphe_queue_type_entry_4">Client side ya rêza Morphe</string>
+  <string name="morphe_queue_type_entry_3">Rêza Ibrahim</string>
+  <string name="morphe_queue_type_entry_4">Client side ya rêza Ibrahim</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Sêwirana cîhazê</string>
   <string name="morphe_change_form_factor_ai_hint">Wîneyê appê wekî versiyona tablet, TV an otomobîlan bike</string>
@@ -1391,7 +1391,7 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_comments_preview_comment_summary">Pêşdîtina şîroveyê di binê vîdyoyê de berî vekirina beşa şîroveyan veşêre</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Kartên şîroveyên pêşdîtinê veşêre</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Kartên xişandinê û nîşandera rûpelê ku li ser bişkoja şîroveyan tê nîşandan veşêre</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Şîrove ji aliyê Morphe ve hate veşartin…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Şîrove ji aliyê Ibrahim ve hate veşartin…</string>
   <string name="morphe_hide_comments_section_title">Beşa şirove veşêrin</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Beşa şîroveyan di feeda seretayî de veşêre</string>
   <string name="morphe_hide_comments_topics_title">\'Mijar\' veşire</string>
@@ -1978,8 +1978,8 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <string name="morphe_splash_screen_duration_title">Dirêjahiya animasyona destpêkê</string>
   <string name="morphe_splash_screen_duration_summary">Animasyona ronahiyê heta çi demê dilîze. Ji bo derbas kirinê li animasyonê bitikîne</string>
   <string name="morphe_splash_screen_style_entry_6">Ronahî</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Ekranê destpêkê ya tîrêjî ji hêla vê amûrê ve nayê piştkirin</string>
   <string name="morphe_theme_color_change_foreground_title">Rengê pêşberê biguherîne</string>
   <string name="morphe_theme_color_change_foreground_summary">Rengê temayê ji bo nivîs û îkonan bikar bîne</string>
@@ -2226,7 +2226,7 @@ Lîste ji GitHub tê daxistin û vîdyoyên li ser cîhaza te têne fîltrekirin
   <string name="morphe_ghost_play_view_history_summary_count">%1$s vîdyoyên li ser amûrê hatine jêkirin (%2$s) — bidêrî da bibînî an berdewam bikî</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Peyamên di snackbarê YouTube de nîşan bide</string>
-  <string name="morphe_native_snackbar_summary">Peyamên Morphe, wekî piştrastkirina bişkokeke playerê, li şûma pop-upê di snackbarê YouTube de tên nîşandan</string>
+  <string name="morphe_native_snackbar_summary">Peyamên Ibrahim, wekî piştrastkirina bişkokeke playerê, li şûma pop-upê di snackbarê YouTube de tên nîşandan</string>
   <string name="morphe_restore_old_settings_menus_title">Rûpela mîhengên kevn ya YouTube vegerîne</string>
   <string name="morphe_settings_screen_07_seekbar_title">Qerêkê bîtreşî</string>
   <string name="morphe_seekbar_screen_summary">Xuya û tevgera şirîta pêşkeftina vîdyoyê biguhere</string>

@@ -308,10 +308,10 @@ Dışa aktarma klasörü: %s"</string>
   <string name="morphe_native_playlist_queue_watch_mix">İzle</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Morphe hareket halinde\'yi etkinleştir</string>
+  <string name="morphe_on_the_go_title">Ibrahim hareket halinde\'yi etkinleştir</string>
   <string name="morphe_on_the_go_ai_hint">Oynatıcı menüsüne ses modu ve özel kontroller için bir Hareket Halinde kısayolu ekleyin</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Oynatıcı açılır menüsündeki \'Hareket halinde\' Morphe özel oynatıcı kontrollerini açar</string>
+  <string name="morphe_on_the_go_summary">Oynatıcı açılır menüsündeki \'Hareket halinde\' Ibrahim özel oynatıcı kontrollerini açar</string>
   <string name="morphe_on_the_go_audio_mode">Ses moduna geç</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Hareket halinde</string>
@@ -447,7 +447,7 @@ Bilgi: Canlı yayınlarda çalışmayabilir"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Sıradan kaldırıldı</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Sıra %s\'ye kaydedildi</string>
   <string name="morphe_queue_manager_open_queue">Sırayı aç</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe Sırası</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim Sırası</string>
   <string name="morphe_queue_manager_remove_from_queue">Sıradan kaldır</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Kaldır ve sırayı aç</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Videoyu kaldır ve yeniden yükle</string>
@@ -696,7 +696,7 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Gezinti �
   <string name="morphe_navigation_bar_style_entry_4">Opak</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Bu stil, cihazınız veya YouTube sürümünüz tarafından desteklenmiyor olabilir; bu durum yerleşim sorunlarına veya çökmelere neden olabilir</string>
   <string name="morphe_show_search_button_title">Arama düğmesini göster</string>
-  <string name="morphe_show_settings_button_type_summary">Etkinleştirildiğinde dokunma Morphe ayarlarını uzun basma YouTube ayarlarını açar, devre dışı bırakmak davranışı değiştirir</string>
+  <string name="morphe_show_settings_button_type_summary">Etkinleştirildiğinde dokunma Ibrahim ayarlarını uzun basma YouTube ayarlarını açar, devre dışı bırakmak davranışı değiştirir</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Daha sonra izle düğmesini göster</string>
   <string name="morphe_swap_create_with_notifications_button_title">Oluştur düğmesini Bildirimler düğmesiyle değiştir</string>
@@ -1136,13 +1136,13 @@ Değişiklikler şunları içerir:
   <string name="morphe_native_queue_thumbnail_button_summary">Akış videolarının kapak fotoğraflarında bir sıra düğmesi gösterilir. Buna dokunmak videoyu sıranın sonuna ekler, basılı tutmak ise videoyu sıradaki olarak oynatır</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Kapak fotoğrafı sıra eylemlerini değiştir</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Sıra düğmesine dokunmak videoyu sıradaki olarak oynatır, basılı tutmak ise videoyu sıranın sonuna ekler</string>
-  <string name="morphe_queue_flyout_title">Morphe sırasına ekle</string>
+  <string name="morphe_queue_flyout_title">Ibrahim sırasına ekle</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Sıranın başına ekleme tipi</string>
   <string name="morphe_queue_type_entry_1">Varsayılan</string>
   <string name="morphe_queue_type_entry_2">Yerel sıra</string>
-  <string name="morphe_queue_type_entry_3">Morphe sırası</string>
-  <string name="morphe_queue_type_entry_4">İstemci taraflı Morphe sırası</string>
+  <string name="morphe_queue_type_entry_3">Ibrahim sırası</string>
+  <string name="morphe_queue_type_entry_4">İstemci taraflı Ibrahim sırası</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Cihaz düzeni</string>
   <string name="morphe_change_form_factor_ai_hint">Uygulamanın tablet, TV veya araba versiyonu gibi görünmesini sağlayın</string>
@@ -1391,7 +1391,7 @@ Ayarlar → Oynatma (veya Otomatik Oynatma) → Sonraki videoyu otomatik oynat"<
   <string name="morphe_hide_comments_preview_comment_summary">Yorumlar bölümünü açmadan önce videonun altındaki yorum ön izlemesini gizler</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ön izleme yorum kartlarını gizle</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Yorumlar butonunda görüntülenen kaydırılabilir kartları ve sayfa göstergesini gizler</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Yorum Morphe tarafından gizlendi…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Yorum Ibrahim tarafından gizlendi…</string>
   <string name="morphe_hide_comments_section_title">Yorumlar kısmını gizle</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Ana sayfa akışında yorumlar bölümünü gizle</string>
   <string name="morphe_hide_comments_topics_title">\'Konular\'ı gizle</string>
@@ -1978,8 +1978,8 @@ Sınırlamalar:
   <string name="morphe_splash_screen_duration_title">Başlangıç animasyonu süresi</string>
   <string name="morphe_splash_screen_duration_summary">Işıma animasyonunun ne kadar süre oynayacağı. Atlamak için animasyona dokunun</string>
   <string name="morphe_splash_screen_style_entry_6">Işıltı</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Işıltı 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Işıltı 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Işıltı 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Işıltı 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Işıltılı açılış ekranı bu cihaz tarafından desteklenmiyor</string>
   <string name="morphe_theme_color_change_foreground_title">Ön plan rengini değiştir</string>
   <string name="morphe_theme_color_change_foreground_summary">Metin ve simgeler için tema rengini kullan</string>
@@ -2226,7 +2226,7 @@ Liste GitHub'dan indirilir ve videolar cihazınızda filtrelenir"</string>
   <string name="morphe_ghost_play_view_history_summary_count">Cihazda %1$s video depolandı (%2$s) — görüntülemek veya devam etmek için dokunun</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Mesajları YouTube snackbarda göster</string>
-  <string name="morphe_native_snackbar_summary">Bir oynatıcı düğmesinin onay bildirimi gibi Morphe mesajları, açılır pencere yerine YouTube snackbarında gösterilir</string>
+  <string name="morphe_native_snackbar_summary">Bir oynatıcı düğmesinin onay bildirimi gibi Ibrahim mesajları, açılır pencere yerine YouTube snackbarında gösterilir</string>
   <string name="morphe_restore_old_settings_menus_title">Eski YouTube ayarlar ekranını geri yükle</string>
   <string name="morphe_settings_screen_07_seekbar_title">Sardırma çubuğu</string>
   <string name="morphe_seekbar_screen_summary">Video ilerleme çubuğunun görünümünü ve davranışını özelleştirin</string>

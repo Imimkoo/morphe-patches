@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Kad pokytis įsigaliotų, paleiskite programą iš naujo</string>
   <string name="morphe_settings_restart">Paleisti iš naujo</string>
   <string name="morphe_settings_import">Importuoti</string>
-  <string name="morphe_settings_import_reset">Morphe nustatymai atstatyti į numatytuosius</string>
+  <string name="morphe_settings_import_reset">Ibrahim nustatymai atstatyti į numatytuosius</string>
   <string name="morphe_settings_import_success">Importuota %s nustatymų</string>
   <string name="morphe_settings_import_failure_parse">Nepavyko importuoti: %s</string>
   <string name="morphe_settings_navigate_up">Grįžti atgal</string>
   <string name="morphe_settings_search_hint">Ieškoti nustatymuose</string>
   <string name="morphe_settings_search_bar_hint">%s Ieškoti</string>
-  <string name="morphe_settings_search_idle_description">Ieškoti Morphe nustatymų</string>
+  <string name="morphe_settings_search_idle_description">Ieškoti Ibrahim nustatymų</string>
   <string name="morphe_settings_screen_info_title">Apie</string>
   <string name="morphe_settings_search_no_results_title">Rezultatų pagal „%s“ nerasta</string>
   <string name="morphe_settings_search_no_results_summary">Išbandykite kitą raktinį žodį</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Rodyti nustatymų paieškos istoriją</string>
   <string name="morphe_settings_search_bar_title">Rodyti paieškos juostą nustatymuose</string>
   <string name="morphe_settings_search_bar_summary">Nustatymų ekrane vietoj nustatymų pavadinimo ir paieškos mygtuko rodoma paieškos juosta su kalbos ir informacijos mygtukais</string>
-  <string name="morphe_settings_name_title">Morphe nustatymų pavadinimas</string>
+  <string name="morphe_settings_name_title">Ibrahim nustatymų pavadinimas</string>
   <string name="morphe_settings_name_default_item">Numatytasis</string>
   <string name="morphe_settings_name_entry_2">Papildymai</string>
   <string name="morphe_settings_name_entry_3">Patobulinimai</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Pašalinti tašką iš visų naujų nustatymų ir parinkčių</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Pažymėti visus nustatymus kaip peržiūrėtus?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Taškas pašalinamas iš visų naujų nustatymų ir parinkčių. Ateities atnaujinimais pridėti nustatymai vis tiek bus paryškinti.</string>
-  <string name="morphe_show_menu_icons_title">Rodyti Morphe nustatymų piktogramas</string>
+  <string name="morphe_show_menu_icons_title">Rodyti Ibrahim nustatymų piktogramas</string>
   <string name="morphe_settings_menu_copy_path">Nukopijuota: %s</string>
-  <string name="morphe_language_title">Morphe kalba</string>
+  <string name="morphe_language_title">Ibrahim kalba</string>
   <string name="morphe_language_ai_hint">Naudokite programėlę kita kalba nei telefone</string>
   <string name="morphe_language_user_dialog_message">"Kai kurių kalbų vertimai gali būti trūkstami arba neišsamūs.
 
-Norėdami išversti naujas kalbas ar pagerinti esamus vertimus, apsilankykite morphe.software/translate"</string>
+Norėdami išversti naujas kalbas ar pagerinti esamus vertimus, apsilankykite translation page"</string>
   <string name="morphe_language_DEFAULT">Programėlės kalba</string>
   <string name="morphe_pref_import_export_title">Importas / eksportas</string>
-  <string name="morphe_pref_import_export_summary">Importuoti / eksportuoti Morphe nustatymus</string>
+  <string name="morphe_pref_import_export_summary">Importuoti / eksportuoti Ibrahim nustatymus</string>
   <string name="morphe_settings_import_file">Importuoti iš failo</string>
   <string name="morphe_settings_import_file_success">Nustatymai sėkmingai importuoti, bakstelėkite „Išsaugoti“, kad pritaikytumėte</string>
   <string name="morphe_settings_import_file_failed">Nepavyko importuoti nustatymų</string>
@@ -104,7 +104,7 @@ Išeksportuokite nustatymus į failą, kad išsaugotumėte visus, arba kopijuoki
   <string name="morphe_settings_about_version">Versija</string>
   <string name="morphe_settings_about_prerelease">Išankstinis išleidimas</string>
   <string name="morphe_settings_about_update_available">Yra atnaujinimas: %s</string>
-  <string name="morphe_settings_about_update_hint">Norėdami atnaujinti pataikymus, naudokite \"Morphe\", kad dar kartą pataisytumėte šią programėlę</string>
+  <string name="morphe_settings_about_update_hint">Norėdami atnaujinti pataikymus, naudokite \"Ibrahim\", kad dar kartą pataisytumėte šią programėlę</string>
   <string name="morphe_settings_about_links_header">Oficialios nuorodos</string>
   <string name="morphe_settings_about_links_website">Svetainė</string>
   <string name="morphe_settings_about_links_donate">Aukoti</string>
@@ -145,10 +145,10 @@ Išeksportuokite nustatymus į failą, kad išsaugotumėte visus, arba kopijuoki
   <string name="morphe_debug_level_entry_disabled">Išjungta</string>
   <string name="morphe_debug_level_entry_debug">Derinimas</string>
   <string name="morphe_debug_level_entry_verbose">Išsamus</string>
-  <string name="morphe_debug_toast_on_error_title">Rodyti Morphe klaidos pranešimą</string>
+  <string name="morphe_debug_toast_on_error_title">Rodyti Ibrahim klaidos pranešimą</string>
   <string name="morphe_debug_toast_on_error_user_dialog_message">"Jūs nebusite informuojami apie jokius netikėtus įvykius"</string>
   <string name="morphe_debug_export_logs_title">Eksportuoti derinimo žurnalus</string>
-  <string name="morphe_debug_export_logs_summary">Eksportuoti Morphe derinimo žurnalus</string>
+  <string name="morphe_debug_export_logs_summary">Eksportuoti Ibrahim derinimo žurnalus</string>
   <string name="morphe_debug_export_logs_success">Derinimo žurnalai sėkmingai eksportuoti</string>
   <string name="morphe_debug_export_logs_failed">Nepavyko eksportuoti derinimo žurnalų</string>
   <string name="morphe_debug_logs_search_hint">Ieškoti derinimo žurnaluose…</string>
@@ -222,7 +222,7 @@ Elgesys išnyko anksčiau paieškos metu, todėl gali būti susijusios kelios v�
 
 Atnaujinkite MicroG iki naujausios v%2$s versijos"</string>
   <string name="gms_core_dialog_ignore_text">Ignoruoti</string>
-  <string name="gms_core_dialog_conflict_message">"Įdiegtos MicroG versijos „Morphe“ nerekomenduoja:
+  <string name="gms_core_dialog_conflict_message">"Įdiegtos MicroG versijos „Ibrahim“ nerekomenduoja:
 
 %s
 
@@ -276,7 +276,7 @@ Jei norite kuo sklandesnės patirties, &lt;b&gt;pašalinkite&lt;/b&gt; šią ver
   <string name="morphe_patches_update_notice_entry_stable">Stabilios versijos</string>
   <string name="morphe_patches_update_notice_entry_dev">Stabilios ir eksperimentinės versijos</string>
   <string name="morphe_patches_update_notice_dialog_title">Prieinama naujų pataisų</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe pataisos &lt;b&gt;%1$s&lt;/b&gt; (dabartinės: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim pataisos &lt;b&gt;%1$s&lt;/b&gt; (dabartinės: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Naujos funkcijos</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Klaidų ištaisymai</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Kiti pakeitimai</string>
@@ -349,7 +349,7 @@ Jei norite kuo sklandesnės patirties, &lt;b&gt;pašalinkite&lt;/b&gt; šią ver
   <string name="morphe_settings_assistant_model_indexing">Ruošiama DI paieška… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Atsisiuntimas nepavyko. Patikrinkite ryšį ir bandykite dar kartą.</string>
   <string name="morphe_settings_assistant_model_no_space">Nepakankamai vietos. Atsisiuntimui reikia %s laisvos vietos.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe dar toGeorgianto nepateikia</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim dar toGeorgianto nepateikia</string>
   <string name="morphe_settings_assistant_reason_match">Atitinka „%s“</string>
   <string name="morphe_settings_assistant_linked_reason">Aukščiau paminama %s</string>
   <string name="morphe_settings_assistant_more">Kitos nustatymai, kurie gali padėti</string>

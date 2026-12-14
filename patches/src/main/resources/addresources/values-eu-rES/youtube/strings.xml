@@ -308,10 +308,10 @@ Esportazio karpeta: %s"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Ikusi</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Gaitu Morphe bidean</string>
+  <string name="morphe_on_the_go_title">Gaitu Ibrahim bidean</string>
   <string name="morphe_on_the_go_ai_hint">Gehitu On-the-go shortcut bat sehailuaren menuan audio modua eta kontrol pertsonalizatuak izateko</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Player flyout \'bidean\' aukerak Morphe-ren player kontrol pertsonalizatuak irekitzen ditu</string>
+  <string name="morphe_on_the_go_summary">Player flyout \'bidean\' aukerak Ibrahim-ren player kontrol pertsonalizatuak irekitzen ditu</string>
   <string name="morphe_on_the_go_audio_mode">Pasatu audio modura</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Bidean</string>
@@ -447,7 +447,7 @@ Info: Agian ez da funtzionatuko zuzeneko emankizunetan"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Ilaratik kenduta</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Ilara %s-n gorde da</string>
   <string name="morphe_queue_manager_open_queue">Ireki ilara</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe Ilara</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim Ilara</string>
   <string name="morphe_queue_manager_remove_from_queue">Kendu ilaratik</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Kendu eta ireki ilara</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Kendu eta berriz kargatu bideoa</string>
@@ -696,7 +696,7 @@ Konfigurazioa atzitzeko, gaitu Konfigurazio botoia Nabigazioa → Tresna-barra �
   <string name="morphe_navigation_bar_style_entry_4">Opakoa</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Estilo hau zure gailuak edo YouTube bertsioak onartzen ez badu, diseinu-arazoak edo huts egiteak eragin ditzake</string>
   <string name="morphe_show_search_button_title">Erakutsi Bilatu botoia</string>
-  <string name="morphe_show_settings_button_type_summary">Gaituta dagoenean, ukitzean Morphe konfigurazioa irekitzen da eta luze sakatzean YouTube konfigurazioa; desgaitu trukatzeko</string>
+  <string name="morphe_show_settings_button_type_summary">Gaituta dagoenean, ukitzean Ibrahim konfigurazioa irekitzen da eta luze sakatzean YouTube konfigurazioa; desgaitu trukatzeko</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Erakutsi Gero ikusi botoia</string>
   <string name="morphe_swap_create_with_notifications_button_title">Trukatu Sortu botoia Jakinarazpenen botoiarekin</string>
@@ -1136,13 +1136,13 @@ Aldaketen artean daude:
   <string name="morphe_native_queue_thumbnail_button_summary">Ilarako botoia erakutsizien bideko bideoen miniaturetan. Hori sakatzeak bideoa ilaran gehitu egingo du amaierara, eta sakatuz mantentzeak bideoa hurrengo gisa 재생du egingo du</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Trukatu miniaturetako ilara ekintzak</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Ilarako botoia sakatzeak bideoa hurrengo gisa 재생tu egingo du, eta sakatuz mantentzeak bideoa ilaran gehitu egingo du amaierara</string>
-  <string name="morphe_queue_flyout_title">Gehitu Morphe ilarara</string>
+  <string name="morphe_queue_flyout_title">Gehitu Ibrahim ilarara</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Hurrengo ilaran erreproduzitzeko mota</string>
   <string name="morphe_queue_type_entry_1">Lehenetsua</string>
   <string name="morphe_queue_type_entry_2">Ilara natiboa</string>
-  <string name="morphe_queue_type_entry_3">Morphe ilara</string>
-  <string name="morphe_queue_type_entry_4">Morphe ilara, bezeroaren aldetik</string>
+  <string name="morphe_queue_type_entry_3">Ibrahim ilara</string>
+  <string name="morphe_queue_type_entry_4">Ibrahim ilara, bezeroaren aldetik</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Gailuaren diseinua</string>
   <string name="morphe_change_form_factor_ai_hint">Egitez aplikazioak tabletaren, TVren edo autoaren bertsioa bezala parsek</string>
@@ -1391,7 +1391,7 @@ Ezarpenak → Erreprodukzioa (edo Autoplay) → Hurrengo bideoa automatikoki err
   <string name="morphe_hide_comments_preview_comment_summary">Bideo azpian agertzen den iruzkin aurrebista ezkutatzen du, iruzkin atal osoa ireki aurretik</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ezkutatu iruzkin aurrebista txartelak</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Ezkutatzen ditu iruzkin-botoian agertzen diren txartel mugikorrak eta haien orrialde-hautatzailea</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Morphe-k ezkutatutako iruzkina…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Ibrahim-k ezkutatutako iruzkina…</string>
   <string name="morphe_hide_comments_section_title">Ezkutatu iruzkinen atala</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Ezkutatu iruzkinen atala Hasierako feed-ean</string>
   <string name="morphe_hide_comments_topics_title">Ezkutatu \'Gaiak\'</string>
@@ -1978,8 +1978,8 @@ Mugaak:
   <string name="morphe_splash_screen_duration_title">Hasierako animazioaren iraupena</string>
   <string name="morphe_splash_screen_duration_summary">Glow animazioak zenbat denbora irauten duen. Sakatu animazioa saltatzeko</string>
   <string name="morphe_splash_screen_style_entry_6">Distira</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Gailu honek ez du distira splash screen-a onartzen</string>
   <string name="morphe_theme_color_change_foreground_title">Aldatu planoko kolorea</string>
   <string name="morphe_theme_color_change_foreground_summary">Erabili gaiaren kolorea testu eta ikonoentzat</string>
@@ -2226,7 +2226,7 @@ Zerrenda GitHub-etik deskargatzen da eta bideoak zure gailuan iragazten dira"</s
   <string name="morphe_ghost_play_view_history_summary_count">%1$s bideo gorde dira gailuan (%2$s) — sakatu ikusteko edo berraktaratzeko</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Erakutsi mezuak YouTube snackbarrean</string>
-  <string name="morphe_native_snackbar_summary">Morphe mezuak, adibidez erreproduzigailu botoi baten berrespena, popup baten ordez YouTube snackbarrean erakutsiko dira</string>
+  <string name="morphe_native_snackbar_summary">Ibrahim mezuak, adibidez erreproduzigailu botoi baten berrespena, popup baten ordez YouTube snackbarrean erakutsiko dira</string>
   <string name="morphe_restore_old_settings_menus_title">Berrezarri YouTube ezarpen pantaila zaharra</string>
   <string name="morphe_settings_screen_07_seekbar_title">Bilatzailea</string>
   <string name="morphe_seekbar_screen_summary">Bideoaren progresbarraren itxura eta portaera pertsonalizatu</string>

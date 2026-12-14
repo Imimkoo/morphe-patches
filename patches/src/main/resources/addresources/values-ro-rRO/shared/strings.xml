@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Reporniți aplicația pentru ca această modificare să aibă efect</string>
   <string name="morphe_settings_restart">Repornire</string>
   <string name="morphe_settings_import">Importare</string>
-  <string name="morphe_settings_import_reset">Setările Morphe au fost resetate la valorile implicite</string>
+  <string name="morphe_settings_import_reset">Setările Ibrahim au fost resetate la valorile implicite</string>
   <string name="morphe_settings_import_success">Au fost importate %s setări</string>
   <string name="morphe_settings_import_failure_parse">Importare eșuată: %s</string>
   <string name="morphe_settings_navigate_up">Navigare în sus</string>
   <string name="morphe_settings_search_hint">Caută în setări</string>
   <string name="morphe_settings_search_bar_hint">Căutare %s</string>
-  <string name="morphe_settings_search_idle_description">Caută în setările Morphe</string>
+  <string name="morphe_settings_search_idle_description">Caută în setările Ibrahim</string>
   <string name="morphe_settings_screen_info_title">Despre</string>
   <string name="morphe_settings_search_no_results_title">Nu s-au găsit rezultate pentru „%s”</string>
   <string name="morphe_settings_search_no_results_summary">Încearcă un alt cuvânt-cheie</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Afișează istoricul căutărilor în setări</string>
   <string name="morphe_settings_search_bar_title">Afișează bara de căutare în setări</string>
   <string name="morphe_settings_search_bar_summary">Ecranul de setări afișează o bară de căutare cu butoanele Limbă și Despre, în locul numelui setărilor și al unui buton de căutare</string>
-  <string name="morphe_settings_name_title">Nume setări Morphe</string>
+  <string name="morphe_settings_name_title">Nume setări Ibrahim</string>
   <string name="morphe_settings_name_default_item">Implicit</string>
   <string name="morphe_settings_name_entry_2">Suplimentar</string>
   <string name="morphe_settings_name_entry_3">Ajustări</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Elimină punctul de la toate setările și opțiunile noi</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Marchează toate setările ca vizualizate?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Punctul este eliminat de la toate setările și opțiunile noi. Setările adăugate prin actualizări viitoare vor fi în continuare evidențiate.</string>
-  <string name="morphe_show_menu_icons_title">Afișați pictogramele de setări Morphe</string>
+  <string name="morphe_show_menu_icons_title">Afișați pictogramele de setări Ibrahim</string>
   <string name="morphe_settings_menu_copy_path">Copiat: %s</string>
-  <string name="morphe_language_title">Limba Morphe</string>
+  <string name="morphe_language_title">Limba Ibrahim</string>
   <string name="morphe_language_ai_hint">Utilizați aplicația într-o limbă diferită de cea a telefonului</string>
   <string name="morphe_language_user_dialog_message">"Traducerile pentru unele limbi pot lipsi sau pot fi incomplete.
 
-Pentru a traduce limbi noi sau pentru a îmbunătăți traducerile existente, vizitați morphe.software/translate"</string>
+Pentru a traduce limbi noi sau pentru a îmbunătăți traducerile existente, vizitați translation page"</string>
   <string name="morphe_language_DEFAULT">Limba aplicației</string>
   <string name="morphe_pref_import_export_title">Importă / Exportă</string>
-  <string name="morphe_pref_import_export_summary">Import/Export setări Morphe</string>
+  <string name="morphe_pref_import_export_summary">Import/Export setări Ibrahim</string>
   <string name="morphe_settings_import_file">Importare din fișier</string>
   <string name="morphe_settings_import_file_success">Setările au fost importate cu succes, atinge Salvează pentru a aplica</string>
   <string name="morphe_settings_import_file_failed">Nu s-au putut importa setările</string>
@@ -104,7 +104,7 @@ Exportă setările într-un fișier pentru a le salva pe toate sau copiază făr
   <string name="morphe_settings_about_version">Versiune</string>
   <string name="morphe_settings_about_prerelease">Pre-lansare</string>
   <string name="morphe_settings_about_update_available">Există actualizări disponibile: %s</string>
-  <string name="morphe_settings_about_update_hint">Pentru a actualiza patch-urile, folosește Morphe pentru a repatch-ui această aplicație</string>
+  <string name="morphe_settings_about_update_hint">Pentru a actualiza patch-urile, folosește Ibrahim pentru a repatch-ui această aplicație</string>
   <string name="morphe_settings_about_links_header">Link-uri oficiale</string>
   <string name="morphe_settings_about_links_website">Site web</string>
   <string name="morphe_settings_about_links_donate">Donează</string>
@@ -145,12 +145,12 @@ Exportă setările într-un fișier pentru a le salva pe toate sau copiază făr
   <string name="morphe_debug_level_entry_disabled">Dezactivat</string>
   <string name="morphe_debug_level_entry_debug">Depanare</string>
   <string name="morphe_debug_level_entry_verbose">Detaliat</string>
-  <string name="morphe_debug_toast_on_error_title">Arată toast la eroare Morphe</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Oprirea toasturilor de eroare ascunde toate notificările de eroare Morphe.
+  <string name="morphe_debug_toast_on_error_title">Arată toast la eroare Ibrahim</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Oprirea toasturilor de eroare ascunde toate notificările de eroare Ibrahim.
 
 Nu veți fi notificat de niciun eveniment neașteptat"</string>
   <string name="morphe_debug_export_logs_title">Exportare jurnale de depanare</string>
-  <string name="morphe_debug_export_logs_summary">Exportă jurnalele de depanare Morphe</string>
+  <string name="morphe_debug_export_logs_summary">Exportă jurnalele de depanare Ibrahim</string>
   <string name="morphe_debug_export_logs_success">Jurnalele de depanare au fost exportate cu succes</string>
   <string name="morphe_debug_export_logs_failed">Eșec la exportarea jurnalelor de depanare</string>
   <string name="morphe_debug_logs_search_hint">Caută în jurnalele de depanare…</string>
@@ -224,7 +224,7 @@ Comportamentul a dispărut mai devreme în căutare, deci poate fi implicat mai 
 
 Vă rugăm să actualizați MicroG la cea mai recentă versiune v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">Ignoră</string>
-  <string name="gms_core_dialog_conflict_message">"Versiunea de MicroG instalată nu este recomandată de Morphe:
+  <string name="gms_core_dialog_conflict_message">"Versiunea de MicroG instalată nu este recomandată de Ibrahim:
 
 %s
 
@@ -278,7 +278,7 @@ Dacă doriți o experiență cât mai bună, atunci &lt;b&gt;dezinstalați&lt;/b
   <string name="morphe_patches_update_notice_entry_stable">Versiuni stabile</string>
   <string name="morphe_patches_update_notice_entry_dev">Versiuni stable și dev</string>
   <string name="morphe_patches_update_notice_dialog_title">Patch-uri noi disponibile</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (actual: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (actual: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Funcții noi</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Corectări de bug-uri</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Alte modificări</string>
@@ -351,7 +351,7 @@ Dacă doriți o experiență cât mai bună, atunci &lt;b&gt;dezinstalați&lt;/b
   <string name="morphe_settings_assistant_model_indexing">Se pregătește căutarea AI… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Descărcarea a eșuat. Verificați conexiunea și încercați din nou.</string>
   <string name="morphe_settings_assistant_model_no_space">Spațiu de stocare insuficient. Descărcarea necesită %s liber.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe nu poate face asta încă</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim nu poate face asta încă</string>
   <string name="morphe_settings_assistant_reason_match">Corespunde cu „%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Menționat de %s mai sus</string>
   <string name="morphe_settings_assistant_more">Alte setări care ar putea ajuta</string>

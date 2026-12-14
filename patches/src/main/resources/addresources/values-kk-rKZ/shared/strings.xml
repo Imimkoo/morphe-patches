@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Осы өзгерістер күшіне енуі үшін қолданбаны қайта қосыңыз</string>
   <string name="morphe_settings_restart">Қайта қосу</string>
   <string name="morphe_settings_import">Импорт</string>
-  <string name="morphe_settings_import_reset">Morphe баптаулары әдепкі мәнге қайта орнатылды</string>
+  <string name="morphe_settings_import_reset">Ibrahim баптаулары әдепкі мәнге қайта орнатылды</string>
   <string name="morphe_settings_import_success">%s баптаулары импортталды</string>
   <string name="morphe_settings_import_failure_parse">Импорт сәтсіз аяқталды: %s</string>
   <string name="morphe_settings_navigate_up">Жоғарыға өту</string>
   <string name="morphe_settings_search_hint">Баптауларды іздеу</string>
   <string name="morphe_settings_search_bar_hint">%s іздеу</string>
-  <string name="morphe_settings_search_idle_description">Morphe параметрлерін іздеу</string>
+  <string name="morphe_settings_search_idle_description">Ibrahim параметрлерін іздеу</string>
   <string name="morphe_settings_screen_info_title">Туралы</string>
   <string name="morphe_settings_search_no_results_title">\'%s\' бойынша нәтижелер табылмады</string>
   <string name="morphe_settings_search_no_results_summary">Басқа кілт сөзді қолданып көріңіз</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Баптаулардың іздеу тарихын көрсету</string>
   <string name="morphe_settings_search_bar_title">Баптауларда іздеу жолағын көрсету</string>
   <string name="morphe_settings_search_bar_summary">Баптаулар экранында баптаулар атауы мен іздеу түймесінің орнына Тіл және Толығырақ түймелері бар іздеу жолағы көрсетіледі</string>
-  <string name="morphe_settings_name_title">Morphe параметрлерінің атауы</string>
+  <string name="morphe_settings_name_title">Ibrahim параметрлерінің атауы</string>
   <string name="morphe_settings_name_default_item">Әдепкі</string>
   <string name="morphe_settings_name_entry_2">Қосымша</string>
   <string name="morphe_settings_name_entry_3">Түзетулер</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Барлық жаңа параметрлер мен опциялардан нүктені алып тастау</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Барлық параметрлерді көрілді деп белгілеу керек пе?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Барлық жаңа параметрлер мен опциялардан нүкте алынды. Болашақ жаңартулар арқылы қосылған параметрлер әлі де белгіленеді.</string>
-  <string name="morphe_show_menu_icons_title">Morphe баптауларының белгішелерін көрсету</string>
+  <string name="morphe_show_menu_icons_title">Ibrahim баптауларының белгішелерін көрсету</string>
   <string name="morphe_settings_menu_copy_path">Көшірілді: %s</string>
-  <string name="morphe_language_title">Morphe тілі</string>
+  <string name="morphe_language_title">Ibrahim тілі</string>
   <string name="morphe_language_ai_hint">Қосымшаны телефон тілінен өзге тілде қолданыңыз</string>
   <string name="morphe_language_user_dialog_message">"Кейбір тілдер үшін аудармалар жоқ немесе толық емес болуы мүмкін.
 
-Жаңа тілдерді аудару немесе қолданыстағы аудармаларды жақсарту үшін morphe.software/translate бетіне өтіңіз"</string>
+Жаңа тілдерді аудару немесе қолданыстағы аудармаларды жақсарту үшін translation page бетіне өтіңіз"</string>
   <string name="morphe_language_DEFAULT">Қолданба тілі</string>
   <string name="morphe_pref_import_export_title">Импорт / Экспорт</string>
-  <string name="morphe_pref_import_export_summary">Morphe баптауларын импорттау / экспорттау</string>
+  <string name="morphe_pref_import_export_summary">Ibrahim баптауларын импорттау / экспорттау</string>
   <string name="morphe_settings_import_file">Файлдан импорттау</string>
   <string name="morphe_settings_import_file_success">Баптаулар сәтті импортталды, қолдану үшін Сақтау түймесін басыңыз</string>
   <string name="morphe_settings_import_file_failed">Баптауларды импорттау сәтсіз аяқталды</string>
@@ -104,7 +104,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_version">Нұсқасы</string>
   <string name="morphe_settings_about_prerelease">Алдын ала шығарылым</string>
   <string name="morphe_settings_about_update_available">Жаңарту қолжетімді: %s</string>
-  <string name="morphe_settings_about_update_hint">Патчтарыңызды жаңарту үшін Morphe қолданып, осы қолданбаны қайта патчтеңіз</string>
+  <string name="morphe_settings_about_update_hint">Патчтарыңызды жаңарту үшін Ibrahim қолданып, осы қолданбаны қайта патчтеңіз</string>
   <string name="morphe_settings_about_links_header">Ресми сілтемелер</string>
   <string name="morphe_settings_about_links_website">Веб-сайт</string>
   <string name="morphe_settings_about_links_donate">Қайырымдылық жасау</string>
@@ -145,12 +145,12 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_disabled">Өшірілген</string>
   <string name="morphe_debug_level_entry_debug">Дебаг</string>
   <string name="morphe_debug_level_entry_verbose">Толықтырылған</string>
-  <string name="morphe_debug_toast_on_error_title">Morphe қатесі кезінде хабарламаны көрсету</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Қателіктер туралы toast-хабарламаларды өшіру Morphe-тің барлық қателік хабарландыруларын жасырады.
+  <string name="morphe_debug_toast_on_error_title">Ibrahim қатесі кезінде хабарламаны көрсету</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Қателіктер туралы toast-хабарламаларды өшіру Ibrahim-тің барлық қателік хабарландыруларын жасырады.
 
 Кез келген күтпеген оқиғалар туралы сізге хабарланбайды"</string>
   <string name="morphe_debug_export_logs_title">Дебаг логтарын экспорттау</string>
-  <string name="morphe_debug_export_logs_summary">Morphe дебаг логтарын экспорттау</string>
+  <string name="morphe_debug_export_logs_summary">Ibrahim дебаг логтарын экспорттау</string>
   <string name="morphe_debug_export_logs_success">Дебаг логтары сәтті экспортталды</string>
   <string name="morphe_debug_export_logs_failed">Дебаг логтарын экспорттау сәтсіз аяқталды</string>
   <string name="morphe_debug_logs_search_hint">Дебаг логтарын іздеу…</string>
@@ -224,7 +224,7 @@ Second \"item\" text"</string>
 
 MicroG-ні соңғы v%2$s нұсқасына дейін жаңартыңыз"</string>
   <string name="gms_core_dialog_ignore_text">Елемеу</string>
-  <string name="gms_core_dialog_conflict_message">"Орнатылған MicroG нұсқасын Morphe ұсынбайды:
+  <string name="gms_core_dialog_conflict_message">"Орнатылған MicroG нұсқасын Ibrahim ұсынбайды:
 
 %s
 
@@ -278,7 +278,7 @@ MicroG үшін батареяны оңтайландыруды өшіру ба�
   <string name="morphe_patches_update_notice_entry_stable">Тұрақты нұсқалар</string>
   <string name="morphe_patches_update_notice_entry_dev">Тұрақты және әзірлеу нұсқалары</string>
   <string name="morphe_patches_update_notice_dialog_title">Жаңа патчтар қолжетімді</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe патчтары &lt;b&gt;%1$s&lt;/b&gt; (ағымдағы: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim патчтары &lt;b&gt;%1$s&lt;/b&gt; (ағымдағы: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Жаңа мүмкіндіктер</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Қателерді түзету</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Басқа өзгерістер</string>
@@ -351,7 +351,7 @@ MicroG үшін батареяны оңтайландыруды өшіру ба�
   <string name="morphe_settings_assistant_model_indexing">ЖИ іздеу дайындалуда… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Жүктеу сәтсіз аяқталды. Байланысты тексеріп, қайтадан көріңіз.</string>
   <string name="morphe_settings_assistant_model_no_space">Жад жеткіліксіз. Жүктеу үшін %s бос орын қажет.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe әлі мұны жасай алмайды</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim әлі мұны жасай алмайды</string>
   <string name="morphe_settings_assistant_reason_match">«%s» сәйкес келеді</string>
   <string name="morphe_settings_assistant_linked_reason">Жоғарыда %s атап өткен</string>
   <string name="morphe_settings_assistant_more">Көмектесуі мүмкін басқа параметрлер</string>

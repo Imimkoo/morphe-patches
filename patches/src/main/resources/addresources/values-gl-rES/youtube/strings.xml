@@ -308,10 +308,10 @@ Carpeta de exportación: %s"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Ver</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Activar Morphe sobre a marcha</string>
+  <string name="morphe_on_the_go_title">Activar Ibrahim sobre a marcha</string>
   <string name="morphe_on_the_go_ai_hint">Engade un acceso directo \"On-the-go\" no menú do reproductor para o modo de audio e os controls personalizados</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">O menú desplegable do reproductor \'sobre a marcha\' abre os controls do reproductor personalizados de Morphe</string>
+  <string name="morphe_on_the_go_summary">O menú desplegable do reproductor \'sobre a marcha\' abre os controls do reproductor personalizados de Ibrahim</string>
   <string name="morphe_on_the_go_audio_mode">Cambiar ao modo de audio</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Sobre a marcha</string>
@@ -447,7 +447,7 @@ Info: Pode que non funcione en transmisións en directo"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Eliminado da cola</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Cola gardada en %s</string>
   <string name="morphe_queue_manager_open_queue">Abrir cola</string>
-  <string name="morphe_queue_manager_playlist_title">Cola de Morphe</string>
+  <string name="morphe_queue_manager_playlist_title">Cola de Ibrahim</string>
   <string name="morphe_queue_manager_remove_from_queue">Eliminar da cola</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Eliminar e abrir cola</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Eliminar e recargar o vídeo</string>
@@ -696,7 +696,7 @@ Para acceder aos Axustes, activa o botón de Axustes a través de Navegación �
   <string name="morphe_navigation_bar_style_entry_4">Opaco</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Pode que este estilo non sexa compatible co teu dispositivo ou coa versión de YouTube, e pode causar problemas de disposición ou fallos</string>
   <string name="morphe_show_search_button_title">Mostrar botón de busca</string>
-  <string name="morphe_show_settings_button_type_summary">Cando está activado, o toque abre os axustes de Morphe e a pulsación longa abre os axustes de YouTube, desactívaa para trocalos</string>
+  <string name="morphe_show_settings_button_type_summary">Cando está activado, o toque abre os axustes de Ibrahim e a pulsación longa abre os axustes de YouTube, desactívaa para trocalos</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Amosar botón de Ver máis tarde</string>
   <string name="morphe_swap_create_with_notifications_button_title">Trocar o botón Crear polo botón de Notificacións</string>
@@ -1136,13 +1136,13 @@ Os cambios inclúen:
   <string name="morphe_native_queue_thumbnail_button_summary">Amósase un botón da cola nas miniaturas dos vídeos do feed. Ao tocarnelo, engádase o vídeo ao final da cola, e ao mantelo premido reprodúcese o vídeo a continuación</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Trocar as accións da cola da miniatura</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Ao tocar o botón da cola reprodúcese o vídeo a continuación, e ao mantelo premido engádase o vídeo ao final da cola</string>
-  <string name="morphe_queue_flyout_title">Engadir á cola de Morphe</string>
+  <string name="morphe_queue_flyout_title">Engadir á cola de Ibrahim</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Tipo de Reproducir a continuación na cola</string>
   <string name="morphe_queue_type_entry_1">Predefinido</string>
   <string name="morphe_queue_type_entry_2">Cola nativa</string>
-  <string name="morphe_queue_type_entry_3">Cola de Morphe</string>
-  <string name="morphe_queue_type_entry_4">Cola de Morphe no lado do cliente</string>
+  <string name="morphe_queue_type_entry_3">Cola de Ibrahim</string>
+  <string name="morphe_queue_type_entry_4">Cola de Ibrahim no lado do cliente</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Disposición do dispositivo</string>
   <string name="morphe_change_form_factor_ai_hint">Fai que a aplicación pareza a versión de tableta, TV ou coche</string>
@@ -1391,7 +1391,7 @@ Configuración → Reprodución (ou Reprodución automática) → Reprodución a
   <string name="morphe_hide_comments_preview_comment_summary">Oculta a vista previa do comentario baixo do vídeo antes de abrir a sección de comentarios</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ocultar tarxetas de vista previa de comentarios</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Oculta as tarxetas deslizantes e o indicador de páxina mostrados no botón de comentarios</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Comentario oculto por Morphe…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Comentario oculto por Ibrahim…</string>
   <string name="morphe_hide_comments_section_title">Ocultar a sección de comentarios</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Ocultar a sección de comentarios no feed de Inicio</string>
   <string name="morphe_hide_comments_topics_title">Ocultar \"Temas\"</string>
@@ -1978,8 +1978,8 @@ Para amosar o menú 'Audio Track', cambie 'Spoof video streams' por calquera cli
   <string name="morphe_splash_screen_duration_title">Duración da animación de inicio</string>
   <string name="morphe_splash_screen_duration_summary">Canto tempo dura a animación de resplandecemento. Toca a animación para saltala</string>
   <string name="morphe_splash_screen_style_entry_6">Resplandor</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Este dispositivo non admite a pantalla de inicio Glow</string>
   <string name="morphe_theme_color_change_foreground_title">Cambiar a cor do primeiro plano</string>
   <string name="morphe_theme_color_change_foreground_summary">Use a cor do tema para o texto e os icones</string>
@@ -2226,7 +2226,7 @@ A lista descárgase desde GitHub e os vídeos fíltranse no seu dispositivo"</st
   <string name="morphe_ghost_play_view_history_summary_count">%1$s vídeos gardados no dispositivo (%2$s) — toca para ver ou reanudar</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Mostrar mensaxes na barra de avisos de YouTube</string>
-  <string name="morphe_native_snackbar_summary">As mensaxes de Morphe, como a confirmación dun botón do reprodutor, móstranse na barra de avisos de YouTube en lugar dun popup</string>
+  <string name="morphe_native_snackbar_summary">As mensaxes de Ibrahim, como a confirmación dun botón do reprodutor, móstranse na barra de avisos de YouTube en lugar dun popup</string>
   <string name="morphe_restore_old_settings_menus_title">Restaurar a antiga pantalla de configuración de YouTube</string>
   <string name="morphe_settings_screen_07_seekbar_title">Barra de reprodución</string>
   <string name="morphe_seekbar_screen_summary">Personaliza a aparencia e o comportamento da barra de progreso do vídeo</string>
