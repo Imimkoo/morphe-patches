@@ -1506,7 +1506,7 @@
     <!-- interaction.discordrpc.discordRpcPatch -->
     <string-array name="morphe_discord_rpc_activity_name_entries">
         <item>YouTube</item>
-        <item>YouTube Morphe</item>
+        <item>YouTube Ibrahim</item>
         <item>@string/morphe_discord_rpc_activity_name_entry_author</item>
         <item>@string/morphe_discord_rpc_activity_name_entry_title</item>
     </string-array>
