@@ -131,30 +131,6 @@ public final class VideoInformation extends BaseVideoInformation {
     private static WeakReference<PlaybackController> mdxPlayerDirectorRef = new WeakReference<>(null);
     private static WeakReference<ExoPlayerInterface> exoPlayerImplRef = new WeakReference<>(null);
 
-    // Keep all live players so background mode also suspends secondary video renderers,
-    // without disabling their independent audio tracks.
-    private static final CopyOnWriteArrayList<WeakReference<ExoPlayerInterface>> exoPlayerInstances =
-            new CopyOnWriteArrayList<>();
-
-    // Preserve the selected video codec across temporary background audio-only playback.
-    private static final Map<Object, String[]> backgroundVideoMimeTypesByPlayer =
-            Collections.synchronizedMap(new WeakHashMap<>());
-    private static final Set<Object> playersWithVideoTrackDisabled =
-            Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
-    private static volatile String[] lastBackgroundVideoMimeTypes = new String[0];
-
-    private static final Set<Activity> startedActivities =
-            Collections.newSetFromMap(new WeakHashMap<>());
-    private static volatile boolean activityLifecycleCallbacksRegistered;
-    private static volatile boolean backgroundPlaybackActive;
-
-    private static volatile boolean leavingForeground;
-
-    /** True from the moment an activity pauses until the app is started/resumed again. */
-    public static boolean isLeavingForeground() {
-        return leavingForeground;
-    }
-
     /** Last video ID whose buffer session was initialized; retained across audio-only recreation. */
     private static volatile String lastBufferSessionVideoId = "";
     private static volatile long lastBufferSessionPositionMs = -1L;
@@ -350,9 +326,6 @@ public final class VideoInformation extends BaseVideoInformation {
             }
             lastBufferSessionVideoId = videoId;
             lastBufferSessionPositionMs = -1L;
-            lastBackgroundVideoMimeTypes = new String[0];
-            backgroundVideoMimeTypesByPlayer.clear();
-            // Keep renderer-disable state until the exact player is restored on foreground return.
             Logger.printDebug(() -> "Starting new Ibrahim buffer session for video: " + videoId);
             SpoofVideoStreamsPatch.onPlaybackStarted();
             PlaybackBufferPatch.onPlaybackStarted();
@@ -368,7 +341,6 @@ public final class VideoInformation extends BaseVideoInformation {
      */
     public static void initialize(PlaybackController playerController) {
         try {
-            registerActivityLifecycleCallbacks();
             Logger.printDebug(() -> "newVideoStarted");
 
             WeakReference<PlaybackController> playerControllerRef =
@@ -430,282 +402,6 @@ public final class VideoInformation extends BaseVideoInformation {
      * Watches actual app foreground/background transitions. Only the video track type is
      * disabled in background mode, preserving the active media item, position and audio track.
      */
-    private static void registerActivityLifecycleCallbacks() {
-        synchronized (VideoInformation.class) {
-            if (activityLifecycleCallbacksRegistered) return;
-            try {
-                Context context = Utils.getContext();
-                Context appContext = context == null ? null : context.getApplicationContext();
-                if (!(appContext instanceof Application application)) return;
-
-                Activity currentActivity = Utils.getActivity();
-                if (currentActivity != null) {
-                    synchronized (startedActivities) {
-                        startedActivities.add(currentActivity);
-                    }
-                }
-
-                application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
-                    @Override
-                    public void onActivityCreated(Activity activity, Bundle state) {}
-
-                    @Override
-                    public void onActivityStarted(Activity activity) {
-                        leavingForeground = false;
-                        boolean becameForeground;
-                        synchronized (startedActivities) {
-                            becameForeground = startedActivities.isEmpty();
-                            startedActivities.add(activity);
-                        }
-                        if (becameForeground) {
-                            setBackgroundPlaybackActive(false);
-                        }
-                    }
-
-                    @Override
-                    public void onActivityResumed(Activity activity) {
-                        leavingForeground = false;
-                    }
-
-                    @Override
-                    public void onActivityPaused(Activity activity) {
-                        leavingForeground = true;
-                        // Capture the active video MIME before YouTube can recreate its
-                        // audio-only player or clear the old player's selected video tracks.
-                        captureBackgroundVideoCodecPreferences();
-                    }
-
-                    @Override
-                    public void onActivityStopped(Activity activity) {
-                        updateStartedActivity(activity);
-                    }
-
-                    @Override
-                    public void onActivitySaveInstanceState(Activity activity, Bundle state) {}
-
-                    @Override
-                    public void onActivityDestroyed(Activity activity) {
-                        updateStartedActivity(activity);
-                    }
-                });
-                activityLifecycleCallbacksRegistered = true;
-            } catch (Exception ex) {
-                Logger.printException(() -> "Could not register Ibrahim playback lifecycle callbacks", ex);
-            }
-        }
-    }
-
-    private static void updateStartedActivity(Activity activity) {
-        boolean removed;
-        boolean becameBackground;
-        synchronized (startedActivities) {
-            removed = startedActivities.remove(activity);
-            becameBackground = removed && startedActivities.isEmpty();
-        }
-        if (becameBackground) scheduleBackgroundVideoDisable();
-    }
-
-    private static void scheduleBackgroundVideoDisable() {
-        // Disable only the video track as soon as the app is fully backgrounded.
-        // Audio selection stays enabled; software AV1 codec.release() is intercepted
-        // and moved to a worker thread so its shutdown cannot block the audio renderer.
-        setBackgroundPlaybackActive(true);
-    }
-
-    private static void captureBackgroundVideoCodecPreferences() {
-        ExoPlayerInterface activePlayer = exoPlayerImplRef == null ? null : exoPlayerImplRef.get();
-        if (activePlayer != null) {
-            captureBackgroundVideoCodecPreference(activePlayer);
-        }
-        for (WeakReference<ExoPlayerInterface> reference : exoPlayerInstances) {
-            ExoPlayerInterface player = reference.get();
-            if (player != null && player != activePlayer) {
-                captureBackgroundVideoCodecPreference(player);
-            }
-        }
-    }
-
-    private static void captureBackgroundVideoCodecPreference(ExoPlayerInterface player) {
-        try {
-            String[] selected = getSelectedVideoMimeTypes(player);
-            if (selected.length == 0) selected = getLastConfiguredVideoMimeType();
-            if (selected.length == 0) return;
-            backgroundVideoMimeTypesByPlayer.put(player, selected);
-            // The active player is captured first; secondary players must not overwrite it.
-            if (player == (exoPlayerImplRef == null ? null : exoPlayerImplRef.get())
-                    || lastBackgroundVideoMimeTypes.length == 0) {
-                lastBackgroundVideoMimeTypes = selected.clone();
-            }
-            final String[] capturedPreference = selected.clone();
-            Logger.printDebug(() -> "Ibrahim captured background video codec preference: "
-                    + java.util.Arrays.toString(capturedPreference));
-        } catch (Throwable error) {
-            Logger.printDebug(() -> "Could not capture background video codec preference: "
-                    + error.getClass().getSimpleName());
-        }
-    }
-
-    /**
-     * Toggles only the video track on the live ExoPlayer without linking the extension
-     * against a specific ExoPlayer package version. The audio track selection parameters
-     * are read from the current player and are otherwise left untouched.
-     *
-     * Reflection is intentional: some YouTube builds expose ExoPlayer through a different
-     * package/API surface, and a direct Player type reference can crash class resolution.
-     */
-    public static void setVideoTrackDisabled(Object playerObject, boolean disabled) {
-        if (playerObject == null) return;
-        if (!disabled && !playersWithVideoTrackDisabled.contains(playerObject)) {
-            // A distinct audio-only replacement was never changed; leave its audio parameters alone.
-            return;
-        }
-        try {
-            // Apply the video-only disabled flag even before track groups are prepared.
-            // This prevents a replacement player created in background from later selecting video.
-
-            String[] preferredVideoMimeTypes;
-            if (disabled) {
-                preferredVideoMimeTypes = backgroundVideoMimeTypesByPlayer.get(playerObject);
-                if (preferredVideoMimeTypes == null || preferredVideoMimeTypes.length == 0) {
-                    preferredVideoMimeTypes = getSelectedVideoMimeTypes(playerObject);
-                }
-                if (preferredVideoMimeTypes.length == 0) {
-                    preferredVideoMimeTypes = getLastConfiguredVideoMimeType();
-                }
-                if (preferredVideoMimeTypes.length > 0) {
-                    backgroundVideoMimeTypesByPlayer.put(playerObject, preferredVideoMimeTypes.clone());
-                    lastBackgroundVideoMimeTypes = preferredVideoMimeTypes.clone();
-                }
-            } else {
-                preferredVideoMimeTypes = backgroundVideoMimeTypesByPlayer.remove(playerObject);
-                if (preferredVideoMimeTypes == null || preferredVideoMimeTypes.length == 0) {
-                    preferredVideoMimeTypes = lastBackgroundVideoMimeTypes;
-                }
-            }
-
-            Method getParameters = playerObject.getClass().getMethod("getTrackSelectionParameters");
-            Object parameters = getParameters.invoke(playerObject);
-            if (parameters == null) return;
-
-            // Change only TRACK_TYPE_VIDEO (2); audio selection, renderer and playback stay active.
-            Object builder = parameters.getClass().getMethod("buildUpon").invoke(parameters);
-            Method setTrackTypeDisabled = builder.getClass().getMethod(
-                    "setTrackTypeDisabled", int.class, boolean.class);
-            Object updatedBuilder = setTrackTypeDisabled.invoke(builder, 2, disabled);
-            if (updatedBuilder != null) builder = updatedBuilder;
-
-            if (!disabled && preferredVideoMimeTypes != null && preferredVideoMimeTypes.length > 0) {
-                try {
-                    Method setPreferredVideoMimeTypes = builder.getClass().getMethod(
-                            "setPreferredVideoMimeTypes", String[].class);
-                    Object preferredBuilder = setPreferredVideoMimeTypes.invoke(
-                            builder, (Object) preferredVideoMimeTypes);
-                    if (preferredBuilder != null) builder = preferredBuilder;
-                } catch (NoSuchMethodException ignored) {
-                    Logger.printDebug(() -> "Preferred video MIME API unavailable; restoring normal selection");
-                }
-            }
-
-            Object updatedParameters = builder.getClass().getMethod("build").invoke(builder);
-            Method setParameters = null;
-            for (Method method : playerObject.getClass().getMethods()) {
-                if (method.getName().equals("setTrackSelectionParameters")
-                        && method.getParameterTypes().length == 1
-                        && method.getParameterTypes()[0].isAssignableFrom(updatedParameters.getClass())) {
-                    setParameters = method;
-                    break;
-                }
-            }
-            if (setParameters == null) throw new NoSuchMethodException("setTrackSelectionParameters");
-
-            setParameters.invoke(playerObject, updatedParameters);
-            if (disabled) {
-                playersWithVideoTrackDisabled.add(playerObject);
-            } else {
-                playersWithVideoTrackDisabled.remove(playerObject);
-            }
-
-            final String[] codecPreferenceForLog = preferredVideoMimeTypes;
-            Logger.printDebug(() -> "Ibrahim video track disabled=" + disabled
-                    + "; audio track is unchanged"
-                    + (codecPreferenceForLog != null && codecPreferenceForLog.length > 0
-                    ? "; video codec preference=" + java.util.Arrays.toString(codecPreferenceForLog)
-                    : ""));
-        } catch (Throwable error) {
-            Logger.printDebug(() -> "Ibrahim video-only background toggle unavailable: "
-                    + error.getClass().getSimpleName() + ": " + error.getMessage());
-        }
-    }
-
-    /** Returns MIME types of currently selected video tracks, in player preference order. */
-    private static String[] getSelectedVideoMimeTypes(Object playerObject) {
-        try {
-            Object tracks = playerObject.getClass().getMethod("getCurrentTracks").invoke(playerObject);
-            Object groups = tracks.getClass().getMethod("getGroups").invoke(tracks);
-            if (!(groups instanceof Iterable<?> iterable)) return new String[0];
-
-            List<String> mimeTypes = new ArrayList<>();
-            for (Object group : iterable) {
-                int trackType = ((Number) group.getClass().getMethod("getType").invoke(group)).intValue();
-                if (trackType != 2) continue;
-
-                int length = ((Number) group.getClass().getMethod("length").invoke(group)).intValue();
-                Method isTrackSelected = group.getClass().getMethod("isTrackSelected", int.class);
-                Method getTrackFormat = group.getClass().getMethod("getTrackFormat", int.class);
-                for (int i = 0; i < length; i++) {
-                    if (!Boolean.TRUE.equals(isTrackSelected.invoke(group, i))) continue;
-                    Object format = getTrackFormat.invoke(group, i);
-                    Object mime = format.getClass().getField("sampleMimeType").get(format);
-                    if (mime instanceof String value && !value.isEmpty() && !mimeTypes.contains(value)) {
-                        mimeTypes.add(value);
-                    }
-                }
-            }
-            return mimeTypes.toArray(new String[0]);
-        } catch (Throwable error) {
-            Logger.printDebug(() -> "Could not snapshot selected video MIME type: "
-                    + error.getClass().getSimpleName());
-            return new String[0];
-        }
-    }
-
-    /** Uses the last successfully configured decoder as a fallback snapshot. */
-    private static String[] getLastConfiguredVideoMimeType() {
-        try {
-            String diagnostic = VideoFormat.getLastConfiguredVideoDecoderDiagnostic();
-            String lower = diagnostic == null ? "" : diagnostic.toLowerCase(Locale.ROOT);
-            if (lower.contains("video/av01")) return new String[]{"video/av01"};
-            if (lower.contains("video/x-vnd.on2.vp9") || lower.contains("video/vp9")) {
-                return new String[]{"video/x-vnd.on2.vp9"};
-            }
-            if (lower.contains("video/avc")) return new String[]{"video/avc"};
-        } catch (Throwable ignored) {
-            // Codec telemetry is optional; audio-only playback must remain unaffected.
-        }
-        return new String[0];
-    }
-
-    private static void setBackgroundPlaybackActive(boolean background) {
-        if (backgroundPlaybackActive == background) return;
-        backgroundPlaybackActive = background;
-        Utils.runOnMainThreadNowOrLater(() -> {
-            for (WeakReference<ExoPlayerInterface> reference : exoPlayerInstances) {
-                ExoPlayerInterface player = reference.get();
-                if (player == null) {
-                    exoPlayerInstances.remove(reference);
-                    continue;
-                }
-                try {
-                    player.patch_setVideoTrackDisabled(background);
-                } catch (Exception ex) {
-                    Logger.printException(() -> "Could not toggle background video track", ex);
-                }
-            }
-            Logger.printDebug(() -> "Ibrahim background playback: video track disabled="
-                    + background + "; audio track remains enabled");
-        });
-    }
-
     /**
      * Injection point.
      *
@@ -726,31 +422,8 @@ public final class VideoInformation extends BaseVideoInformation {
      */
     public static void initializeExoPlayer(ExoPlayerInterface exoPlayerInterface) {
         try {
-            ExoPlayerInterface player = Objects.requireNonNull(exoPlayerInterface);
-            exoPlayerImplRef = new WeakReference<>(player);
-            registerActivityLifecycleCallbacks();
-
-            for (WeakReference<ExoPlayerInterface> reference : exoPlayerInstances) {
-                ExoPlayerInterface existing = reference.get();
-                if (existing == null || existing == player) {
-                    exoPlayerInstances.remove(reference);
-                }
-            }
-            exoPlayerInstances.add(new WeakReference<>(player));
-
-            // Any player created while audio is already playing in background must also
-            // have its video renderer disabled, while its separate audio renderer remains active.
-            if (backgroundPlaybackActive) {
-                Utils.runOnMainThreadNowOrLater(() -> {
-                    if (backgroundPlaybackActive) {
-                        try {
-                            player.patch_setVideoTrackDisabled(true);
-                        } catch (Exception ex) {
-                            Logger.printException(() -> "Could not suppress video on new background player", ex);
-                        }
-                    }
-                });
-            }
+            // Keep this reference for the existing playback-parameter controls.
+            exoPlayerImplRef = new WeakReference<>(Objects.requireNonNull(exoPlayerInterface));
         } catch (Exception ex) {
             Logger.printException(() -> "initializeExoPlayer failure", ex);
         }
