@@ -13,6 +13,32 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings("unused")
 public final class PlaybackBufferPatch {
     private static final long FORCED_STOP_BUFFERED_US = 120_000_000L;
+
+    public enum PlaybackBufferSize {
+        DEFAULT(1),
+        LOW(2),
+        MEDIUM(4),
+        MAXIMUM(8);
+
+        /** Upper limit for the buffer memory, regardless of the selected size. */
+        private static final int MAX_BYTE_LIMIT = 128 * 1024 * 1024;
+        private final int multiplier;
+
+        PlaybackBufferSize(int multiplier) {
+            this.multiplier = multiplier;
+        }
+
+        public long scaleBufferedDurationUs(long bufferedUs) {
+            return this == DEFAULT ? bufferedUs : bufferedUs / multiplier;
+        }
+
+        public int scaleByteLimit(int bytes) {
+            if (this == DEFAULT) return bytes;
+            final long scaled = (long) bytes * multiplier;
+            return (int) Math.min(scaled, Math.max(bytes, MAX_BYTE_LIMIT));
+        }
+    }
+
     private static final long BUFFER_OBSERVATION_STALE_MS = 2500L;
 
     private static volatile long playbackGeneration;
