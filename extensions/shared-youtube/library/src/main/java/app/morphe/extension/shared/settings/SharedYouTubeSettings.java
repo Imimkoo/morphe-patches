@@ -123,7 +123,7 @@ public class SharedYouTubeSettings extends BaseSettings {
     /** Maximum video buffer target requested by SABR, in tenths of a second. */
     public static final IntegerSetting SABR_VIDEO_READAHEAD_TENTHS = new IntegerSetting("morphe_sabr_video_readahead_tenths", 30, true, parent(SPOOF_VIDEO_STREAMS));
     /** Conservative target used until playback has remained stable for the configured duration. */
-    public static final IntegerSetting SABR_VIDEO_READAHEAD_LOW_TENTHS = new IntegerSetting("morphe_sabr_video_readahead_low_tenths", 10, true, parent(SPOOF_VIDEO_STREAMS));
+    public static final IntegerSetting SABR_VIDEO_READAHEAD_LOW_TENTHS = new IntegerSetting("morphe_sabr_video_readahead_low_tenths", 30, true, parent(SPOOF_VIDEO_STREAMS));
     /** Refill threshold, in tenths of a second. */
     public static final IntegerSetting SABR_VIDEO_READAHEAD_RESUME_TENTHS = new IntegerSetting("morphe_sabr_video_readahead_resume_tenths", 20, true, parent(SPOOF_VIDEO_STREAMS));
     /** Continuous playback time required before using the stable target, in seconds. */
