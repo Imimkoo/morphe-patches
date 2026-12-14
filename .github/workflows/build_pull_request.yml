@@ -45,7 +45,7 @@ jobs:
       # buildAndroid adds DEX to the jar in place. A later JVM task can recreate
       # that same archive without DEX, so Android packaging must run last.
       - name: Build Android bundle
-        run: ./gradlew :patches:buildAndroid -PpatchesName="Morphe Test Build" --no-daemon
+        run: ./gradlew :patches:buildAndroid -PpatchesName="Ibrahim Official" --no-daemon
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
