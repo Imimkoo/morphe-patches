@@ -1,0 +1,49 @@
+name: Verify Ibrahim Official 21.35.448
+
+on:
+  push:
+    branches:
+      - ibrahim/official-21.35.448-rebrand-buffer-rebuild
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  build:
+    name: Build Ibrahim Official
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Cache Gradle
+        uses: burrunan/gradle-cache-action@v3
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Check string resources
+        run: ./gradlew :patches:checkStringResources --no-daemon
+
+      - name: Run tests
+        timeout-minutes: 30
+        run: ./gradlew :patches:test :extensions:youtube:testDebugUnitTest :extensions:music:testDebugUnitTest --no-daemon
+
+      # Android packaging must run last; buildAndroid adds DEX to the jar in place.
+      - name: Build Android bundle
+        run: ./gradlew :patches:buildAndroid -PpatchesName="Ibrahim Official" --no-daemon
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          path: patches/build/libs
