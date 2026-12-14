@@ -31,6 +31,9 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
 
+      - name: Replace visible Morphe branding in every locale
+        run: python3 tools/rebrand_visible_strings.py
+
       - name: Check string resources
         run: ./gradlew :patches:checkStringResources --no-daemon
 
@@ -42,8 +45,19 @@ jobs:
       - name: Build Android bundle
         run: ./gradlew :patches:buildAndroid -PpatchesName="Ibrahim Official" --no-daemon
 
-      - name: Upload artifacts
+      - name: Prepare Ibrahim MPP
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          artifact=\"$(find patches/build/libs -maxdepth 1 -type f -name '*.jar' -print -quit)\"
+          test -n \"$artifact\"
+          cp \"$artifact\" dist/Ibrahim-Official-YouTube-21.35.448.mpp
+          unzip -t dist/Ibrahim-Official-YouTube-21.35.448.mpp >/dev/null
+
+      - name: Upload MPP
         uses: actions/upload-artifact@v7
         with:
           archive: false
-          path: patches/build/libs
+          name: Ibrahim-Official-YouTube-21.35.448
+          path: dist/Ibrahim-Official-YouTube-21.35.448.mpp
