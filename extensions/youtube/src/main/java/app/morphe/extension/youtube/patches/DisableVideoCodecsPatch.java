@@ -17,12 +17,11 @@ import android.view.Surface;
 import android.os.Build;
 import android.view.Display;
 
-
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
- * Preserves HDR controls and routes AV1 decoder creation to a verified software-only
- * Android MediaCodec. AV1 hardware decoders are never used through the hooked paths.
+ * Preserves the existing HDR controls and reports software AV1 availability to YouTube.
+ * YouTube and Android retain native adaptive-format, decoder, and codec-lifecycle decisions.
  */
 @SuppressWarnings({"unused", "deprecation", "RedundantSuppression"})
 public class DisableVideoCodecsPatch {
@@ -85,10 +84,6 @@ public class DisableVideoCodecsPatch {
         // Codec format filtering has been removed. YouTube may see every format normally.
     }
 
-    /**
-     * AV1 is accepted only when a software-only Android decoder is available.
-     * The MediaCodec creation hooks below then select that decoder by name.
-     */
     /**
      * Advertise AV1 to YouTube only when Android reports a software AV1 decoder.
      * When none is present, leave the decision to YouTube's original capability check.
