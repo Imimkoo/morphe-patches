@@ -30,9 +30,9 @@ import app.morphe.extension.youtube.patches.PlaybackBufferPatch;
 /**
  * Ibrahim's compact in-player buffer dashboard.
  *
- * The codec line reports the video codec families present in the active video's adaptive formats.
- * The buffer figure is the actual SABR video-media estimate, and is deliberately shown as unknown
- * when YouTube is using a playback path that does not expose that measurement.
+ * The codec line reports the video MIME family last configured successfully by MediaCodec.
+ * The buffer figure reports live SABR video-media ahead when available, then fresh ExoPlayer
+ * buffered duration; unknown values remain -- rather than showing stale or offered formats.
  */
 @SuppressWarnings("unused")
 public final class IbrahimVideoControlButton {

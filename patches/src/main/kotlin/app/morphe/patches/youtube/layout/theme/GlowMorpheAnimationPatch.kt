@@ -18,25 +18,7 @@ import app.morphe.util.copyResources
  * focus out of a glow. Each has a dark and a light theme animation.
  */
 internal val glowMorpheAnimationResourcePatch = patch {
-    dependsOn(versionCheckPatch)
-
-    execute {
-        // The Rive startup animation exists in 21.30+.
-        if (is_21_30_or_greater) {
-            copyResources(
-                "custom-branding",
-                ResourceGroup(
-                    "raw",
-                    "morphe_startup_animation_glow_1_dark.riv",
-                    "morphe_startup_animation_glow_1_light.riv",
-                    "morphe_startup_animation_glow_1_play_dark.riv",
-                    "morphe_startup_animation_glow_1_play_light.riv",
-                    "morphe_startup_animation_glow_2_dark.riv",
-                    "morphe_startup_animation_glow_2_light.riv",
-                    "morphe_startup_animation_glow_2_play_dark.riv",
-                    "morphe_startup_animation_glow_2_play_light.riv"
-                )
-            )
-        }
-    }
+    // Legacy Morphe Rive artwork is intentionally not copied into Ibrahim builds.
+    // The legacy splash choices are routed through the Ibrahim Lottie artwork.
+    execute { }
 }

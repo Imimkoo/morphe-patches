@@ -12,8 +12,8 @@ import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 
 /**
- * Adds the Morphe startup animation of each launcher foreground, played by the
- * Morphe splash screen styles in place of the original animation.
+ * Adds the Ibrahim YouTube startup animation, played by the
+ * Ibrahim splash screen styles in place of the original animation.
  */
 val startupAnimationResourcePatch = patch {
     execute {

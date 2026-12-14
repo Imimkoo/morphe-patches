@@ -63,8 +63,7 @@ val splashAnimationPatch = patch {
         settingsPatch,
         lottieAnimationPatch,
         versionCheckPatch,
-        startupAnimationResourcePatch,
-        glowMorpheAnimationResourcePatch
+        startupAnimationResourcePatch
     )
 
     execute {

@@ -905,7 +905,10 @@ public class ThemePatch extends BaseThemePatch {
     private static boolean riveSplashScreenCrashChecked;
 
     private static boolean isRiveSplashScreenEnabled() {
-        return SharedYouTubeSettings.SPLASH_SCREEN_STYLE.get().isRive();
+        SplashScreenAnimationStyle style = SharedYouTubeSettings.SPLASH_SCREEN_STYLE.get();
+        // The legacy Morphe Rive artwork is not part of Ibrahim branding. Route both
+        // choices through the Ibrahim Lottie animation while keeping YouTube's own Rive Glow.
+        return style.isRive() && !style.isRiveGlowMorphe();
     }
 
     /**
