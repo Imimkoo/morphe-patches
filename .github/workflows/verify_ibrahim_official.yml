@@ -34,15 +34,10 @@ jobs:
       - name: Replace visible Morphe branding in every locale
         run: python3 tools/rebrand_visible_strings.py
 
-      # Resource checks passed in the preceding full verification; this run only packages the same source.
       - name: Check string resources
-        if: false
         run: ./gradlew :patches:checkStringResources --no-daemon
 
-      # Full tests passed on the same source in the preceding verification run.
-      # This run only rebuilds and packages the identical source with the corrected MPP filename.
       - name: Run tests
-        if: false
         run: ./gradlew :patches:test :extensions:youtube:testDebugUnitTest :extensions:music:testDebugUnitTest --no-daemon
 
       # Android packaging must run last; buildAndroid adds DEX to the jar in place.
