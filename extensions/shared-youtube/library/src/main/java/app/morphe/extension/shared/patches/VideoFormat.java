@@ -47,7 +47,12 @@ public final class VideoFormat {
                 if (codec != null) codecs.add(codec);
             }
             if (!codecs.isEmpty()) {
-                videoCodecSummaries.put(videoId, String.join("/", codecs));
+                StringBuilder summary = new StringBuilder();
+                for (String codec : codecs) {
+                    if (summary.length() > 0) summary.append('/');
+                    summary.append(codec);
+                }
+                videoCodecSummaries.put(videoId, summary.toString());
             }
         } catch (Exception ignored) {
             // Telemetry must never interfere with stream selection or playback.
