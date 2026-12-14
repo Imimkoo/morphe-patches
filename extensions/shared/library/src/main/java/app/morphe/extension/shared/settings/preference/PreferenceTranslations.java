@@ -124,7 +124,9 @@ final class PreferenceTranslations {
 
     private static void translatePreference(Resources resources, XmlResourceParser parser, Preference preference) {
         String key = parser.getAttributeValue(ANDROID_NAMESPACE, "key");
-        if (key != null && !key.equals(preference.getKey())) {
+        // The root PreferenceScreen is sometimes supplied by the host fragment rather than
+        // inflated from this XML, so its key can legitimately be null. Child keys must still match.
+        if (parser.getDepth() > 1 && key != null && !key.equals(preference.getKey())) {
             throw new IllegalStateException("Expected preference: " + key + " but found: " + preference.getKey());
         }
 
