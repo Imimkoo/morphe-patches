@@ -29,6 +29,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.BaseVideoInformation;
 import app.morphe.extension.shared.patches.ExoPlayerInterface;
 import app.morphe.extension.shared.patches.components.ContextInterface;
+import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
 import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.youtube.patches.captions.NekoCap;
 import app.morphe.extension.youtube.patches.originaltitles.RestoreOriginalTitlesPatch;
@@ -125,6 +126,10 @@ public final class VideoInformation extends BaseVideoInformation {
 
     private static WeakReference<PlaybackController> mdxPlayerDirectorRef = new WeakReference<>(null);
     private static WeakReference<ExoPlayerInterface> exoPlayerImplRef = new WeakReference<>(null);
+
+    /** Video-specific SABR telemetry session; kept across player recreation for the same video. */
+    private static volatile String lastBufferSessionVideoId = "";
+    private static volatile long lastBufferSessionPositionMs = -1L;
 
     /**
      * Information of the video loaded by one of the two players.
@@ -315,6 +320,34 @@ public final class VideoInformation extends BaseVideoInformation {
     @Nullable
     public static VideoQualityInterface getCurrentQuality() {
         return currentQuality;
+    }
+
+
+    /**
+     * Start fresh SABR telemetry only when the actual video changes. Returning from background
+     * may recreate YouTube's player for the same video; that must not reset its audio/video session.
+     */
+    private static void updateBufferSessionForCurrentVideo() {
+        try {
+            String videoId = getStartingOrPlayingVideoId();
+            if (videoId == null || videoId.isEmpty() || videoId.equals(lastBufferSessionVideoId)) return;
+            lastBufferSessionVideoId = videoId;
+            lastBufferSessionPositionMs = -1L;
+            SpoofVideoStreamsPatch.onPlaybackStarted();
+        } catch (Exception ex) {
+            Logger.printException(() -> "Could not update Ibrahim buffer session", ex);
+        }
+    }
+
+    /** Called periodically by YouTube with the playback position. */
+    public static void videoTimeChanged(long positionMs) {
+        updateBufferSessionForCurrentVideo();
+        long previousPositionMs = lastBufferSessionPositionMs;
+        if (previousPositionMs >= 0L && positionMs + 2000L < previousPositionMs) {
+            SpoofVideoStreamsPatch.onPlaybackStarted();
+        }
+        lastBufferSessionPositionMs = positionMs;
+        SpoofVideoStreamsPatch.onPlaybackTime(positionMs);
     }
 
     /**
