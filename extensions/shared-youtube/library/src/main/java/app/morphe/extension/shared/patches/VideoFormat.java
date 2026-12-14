@@ -7,6 +7,9 @@
 
 package app.morphe.extension.shared.patches;
 
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+
 import java.util.List;
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -19,6 +22,41 @@ import app.morphe.extension.shared.Utils;
 
 @SuppressWarnings("unused")
 public final class VideoFormat {
+
+    private static volatile String lastConfiguredVideoCodec = "--";
+    private static volatile String lastConfiguredVideoDecoder = "--";
+
+    /** Clear stale telemetry when YouTube switches to a different video. */
+    public static void resetLastConfiguredVideoCodec() {
+        lastConfiguredVideoCodec = "--";
+        lastConfiguredVideoDecoder = "--";
+    }
+
+    /** The codec actually configured by MediaCodec, not the list of offered adaptive formats. */
+    public static String getLastConfiguredVideoCodec() {
+        return lastConfiguredVideoCodec;
+    }
+
+    /** Called immediately after MediaCodec.configure succeeds. Audio tracks are ignored. */
+    public static void recordConfiguredVideoDecoder(MediaCodec codec, MediaFormat format) {
+        try {
+            if (format == null || !format.containsKey(MediaFormat.KEY_MIME)) return;
+            String mime = format.getString(MediaFormat.KEY_MIME);
+            if (mime == null || !mime.toLowerCase(java.util.Locale.ROOT).startsWith("video/")) return;
+
+            String family = codecName(mime);
+            if (family == null) return;
+            lastConfiguredVideoCodec = family;
+            lastConfiguredVideoDecoder = codec == null ? "MediaCodec" : codec.getName();
+        } catch (Exception ignored) {
+            // Telemetry must never interrupt decoder configuration or playback.
+        }
+    }
+
+    /** Diagnostic decoder name, useful when testing software versus hardware decoding. */
+    public static String getLastConfiguredVideoDecoder() {
+        return lastConfiguredVideoDecoder;
+    }
 
     /** Codec families reported in the adaptive formats for each video; never changes selection. */
     private static final Map<String, String> videoCodecSummaries = new ConcurrentHashMap<>();

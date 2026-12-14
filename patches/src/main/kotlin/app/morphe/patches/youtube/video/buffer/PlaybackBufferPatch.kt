@@ -48,7 +48,7 @@ val playbackBufferPatch = patch( // TODO: Make this an internal patch of "Video 
                     addInstructions(
                         bufferedIndex + 1,
                         """
-                            invoke-static/range { v$register .. v${register + 1} }, $PLAYBACK_BUFFER_CLASS_DESCRIPTOR->scaleBufferedDurationUs(J)J
+                            invoke-static/range { v$register .. v${register + 1} }, $PLAYBACK_BUFFER_CLASS_DESCRIPTOR->adjustBufferedDurationUs(J)J
                             move-result-wide v$register
                         """
                     )

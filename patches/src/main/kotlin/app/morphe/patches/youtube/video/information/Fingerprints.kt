@@ -348,3 +348,24 @@ internal object SetVideoQualityFingerprint : Fingerprint(
         ),
     )
 )
+
+
+/**
+ * Matches ExoPlayer's successful video/audio codec configuration call. The extension
+ * helper checks the MIME type at runtime and records video decoders only.
+ */
+internal object VideoCodecConfigureFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(
+            definingClass = "Landroid/media/MediaCodec;",
+            name = "configure",
+            returnType = "V",
+            parameters = listOf(
+                "Landroid/media/MediaFormat;",
+                "Landroid/view/Surface;",
+                "Landroid/media/MediaCrypto;",
+                "I"
+            )
+        )
+    )
+)

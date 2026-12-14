@@ -8,6 +8,7 @@ package app.morphe.extension.youtube.videoplayer;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.Typeface;
 import android.os.Handler;
 import android.os.Looper;
@@ -24,7 +25,7 @@ import java.util.Locale;
 import app.morphe.extension.shared.patches.VideoFormat;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
-import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.PlaybackBufferPatch;
 
 /**
  * Ibrahim's compact in-player buffer dashboard.
@@ -62,7 +63,11 @@ public final class IbrahimVideoControlButton {
             button.setMinHeight(0);
             button.setMaxWidth(dp(button.getContext(), 74));
             button.setPadding(dp(button.getContext(), 2), 0, dp(button.getContext(), 2), 0);
-            button.setContentDescription("Ibrahim live video buffer and stream codec");
+            PlayerOverlayButton.setCustomBackground(button, new ColorDrawable(Color.TRANSPARENT));
+            button.setElevation(0f);
+            button.setStateListAnimator(null);
+            button.setShadowLayer(0f, 0f, 0f, Color.TRANSPARENT);
+            button.setContentDescription("Ibrahim live video buffer and active decoder");
 
             Runnable updater = new Runnable() {
                 @Override
@@ -72,7 +77,7 @@ public final class IbrahimVideoControlButton {
                     String codec = getCodecSummary();
                     button.setText(buffer + " " + codec);
                     button.setContentDescription("Ibrahim. Video buffer: " + buffer
-                            + ". Available stream codec: " + codec);
+                            + ". Active video codec: " + codec);
                     MAIN.postDelayed(this, 750);
                 }
             };
@@ -96,11 +101,15 @@ public final class IbrahimVideoControlButton {
     }
 
     private static long getBufferedAheadMs() {
-        return SpoofVideoStreamsPatch.getVideoBufferedAheadMs();
+        long sabrBufferedMs = SpoofVideoStreamsPatch.getVideoBufferedAheadMs();
+        return sabrBufferedMs >= 0L
+                ? sabrBufferedMs
+                : PlaybackBufferPatch.getLastObservedBufferedDurationMs();
     }
 
     private static String getCodecSummary() {
-        return VideoFormat.getVideoCodecSummary(VideoInformation.getVideoId());
+        String codec = VideoFormat.getLastConfiguredVideoCodec();
+        return codec == null || codec.isEmpty() ? "--" : codec;
     }
 
     private static String formatBuffer(long bufferedMs) {
@@ -163,7 +172,7 @@ public final class IbrahimVideoControlButton {
                 String target = targetMs < 0 ? "--" : String.format(Locale.ROOT, "%.1fs", targetMs / 1000.0);
                 String resume = targetMs < 0 ? "--" : String.format(Locale.ROOT, "%.1fs", resumeMs / 1000.0);
                 status.setText("البفر الفعلي: " + formatBuffer(bufferedMs)
-                        + "\nالترميز/الصيغ المستلمة: " + getCodecSummary()
+                        + "\nالترميز الفعلي: " + getCodecSummary()
                         + "\nالهدف الحالي: " + target
                         + "   •   الاستئناف: " + resume);
                 MAIN.postDelayed(this, 1000);
