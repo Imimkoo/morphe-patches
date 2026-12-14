@@ -138,18 +138,18 @@ public final class IbrahimAccessGate {
         unlockParams.topMargin = dp(context, 22);
         card.addView(unlock, unlockParams);
 
-        TextView cancel = makeAction(context, "رجوع", 0xFF323A45, 0xFFE5EAF0);
+        TextView cancelButton = makeAction(context, "رجوع", 0xFF323A45, 0xFFE5EAF0);
         LinearLayout.LayoutParams cancelParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(context, 48));
         cancelParams.topMargin = dp(context, 10);
-        card.addView(cancel, cancelParams);
+        card.addView(cancelButton, cancelParams);
 
         root.addView(card, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         dialog.setContentView(root);
 
         final boolean[] completed = {false};
-        Runnable cancel = () -> {
+        Runnable cancelAction = () -> {
             if (completed[0]) return;
             completed[0] = true;
             if (onCancelled != null) onCancelled.run();
@@ -167,11 +167,11 @@ public final class IbrahimAccessGate {
                 input.requestFocus();
             }
         });
-        cancel.setOnClickListener(view -> {
-            cancel.run();
+        cancelButton.setOnClickListener(view -> {
+            cancelAction.run();
             dialog.dismiss();
         });
-        dialog.setOnCancelListener(ignored -> cancel.run());
+        dialog.setOnCancelListener(ignored -> cancelAction.run());
 
         Window window = dialog.getWindow();
         if (window != null) {
