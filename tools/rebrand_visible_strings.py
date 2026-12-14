@@ -4,8 +4,8 @@ from pathlib import Path
 import re
 
 root = Path("patches/src/main/resources/addresources")
-pattern = re.compile(r"<(string|item)(\\s[^>]*)?>(.*?)</\\1>", re.DOTALL)
-brand = re.compile(r"(?i)\\bMorphe\\b")
+pattern = re.compile(r"<(string|item)(\s[^>]*)?>(.*?)</\1>", re.DOTALL)
+brand = re.compile(r"(?i)\bMorphe\b")
 
 changed_files = 0
 changed_values = 0
