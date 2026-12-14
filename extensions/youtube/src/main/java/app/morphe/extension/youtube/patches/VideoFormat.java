@@ -66,12 +66,13 @@ public final class VideoFormat {
      * Injection point.
      */
     public static List<FormatInterface> hookAdaptiveFormats(@Nullable String videoId, @NonNull List<FormatInterface> adaptiveFormats) {
-        List<FormatInterface> formats = prioritizeCodecs(videoId, adaptiveFormats);
+        // Keep the original adaptive format list and its order. YouTube decides
+        // which codec/format to request; our software AV1 check only advertises availability.
         DisableVideoCodecsPatch.observeAdaptiveFormats(videoId, false);
 
-        return Utils.isNotEmpty(videoId) && !"zzzzzzzzzzz".equals(videoId) && !formats.isEmpty()
-                ? privateHookAdaptiveFormats(videoId, formats)
-                : formats;
+        return Utils.isNotEmpty(videoId) && !"zzzzzzzzzzz".equals(videoId) && !adaptiveFormats.isEmpty()
+                ? privateHookAdaptiveFormats(videoId, adaptiveFormats)
+                : adaptiveFormats;
     }
 
     private static List<FormatInterface> privateHookAdaptiveFormats(@NonNull String videoId, @NonNull List<FormatInterface> adaptiveFormats) {
