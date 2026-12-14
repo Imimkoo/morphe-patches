@@ -339,10 +339,10 @@ Export folder: %s"</string>
 
     <!-- interaction.onthego.onTheGoPatch -->
     <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-    <string name="morphe_on_the_go_title">Enable Morphe on-the-go</string>
+    <string name="morphe_on_the_go_title">Enable Ibrahim on-the-go</string>
     <string name="morphe_on_the_go_ai_hint">Add an On-the-go shortcut in the player menu for audio mode and custom controls</string>
     <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-    <string name="morphe_on_the_go_summary">Player flyout \'on-the-go\' opens Morphe custom player controls</string>
+    <string name="morphe_on_the_go_summary">Player flyout \'on-the-go\' opens Ibrahim custom player controls</string>
     <string name="morphe_on_the_go_audio_mode">Switch to audio mode</string>
     <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
     <string name="morphe_on_the_go_panel_title">On-the-go</string>
@@ -490,7 +490,7 @@ Info: May not work on live streams"</string>
     <string name="morphe_queue_manager_fetch_succeeded_remove">Removed from queue</string>
     <string name="morphe_queue_manager_fetch_succeeded_save">Queue saved to %s</string>
     <string name="morphe_queue_manager_open_queue">Open queue</string>
-    <string name="morphe_queue_manager_playlist_title">Morphe Queue</string>
+    <string name="morphe_queue_manager_playlist_title">Ibrahim Queue</string>
     <string name="morphe_queue_manager_remove_from_queue">Remove from queue</string>
     <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Remove and open queue</string>
     <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Remove and reload video</string>
@@ -649,15 +649,15 @@ To fix this, turn on \'Spoof video streams\' and change the \'Default client\' t
     <string name="morphe_custom_branding_icon_entry_12">Original watercolor</string>
     <string name="morphe_custom_branding_icon_entry_13">Original classic</string>
     <string name="morphe_custom_branding_icon_entry_14">Original retro TV</string>
-    <string name="morphe_custom_branding_name_entry_2" translatable="false">YouTube Morphe</string>
-    <string name="morphe_custom_branding_name_entry_3" translatable="false">YT Morphe</string>
+    <string name="morphe_custom_branding_name_entry_2" translatable="false">YouTube Ibrahim</string>
+    <string name="morphe_custom_branding_name_entry_3" translatable="false">YT Ibrahim</string>
     <string name="morphe_custom_branding_name_entry_4" translatable="false">YT</string>
 
     <!-- layout.branding.header.changeHeaderPatch -->
     <string name="morphe_header_logo_entry_1">Default</string>
     <string name="morphe_header_logo_entry_2">Regular</string>
     <string name="morphe_header_logo_entry_3" translatable="false">Premium</string>
-    <string name="morphe_header_logo_entry_4" translatable="false">Morphe</string>
+    <string name="morphe_header_logo_entry_4" translatable="false">Ibrahim</string>
     <!-- Translations should match the language used in 'morphe_custom_branding_icon_entry_7'. -->
     <string name="morphe_header_logo_entry_5">Custom</string>
 
@@ -762,7 +762,7 @@ To access Settings, enable the Settings button via Navigation → Toolbar → Sh
     <string name="morphe_navigation_bar_style_entry_4">Opaque</string>
     <string name="morphe_navigation_bar_style_user_dialog_message">This style may not be supported by your device or YouTube version, and can cause layout issues or crashes</string>
     <string name="morphe_show_search_button_title">Show Search button</string>
-    <string name="morphe_show_settings_button_type_summary">When enabled, tap opens Morphe settings and long press opens YouTube settings, disable to swap</string>
+    <string name="morphe_show_settings_button_type_summary">When enabled, tap opens Ibrahim settings and long press opens YouTube settings, disable to swap</string>
     <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
     <string name="morphe_show_watch_later_button_title">Show Watch later button</string>
     <string name="morphe_swap_create_with_notifications_button_title">Swap Create button with Notifications button</string>
@@ -1219,13 +1219,13 @@ Changes include:
     <string name="morphe_native_queue_thumbnail_button_summary">A queue button is shown on the thumbnails of feed videos. Tapping it adds the video to the end of the queue, and tapping and holding it plays the video next</string>
     <string name="morphe_native_queue_thumbnail_swap_actions_title">Swap thumbnail queue actions</string>
     <string name="morphe_native_queue_thumbnail_swap_actions_summary">Tapping the queue button plays the video next, and tapping and holding it adds the video to the end of the queue</string>
-    <string name="morphe_queue_flyout_title">Add to Morphe queue</string>
+    <string name="morphe_queue_flyout_title">Add to Ibrahim queue</string>
     <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
     <string name="morphe_queue_type_title">Play next in queue type</string>
     <string name="morphe_queue_type_entry_1">Default</string>
     <string name="morphe_queue_type_entry_2">Native queue</string>
-    <string name="morphe_queue_type_entry_3">Morphe queue</string>
-    <string name="morphe_queue_type_entry_4">Morphe queue client side</string>
+    <string name="morphe_queue_type_entry_3">Ibrahim queue</string>
+    <string name="morphe_queue_type_entry_4">Ibrahim queue client side</string>
 
     <!-- layout.formfactor.changeFormFactorPatch -->
     <string name="morphe_change_form_factor_title">Device layout</string>
@@ -1482,7 +1482,7 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <string name="morphe_hide_comments_preview_comment_summary">Hides the comment preview under the video before opening the comments section</string>
     <string name="morphe_hide_comments_preview_comment_cards_title">Hide preview comment cards</string>
     <string name="morphe_hide_comments_preview_comment_cards_summary">Hides the sliding cards and page indicator displayed on the comments button</string>
-    <string name="morphe_hide_comments_preview_comment_hidden">Comment hidden by Morphe…</string>
+    <string name="morphe_hide_comments_preview_comment_hidden">Comment hidden by Ibrahim…</string>
     <string name="morphe_hide_comments_section_title">Hide comments section</string>
     <string name="morphe_hide_comments_section_in_home_feed_title">Hide comments section in Home feed</string>
     <string name="morphe_hide_comments_topics_title">Hide \'Topics\'</string>
@@ -2127,8 +2127,8 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_splash_screen_duration_title">Startup animation duration</string>
     <string name="morphe_splash_screen_duration_summary">How long the glow animation plays. Tap the animation to skip it</string>
     <string name="morphe_splash_screen_style_entry_6">Glow</string>
-    <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-    <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+    <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+    <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
     <string name="morphe_splash_screen_style_glow_not_supported">Glow splash screen is not supported by this device</string>
     <string name="morphe_theme_color_change_foreground_title">Change foreground color</string>
     <string name="morphe_theme_color_change_foreground_summary">Use the theme color for text and icons</string>
@@ -2396,7 +2396,7 @@ The list is downloaded from GitHub and videos are filtered on your device"</stri
 
     <!-- misc.settings.settingsPatch -->
     <string name="morphe_native_snackbar_title">Show messages in YouTube snackbar</string>
-    <string name="morphe_native_snackbar_summary">Morphe messages, such as the confirmation of a player button, are shown in the YouTube snackbar instead of a popup</string>
+    <string name="morphe_native_snackbar_summary">Ibrahim messages, such as the confirmation of a player button, are shown in the YouTube snackbar instead of a popup</string>
     <string name="morphe_restore_old_settings_menus_title">Restore old YouTube settings screen</string>
     <string name="morphe_settings_screen_07_seekbar_title">Seekbar</string>
     <string name="morphe_seekbar_screen_summary">Customize the appearance and behavior of the video progress bar</string>
