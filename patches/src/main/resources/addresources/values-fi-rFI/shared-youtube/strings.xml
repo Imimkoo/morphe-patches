@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">Animoitu logo, joka näytetään sovelluksen avautuessa käynnistyksen yhteydessä</string>
   <string name="morphe_splash_screen_style_entry_1">Pois käytöstä</string>
   <string name="morphe_splash_screen_style_entry_2">Väri</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe Color</string>
+  <string name="morphe_splash_screen_style_entry_3">Ibrahim Color</string>
   <string name="morphe_splash_screen_style_entry_4">Monokromi</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe Monochrome</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim Monochrome</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Käynnistä uudelleen asennuksen viimeistelemiseksi</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Tarkista, että paketin nimi on oikein ja sovellus on asennettu"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Mukautettu</string>
   <string name="morphe_custom_branding_icon_entry_1">Alkuperäinen</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe musta</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe tumma</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe vaalea</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim musta</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim tumma</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim vaalea</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe vaalea</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim vaalea</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe musta</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim musta</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Mukautettu</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Tämä vaihtaa sovellusvalikossa näkyvän kuvakkeen.
@@ -109,9 +109,9 @@ Vaihtaaksesi kuvakkeen kaikkialla, paikkaa uudelleen ja muuta 'Sovelluskuvake'-p
   <string name="morphe_custom_branding_notification_icon_title">Ilmoituksen kuvake</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">Pieni kuvake tilapalkissa ja ilmoituksissa</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Sovelluksen kuvakkeen vaihtaminen</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe musta</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim musta</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe-huomautus</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Ibrahim-huomautus</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Katseluhistoriaasi ei tallenneta.&lt;br&gt;&lt;br&gt;Tämä johtuu todennäköisesti DNS-mainostenestosta tai verkkovälityspalvelimesta.&lt;br&gt;&lt;br&gt;Korjaa ongelma lisäämällä &lt;b&gt;s.youtube.com&lt;/b&gt; sallittujen listalle tai kytke kaikki DNS-estot ja välityspalvelimet pois päältä</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Naamioi videovirrat</string>
@@ -210,7 +210,7 @@ Kirjaudu sisään painamalla alta Jatka-painiketta"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Kirjautuminen onnistui</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Tunnistautuminen tallennettu
 
-• Morphe-asetuksesi tuonti/vienti ei sisällä Android VR -tunnistautumista
+• Ibrahim-asetuksesi tuonti/vienti ei sisällä Android VR -tunnistautumista
 • Jos tätä sovellusta ei käytetä 6 kuukauteen, Google poistaa tämän tunnistautumisen
 • Sinun on kirjauduttava uudelleen sisään, jos vaihdat Google-salasanasi tai poistat tämän laitteen rekisteröinnin Google-asetuksistasi"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Kirjaudu sisään verkossa</string>
@@ -230,7 +230,7 @@ Kirjaudu sisään painamalla alta Jatka-painiketta"</string>
 Kirjautuaksesi paina alla olevaa Jatka-painiketta"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Kirjautuminen tallennettu
 
-• Morphe-asetuksesi eivät tuo/vie YouTube-verkkosivuston kirjautumisia
+• Ibrahim-asetuksesi eivät tuo/vie YouTube-verkkosivuston kirjautumisia
 • Jos Google lopettaa istunnon, videot toistetaan kirjautumatta, kunnes kirjaudut uudelleen
 • Uloskirjautuminen kirjauttaa tämän laitteen myös ulos YouTube-verkkosivustolta"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Web-kirjautuminen vanhentui, yritä kirjautua uudelleen</string>

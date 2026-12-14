@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">Анимированный логотип, который отображается при запуске приложения</string>
   <string name="morphe_splash_screen_style_entry_1">Выключено</string>
   <string name="morphe_splash_screen_style_entry_2">Цветной</string>
-  <string name="morphe_splash_screen_style_entry_3">Цвет Morphe</string>
+  <string name="morphe_splash_screen_style_entry_3">Цвет Ibrahim</string>
   <string name="morphe_splash_screen_style_entry_4">Монохромный</string>
-  <string name="morphe_splash_screen_style_entry_5">Монохромный Morphe</string>
+  <string name="morphe_splash_screen_style_entry_5">Монохромный Ibrahim</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Перезапустите для завершения настройки</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Second \"item\" text"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Пользовательское</string>
   <string name="morphe_custom_branding_icon_entry_1">Оригинальная</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe чёрный</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe тёмный</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe светлый</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim чёрный</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim тёмный</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim светлый</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe светлый</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim светлый</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe чёрный</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim чёрный</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Пользовательский</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Это изменит значок приложения на рабочем столе.
@@ -109,9 +109,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_notification_icon_title">Значок уведомления</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">Маленькая иконка в строке состояния и уведомлениях</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Соответствие значку приложения</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Уведомление Morphe</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Уведомление Ibrahim</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Ваша история просмотра не сохраняется.&lt;br&gt;&lt;br&gt; Вероятнее всего это вызвано DNS блокировщиком рекламы или сетевым прокси.&lt;br&gt;&lt;br&gt; Чтобы это исправить, добавьте &lt;b&gt;s.youtube.com&lt;/b&gt; в белый список блокировщика рекламы или отключите все блокировщики DNS и прокси</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Подмена видеопотоков</string>
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Вход выполнен успешно</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Аутентификация сохранена
 
-• В настройках Morphe не будет импортироваться/экспортироваться аутентификация Android VR
+• В настройках Ibrahim не будет импортироваться/экспортироваться аутентификация Android VR
 • Если это приложение не будет использоваться в течение 6 месяцев, Google удалит эту аутентификацию
 • Вам нужно будет снова войти, если вы измените пароль Google или отмените регистрацию этого устройства в настройках Google"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Вход через веб-интерфейс</string>
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 Чтобы войти в систему, нажмите \"Продолжить\" ниже"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Вход сохранен
 
-• Настройки Morphe не импортируют и не экспортируют данные входа на сайте YouTube
+• Настройки Ibrahim не импортируют и не экспортируют данные входа на сайте YouTube
 • Если Google завершит сеанс, видео будут воспроизводиться без авторизации до следующего входа
 • Выход из системы также приведет к выходу с этого устройства из аккаунта на сайте YouTube"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Срок действия веб-сессии истек, попробуйте войти снова</string>

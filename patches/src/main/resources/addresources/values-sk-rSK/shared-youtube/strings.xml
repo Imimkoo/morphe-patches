@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">Animované logo zobrazené počas otvárania aplikácie pri spustení</string>
   <string name="morphe_splash_screen_style_entry_1">Vypnutý</string>
   <string name="morphe_splash_screen_style_entry_2">Farebná</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe Farba</string>
+  <string name="morphe_splash_screen_style_entry_3">Ibrahim Farba</string>
   <string name="morphe_splash_screen_style_entry_4">Monochromatické</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe Monochromatický</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim Monochromatický</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Reštartujte aplikáciu, aby sa dokončila konfigurácia</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Skontrolujte, či je názov balíka správny a či je aplikácia nainštalovaná
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Vlastný</string>
   <string name="morphe_custom_branding_icon_entry_1">Pôvodná</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe čierna</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe tmavá</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe svetlá</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim čierna</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim tmavá</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim svetlá</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe hra svetlá</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim hra svetlá</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe hra čierna</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim hra čierna</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Vlastná</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Toto zmení ikonu zobrazenú vo vašom spúšťači aplikácií.
@@ -109,9 +109,9 @@ Ak chcete zmeniť ikonu všade, znova aplikujte záplatu a zmeňte možnosť zá
   <string name="morphe_custom_branding_notification_icon_title">Ikona upozornenia</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">Malá ikona v stavovom riadku a oznámeniach</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Zhodné s ikonou aplikácie</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe hra</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim hra</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Upozornenie Morphe</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Upozornenie Ibrahim</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Vaša história sledovania sa neukladá.&lt;br&gt;&lt;br&gt;Toto je s najväčšou pravdepodobnosťou spôsobené DNS blokovačom reklám alebo sieťovým proxy.&lt;br&gt;&lt;br&gt;Ak to chcete vyriešiť, pridajte &lt;b&gt;s.youtube.com&lt;/b&gt; do whitelistu alebo vypnite všetky DNS blokovače a proxy servery</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Falšovanie toku videa</string>
@@ -210,7 +210,7 @@ Ak sa chcete prihlásiť, stlačte tlačidlo Pokračovať"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Prihlásenie úspešné</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Overenie uložené
 
-• Nastavenia Morphe nebudú importovať/exportovať overenie pre Android VR
+• Nastavenia Ibrahim nebudú importovať/exportovať overenie pre Android VR
 • Po 6 mesiacoch od posledného použitia tejto aplikácie Google odstráni toto overenie
 • Budete sa musieť znova prihlásiť, ak zmeníte svoje heslo Google alebo zrušíte registráciu tohto zariadenia v nastaveniach Google"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Web prihlásenie</string>
@@ -230,7 +230,7 @@ Ak sa chcete prihlásiť, stlačte tlačidlo Pokračovať"</string>
 Ak sa chcete prihlásiť, stlačte nižšie tlačidlo Pokračovať"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Prihlásenie bolo uložené
 
-• Nastavenia aplikácie Morphe nebudú importovať/exportovať prihlásenie na webovú stránku YouTube
+• Nastavenia aplikácie Ibrahim nebudú importovať/exportovať prihlásenie na webovú stránku YouTube
 • Ak Google prihlásenie ukončí, videá sa budú prehrávať bez prihlásenia, kým sa znova prihlásite
 • Odhlásenie tiež odhlási toto zariadenie z webovej stránky YouTube"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Platnosť webového prihlásenia vypršala, skúste sa znova prihlásiť</string>

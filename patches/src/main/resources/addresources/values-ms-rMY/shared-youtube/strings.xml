@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">Logo beranimasi yang dipaparkan semasa aplikasi dibuka semasa pelancaran</string>
   <string name="morphe_splash_screen_style_entry_1">Dilumpuhkan</string>
   <string name="morphe_splash_screen_style_entry_2">Warna</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe Berwarna</string>
+  <string name="morphe_splash_screen_style_entry_3">Ibrahim Berwarna</string>
   <string name="morphe_splash_screen_style_entry_4">Monokrom</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe Monokrom</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim Monokrom</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Mulakan semula untuk menghabiskan penyediaan</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Sahkan nama pakej adalah betul dan aplikasi telah dipasang"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Tersuai</string>
   <string name="morphe_custom_branding_icon_entry_1">Asal</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe hitam</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe gelap</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe cerah</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim hitam</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim gelap</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim cerah</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe play light</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim play light</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe play hitam</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim play hitam</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Tersuai</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Ini mengubah ikon yang dipaparkan dalam pelancar aplikasi anda.
@@ -109,9 +109,9 @@ Untuk mengubah ikon di semua tempat, tampal semula dan ubah pilihan tampalan 'Ik
   <string name="morphe_custom_branding_notification_icon_title">Ikon pemberitahuan</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">Ikon kecil dalam bar status dan pemberitahuan</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Padankan ikon aplikasi</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Notis Morphe</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Notis Ibrahim</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Sejarah tontonan anda tidak disimpan.&lt;br&gt;&lt;br&gt;Ini kemungkinan besar disebabkan oleh penyekat iklan DNS atau proksi rangkaian.&lt;br&gt;&lt;br&gt;Untuk membetulkannya, senarai putih &lt;b&gt;s.youtube.com&lt;/b&gt; atau matikan semua penyekat DNS dan proksi</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Tiru penstriman video</string>
@@ -210,7 +210,7 @@ Untuk log masuk, tekan teruskan di bawah"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Berjaya log masuk</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Pengesahan disimpan
 
-• Tetapan Morphe anda tidak akan mengimport/mengeksport pengesahan Android VR
+• Tetapan Ibrahim anda tidak akan mengimport/mengeksport pengesahan Android VR
 • Jika aplikasi ini tidak digunakan selama 6 bulan, Google akan membuang pengesahan ini
 • Anda perlu log masuk semula jika anda menukar kata laluan Google anda atau menyahdaftar peranti ini daripada tetapan Google anda"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Log masuk Web</string>
@@ -230,7 +230,7 @@ Untuk log masuk, tekan teruskan di bawah"</string>
 Untuk log masuk, tekan teruskan di bawah"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Log masuk disimpan
 
-• Tetapan Morphe anda tidak akan mengimport/mengeksport log masuk laman web YouTube
+• Tetapan Ibrahim anda tidak akan mengimport/mengeksport log masuk laman web YouTube
 • Jika Google menamatkan log masuk, video akan dimainkan tanpa log masuk sehingga anda log masuk semula
 • Log keluar juga akan mengeluarkan peranti ini daripada laman web YouTube"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Log masuk web tamat tempoh, cuba log masuk semula</string>

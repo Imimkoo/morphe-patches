@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">Ilogo ehambayo ebonakala ngenkathi uhlelo luvulwa ukusungula</string>
   <string name="morphe_splash_screen_style_entry_1">Idisayizelwe</string>
   <string name="morphe_splash_screen_style_entry_2">Umbala</string>
-  <string name="morphe_splash_screen_style_entry_3">Imibala ye-Morphe</string>
+  <string name="morphe_splash_screen_style_entry_3">Imibala ye-Ibrahim</string>
   <string name="morphe_splash_screen_style_entry_4">Okumnyama nokumhlophe</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe Monochrome</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim Monochrome</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Qala kabusha ukuze uqedele ukusetha</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Qinisekisa ukuthi igama lepakeji lilungile nokuthi i-app ifakiwe"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Okuhleliwe</string>
   <string name="morphe_custom_branding_icon_entry_1">Okokuqala</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe omnyama</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe omnyama kakhulu</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe okhanyayo</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim omnyama</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim omnyama kakhulu</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim okhanyayo</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Ukudlala okukhanyayo kwe-Morphe</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ukudlala okukhanyayo kwe-Ibrahim</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe play black</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim play black</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Okwiqondiswe</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Lokhu kushintsha i-icon ebonakala ku-app launcher yakho.
@@ -109,9 +109,9 @@ Ukuze ushintshe i-icon yonke indawo, patch futhi ushintshe i-option ye-patch eth
   <string name="morphe_custom_branding_notification_icon_title">Ikhona lezaziso</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">I-icon encane kubala lwezimo kanye nezaziso</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Fanisa i-icon yohlelo</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Isaziso seMorphe</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Isaziso seIbrahim</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Umlando wakho wokubuka awugcinwa.&lt;br&gt;&lt;br&gt;Lokhu kudalwa kakhulu yi-DNS ad blocker noma i-network proxy.&lt;br&gt;&lt;br&gt;Ukuze ukulungise lokhu, faka i-&lt;b&gt;s.youtube.com&lt;/b&gt; ohwelwini lwezinto ezivumelekile noma ucishe zonke izivimbi ze-DNS nama-proxies</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Lingisa ama-stream evidiyo</string>
@@ -210,7 +210,7 @@ Ukuze ungene, cindezela uqhubeke ngezansi"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Ungene ngempumelelo</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Ukuqinisekisa kugcinwe
 
-• Izilungiselelo zakho zeMorphe ngeke zingenise/zikhiphe ukuqinisekisa kwe-Android VR
+• Izilungiselelo zakho zeIbrahim ngeke zingenise/zikhiphe ukuqinisekisa kwe-Android VR
 • Uma lolu hlelo lungasetshenziswa iminyaka eyi-6, i-Google izosusa lokuqinisekisa
 • Kuzodingeka ungene futhi uma ushintsha ipasiwedi lakho loku-Google noma ususa leli kifu ezilungiselelweni zakho ze-Google"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Ukungena kuwebhu</string>
@@ -230,7 +230,7 @@ Ukuze ungene, cindezela uqhubeke ngezansi"</string>
 Ukuze ungene, press qhubeka ngezansi"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Ukungena kugcinwe
 
-• Izilungiselelo zakho ze-Morphe ngeke zifake/zikhiphe ukungena kuwebhusayithi ye-YouTube
+• Izilungiselelo zakho ze-Ibrahim ngeke zifake/zikhiphe ukungena kuwebhusayithi ye-YouTube
 • Uma i-Google iqeda ukungena, amavidiyo adlalwa ungangenile kuze kube yilapho ungena futhi
 • Ukuphuma kuphuma futhi leli device kuwebhusayithi ye-YouTube"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Ukungena kuwebu kuphelelwe isikhathi, zama ukungena futhi</string>

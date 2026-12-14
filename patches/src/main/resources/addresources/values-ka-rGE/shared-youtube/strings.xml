@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">ანიმირებული ლოგო, რომელიც ჩნდება აპლიკაციის გაშვებისას</string>
   <string name="morphe_splash_screen_style_entry_1">გამორთული</string>
   <string name="morphe_splash_screen_style_entry_2">ფერი</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe ფერადი</string>
+  <string name="morphe_splash_screen_style_entry_3">Ibrahim ფერადი</string>
   <string name="morphe_splash_screen_style_entry_4">მონოქრომული</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe მონოქრომული</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim მონოქრომული</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">გადატვირთეთ კონფიგურაციის დასასრულებლად</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Second \"item\" text"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">საკუთარი</string>
   <string name="morphe_custom_branding_icon_entry_1">ორიგინალი</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe black</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe dark</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe light</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim black</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim dark</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim light</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe play light</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim play light</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe play black</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim play black</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">საკუთარი</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"ეს ცვლის აპლიკაციების გამშვებში გამოჩენილ ხატულას.
@@ -109,9 +109,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_notification_icon_title">შეტყობინების ხატულა</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">პატარა ხატულა სტატუსბარსა და შეტყობინებებში</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">გაზიარების ბმულების შეცვლა youtu.be-ით</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe-ის შეტყობინება</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Ibrahim-ის შეტყობინება</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">თქვენი ნახვის ისტორია არ ინახება.&lt;br&gt;&lt;br&gt;ეს, სავარაუდოდ, გამოწვეულია DNS რეკლამის ბლოკირებით ან ქსელური პროქსით.&lt;br&gt;&lt;br&gt;ამის გამოსასწორებლად, დაამატეთ &lt;b&gt;s.youtube.com&lt;/b&gt; თეთრ სიაში ან გამორთეთ ყველა DNS ბლოკერი და პროქსი</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">ვიდეო ნაკადების იმიტაცია</string>
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">ავტორიზაცია წარმატებით დასრულდა</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"ავთენტიფიკაცია შენახულია
 
-• თქვენი Morphe-ის პარამეტრები არ მოახდენს Android VR ავთენტიფიკაციის იმპორტს/ექსპორტს
+• თქვენი Ibrahim-ის პარამეტრები არ მოახდენს Android VR ავთენტიფიკაციის იმპორტს/ექსპორტს
 • თუ ეს აპლიკაცია 6 თვის განმავლობაში არ იქნება გამოყენებული, Google წაშლის ამ ავთენტიფიკაციას
 • დაგჭირდებათ ხელახლა ავტორიზაცია, თუ შეცვლით Google-ის პაროლს ან წაშლით ამ მოწყობილობას თქვენი Google-ის პარამეტრებიდან"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">ვებ-ავტორიზაცია</string>
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 ავტორიზაციისთვის დააჭირეთ ქვემოთ მოცემულ ღილაკს „გაგრძელება\""</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"ავტორიზაცია შენახულია
 
-• Morphe-ის პარამეტრები არ მოახდენს YouTube-ის ვებსაიტზე ავტორიზაციის იმპორტს/ექსპორტს
+• Ibrahim-ის პარამეტრები არ მოახდენს YouTube-ის ვებსაიტზე ავტორიზაციის იმპორტს/ექსპორტს
 • თუ Google გათიშავს ავტორიზაციას, ვიდეოები ჩაირთვება ავტორიზაციის გარეშე, სანამ ხელახლა არ გაივლით ავტორიზაციას
 • სისტემიდან გამოსვლა ასევე გამოსვლის ამ მოწყობილობას YouTube-ის ვებსაიტიდან"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">ვებ-ავტორიზაციის ვადა ამოიწურა, სცადეთ ხელახლა ავტორიზაცია</string>

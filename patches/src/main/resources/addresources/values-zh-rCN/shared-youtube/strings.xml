@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">应用启动时显示的动画图标</string>
   <string name="morphe_splash_screen_style_entry_1">已禁用</string>
   <string name="morphe_splash_screen_style_entry_2">颜色</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe 彩色</string>
+  <string name="morphe_splash_screen_style_entry_3">Ibrahim 彩色</string>
   <string name="morphe_splash_screen_style_entry_4">单色</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe 单色</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim 单色</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">重启以完成设置</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Second \"item\" text"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">自定义</string>
   <string name="morphe_custom_branding_icon_entry_1">原始</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe 黑色</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe 深色</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe 暗色调</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim 黑色</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim 深色</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim 暗色调</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe 玩转光影</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim 玩转光影</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe 玩转黑色</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim 玩转黑色</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">自定义</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"这会更改应用启动器中显示的图标。
@@ -109,9 +109,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_notification_icon_title">通知图标</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">状态栏和通知中的小图标</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">匹配应用图标</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe 玩乐</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim 玩乐</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe 通知</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Ibrahim 通知</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">您的观看历史记录未保存。&lt;br&gt;&lt;br&gt;这很可能是由 DNS 广告拦截器或网络代理造成的。&lt;br&gt;&lt;br&gt;要解决此问题，请将 &lt;b&gt;s.youtube.com&lt;/b&gt; 添加到白名单或关闭所有 DNS 广告拦截器和代理</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">欺骗视频流</string>
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">登录成功</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"身份验证保存成功
 
-• 您的 Morphe 设置将无法导出/导入 Android VR 认证
+• 您的 Ibrahim 设置将无法导出/导入 Android VR 认证
 • 长期未使用时，该认证可能被 Google 移除
 • 更改 Google 密码或在 Google 设置中注销本设备后，需重新登录"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">网页登录</string>
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 如需登录，请点击下方继续"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"登录已保存
 
-• 您的 Morphe 设置不会导入/导出 YouTube 网站的登录状态
+• 您的 Ibrahim 设置不会导入/导出 YouTube 网站的登录状态
 • 如果 Google 终止登录，在您再次登录之前，视频将以退出登录状态播放
 • 退出登录同时也会将此设备从 YouTube 网站退出登录"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">网页登录已过期，请尝试重新登录</string>

@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">Анимираното лого што се прикажува додека апликацијата се отвора при стартувањето</string>
   <string name="morphe_splash_screen_style_entry_1">Оневозможено</string>
   <string name="morphe_splash_screen_style_entry_2">Боја</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe боја</string>
+  <string name="morphe_splash_screen_style_entry_3">Ibrahim боја</string>
   <string name="morphe_splash_screen_style_entry_4">Монохромски</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe монохромски</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim монохромски</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Рестартирај за да завршиш со поставување</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Second \"item\" text"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Прилагодено</string>
   <string name="morphe_custom_branding_icon_entry_1">Оригинално</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe црно</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe темно</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe светло</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim црно</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim темно</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim светло</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe play светло</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim play светло</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe play црно</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim play црно</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Прилагодено</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Ова ја менува иконата прикажана во вашиот помагач за апликации.
@@ -109,9 +109,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_notification_icon_title">Икона за известување</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">Малата икона во лентата за статус и известувањата</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Усогласување со икона на апликацијата</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Известување на Morphe</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Известување на Ibrahim</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Вашата историја на гледање не се зачувува.&lt;br&gt;&lt;br&gt;Ова најверојатно е предизвикано од DNS блокирач на реклами или мрежен прокси.&lt;br&gt;&lt;br&gt;За да го поправите ова, додајте го &lt;b&gt;s.youtube.com&lt;/b&gt; на белата листа или исклучете ги сите DNS блокирачи и прокси-сервери</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Лажирај видео стримови</string>
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Успешно најавен</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Одобрувањето е зачувано
 
-• Вашите поставки на Morphe нема да ги зачуваат одобрувањата за Android VR.
+• Вашите поставки на Ibrahim нема да ги зачуваат одобрувањата за Android VR.
 • Ако оваа апликација не се користи 6 месеци, Google ќе го отстрани ова одобрување.
 • Ќе треба повторно да се најавите ако ја промените вашата Google лозинка или го откажете овој уред од вашите поставки на Google."</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Пријавување преку веб</string>
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 За да се пријавите, притиснете „Продолжи“ подолу"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Пријавата е зачувана
 
-• Вашите поставки во Morphe нема да ги увезат/извезат пријавата на веб-страницата на YouTube
+• Вашите поставки во Ibrahim нема да ги увезат/извезат пријавата на веб-страницата на YouTube
 • Ако Google ја прекине пријавата, видеата ќе се репродуцираат без најава додека повторно не се најавите
 • Одјавувањето исто така го одјавува овој уред од веб-страницата на YouTube"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Пријавата на веб-страницата е истечена, обидете се повторно да се најавите</string>

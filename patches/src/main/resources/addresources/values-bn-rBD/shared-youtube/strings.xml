@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">অ্যাপটি চালু হওয়ার সময় প্রদর্শিত অ্যানিমেটেড লোগো</string>
   <string name="morphe_splash_screen_style_entry_1">বন্ধ রাখুন</string>
   <string name="morphe_splash_screen_style_entry_2">রং</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe কালার</string>
+  <string name="morphe_splash_screen_style_entry_3">Ibrahim কালার</string>
   <string name="morphe_splash_screen_style_entry_4">মনোক্রোম</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe মনোক্রোম</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim মনোক্রোম</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">সেটআপ সম্পন্ন করতে রিস্টার্ট করুন</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Second \"item\" text"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">কাস্টম</string>
   <string name="morphe_custom_branding_icon_entry_1">মূল</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe কালো</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe গাঢ়</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe হালকা</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim কালো</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim গাঢ়</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim হালকা</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe প্লে লাইট</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim প্লে লাইট</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe প্লে ব্ল্যাক</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim প্লে ব্ল্যাক</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">কাস্টম</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"এটি আপনার অ্যাপ লঞ্চারে প্রদর্শিত আইকনটি পরিবর্তন করে।
@@ -109,9 +109,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_notification_icon_title">নোটিফিকেশন আইকন</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">স্ট্যাটাস বার এবং নোটিফিকেশনের ছোট আইকন</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">অ্যাপ আইকন মেলান</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe প্লে</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim প্লে</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe নোটিশ</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Ibrahim নোটিশ</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">আপনার দেখার ইতিহাস সংরক্ষিত হচ্ছে না।&lt;br&gt;&lt;br&gt;এটি সম্ভবত DNS অ্যাড ব্লকার অথবা নেটওয়ার্ক প্রক্সির কারণে।&lt;br&gt;&lt;br&gt;এটি ঠিক করার জন্য, &lt;b&gt;s.youtube.com&lt;/b&gt; সাদা তালিকাভুক্ত করুন অথবা সকল DNS ব্লকার এবং প্রক্সি বন্ধ করুন</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">ভিডিও স্ট্রিম স্পুফ করুন</string>
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">সফলভাবে সাইন ইন করা হয়েছে</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"প্রমাণীকরণ সংরক্ষিত হয়েছে
 
-• আপনার Morphe সেটিংস অ্যান্ড্রয়েড ভিআর প্রমাণীকরণ আমদানি / রফতানি করবে না
+• আপনার Ibrahim সেটিংস অ্যান্ড্রয়েড ভিআর প্রমাণীকরণ আমদানি / রফতানি করবে না
 • যদি এই অ্যাপটি ৬ মাসের জন্য অব্যবহৃত থাকে তাহলে গুগল এই প্রমাণীকরণ সরিয়ে দেবে
 • যদি আপনি আপনার গুগল পাসওয়ার্ড পরিবর্তন করেন বা আপনার গুগল সেটিংস থেকে এই ডিভাইসের নিবন্ধন বাতিল করেন তাহলে আপনাকে আবার সাইন ইন করতে হবে"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">ওয়েব সাইন ইন</string>
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 সাইন ইন করতে, নিচে কন্টিনিউ প্রেস করুন"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"সাইন-ইন সংরক্ষিত হয়েছে
 
-• আপনার Morphe সেটিংস YouTube ওয়েবসাইটের সাইন-ইন ইমপোর্ট/এক্সপোর্ট করবে না
+• আপনার Ibrahim সেটিংস YouTube ওয়েবসাইটের সাইন-ইন ইমপোর্ট/এক্সপোর্ট করবে না
 • যদি Google সাইন-ইন শেষ করে দেয়, তবে আপনি পুনরায় সাইন ইন না করা পর্যন্ত ভিডিওগুলো সাইন-আউট অবস্থায় চলবে
 • সাইন-আউট করলে এই ডিভাইসটি YouTube ওয়েবসাইট থেকেও সাইন-আউট হয়ে যাবে"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">ওয়েব সাইন ইন মেয়াদোত্তীর্ণ হয়েছে, পুনরায় সাইন ইন করার চেষ্টা করুন</string>

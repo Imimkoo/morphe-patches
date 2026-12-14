@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">Тиркеме иштей баштаганда көрсөтүлгөн анимацияланган логотип</string>
   <string name="morphe_splash_screen_style_entry_1">Иштен чыгарылган</string>
   <string name="morphe_splash_screen_style_entry_2">Түсү</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe түсү</string>
+  <string name="morphe_splash_screen_style_entry_3">Ibrahim түсү</string>
   <string name="morphe_splash_screen_style_entry_4">Монохромдук</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe Monochrome</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim Monochrome</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Орнотууну бүтүрүү үчүн кайра баштаңыз</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Second \"item\" text"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Ыйыкталган</string>
   <string name="morphe_custom_branding_icon_entry_1">Түп нускасы</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe кара</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe коңуру</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe ачык</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim кара</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim коңуру</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim ачык</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe play light</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim play light</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe play black</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim play black</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Ыйыкталган</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Бул сиздин тиркеме иштеткичиңизде көрсөтүлгөн белгини өзгөртөт.
@@ -109,9 +109,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_notification_icon_title">Билдирүүнүн белгиси</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">Статус панелиндеги жана билдирүүлөрдөгү кичинекей айкон</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Тиркеменин белгисине ылайыкташтыруу</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe билдирүүсү</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Ibrahim билдирүүсү</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Сиздин көрүү тарыхыңыз сакталбай жатат.&lt;br&gt;&lt;br&gt;Бул, кыязы, DNS жарнама бөгөттөөчүсү же тармактык прокси-серверден улам болушу мүмкүн.&lt;br&gt;&lt;br&gt;Муну оңдоо үчүн &lt;b&gt;s.youtube.com&lt;/b&gt; дарегин ак тизмеге кошуңуз же бардык DNS бөгөттөөчүлөрүн жана прокси-серверлерин өчүрүңүз</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Видео агымдарын имитациялоо</string>
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Ийгиликтүү кирдиңиз</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Авторизация сакталды
 
-• Сиздин Morphe жөндөөлөрүңүз Android VR авторизациясын импорттобойт/экспорттобойт
+• Сиздин Ibrahim жөндөөлөрүңүз Android VR авторизациясын импорттобойт/экспорттобойт
 • Эгер бул колдонмо 6 ай бою колдонулбаса, Google бул авторизацияны өчүрөт
 • Эгер сиз Google сырсөзүн өзгөртсөңүз же бул түзмөктү Google жөндөөлөрүнөн алып салсаңыз, кайрадан кирүү керек болот"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Веб-сайт аркылуу кирүү</string>
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 Кирүү үчүн төмөндөгү \"улантуу\" баскычын басыңыз"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Кирүү сакталды
 
-• Сиздин Morphe жөндөөлөрүңүз YouTube веб-сайтындагы кирүүнү импорттобойт/экспорттобойт
+• Сиздин Ibrahim жөндөөлөрүңүз YouTube веб-сайтындагы кирүүнү импорттобойт/экспорттобойт
 • Эгерде Google кирүүнү токтотсо, кайра киргенге чейин видеолор кирбей эле ойнотулат
 • Кирүүдөн чыгуу бул түзмөктү YouTube веб-сайтынан да чыгарат"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Веб-кирүү мөөнөтү бүттү, кайра кирүүгө аракет кылыңыз</string>

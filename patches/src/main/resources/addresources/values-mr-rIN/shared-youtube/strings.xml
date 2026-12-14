@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">ॲप सुरू होताना दिसणारा अ‍ॅनिमेटेड लोगो</string>
   <string name="morphe_splash_screen_style_entry_1">बंद</string>
   <string name="morphe_splash_screen_style_entry_2">रंग</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe कलर</string>
+  <string name="morphe_splash_screen_style_entry_3">Ibrahim कलर</string>
   <string name="morphe_splash_screen_style_entry_4">मोनोक्रोम</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe मोनोक्रोम</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim मोनोक्रोम</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">सेटअप पूर्ण करण्यासाठी रीस्टार्ट करा</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Second \"item\" text"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">सानुकूल</string>
   <string name="morphe_custom_branding_icon_entry_1">मूळ</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe काळा</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim काळा</string>
   <string name="morphe_custom_branding_icon_entry_3">मॉर्फे गडद</string>
   <string name="morphe_custom_branding_icon_entry_4">मॉर्फे फिकट</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe खेळ प्रकाश</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim खेळ प्रकाश</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe खेळ काळा</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim खेळ काळा</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">सानुकूल</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"यामुळे तुमच्या ॲप लाँचरमध्ये दिसणारे आयकॉन बदलते.
@@ -109,7 +109,7 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_notification_icon_title">सूचना चिन्ह</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">स्टेटस बार आणि नोटिफिकेशन्समधील लहान आयकॉन</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">ॲप आयकॉन जुळवा</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe प्ले</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim प्ले</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
   <string name="morphe_check_watch_history_domain_name_dialog_title">मॉर्फे सूचना</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">तुमचा वॉच हिस्ट्री सेव्ह केला जात नाही.&lt;br&gt;&lt;br&gt;हे बहुधा DNS ॲड ब्लॉकर किंवा नेटवर्क प्रॉक्सीमुळे झाले आहे.&lt;br&gt;&lt;br&gt;हे ठीक करण्यासाठी, &lt;b&gt;s.youtube.com&lt;/b&gt; व्हाईटलिस्ट करा किंवा सर्व DNS ब्लॉकर आणि प्रॉक्सी बंद करा</string>
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">सक्सेसफुली साइन इन झाले</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"ऑथेंटिकेशन सेव्ह झाले
 
-• तुमचे Morphe सेटिंग्ज Android VR ऑथेंटिकेशन इम्पोर्ट/एक्सपोर्ट करणार नाहीत
+• तुमचे Ibrahim सेटिंग्ज Android VR ऑथेंटिकेशन इम्पोर्ट/एक्सपोर्ट करणार नाहीत
 • जर हे ॲप 6 महिन्यांसाठी वापरले नसेल, तर Google हे ऑथेंटिकेशन काढून टाकेल
 • तुम्ही तुमचे Google पासवर्ड बदलल्यास किंवा तुमच्या Google सेटिंग्जमधून हे डिव्हाइस अनरजिस्टर केल्यास तुम्हाला पुन्हा साइन इन करावे लागेल"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">वेब साइन इन</string>
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 साइन इन करण्यासाठी, खाली 'कंटिन्यू' दाबा"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"साइन-इन सेव्ह केले
 
-• तुमच्या Morphe सेटिंग्ज YouTube वेबसाइट साइन-इन इम्पोर्ट/एक्सपोर्ट करणार नाहीत
+• तुमच्या Ibrahim सेटिंग्ज YouTube वेबसाइट साइन-इन इम्पोर्ट/एक्सपोर्ट करणार नाहीत
 • जर Google ने साइन-इन समाप्त केले, तर तुम्ही पुन्हा साइन इन करेपर्यंत व्हिडिओ साइन आउट होऊन प्ले होतील
 • साइन आउट केल्याने हे डिव्हाइस YouTube वेबसाइटवरून देखील साइन आउट होईल"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">वेब साइन इनची मुदत संपली आहे, कृपया पुन्हा साइन इन करण्याचा प्रयत्न करा</string>

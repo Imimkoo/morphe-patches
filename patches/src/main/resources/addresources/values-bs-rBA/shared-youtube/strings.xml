@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">Animirani logotip koji se prikazuje dok se aplikacija otvara pri pokretanju</string>
   <string name="morphe_splash_screen_style_entry_1">Onemogućeno</string>
   <string name="morphe_splash_screen_style_entry_2">Boja</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe u boji</string>
+  <string name="morphe_splash_screen_style_entry_3">Ibrahim u boji</string>
   <string name="morphe_splash_screen_style_entry_4">Monohromatska</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe monohromski</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim monohromski</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Ponovo pokreni za završetak konfiguracije</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Provjerite je li naziv paketa ispravan i je li aplikacija instalirana"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Prilagođeno</string>
   <string name="morphe_custom_branding_icon_entry_1">Original</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe crna</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe tamna</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe svijetla</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim crna</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim tamna</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim svijetla</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe play svijetla</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim play svijetla</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe play crna</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim play crna</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Prilagođeno</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Ovo mijenja ikonu prikazanu u pokretaču aplikacija.
@@ -109,9 +109,9 @@ Da biste promijenili ikonu svuda, ponovo zakrpite aplikaciju i promijenite opcij
   <string name="morphe_custom_branding_notification_icon_title">Ikona obavještenja</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">Mala ikona u statusnoj traci i obavještenjima</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Usklađivanje s ikonom aplikacije</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe obavještenje</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Ibrahim obavještenje</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Vaša historija gledanja se ne sprema.&lt;br&gt;&lt;br&gt;Ovo je najvjerovatnije uzrokovano DNS blokatorom oglasa ili mrežnim proxyjem.&lt;br&gt;&lt;br&gt;Da biste ovo popravili, dodajte &lt;b&gt;s.youtube.com&lt;/b&gt; na bijelu listu ili isključite sve DNS blokatore i proxyje</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Simuliraj video streamove</string>
@@ -210,7 +210,7 @@ Da biste se prijavili, pritisnite „Nastavi“ ispod"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Uspješno ste se prijavili</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Autentifikacija je sačuvana
 
-• Vaša Morphe postavke neće uvoziti/izvoziti Android VR autentifikaciju
+• Vaša Ibrahim postavke neće uvoziti/izvoziti Android VR autentifikaciju
 • Ako se ova aplikacija ne koristi 6 mjeseci, Google će ukloniti ovu autentifikaciju
 • Morat ćete se ponovo prijaviti ako promijenite svoju Google lozinku ili odjavite ovaj uređaj iz svojih Google postavki"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Web prijava</string>
@@ -230,7 +230,7 @@ Da biste se prijavili, pritisnite „Nastavi“ ispod"</string>
 Za prijavu pritisnite nastavite ispod"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Prijava je sačuvana
 
-• Vaša Morphe postavke neće uvoziti/izvoziti prijavu na YouTube web stranici
+• Vaša Ibrahim postavke neće uvoziti/izvoziti prijavu na YouTube web stranici
 • Ako Google prekine prijavu, videozapisi se reproduciraju bez prijave dok se ponovo ne prijavite
 • Odjava također odjavljuje ovaj uređaj sa YouTube web stranice"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Web prijava je istekaola, pokušajte se ponovo prijaviti</string>

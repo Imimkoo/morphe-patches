@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">Appa abiaritzean agertzen den logotipo animatua</string>
   <string name="morphe_splash_screen_style_entry_1">Desaktibatuta</string>
   <string name="morphe_splash_screen_style_entry_2">Kolorea</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe Kolorea</string>
+  <string name="morphe_splash_screen_style_entry_3">Ibrahim Kolorea</string>
   <string name="morphe_splash_screen_style_entry_4">Monokromoa</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe Monokromoa</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim Monokromoa</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Berrabiarazi konfigurazioa amaitzeko</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Egiaztatu pakete-izena zuzena dela eta aplikazioa instalatuta dagoela"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Pertsonalizatua</string>
   <string name="morphe_custom_branding_icon_entry_1">Jatorrizkoa</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe beltza</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe iluna</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe argia</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim beltza</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim iluna</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim argia</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe play light</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim play light</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe play beltza</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim play beltza</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Pertsonalizatua</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Honek aplikazioaren abiarazlean agertzen den ikonoa aldatzen du.
@@ -109,9 +109,9 @@ Ikonoa leku guztietan aldatzeko, berriro patch-atu eta aldatu 'Aplikazioaren iko
   <string name="morphe_custom_branding_notification_icon_title">Jakinarazpen ikonoa</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">sestu-barran eta jakinarazpenetan agertzen den ikono txikia</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Aplikazioaren ikonoarekin bat etorri</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe oharra</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Ibrahim oharra</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Zure ikusi-historia ez da gordetzen.&lt;br&gt;&lt;br&gt;Hau DNS publizitate-blokeatzaile batek edo sare-proxy batek eragin dezake.&lt;br&gt;&lt;br&gt;Hau konpontzeko, gehitu &lt;b&gt;s.youtube.com&lt;/b&gt; zerrenda zurian edo desaktibatu DNS blokeatzaile eta proxy guztiak</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Bideo-fluxuak imitatu</string>
@@ -210,7 +210,7 @@ Saioa hasteko, sakatu behean jarraitu"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Saioa ongi hasi da</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Autentifikazioa gorde da
 
-• Morphe konfigurazioek ez dute Android VR autentifikazioa inportatu/esportatuko
+• Ibrahim konfigurazioek ez dute Android VR autentifikazioa inportatu/esportatuko
 • Aplikazio hau 6 hilabetez erabili gabe badago, Googlek autentifikazio hau kenduko du
 • Google pasahitza aldatzen baduzu edo gailu hau Google ezarpenetatik kentzen baduzu, berriro saioa hasi beharko duzu"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Web bidean saioa hasi insurgents</string>
@@ -230,7 +230,7 @@ Saioa hasteko, sakatu behean jarraitu"</string>
 Saioa hasteko, sakatu beheko jarraipena"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Sarrera gorde da
 
-• Zure Morphe konfigurazioek ez dute YouTube webguneko sarrera inportatuko/esportatuko
+• Zure Ibrahim konfigurazioek ez dute YouTube webguneko sarrera inportatuko/esportatuko
 • Googlek sarrera amaituta, bideoak saioa hasi gabe joko dira berriro saioa hasi arte
 • Saioa itxilota, gailu honek ere YouTube webguneko saioa itxildu egingo du"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Web sarrera iraungi da, saiatu berriro saioa hasten</string>

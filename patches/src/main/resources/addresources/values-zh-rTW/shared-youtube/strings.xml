@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">應用程式啟動時顯示的動畫標誌</string>
   <string name="morphe_splash_screen_style_entry_1">已停用</string>
   <string name="morphe_splash_screen_style_entry_2">顏色</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe 彩色</string>
+  <string name="morphe_splash_screen_style_entry_3">Ibrahim 彩色</string>
   <string name="morphe_splash_screen_style_entry_4">單色</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe 單色</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim 單色</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">重新啟動以完成設定</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Second \"item\" text"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">自訂</string>
   <string name="morphe_custom_branding_icon_entry_1">原始</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe 黑色</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe 深色</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe 淺色</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim 黑色</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim 深色</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim 淺色</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe 淺色</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim 淺色</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe 黑色</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim 黑色</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">自訂</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"這會變更你的應用程式啟動器中顯示的圖示。
@@ -109,9 +109,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_notification_icon_title">通知圖示</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">狀態列和通知中的小圖標</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">符合應用程式圖示</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe 遊戲</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim 遊戲</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe 通知</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Ibrahim 通知</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">您的觀看記錄未被儲存。&lt;br&gt;&lt;br&gt;這很可能是由 DNS 廣告攔截器或網路代理造成的。&lt;br&gt;&lt;br&gt;若要修正此問題，請將 &lt;b&gt;s.youtube.com&lt;/b&gt; 加入白名單，或關閉所有 DNS 攔截器和代理。</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">偽裝影片串流</string>
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">成功登入</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"驗證已儲存
 
-• 你的 Morphe 設定不會匯入/匯出 Android VR 驗證資訊。
+• 你的 Ibrahim 設定不會匯入/匯出 Android VR 驗證資訊。
 • 如果這個應用程式超過 6 個月未使用，Google 將會移除這個驗證授權。
 • 如果你變更 Google 密碼，或在 Google 設定中取消註冊這個裝置，則需要重新登入。"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">網頁登入</string>
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 若要登入，請按下方繼續"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"登入已儲存
 
-• 您的 Morphe 設定不會匯入/匯出 YouTube 網站的登入資訊
+• 您的 Ibrahim 設定不會匯入/匯出 YouTube 網站的登入資訊
 • 如果 Google 終止登入，在您再次登入前，影片將在未登入狀態下播放
 • 登出同時也會將此裝置從 YouTube 網站登出"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">網頁登入已逾期，請嘗試再次登入</string>
