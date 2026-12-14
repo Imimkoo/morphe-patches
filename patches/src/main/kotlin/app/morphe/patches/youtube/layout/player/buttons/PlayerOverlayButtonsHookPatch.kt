@@ -39,6 +39,9 @@ internal val playerOverlayButtonsHookPatch = patch {
         addPlayerBottomButton(
             "Lapp/morphe/extension/youtube/videoplayer/PlayerOverlayButton;"
         )
+        addPlayerBottomButton(
+            "Lapp/morphe/extension/youtube/videoplayer/IbrahimVideoControlButton;"
+        )
 
         // Buttons of add-on patch bundles, which cannot add a button of their own.
         addPlayerBottomButton(EXTENSION_ADD_ON_API_CLASS_DESCRIPTOR)
