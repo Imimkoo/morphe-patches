@@ -418,6 +418,38 @@ public class SpoofVideoStreamsPatch {
         return SPOOF_VIDEO_STREAMS;
     }
 
+    /** Starts a new video-specific buffer tracking session. */
+    public static void onPlaybackStarted() {
+        if (SPOOF_VIDEO_STREAMS) {
+            SabrReadaheadLimit.onPlaybackStarted();
+        }
+    }
+
+    /** Updates the playback clock used by the SABR buffer telemetry and stability detector. */
+    public static void onPlaybackTime(long positionMs) {
+        if (SPOOF_VIDEO_STREAMS) {
+            SabrReadaheadLimit.onPlaybackTime(positionMs);
+        }
+    }
+
+    /** Stable/low buffer target currently configured, or the upstream target when spoofing is off. */
+    public static long getVideoBufferTargetMs() {
+        return SPOOF_VIDEO_STREAMS ? SabrReadaheadLimit.getConfiguredVideoTargetMs() : -1L;
+    }
+
+    /** Real SABR video media buffered ahead of the current playback position, or -1 if unknown. */
+    public static long getVideoBufferedAheadMs() {
+        return SPOOF_VIDEO_STREAMS ? SabrReadaheadLimit.getBufferedAheadMs() : -1L;
+    }
+
+    public static long getVideoBufferResumeMs(long targetMs) {
+        return SabrReadaheadLimit.getConfiguredVideoResumeMs(targetMs);
+    }
+
+    public static long getVideoBufferStableDurationMs() {
+        return SharedYouTubeSettings.SABR_VIDEO_READAHEAD_STABLE_SECONDS.get() * 1000L;
+    }
+
     /**
      * Injection point.
      * Only invoked when playing a live stream on an Apple client.
