@@ -60,9 +60,8 @@ val disableVideoCodecsPatch = patch(
             """
         )
 
-        // Capture the codec/MIME Android actually accepts during configure().
-        // This is diagnostic-only: if a target player uses a wrapper with no direct call,
-        // decoder creation redirection remains active and playback is not blocked.
+        // Read-only telemetry: call the original MediaCodec.configure() operation,
+        // then record the codec Android actually configured. No decoder is replaced.
         var mediaCodecConfigureHookCount = 0
         MediaCodecConfigureFingerprint.matchAllMethodIndicesForEach { index ->
             val instruction = getInstruction<Instruction>(index)
