@@ -131,7 +131,7 @@ public class MorpheAboutPreference extends Preference {
         html.append("<div class=\"app-logo\">").append(AboutDialogStyle.LOGO).append("</div>");
 
         // Names which part of Morphe this is, as Morphe itself names the manager.
-        html.append("<div><div class=\"app-name\">Morphe</div><div class=\"app-component\">")
+        html.append("<div><div class=\"app-name\">Ibrahim</div><div class=\"app-component\">")
                 .append(getString("morphe_settings_about_component"))
                 .append("</div></div></div>");
 
