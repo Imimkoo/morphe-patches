@@ -30,8 +30,8 @@ private const val EXTENSION_CLASS =
 
 
 val disableVideoCodecsPatch = patch(
-    name = "HDR controls and software AV1 decoder preference",
-    description = "Redirects AV1 MediaCodec creation to a software-only Android decoder when available. Other codecs retain their normal decoder path.",
+    name = "HDR controls and software AV1 capability advertisement",
+    description = "Advertises software AV1 availability to YouTube when present; YouTube and Android retain native format and decoder selection.",
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -60,39 +60,6 @@ val disableVideoCodecsPatch = patch(
             """
         )
 
-        // Intercept the actual MediaCodec construction calls. For AV1, the extension
-        // creates the exact software-only decoder by name and refuses hardware fallback.
-        var mediaCodecCreationHookCount = 0
-        MediaCodecCreateByCodecNameFingerprint.matchAllMethodIndicesForEach { index ->
-            val register = when (val instruction = getInstruction<Instruction>(index)) {
-                is FiveRegisterInstruction -> instruction.registerC
-                is RegisterRangeInstruction -> instruction.startRegister
-                else -> throw IllegalStateException("Unsupported MediaCodec call instruction: ${instruction.opcode}")
-            }
-            mediaCodecCreationHookCount++
-            replaceInstruction(
-                index,
-                "invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->createByCodecName(Ljava/lang/String;)Landroid/media/MediaCodec;"
-            )
-        }
-
-        MediaCodecCreateDecoderByTypeFingerprint.matchAllMethodIndicesForEach { index ->
-            val register = when (val instruction = getInstruction<Instruction>(index)) {
-                is FiveRegisterInstruction -> instruction.registerC
-                is RegisterRangeInstruction -> instruction.startRegister
-                else -> throw IllegalStateException("Unsupported MediaCodec call instruction: ${instruction.opcode}")
-            }
-            mediaCodecCreationHookCount++
-            replaceInstruction(
-                index,
-                "invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->createDecoderByType(Ljava/lang/String;)Landroid/media/MediaCodec;"
-            )
-        }
-
-        check(mediaCodecCreationHookCount > 0) {
-            "Could not locate a MediaCodec decoder creation call in this YouTube version; refusing an AV1 patch without a real decoder hook."
-        }
-
         // Capture the codec/MIME Android actually accepts during configure().
         // This is diagnostic-only: if a target player uses a wrapper with no direct call,
         // decoder creation redirection remains active and playback is not blocked.
@@ -117,25 +84,7 @@ val disableVideoCodecsPatch = patch(
             replaceInstruction(index, replacement)
         }
         check(mediaCodecConfigureHookCount > 0) {
-            "Could not locate a direct MediaCodec.configure() call; background video codec isolation cannot be guaranteed."
-        }
-
-        // Release software AV1 decoders away from YouTube's playback thread when leaving foreground.
-        var mediaCodecReleaseHookCount = 0
-        MediaCodecReleaseFingerprint.matchAllMethodIndicesForEach { index ->
-            val register = when (val instruction = getInstruction<Instruction>(index)) {
-                is FiveRegisterInstruction -> instruction.registerC
-                is RegisterRangeInstruction -> instruction.startRegister
-                else -> return@matchAllMethodIndicesForEach
-            }
-            mediaCodecReleaseHookCount++
-            replaceInstruction(
-                index,
-                "invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->release(Landroid/media/MediaCodec;)V"
-            )
-        }
-        check(mediaCodecReleaseHookCount > 0) {
-            "Could not locate a direct MediaCodec.release() call; asynchronous AV1 release cannot be guaranteed."
+            "Could not locate a direct MediaCodec.configure() call; live codec telemetry cannot be guaranteed."
         }
 
         // Keep HDR capability handling independent of codec selection.
