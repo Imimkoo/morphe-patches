@@ -50,7 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          artifact="$(find patches/build/libs -maxdepth 1 -type f -name '*.jar' -print -quit)"
+          artifact="$(find patches/build/libs -maxdepth 1 -type f -name '*.mpp' -print -quit)"
           test -n "$artifact"
           cp "$artifact" dist/Ibrahim-Official-YouTube-21.35.448.mpp
           unzip -t dist/Ibrahim-Official-YouTube-21.35.448.mpp >/dev/null
