@@ -6,6 +6,7 @@ on:
       - ibrahim/embedded-libvlc-av1-21.35.448
     paths:
       - "extensions/youtube/**"
+      - "extensions/proguard-rules.pro"
       - "gradle/**"
       - "build.gradle.kts"
       - "settings.gradle.kts"
