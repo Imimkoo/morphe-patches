@@ -1,0 +1,86 @@
+name: Inspect Ibrahim LibVLC AV1 Runtime
+
+on:
+  push:
+    branches:
+      - ibrahim/embedded-libvlc-av1-21.35.448
+    paths:
+      - ".github/workflows/inspect_ibrahim_libvlc.yml"
+      - "docs/IBRAHIM_EMBEDDED_LIBVLC_AV1_21.35.448.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    name: Audit VideoLAN ARM64 decoder payload
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Download the exact VideoLAN LibVLC AAR used by Ibrahim Player
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p audit input
+          curl --fail --location --retry 3 \
+            https://repo.maven.apache.org/maven2/org/videolan/android/libvlc-all/3.7.8/libvlc-all-3.7.8.aar \
+            --output input/libvlc-all-3.7.8.aar
+          sha256sum input/libvlc-all-3.7.8.aar | tee audit/aar.sha256
+          unzip -t input/libvlc-all-3.7.8.aar >/dev/null
+          unzip -l input/libvlc-all-3.7.8.aar > audit/aar-file-list.txt
+
+      - name: Extract ARM64 runtime and inspect native decoder modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p audit/aar
+          unzip -q input/libvlc-all-3.7.8.aar -d audit/aar
+          {
+            echo "# Ibrahim Player LibVLC 3.7.8 — ARM64 audit"
+            echo
+            echo "## AAR SHA-256"
+            cat audit/aar.sha256
+            echo
+            echo "## ARM64 native files"
+            find audit/aar -type f | grep -E '(^|/)(arm64-v8a|arm64)/|arm64-v8a' | sort || true
+            echo
+            echo "## Native file sizes"
+            find audit/aar -type f \( -name '*.so' -o -name '*.dat' -o -name '*.vlc' \) -printf '%s %p\\n' | sort -nr || true
+            echo
+            echo "## dav1d / AV1 markers in ARM64 payload"
+            find audit/aar -type f -name '*.so' -print0 | while IFS= read -r -d '' f; do
+              if strings "$f" | grep -Eiq 'dav1d|av1 decoder|AV1'; then
+                echo "### $f"
+                strings "$f" | grep -Ei 'dav1d|av1 decoder|AV1' | head -80 || true
+              fi
+            done
+            echo
+            echo "## ELF dependencies and architecture"
+            find audit/aar -type f -name '*.so' -print0 | while IFS= read -r -d '' f; do
+              file "$f"
+              readelf -d "$f" 2>/dev/null | grep NEEDED || true
+            done
+          } > audit/IBRAHIM_LIBVLC_ARM64_AUDIT.md
+
+          # Preserve the complete AAR and report for reproducible later packaging.
+          cp input/libvlc-all-3.7.8.aar audit/
+          tar -czf audit/ibrahim-libvlc-arm64-payload.tar.gz -C audit/aar .
+          du -h audit/*
+
+      - name: Upload audit report and source runtime
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ibrahim-LibVLC-3.7.8-ARM64-Audit
+          path: |
+            audit/IBRAHIM_LIBVLC_ARM64_AUDIT.md
+            audit/aar.sha256
+            audit/aar-file-list.txt
+            audit/libvlc-all-3.7.8.aar
+            audit/ibrahim-libvlc-arm64-payload.tar.gz
+          if-no-files-found: error
+          retention-days: 14
