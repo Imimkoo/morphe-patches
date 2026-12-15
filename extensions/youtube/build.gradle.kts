@@ -15,6 +15,8 @@ configurations.testImplementation { extendsFrom(providedByOtherExtensions) }
 
 dependencies {
     implementation(libs.libass.jni)
+    // Ibrahim's embedded VideoLAN engine; native ARM64 libraries are packaged separately.
+    implementation("org.videolan.android:libvlc-all:3.7.8")
     // A program dependency, so R8 removes the annotations from the extension.
     implementation(libs.annotation)
     testImplementation(libs.junit)
