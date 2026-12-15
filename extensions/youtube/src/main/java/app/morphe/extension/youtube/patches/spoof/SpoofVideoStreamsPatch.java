@@ -61,12 +61,16 @@ public class SpoofVideoStreamsPatch {
             }
         }
 
+        // Keep an AV1-capable fallback chain ahead of the generic clients. The preferred
+        // visionOS profile is converted to VISIONOS_1_06_AV1 above when AV1 is enabled.
         List<ClientType> availableClients = List.of(
+                ClientType.VISIONOS_1_06_AV1,
+                ClientType.VISIONOS_1_03,
+                ClientType.ANDROID_XR_EXPERIMENTAL,
+                ClientType.ANDROID_XR_SABR,
+                ClientType.ANDROID_XR_DASH,
                 ClientType.TV_SABR,
                 ClientType.ANDROID_CREATOR
-                // If not signed in to Android VR, there may be playback issues.
-                // Only use it if the user has selected it.
-                // ClientType.ANDROID_VR_DASH
         );
 
         app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch.setClientsToUse(
