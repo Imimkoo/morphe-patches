@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - ibrahim/official-21.35.448-rebrand-buffer-rebuild
+      - ibrahim/embedded-libvlc-av1-21.35.448
 
 permissions:
   contents: read
