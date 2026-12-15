@@ -171,8 +171,11 @@ public final class IbrahimVideoControlButton {
                 long resumeMs = SpoofVideoStreamsPatch.getVideoBufferResumeMs(targetMs);
                 String target = targetMs < 0 ? "--" : String.format(Locale.ROOT, "%.1fs", targetMs / 1000.0);
                 String resume = targetMs < 0 ? "--" : String.format(Locale.ROOT, "%.1fs", resumeMs / 1000.0);
+                String decoder = VideoFormat.getLastConfiguredVideoDecoder();
+                if (decoder == null || decoder.isEmpty()) decoder = "--";
                 status.setText("البفر الفعلي: " + formatBuffer(bufferedMs)
                         + "\nالترميز الفعلي: " + getCodecSummary()
+                        + "\nمفكك الفيديو الفعلي: " + decoder
                         + "\nالهدف الحالي: " + target
                         + "   •   الاستئناف: " + resume);
                 MAIN.postDelayed(this, 1000);
