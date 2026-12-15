@@ -19,6 +19,22 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Download the exact Ibrahim MPP base supplied by the user
+        uses: actions/download-artifact@v4
+        with:
+          name: Ibrahim-Official-YouTube-21.35.448.mpp
+          repository: ${{ github.repository }}
+          run-id: 49392494949
+          github-token: ${{ github.token }}
+          path: base-mpp
+          archive: false
+
+      - name: Verify exact base MPP SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "23088557b306ea9197073f0976316b85d9cd7f88e48e948f48f839b9ff8f522f  base-mpp/Ibrahim-Official-YouTube-21.35.448.mpp" | sha256sum -c -
+
       - name: Setup Java
         uses: actions/setup-java@v6
         with:
