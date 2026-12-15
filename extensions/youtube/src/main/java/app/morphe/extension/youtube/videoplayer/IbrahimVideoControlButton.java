@@ -1,6 +1,7 @@
 package app.morphe.extension.youtube.videoplayer;
 
 import android.content.Context;
+import android.app.AlertDialog;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
