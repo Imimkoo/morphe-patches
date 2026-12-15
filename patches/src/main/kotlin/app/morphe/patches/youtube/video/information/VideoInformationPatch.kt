@@ -115,10 +115,14 @@ private lateinit var playerStatusMethodRef : WeakReference<MutableMethod>
  */
 private fun installIbrahimDav1dRenderer() {
     val factory = mutableClassDefBy("Landroidx/media3/exoplayer/DefaultRenderersFactory;")
-    val buildVideoRenderers = factory.methods.firstOrNull {
+    val buildVideoRenderers = factory.methods.firstOrNull { method ->
+        method.parameterTypes.size == 8 && method.implementation?.instructions?.any {
+            it.toString().contains("Libdav1dVideoRenderer")
+        } == true
+    } ?: factory.methods.firstOrNull {
         it.name == "buildVideoRenderers" && it.parameterTypes.size == 8
     } ?: throw PatchException(
-        "Media3 DefaultRenderersFactory.buildVideoRenderers was not found; cannot attach the bundled dav1d AV1 renderer."
+        "Media3 DefaultRenderersFactory has no AV1 extension-renderer loader; cannot attach the bundled dav1d AV1 renderer."
     )
 
     buildVideoRenderers.addInstruction(0, "const/4 p2, 0x2")
