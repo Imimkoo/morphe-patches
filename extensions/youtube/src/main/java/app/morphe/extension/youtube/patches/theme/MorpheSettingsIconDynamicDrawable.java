@@ -45,7 +45,11 @@ public class MorpheSettingsIconDynamicDrawable extends Drawable {
                     ? (isDarkMode ? "morphe_settings_icon_bold_dark" : "morphe_settings_icon_bold_light")
                     : (isDarkMode ? "morphe_settings_icon_dark" : "morphe_settings_icon_light");
 
-            final int resId = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, iconName);
+            int resId = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, iconName);
+            // Never let an unavailable custom resource crash the settings screen.
+            if (resId == 0) {
+                resId = android.R.drawable.ic_menu_preferences;
+            }
             Drawable newIcon = Utils.getContext().getDrawable(resId);
 
             if (newIcon == null) {
