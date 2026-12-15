@@ -8,7 +8,10 @@
 package app.morphe.extension.shared.patches;
 
 import android.media.MediaCodec;
+import android.media.MediaCodecInfo;
+import android.media.MediaCodecList;
 import android.media.MediaFormat;
+import android.os.Build;
 
 import java.util.List;
 import java.util.LinkedHashSet;
@@ -56,6 +59,61 @@ public final class VideoFormat {
     /** Diagnostic decoder name, useful when testing software versus hardware decoding. */
     public static String getLastConfiguredVideoDecoder() {
         return lastConfiguredVideoDecoder;
+    }
+
+    /**
+     * Lists regular AV1 decoder components exposed by Android's MediaCodec registry.
+     * This is diagnostic only: it does not create a codec, select one, or alter YouTube's choice.
+     */
+    public static String getAvailableAv1Decoders() {
+        try {
+            Set<String> decoders = new LinkedHashSet<>();
+            MediaCodecInfo[] codecInfos = new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos();
+            for (MediaCodecInfo info : codecInfos) {
+                if (info.isEncoder()) continue;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && info.isAlias()) continue;
+
+                String av1Type = null;
+                for (String type : info.getSupportedTypes()) {
+                    String normalized = type.toLowerCase(java.util.Locale.ROOT);
+                    if ("video/av01".equals(normalized) || "video/av1".equals(normalized)) {
+                        av1Type = type;
+                        break;
+                    }
+                }
+                if (av1Type == null) continue;
+
+                // Confirm the component exposes usable capabilities for this MIME type.
+                try {
+                    info.getCapabilitiesForType(av1Type);
+                } catch (Exception unsupported) {
+                    continue;
+                }
+
+                String kind = "غير مصنف";
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    if (info.isHardwareAccelerated()) {
+                        kind = "عتادي";
+                    } else if (info.isSoftwareOnly()) {
+                        kind = "برمجي";
+                    }
+                }
+                decoders.add(info.getName() + " (" + kind + ")");
+            }
+
+            if (decoders.isEmpty()) {
+                return "لا يوجد مفكك AV1 مسجل في Android MediaCodec.";
+            }
+
+            StringBuilder result = new StringBuilder();
+            for (String decoder : decoders) {
+                if (result.length() > 0) result.append("\\n");
+                result.append("• ").append(decoder);
+            }
+            return result.toString();
+        } catch (Exception ex) {
+            return "تعذر قراءة قائمة مفككات MediaCodec: " + ex.getClass().getSimpleName();
+        }
     }
 
     /** Codec families reported in the adaptive formats for each video; never changes selection. */
