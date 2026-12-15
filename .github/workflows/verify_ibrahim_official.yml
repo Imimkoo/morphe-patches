@@ -53,9 +53,6 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
 
-      - name: Setup Android SDK command line tools
-        uses: android-actions/setup-android@v3
-
       - name: Build pinned Media3 dav1d JNI for ARM64
         shell: bash
         run: |
@@ -67,6 +64,7 @@ jobs:
           NDK_PATH="$ANDROID_HOME/ndk/27.2.12479018"
           SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager -print -quit)"
           test -x "$SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null
           "$SDKMANAGER" --install "ndk;27.2.12479018" "cmake;3.22.1"
           if [ ! -d "$NDK_PATH" ]; then
             sdkmanager "ndk;27.2.12479018" "cmake;3.22.1"
