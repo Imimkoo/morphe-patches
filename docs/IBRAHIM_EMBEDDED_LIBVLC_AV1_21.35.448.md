@@ -76,6 +76,36 @@ The next implementation must establish a safe way to pass the selected YouTube A
 
 A real playback implementation must also preserve YouTube's authenticated request headers, selected adaptive format, audio track, SABR/DASH behavior, seek, playback rate, surface lifecycle, and the existing buffer UI. No decoder-active label is valid until runtime telemetry confirms the actual VideoLAN dav1d decoder.
 
+
+## Source-level playback-path audit (2026-12-15, continued)
+
+A source audit of the 21.35.448 patch branch confirms the current implementation has **not** replaced or extended the video renderer:
+
+- `ExoPlayerImplConstructorFingerprint` matches the constructor of the existing Media3 player. The current `initializeExoPlayer` hook stores an `ExoPlayerInterface` used for playback-parameter/speed control; it does not expose or replace the renderer list.
+- `PlayerResponseMethodHookPatch` receives the player-response protobuf and video/playlist identifiers. It is not itself a callback for decoded video samples or a Media3 `SampleStream`.
+- The stream-spoofing implementation separately handles Innertube player responses and `googlevideo.com/videoplayback` request/response processing, including range transfers and SABR/UMP handling. This is useful for diagnostics, but bypassing that transport would risk breaking the existing stream session.
+- The Ibrahim Player reference creates a standalone `LibVLC` + `MediaPlayer` and attaches a `VLCVideoLayout`. It is a complete independent playback pipeline, not a drop-in ExoPlayer decoder. Its `--avcodec-hw=any` option allows VLC's own hardware/software selection; the user's observed dav1d report is the evidence that the software AV1 path was active in that tested playback.
+
+### Architecture decision
+
+Do **not** call LibVLC's exported internal dav1d symbols directly from a new JNI shim. Exported ELF symbols are not a promise of a stable dav1d ABI, and the AAR does not ship the matching dav1d headers or a standalone `libdav1d.so`. Guessing `Dav1dContext`, `Dav1dPicture`, or settings struct layouts risks memory corruption or process crashes.
+
+For the goal of preserving YouTube's existing audio, timeline, controls, and buffering, the viable target is a custom Media3 AV1 decoder/renderer backed by a separately built, version-pinned VideoLAN dav1d library and a narrow JNI adapter. It must consume the same AV1 elementary samples that Media3 selected, not fetch the video URL independently. Keep the original ExoPlayer audio renderer and LoadControl. Only enable the renderer after the device-independent decoder test passes.
+
+A full LibVLC handoff remains a separate prototype path, not the default: it would need a proven bridge for the exact selected AV1 video track, audio track, authentication headers, and YouTube SABR/DASH behavior. The current patch code does not provide that complete handoff.
+
+### Concrete next implementation gates
+
+1. Pin the dav1d source revision/version used by the VideoLAN 3.7.8 Android build from the matching VLC Android build metadata. Build it as ARM64 `libdav1d.so` with NDK and retain the upstream license/notices.
+2. Add a JNI decoder module with explicit create/decode/flush/close calls. Feed it AV1 access units from a test vector first; verify timestamps, output pixel format, 8/10-bit output, and repeated flush/seek cycles.
+3. Add instrumentation tests on API 34/ARM64 for decode throughput and memory. A software AV1 decoder must sustain the user's target resolution/frame rate and 2x speed before it is selected.
+4. Only then patch Media3 renderer creation in YouTube 21.35.448 to route AV1 samples to the custom decoder, leaving audio and buffer/load control untouched.
+5. Add runtime evidence from the JNI decoder itself (decoder build/version, decoded frame count, output size, elapsed decode time). Do not infer decoder identity from codec MIME type or the mere presence of libraries.
+
+### Build status clarification
+
+The MPP artifact from verification run 49650231755 was built successfully from the user's exact base digest, and the source tests passed. It contains the packaging work and branding changes, but **it is not an AV1-decoder-enabled release**. It must not be installed as the promised decoder integration.
+
 ## Next technical gate — a real ExoPlayer decoder
 
 The ARM64 binary audit proves the VideoLAN dav1d implementation is present and its C API symbols are exported. It does not yet prove that YouTube uses it.
