@@ -28,6 +28,43 @@ The implementation must bridge the selected YouTube stream into the embedded Vid
 - Native loading must be tested in the final patched YouTube process. Merely compiling Java bindings or placing native files in the MPP is not sufficient.
 - Preserve applicable VideoLAN/LibVLC and bundled codec notices and license terms.
 
+
+## Completed binary audit (2026-12-15)
+
+The exact Maven artifact used by Ibrahim Player was downloaded and inspected in GitHub Actions:
+
+- Coordinate: `org.videolan.android:libvlc-all:3.7.8`
+- AAR size: 92,582,960 bytes.
+- AAR SHA-256: `ee3392ee90b8dc36bee683191aed1c77a250e8329b8688630d05f8f9486ed726`.
+- ARM64 `libvlc.so`: 45,875,392 bytes.
+- ARM64 `libvlcjni.so`: 101,104 bytes.
+- ARM64 `libc++_shared.so`: 9,290,184 bytes.
+- The AAR does **not** ship a separate `libdav1d.so`. The dav1d implementation is linked into `libvlc.so`.
+- ELF symbol inspection confirms that `libvlc.so` exports `dav1d_open`, `dav1d_send_data`, `dav1d_get_picture`, and `dav1d_version` as global functions.
+- `libvlcjni.so` has a dynamic dependency on `libvlc.so`; `libvlc.so` depends on Android system libraries and `libc++_shared.so`.
+
+The audit workflow succeeded:
+https://github.com/Imimkoo/morphe-patches/actions/runs/49643642572
+
+The complete audit artifact is named `Ibrahim-LibVLC-3.7.8-ARM64-Audit`.
+
+## Packaging work started
+
+- Added LibVLC 3.7.8 Java API dependency to the YouTube extension.
+- Added an ARM64-only extraction task for the three native libraries.
+- Added a patch-time resource copier that injects those libraries into the target APK only when the target contains ARM64 native code.
+- Removed the previous hook that reordered the phone's MediaCodec decoders in the AV1 path.
+
+## Next technical gate — a real ExoPlayer decoder
+
+The ARM64 binary audit proves the VideoLAN dav1d implementation is present and its C API symbols are exported. It does not yet prove that YouTube uses it.
+
+The preferred route is now a custom Media3 `DecoderVideoRenderer` backed by a small JNI adapter linked against the exact exported dav1d API in the bundled `libvlc.so`. This would preserve ExoPlayer's existing audio renderer, selected stream, timeline, and LoadControl/buffer path while moving only AV1 video decoding to the bundled dav1d implementation.
+
+Before implementing that adapter, the exact dav1d header/API version and structure ABI used by this LibVLC binary must be pinned from the matching VideoLAN build sources. Do not guess C struct layouts or link against a merely similar dav1d release. Then validate OBU/sample framing, color formats (8/10-bit), frame timestamps, flush/seek, speed changes, output Surface handling, and error fallback.
+
+A full LibVLC player handoff remains a fallback experiment only: it would replace more of YouTube's playback pipeline and risks breaking SABR/DASH, authenticated requests, audio sync, subtitles, and the current buffer controls.
+
 ## Required implementation stages
 
 1. Inventory the exact ARM64 AAR contents: JNI libraries, VLC plugin modules, assets, transitive Java dependencies, and decoder identity. Record hashes and total compressed/uncompressed sizes.
