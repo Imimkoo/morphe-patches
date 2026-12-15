@@ -80,7 +80,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          archive: false
+          archive: true
           name: Ibrahim-YouTube-Extension-Diagnostic
           path: |
             audit/Ibrahim-YouTube-Extension-LibVLC.apk
