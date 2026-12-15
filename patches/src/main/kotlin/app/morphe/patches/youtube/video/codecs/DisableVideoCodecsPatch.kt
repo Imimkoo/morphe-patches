@@ -75,17 +75,7 @@ val disableVideoCodecsPatch = patch(
             """
         )
 
-        // Prioritize the phone's registered dav1d software AV1 decoder for ExoPlayer.
-        MediaCodecListGetCodecInfosFingerprint.matchAllMethodIndicesForEach { index ->
-            val resultRegister = getInstruction<OneRegisterInstruction>(index + 1).registerA
-            addInstructions(
-                index + 2,
-                """
-                    invoke-static/range { v$resultRegister .. v$resultRegister }, $EXTENSION_CLASS->preferDav1dAv1Decoder([Landroid/media/MediaCodecInfo;)[Landroid/media/MediaCodecInfo;
-                    move-result-object v$resultRegister
-                """
-            )
-        }
+        // Do not reorder or force Android MediaCodec decoders. Ibrahim's bundled LibVLC runtime is packaged separately.
 
         HDRCapabilityFingerprint.matchAllMethodIndicesForEach { index ->
             val instruction = getInstruction<FiveRegisterInstruction>(index)
