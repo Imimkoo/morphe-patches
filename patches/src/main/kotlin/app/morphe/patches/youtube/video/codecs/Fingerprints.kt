@@ -12,6 +12,8 @@ package app.morphe.patches.youtube.video.codecs
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import com.android.tools.smali.dexlib2.AccessFlags
 
 internal object HDRCapabilityFingerprint : Fingerprint(
@@ -38,6 +40,18 @@ internal object Vp9CapabilityFingerprint : Fingerprint(
 /**
  * Codec support check in the class of [Vp9CapabilityFingerprint]. The second parameter is the mime type.
  */
+internal object MediaCodecListGetCodecInfosFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(
+            definingClass = "Landroid/media/MediaCodecList;",
+            name = "getCodecInfos",
+            returnType = "[Landroid/media/MediaCodecInfo;",
+            parameters = listOf()
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately())
+    )
+)
+
 internal object CodecSupportCheckFingerprint : Fingerprint(
     classFingerprint = Vp9CapabilityFingerprint,
     returnType = "Z",
