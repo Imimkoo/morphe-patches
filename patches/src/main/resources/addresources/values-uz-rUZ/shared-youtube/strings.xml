@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">Ilova ishga tushayotganda ko\'rsatiladigan animatsiyali logotip</string>
   <string name="morphe_splash_screen_style_entry_1">O\'chirilgan</string>
   <string name="morphe_splash_screen_style_entry_2">Rang</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe rangli</string>
+  <string name="morphe_splash_screen_style_entry_3">Ibrahim rangli</string>
   <string name="morphe_splash_screen_style_entry_4">Monoxrom</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe monoxrom</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim monoxrom</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Sozlashni tugatish uchun qayta ishga tushirish</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Paket nomi to'g'ri ekanligini va ilova o'rnatilganligini tekshiring"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Maxsus</string>
   <string name="morphe_custom_branding_icon_entry_1">Asl</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe qora</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe quyuq</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe yengil</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim qora</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim quyuq</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim yengil</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe play yorug‘</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim play yorug‘</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe play qora</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim play qora</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Maxsus</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Bu ilovalar ishga tushiruvchisida ko'rsatilgan belgini o'zgartiradi.
@@ -109,9 +109,9 @@ Belgini hamma joyda o'zgartirish uchun, patchni qayta bajaring va \"Ilova belgis
   <string name="morphe_custom_branding_notification_icon_title">Bildirishnoma belgisi</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">Holat satri va bildirishnomalardagi kichik belgi</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Ilova belgisi</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe bildirishnomasi</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Ibrahim bildirishnomasi</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Tomosha tarixingiz saqlanmayapti.&lt;br&gt;&lt;br&gt;Bu katta ehtimol bilan DNS reklama blokirovkasi yoki tarmoq proksisi tufayli yuzaga kelgan.&lt;br&gt;&lt;br&gt;Buni tuzatish uchun &lt;b&gt;s.youtube.com&lt;/b&gt; manzilini oq ro\'yxatga qo\'shing yoki barcha DNS blokirovkachi va proksilarni o\'chiring</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Video oqimlarini soxtalashtirish</string>
@@ -210,7 +210,7 @@ Kirish uchun quyidagidan davom eting"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Muammosiz kirish amalga oshirildi</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Kimlik tasdiqlanishi saqlab qolindi
 
-• Morphe sozlamalaringiz Android VR kimlik tasdiqlanishini import yoki eksport qilmaydi
+• Ibrahim sozlamalaringiz Android VR kimlik tasdiqlanishini import yoki eksport qilmaydi
 • Agar ushbu ilovadan 6 oy davomida foydalanilmasa, Google ushbu kimlik tasdiqlanishini olib tashlaydi
 • Google parolingizni o'zgartirsangiz yoki ushbu qurilmani Google sozlamalaridan olib tashlasangiz, qayta kirishingiz kerak"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Veb-tizimga kirish</string>
@@ -230,7 +230,7 @@ Kirish uchun quyidagidan davom eting"</string>
 Tizimga kirish uchun quyida davom etish tugmasini bosing"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Kirish saqlandi
 
-• Morphe sozlamalari YouTube veb-saytiga kirish ma'lumotlarini import qilmaydi/eksport qilmaydi
+• Ibrahim sozlamalari YouTube veb-saytiga kirish ma'lumotlarini import qilmaydi/eksport qilmaydi
 • Agar Google kirish seansini yakunlasa, qaytadan kirguningizcha videolar tizimga kirmagan holda ijro etiladi
 • Tizimdan chiqish ushbu qurilmani YouTube veb-saytidan ham chiqaradi"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Veb-kirish muddati tugadi, qaytadan kirishga harakat qilib ko\'ring</string>

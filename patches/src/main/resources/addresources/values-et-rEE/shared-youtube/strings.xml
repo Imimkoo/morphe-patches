@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">Animeeritud logo, mida kuvatakse rakenduse käivitamisel</string>
   <string name="morphe_splash_screen_style_entry_1">Välja lülitatud</string>
   <string name="morphe_splash_screen_style_entry_2">Värv</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe Värv</string>
+  <string name="morphe_splash_screen_style_entry_3">Ibrahim Värv</string>
   <string name="morphe_splash_screen_style_entry_4">Monokroomne</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe Monokroomne</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim Monokroomne</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Seadistamise lõpetamiseks taaskäivitage</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Veenduge, et paketinimi on õige ja rakendus on installitud"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Kohandatud</string>
   <string name="morphe_custom_branding_icon_entry_1">Originaal</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe must</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe tume</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe hele</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim must</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim tume</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim hele</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe play hele</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim play hele</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe play black</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim play black</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Kohandatud</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"See muudab teie rakenduste käivitajas kuvatavat ikooni.
@@ -109,9 +109,9 @@ Ikooni kõikjal muutmiseks rakendage pätš uuesti ja muutke pätsi valikut \"Ra
   <string name="morphe_custom_branding_notification_icon_title">Teavituse ikoon</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">Väike ikoon oleku riba ja teavitustes</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Kasuta rakenduse ikooni</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe teavitus</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Ibrahim teavitus</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Teie vaatamislugu ei salvestata.&lt;br&gt;&lt;br&gt;See on tõenäoliselt tingitud DNS-i reklaamiblokeerijast või võrguproxyst.&lt;br&gt;&lt;br&gt;Selle parandamiseks lisage &lt;b&gt;s.youtube.com&lt;/b&gt; lubatud loendisse või lülitage välja kõik DNS-i blokeerijad ja proxyd</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Videovoogude imiteerimine</string>
@@ -210,7 +210,7 @@ Sisselogimiseks vajutage allpool jätkamist"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Sisselogimine õnnestus</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Autentimine on salvestatud
 
-• Teie Morphe seaded ei importeeri ega eksporteeri Android VR autentimist
+• Teie Ibrahim seaded ei importeeri ega eksporteeri Android VR autentimist
 • Kui seda rakendust ei kasutata 6 kuud, eemaldab Google selle autentimise
 • Peate uuesti sisse logima, kui muudate oma Google'i parooli või eemaldate selle seadme oma Google'i seadetest"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Veebis sisselogimine</string>
@@ -230,7 +230,7 @@ Sisselogimiseks vajutage allpool jätkamist"</string>
 Sisselogimiseks vajutage allpoolset nuppu Jätka"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Sisselogimine salvestatud
 
-• Teie Morphe seaded ei importeeri/eksporteeri YouTube'i veebilehe sisselogimist
+• Teie Ibrahim seaded ei importeeri/eksporteeri YouTube'i veebilehe sisselogimist
 • Kui Google lõpetab sisselogimise, esitatakse videoid sisselogimata, kuni logite uuesti sisse
 • Väljalogimine logib selle seadme ka YouTube'i veebilehelt välja"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Veebi sisselogimise aeg on aegunud, proovige uuesti sisse logida</string>

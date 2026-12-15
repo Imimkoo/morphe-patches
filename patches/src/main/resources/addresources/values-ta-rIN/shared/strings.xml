@@ -26,7 +26,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">மேலே நகர்த்தவும்</string>
   <string name="morphe_settings_move_down">கீழே நகர்த்தவும்</string>
   <string name="morphe_settings_search_bar_hint">%s தேடல்</string>
-  <string name="morphe_settings_search_idle_description">Morphe அமைப்புகளைத் தேடுங்கள்</string>
+  <string name="morphe_settings_search_idle_description">Ibrahim அமைப்புகளைத் தேடுங்கள்</string>
   <string name="morphe_settings_search_more_results">கூடுதல் முடிவுகள்</string>
   <string name="morphe_settings_search_bar_title">அமைப்புகளில் தேடல் பட்டையைக் காட்டு</string>
   <string name="morphe_settings_search_bar_summary">அமைப்புகள் பெயர் மற்றும் தேடல் பொத்தானுக்குப் பதிலாக, அமைப்புகள் திரை மொழி மற்றும் இதைப் பற்றி பொத்தான்களுடன் கூடிய தேடல் பட்டையைக் காட்டுகிறது</string>
@@ -50,7 +50,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_version">பதிப்பு</string>
   <string name="morphe_settings_about_prerelease">முன்பதிப்பு வெளியீடு</string>
   <string name="morphe_settings_about_update_available">புதுப்பிப்பு கிடைக்கிறது: %s</string>
-  <string name="morphe_settings_about_update_hint">உங்கள் பேட்ச்களைப் புதுப்பிக்க, இந்த செயலியை மீண்டும் பேட்ச் செய்ய Morphe-ஐப் பயன்படுத்தவும்</string>
+  <string name="morphe_settings_about_update_hint">உங்கள் பேட்ச்களைப் புதுப்பிக்க, இந்த செயலியை மீண்டும் பேட்ச் செய்ய Ibrahim-ஐப் பயன்படுத்தவும்</string>
   <string name="morphe_settings_about_contributors">பங்களிப்பாளர்கள்</string>
   <!-- Periods the contributors are listed for, picked from a menu in the header -->
   <string name="morphe_settings_about_contributors_all_time">எல்லா நேரமும்</string>
@@ -89,7 +89,7 @@ Second \"item\" text"</string>
   <string name="gms_core_dialog_outdated_message">"உங்கள் MicroG v%1$s பழையதாகிவிட்டது, இது சிக்கல்களை ஏற்படுத்தக்கூடும்.
 
 தயவுசெய்து MicroG-ஐ சமீபத்திய பதிப்பு v%2$s-க்கு மேம்படுத்துங்கள்"</string>
-  <string name="gms_core_dialog_conflict_message">"நிறுவப்பட்ட MicroG, Morphe-ஆல் பரிந்துரைக்கப்படவில்லை:
+  <string name="gms_core_dialog_conflict_message">"நிறுவப்பட்ட MicroG, Ibrahim-ஆல் பரிந்துரைக்கப்படவில்லை:
 
 %s
 
@@ -109,7 +109,7 @@ Second \"item\" text"</string>
   <string name="morphe_patches_update_notice_entry_stable">நிலையான வெளியீடுகள்</string>
   <string name="morphe_patches_update_notice_entry_dev">நிலையான மற்றும் மேம்பாட்டு வெளியீடுகள்</string>
   <string name="morphe_patches_update_notice_dialog_title">புதிய பேட்ச்கள் கிடைக்கின்றன</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (தற்போதைய பதிப்பு: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (தற்போதைய பதிப்பு: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ புதிய அம்சங்கள்</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 பிழை திருத்தங்கள்</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 இதர மாற்றங்கள்</string>
@@ -125,7 +125,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_quality_default_mobile_title">மொபைல் நெட்வொர்க்கில் இயல்பான வீடியோ தரம்</string>
   <!-- Shared strings -->
   <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">Morphe பற்றி</string>
+  <string name="morphe_about_screen_title">Ibrahim பற்றி</string>
   <string name="morphe_ads_screen_title">விளம்பரங்கள்</string>
   <string name="morphe_misc_screen_title">இதரங்கள்</string>
   <string name="morphe_navigation_bar_screen_title">வழிசெலுத்தல் பட்டை</string>
@@ -180,7 +180,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_indexing">AI தேடல் தயார் செய்யப்படுகிறது… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">பதிவிறக்கம் தோல்வியுற்றது. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
   <string name="morphe_settings_assistant_model_no_space">போதுமான சேமிப்பு இடம் இல்லை. பதிவிறக்கத்திற்கு %s காலியிடம் தேவை.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe-ஆல் இன்னும் அதைச் செய்ய முடியாது</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim-ஆல் இன்னும் அதைச் செய்ய முடியாது</string>
   <string name="morphe_settings_assistant_reason_match">“%s” உடன் பொருந்துகிறது</string>
   <string name="morphe_settings_assistant_linked_reason">மேலே %s என்பவரால் குறிப்பிடப்பட்டுள்ளது</string>
   <string name="morphe_settings_assistant_more">உதவியாக இருக்கக்கூடிய பிற அமைப்புகள்</string>

@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">لۆگۆ ئەنیمەیشنەکەی کە لە کاتی کردنەوەی ئەپەکەدا دەردەکەوێت</string>
   <string name="morphe_splash_screen_style_entry_1">لەکارخراو</string>
   <string name="morphe_splash_screen_style_entry_2">ڕەنگ</string>
-  <string name="morphe_splash_screen_style_entry_3">ڕەنگی Morphe</string>
+  <string name="morphe_splash_screen_style_entry_3">ڕەنگی Ibrahim</string>
   <string name="morphe_splash_screen_style_entry_4">مۆنۆکرۆم</string>
-  <string name="morphe_splash_screen_style_entry_5">مۆنۆکرۆمی Morphe</string>
+  <string name="morphe_splash_screen_style_entry_5">مۆنۆکرۆمی Ibrahim</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">دەستپێکردنەوە بۆ تەواوکردنی ئامادەکردن</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Second \"item\" text"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">باو</string>
   <string name="morphe_custom_branding_icon_entry_1">ڕەسەن</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe ڕەش</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe تاریک</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe ڕۆشن</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim ڕەش</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim تاریک</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim ڕۆشن</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">ڕووناکیی لێدانی Morphe</string>
+  <string name="morphe_custom_branding_icon_entry_5">ڕووناکیی لێدانی Ibrahim</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe play ڕەش</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim play ڕەش</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">باو</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"ئەمە وێنۆکەی پیشاندراو لە لانچەری ئەپەکەت دەگۆڕێت.
@@ -109,9 +109,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_notification_icon_title">وێنۆکەی ئاگانامە</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">ئایکۆنە بچووکەکە لە شریتی ئاگادارکردنەوە و ئاگادارکردنەوەکاندا</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">هاوتاکردنی وێنۆکەی ئەپ</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">ڕاگەیاندنی Morphe</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">ڕاگەیاندنی Ibrahim</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">مێژووی بینینت پاشکەوت ناکرێت.&lt;br&gt;&lt;br&gt;ئەمە زۆر ئەگەری هەیە بەهۆی بلۆککەری ڕیکلامی DNS یان پرۆکسیی تۆڕ بێت.&lt;br&gt;&lt;br&gt;بۆ چاککردنی ئەمە، &lt;b&gt;s.youtube.com&lt;/b&gt; بخەرە لیستی ڕێگەپێدراوەکان یان هەموو بلۆککەرە DNSەکان و پرۆکسییەکان بکوژێنەوە</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">چەواککردنی ڕەوتی ڤیدیۆ</string>
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">بە سەرکەوتوویی چوویتە ژوورەوە</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"پشتڕاستکردنەکە پاشکەوت کرا
 
-• ڕێکخستنەکانی Morphe پشتڕاستکردنی Android VR ناهێنێت یان هەناردە ناکات
+• ڕێکخستنەکانی Ibrahim پشتڕاستکردنی Android VR ناهێنێت یان هەناردە ناکات
 • ئەگەر ئەم ئەپە بۆ ٦ مانگ بەکار نەهێنرێت، گوگڵ ئەم پشتڕاستکردنە لا دەبات
 • ئەگەر وشەی نهێنی گوگڵەکەت بگۆڕیت یان ئەم ئامێرە لە ڕێکخستنەکانی گوگڵدا لاببەیت، پێویست دەبێت دووبارە بچیتە ژوورەوە"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">چوونەژوورەوەی وێب</string>
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 بۆ چوونەژوور، لە خوارەوە پەستان بدە لە بەردەوامبە"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"چوونەژوورەوە هەژمارکرا
 
-• ڕێکخستنەکانی Morphe ڕێگەی بە ئیمپۆرت/ئێکسپۆرت ناکات بۆ چوونەژوورەوەی ماڵپەڕی YouTube
+• ڕێکخستنەکانی Ibrahim ڕێگەی بە ئیمپۆرت/ئێکسپۆرت ناکات بۆ چوونەژوورەوەی ماڵپەڕی YouTube
 • ئەگەر Google چوونەژوورەوەکەی کۆتایی پێبکات، ڤیدیۆکان بەبێ چوونەژوورەوە دەلەکەن تاوەکو دووبارە بچیتە ژوورەوە
 • دەرچوون لە هەژمار، ئەم ئامێرەش لە ماڵپەڕی YouTube دەردەهێنێت"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">ماوەی چوونەژوورەوەی وێب بەسەرچووە، هەوڵ بدە دووبارە بچیتە ژوورەوە</string>

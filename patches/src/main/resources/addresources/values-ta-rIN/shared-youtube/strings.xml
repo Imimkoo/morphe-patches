@@ -25,8 +25,8 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_ai_hint">ஆப் தொடக்கத்தின் போது காட்டப்படும் அனிமேட்டட் லோகோ</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe நிறம்</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe மோனோக்ரோம்</string>
+  <string name="morphe_splash_screen_style_entry_3">Ibrahim நிறம்</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim மோனோக்ரோம்</string>
   <!-- misc.initialization.initializationPatch -->
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_ai_hint">லாஞ்சரில் ஆப் ஐகானுக்குக் கீழே காட்டப்படும் பெயர்</string>
@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 உள்நுழைய, கீழே உள்ள தொடர பொத்தானை அழுத்தவும்"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"உள்நுழைவு சேமிக்கப்பட்டது
 
-• உங்கள் Morphe அமைப்புகள் YouTube இணையதள உள்நுழைவை இறக்குமதி/ஏற்றுமதி செய்யாது
+• உங்கள் Ibrahim அமைப்புகள் YouTube இணையதள உள்நுழைவை இறக்குமதி/ஏற்றுமதி செய்யாது
 • கூகுள் உள்நுழைவை முடித்தால், நீங்கள் மீண்டும் உள்நுழையும் வரை வீடியோக்கள் உள்நுழையாமல் இயக்கப்படும்
 • உள்நுழைவை நீக்குவது இந்த சாதனத்தை YouTube இணையதளத்திலிருந்தும் வெளியேற்றும்"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">இணைய உள்நுழைவு காலாவதியானது, மீண்டும் உள்நுழைய முயற்சிக்கவும்</string>

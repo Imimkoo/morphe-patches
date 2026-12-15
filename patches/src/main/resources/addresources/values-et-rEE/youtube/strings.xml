@@ -308,10 +308,10 @@ Ekspordikaust: %s"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Vaata</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Aktiveeri Morphe liikvel ajal</string>
+  <string name="morphe_on_the_go_title">Aktiveeri Ibrahim liikvel ajal</string>
   <string name="morphe_on_the_go_ai_hint">Lisa pleieri menüüsse otsetee \"Liikvel\" helirežiimi ja kohandatud juhtimiste jaoks</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Mängija kiirevaade \"Liikvel\" avab Morphe kohandatud mängija juhtimised</string>
+  <string name="morphe_on_the_go_summary">Mängija kiirevaade \"Liikvel\" avab Ibrahim kohandatud mängija juhtimised</string>
   <string name="morphe_on_the_go_audio_mode">Lülita helirežiimi</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Liikvel</string>
@@ -447,7 +447,7 @@ Info: Ei pruugi töötada otseülekannetele"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Eemaldatud järjekorrast</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Järjekord salvestatud asukohta %s</string>
   <string name="morphe_queue_manager_open_queue">Ava järjekord</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe järjekord</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim järjekord</string>
   <string name="morphe_queue_manager_remove_from_queue">Eemalda järjekorrast</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Eemalda ja ava järjekord</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Eemalda ja laadi video uuesti</string>
@@ -696,7 +696,7 @@ Seadetele ligipääsemiseks luba seadete nupp menüüs: Navigeerimine → Töör
   <string name="morphe_navigation_bar_style_entry_4">Katteline</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Seda stiili ei pruugi teie seade või YouTube\'i versioon toetada, mis võib põhjustada paigutuse probleeme või rakenduse kokkujooksmisi</string>
   <string name="morphe_show_search_button_title">Näita Otsi-nuppu</string>
-  <string name="morphe_show_settings_button_type_summary">Kui see on sisse lülitatud, avab lühike puudutus Morphe seaded ja pikk vajutus YouTube\'i seaded. Funktsioonide vastupidiseks muutmiseks lülita see välja</string>
+  <string name="morphe_show_settings_button_type_summary">Kui see on sisse lülitatud, avab lühike puudutus Ibrahim seaded ja pikk vajutus YouTube\'i seaded. Funktsioonide vastupidiseks muutmiseks lülita see välja</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Kuva nupp \"Hiljem vaatamiseks\"</string>
   <string name="morphe_swap_create_with_notifications_button_title">Vaheta Loo nuppu Teavituste nupuga</string>
@@ -1136,13 +1136,13 @@ Muudatused hõlmavad:
   <string name="morphe_native_queue_thumbnail_button_summary">Vooguvideopisipiltidel kuvatakse järjekorra nupp. Selle puudutamine lisab video järjekorra lõppu ja selle pikkvajutamine esitab video järgmisena</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Vaheta pisipiltide järjekorra tegusid</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Järjekorra nupu puudutamine esitab video järgmisena ja selle pikkvajutamine lisab video järjekorra lõppu</string>
-  <string name="morphe_queue_flyout_title">Lisa Morphe järjekorda</string>
+  <string name="morphe_queue_flyout_title">Lisa Ibrahim järjekorda</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Järjekorda esitamise tüüp</string>
   <string name="morphe_queue_type_entry_1">Vaikimisi</string>
   <string name="morphe_queue_type_entry_2">Kohalik järjekord</string>
-  <string name="morphe_queue_type_entry_3">Morphe järjekord</string>
-  <string name="morphe_queue_type_entry_4">Morphe\'i kliendipoolne järjekord</string>
+  <string name="morphe_queue_type_entry_3">Ibrahim järjekord</string>
+  <string name="morphe_queue_type_entry_4">Ibrahim\'i kliendipoolne järjekord</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Seadme paigutus</string>
   <string name="morphe_change_form_factor_ai_hint">Muuda rakenduse välimus tahvelarvuti-, teleri- või autoversioonile vastavaks</string>
@@ -1391,7 +1391,7 @@ Seaded → Esitus (või Automaatne esitus) → Järgmise video automaatne esitus
   <string name="morphe_hide_comments_preview_comment_summary">Peidab kommentaaride eelvaadet video all enne kommentaaride jaotise avamist</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Peida kommentaaride eelvaadekaardid</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Peidab kommentaaride nupul kuvatavaid libisevaid kaarte ja leheindikaatorit</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Kommentaar on Morphe poolt peidetud…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Kommentaar on Ibrahim poolt peidetud…</string>
   <string name="morphe_hide_comments_section_title">Peida kommentaaride jaotis</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Peida kommentaaride jaotist Avalehe voos</string>
   <string name="morphe_hide_comments_topics_title">Peida \"Teemad\"</string>
@@ -1978,8 +1978,8 @@ Menüü \"Audio Track\" kuvamiseks muutke \"Videovoogude imiteerimine\" suvalise
   <string name="morphe_splash_screen_duration_title">Käivituse animatsiooni kestus</string>
   <string name="morphe_splash_screen_duration_summary">Kui kaua helendusanimaatsioon kestab. Animatsiooni vahelejätmiseks puuduta seda</string>
   <string name="morphe_splash_screen_style_entry_6">Helendav</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Seda seadet ei toeta säraefektiga avamise ekraan</string>
   <string name="morphe_theme_color_change_foreground_title">Muuda esiplaani värvi</string>
   <string name="morphe_theme_color_change_foreground_summary">Kasutage teemavärvi teksti ja ikoonide jaoks</string>
@@ -2226,7 +2226,7 @@ Nimekiri allalaaditakse GitHubist ja videod filtreeritakse teie seadmel"</string
   <string name="morphe_ghost_play_view_history_summary_count">Seadmes on salvestatud %1$s videot (%2$s) — puudutage vaatamiseks või jätkamiseks</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Kuva sõnumeid YouTube\'i teavitusribal</string>
-  <string name="morphe_native_snackbar_summary">Morphe’i teated, nagu näiteks pleieri nupu kinnitus, kuvatakse hüpikakna asemel YouTube’i teateribal</string>
+  <string name="morphe_native_snackbar_summary">Ibrahim’i teated, nagu näiteks pleieri nupu kinnitus, kuvatakse hüpikakna asemel YouTube’i teateribal</string>
   <string name="morphe_restore_old_settings_menus_title">Taasta YouTube\'i vana seadete ekraan</string>
   <string name="morphe_settings_screen_07_seekbar_title">Otsimisriba</string>
   <string name="morphe_seekbar_screen_summary">Kohandage video progressiriba välimust ja käitumist</string>

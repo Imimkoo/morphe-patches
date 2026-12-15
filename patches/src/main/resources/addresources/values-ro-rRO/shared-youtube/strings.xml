@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">Logo-ul animat afișat în timpul deschiderii aplicației la lansare</string>
   <string name="morphe_splash_screen_style_entry_1">Dezactivat</string>
   <string name="morphe_splash_screen_style_entry_2">Culoare</string>
-  <string name="morphe_splash_screen_style_entry_3">Culoarea Morphe</string>
+  <string name="morphe_splash_screen_style_entry_3">Culoarea Ibrahim</string>
   <string name="morphe_splash_screen_style_entry_4">Monocrom</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe Monocrom</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim Monocrom</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Reporniți pentru a finaliza configurarea</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Verificați dacă numele pachetului este corect și aplicația este instalată"<
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Personalizat</string>
   <string name="morphe_custom_branding_icon_entry_1">Original</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe negru</string>
-  <string name="morphe_custom_branding_icon_entry_3">Închis Morphe</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe întunecat</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim negru</string>
+  <string name="morphe_custom_branding_icon_entry_3">Închis Ibrahim</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim întunecat</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe joacă ușor</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim joacă ușor</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe joacă negru</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim joacă negru</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Personalizat</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Această setare schimbă pictograma afișată în lansatorul de aplicații.
@@ -109,9 +109,9 @@ Pentru a schimba pictograma peste tot, aplicați patch-ul din nou și modificaț
   <string name="morphe_custom_branding_notification_icon_title">Icon de notificare</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">Pictograma mică din bara de stare și notificări</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Potrivește pictograma aplicației</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Notificare Morphe</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Notificare Ibrahim</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Istoricul de vizionare nu este salvat.&lt;br&gt;&lt;br&gt;Cel mai probabil este cauzat de un blocant DNS de reclame sau de un proxy de rețea.&lt;br&gt;&lt;br&gt;Pentru a remedia acest lucru, adaugă &lt;b&gt;s.youtube.com&lt;/b&gt; pe lista albă sau oprește toate blocantele DNS și proxy-urile</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Falsifică fluxurile video</string>
@@ -210,7 +210,7 @@ Pentru a te autentifica, apasă butonul Continuă de mai jos"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Autentificat cu succes</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Autentificare salvată
 
-• Configurațiile Morphe nu vor importa/exporta autentificarea Android VR
+• Configurațiile Ibrahim nu vor importa/exporta autentificarea Android VR
 • Dacă această aplicație nu este folosită timp de 6 luni, Google va șterge această autentificare
 • Dacă schimbi parola Google sau elimini acest dispozitiv din setările Google, va trebui să te autentifici din nou"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Autentificare web</string>
@@ -230,7 +230,7 @@ Pentru a te autentifica, apasă butonul Continuă de mai jos"</string>
 Pentru a te autentifica, apasă continuă mai jos"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Autentificarea a fost salvată
 
-• Setările tale Morphe nu vor importa/exporta autentificarea de pe site-ul YouTube
+• Setările tale Ibrahim nu vor importa/exporta autentificarea de pe site-ul YouTube
 • Dacă Google încheie sesiunea de autentificare, videoclipurile vor fi redate fără autentificare până când te vei autentifica din nou
 • Dezautentificarea va deconecta acest dispozitiv și de pe site-ul YouTube"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Autentificarea web a expirat, încearcă să te autentifici din nou</string>

@@ -308,10 +308,10 @@ Second \"item\" text"</string>
   <string name="morphe_native_playlist_queue_watch_mix">ເບິ່ງ</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">ເປີດໃຊ້ Morphe ໃນລະຫວ່າງການເດີນທາງ</string>
+  <string name="morphe_on_the_go_title">ເປີດໃຊ້ Ibrahim ໃນລະຫວ່າງການເດີນທາງ</string>
   <string name="morphe_on_the_go_ai_hint">ເພີ່ມທາງລັດ On-the-go ໃນເມນູເຄື່ອງຫຼິ້ນສຳລັບໂໝດສຽງ ແລະ ປຸ່ມຄວບຄຸມທີ່ກຳນົດເອງ</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">ເມນູ \'ໃນລະຫວ່າງການເດີນທາງ\' ຂອງເຄື່ອງຫຼິ້ນຈະເປີດການຄວບຄຸມເຄື່ອງຫຼິ້ນທີ່ປັບແຕ່ງຂອງ Morphe</string>
+  <string name="morphe_on_the_go_summary">ເມນູ \'ໃນລະຫວ່າງການເດີນທາງ\' ຂອງເຄື່ອງຫຼິ້ນຈະເປີດການຄວບຄຸມເຄື່ອງຫຼິ້ນທີ່ປັບແຕ່ງຂອງ Ibrahim</string>
   <string name="morphe_on_the_go_audio_mode">ປ່ຽນເປັນໂໝດສຽງ</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">ໃນລະຫວ່າງການເດີນທາງ</string>
@@ -446,7 +446,7 @@ Second \"item\" text"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">ເອົາອອກຈາກຄິວແລ້ວ</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">ບັນທຶກຄິວລົງໃນ %s ແລ້ວ</string>
   <string name="morphe_queue_manager_open_queue">ເປີດຄິວ</string>
-  <string name="morphe_queue_manager_playlist_title">ລາຍການລໍຖ້າຂອງ Morphe</string>
+  <string name="morphe_queue_manager_playlist_title">ລາຍການລໍຖ້າຂອງ Ibrahim</string>
   <string name="morphe_queue_manager_remove_from_queue">ລຶບອອກຈາກຄິວ</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">ລຶບ ແລະ ເປີດຄິວ</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">ລຶບ ແລະ ໂຫຼດວິດີໂອໃໝ່</string>
@@ -695,7 +695,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_4">ທຶບ</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">ຮູບແບບນີ້ອາດຈະບໍ່ຮອງຮັບໂດຍອຸປະກອນ ຫຼື ເວີຊັນ YouTube ຂອງທ່ານ, ແລະ ສາມາດເຮັດໃຫ້ເກີດບັນຫາໃນການຈັດວາງ ຫຼື ເຮັດໃຫ້ແອັບປິດລົງ</string>
   <string name="morphe_show_search_button_title">ສະແດງປຸ່ມຄົ້ນຫາ</string>
-  <string name="morphe_show_settings_button_type_summary">ເມື່ອເປີດໃຊ້ງານ, ແຕະເພື່ອເປີດການຕັ້ງຄ່າ Morphe ແລະ ກົດຄ້າງໄວ້ເພື່ອເປີດການຕັ້ງຄ່າ YouTube, ປິດເພື່ອສະຫຼັບກັນ</string>
+  <string name="morphe_show_settings_button_type_summary">ເມື່ອເປີດໃຊ້ງານ, ແຕະເພື່ອເປີດການຕັ້ງຄ່າ Ibrahim ແລະ ກົດຄ້າງໄວ້ເພື່ອເປີດການຕັ້ງຄ່າ YouTube, ປິດເພື່ອສະຫຼັບກັນ</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">ສະແດງປຸ່ມເບິ່ງພາຍຫຼັງ</string>
   <string name="morphe_swap_create_with_notifications_button_title">ສະຫຼັບປຸ່ມສ້າງ ດ້ວຍປຸ່ມການແຈ້ງເຕືອນ</string>
@@ -1135,13 +1135,13 @@ Second \"item\" text"</string>
   <string name="morphe_native_queue_thumbnail_button_summary">ປຸ່ມລາຍຄິວຈະຖືກສະແດງໃນຮູບຕົວຢ່າງຂອງວິດີໂອໃນ feed. ການແຕະປຸ່ມນີ້ຈະເພີ່ມວິດີໂອໄປທີ່ທ້າຍຂອງລາຍຄິວ, ແລະ ການແຕະຄ້າງໄວ້ຈະຫຼິ້ນວິດີໂອລຳດັບຖັດໄປ</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">ສະຫຼັບການເຮັດວຽກຂອງລາຍຄິວໃນຮູບຕົວຢ່າງ</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">ການແຕະປຸ່ມລາຍຄິວຈະຫຼິ້ນວິດີໂອລຳດັບຖັດໄປ, ແລະ ການແຕະຄ້າງໄວ້ຈະເພີ່ມວິດີໂອໄປທີ່ທ້າຍຂອງລາຍຄິວ</string>
-  <string name="morphe_queue_flyout_title">ເພີ່ມໃນຄິວຂອງ Morphe</string>
+  <string name="morphe_queue_flyout_title">ເພີ່ມໃນຄິວຂອງ Ibrahim</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">ປະເພດຫຼິ້ນຕໍ່ໄປໃນຄິວ</string>
   <string name="morphe_queue_type_entry_1">ຄ່າເລີ່ມຕົ້ນ</string>
   <string name="morphe_queue_type_entry_2">ຄິວພື້ນຖານ</string>
-  <string name="morphe_queue_type_entry_3">ຄິວ Morphe</string>
-  <string name="morphe_queue_type_entry_4">ຄິວ Morphe ຝັ່ງລູກຄ້າ</string>
+  <string name="morphe_queue_type_entry_3">ຄິວ Ibrahim</string>
+  <string name="morphe_queue_type_entry_4">ຄິວ Ibrahim ຝັ່ງລູກຄ້າ</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">ຮູບແບບອຸປະກອນ</string>
   <string name="morphe_change_form_factor_ai_hint">ເຮັດໃຫ້ແອັບເບິ່ງຄືກັບເວີຊັນແທັບເລັດ, ທີວີ ຫຼື ລົດ</string>
@@ -1390,7 +1390,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_summary">ເຊື່ອງການເບິ່ງລ່ວງໜ້າຂອງຄຳຄິດເຫັນພາຍໃຕ້ວິດີໂອກ່ອນທີ່ຈະເປີດສ່ວນຄຳຄິດເຫັນ</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">ເຊື່ອງບັດການເບິ່ງລ່ວງໜ້າຂອງຄຳຄິດເຫັນ</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">ເຊື່ອງບັດທີ່ເລື່ອນໄດ້ ແລະ ຕົວບົ່ງຊີ້ໜ້າທີ່ສະແດງຢູ່ເທິງປຸ່ມຄຳຄິດເຫັນ</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">ຄວາມຄິດເຫັນຖືກເຊື່ອງໂດຍ Morphe…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">ຄວາມຄິດເຫັນຖືກເຊື່ອງໂດຍ Ibrahim…</string>
   <string name="morphe_hide_comments_section_title">ເຊື່ອງພາກສ່ວນຄຳຄິດເຫັນ</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">ເຊື່ອງພາກສ່ວນຄຳຄິດເຫັນໃນ feed ໜ້າຫຼັກ</string>
   <string name="morphe_hide_comments_topics_title">ເຊື່ອງ \'ຫົວຂໍ້\'</string>
@@ -1977,8 +1977,8 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_duration_title">ໄລຍະເວລາຂອງແອນິເມຊັນເລີ່ມຕົ້ນ</string>
   <string name="morphe_splash_screen_duration_summary">ໄລຍະເວລາທີ່ແອນິເມຊັນແສງສະຫວ່າງສະແດງ. ແຕະທີ່ແອນິເມຊັນເພື່ອຂ້າມ</string>
   <string name="morphe_splash_screen_style_entry_6">ແສງສະຫວ່າງ</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">ໜ້າຈໍເລີ່ມຕົ້ນແບບ Glow ບໍ່ຮອງຮັບໂດຍອຸປະກອນນີ້</string>
   <string name="morphe_theme_color_change_foreground_title">ປ່ຽນສີພື້ນໜ້າ</string>
   <string name="morphe_theme_color_change_foreground_summary">ໃຊ້ສີຂອງຮູບແບບສຳລັບຂໍ້ຄວາມ ແລະ ໄອຄອນ</string>
@@ -2225,7 +2225,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_view_history_summary_count">ວິດີໂອ %1$s ລາຍການຖືກເກັບໄວ້ໃນອຸປະກອນ (%2$s) — ແຕະເພື່ອເບິ່ງ ຫຼື ຫຼິ້ນຕໍ່</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">ສະແດງຂໍ້ຄວາມໃນ YouTube snackbar</string>
-  <string name="morphe_native_snackbar_summary">ຂໍ້ຄວາມຂອງ Morphe, ເຊັ່ນ: ການຢືນຢັນປຸ່ມເຄື່ອງຫຼິ້ນ, ຈະຖືກສະແດງໃນ YouTube snackbar ແທນທີ່ຈະເປັນປັອບອັບ</string>
+  <string name="morphe_native_snackbar_summary">ຂໍ້ຄວາມຂອງ Ibrahim, ເຊັ່ນ: ການຢືນຢັນປຸ່ມເຄື່ອງຫຼິ້ນ, ຈະຖືກສະແດງໃນ YouTube snackbar ແທນທີ່ຈະເປັນປັອບອັບ</string>
   <string name="morphe_restore_old_settings_menus_title">ກູ້ຄືນໜ້າຈໍການຕັ້ງຄ່າ YouTube ແບບເກົ່າ</string>
   <string name="morphe_settings_screen_07_seekbar_title">ແຖບເລື່ອນເວລາ</string>
   <string name="morphe_seekbar_screen_summary">ປັບແຕ່ງຮູບລັກສະນະ ແລະ ພຶດຕິກຳຂອງແຖບຄວາມຄືບໜ້າຂອງວິດີໂອ</string>

@@ -1,0 +1,83 @@
+name: Verify Ibrahim Official 21.35.448
+
+on:
+  push:
+    branches:
+      - ibrahim/official-21.35.448-rebrand-buffer-rebuild
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  build:
+    name: Build Ibrahim Official
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Download the exact Ibrahim MPP base supplied by the user
+        uses: actions/download-artifact@v4
+        with:
+          name: Ibrahim-Official-YouTube-21.35.448.mpp
+          repository: ${{ github.repository }}
+          run-id: 49392494949
+          github-token: ${{ github.token }}
+          path: base-mpp
+          archive: true
+
+      - name: Verify exact base MPP SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          DIGEST="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16808283984" --jq .digest)"
+          test "$DIGEST" = "sha256:23088557b306ea9197073f0976316b85d9cd7f88e48e948f48f839b9ff8f522f"
+          test -s base-mpp/classes.dex
+          echo "Verified original MPP artifact digest: $DIGEST"
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Cache Gradle
+        uses: burrunan/gradle-cache-action@v3
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Replace visible Morphe branding in every locale
+        run: python3 tools/rebrand_visible_strings.py
+
+      - name: Check string resources
+        run: ./gradlew :patches:checkStringResources --no-daemon
+
+      - name: Run tests
+        run: ./gradlew :patches:test :extensions:youtube:testDebugUnitTest :extensions:music:testDebugUnitTest --no-daemon
+
+      # Android packaging must run last; buildAndroid adds DEX to the jar in place.
+      - name: Build Android bundle
+        run: ./gradlew :patches:buildAndroid -PpatchesName="Ibrahim Official" --no-daemon
+
+      - name: Prepare Ibrahim MPP
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          artifact="$(find patches/build/libs -maxdepth 1 -type f -name '*.mpp' -print -quit)"
+          test -n "$artifact"
+          cp "$artifact" dist/Ibrahim-Official-YouTube-21.35.448.mpp
+          unzip -t dist/Ibrahim-Official-YouTube-21.35.448.mpp >/dev/null
+
+      - name: Upload MPP
+        uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          name: Ibrahim-Official-YouTube-21.35.448
+          path: dist/Ibrahim-Official-YouTube-21.35.448.mpp

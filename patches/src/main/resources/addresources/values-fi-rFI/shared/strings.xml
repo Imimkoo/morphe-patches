@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Käynnistä sovellus uudelleen, jotta muutos tulee voimaan</string>
   <string name="morphe_settings_restart">Käynnistä uudelleen</string>
   <string name="morphe_settings_import">Tuo</string>
-  <string name="morphe_settings_import_reset">Morphe-asetukset nollattiin</string>
+  <string name="morphe_settings_import_reset">Ibrahim-asetukset nollattiin</string>
   <string name="morphe_settings_import_success">%s asetusta tuotiin</string>
   <string name="morphe_settings_import_failure_parse">Tuonti epäonnistui: %s</string>
   <string name="morphe_settings_navigate_up">Siirry ylös</string>
   <string name="morphe_settings_search_hint">Hae asetuksista</string>
   <string name="morphe_settings_search_bar_hint">%s haku</string>
-  <string name="morphe_settings_search_idle_description">Hae Morphen asetuksista</string>
+  <string name="morphe_settings_search_idle_description">Hae Ibrahimn asetuksista</string>
   <string name="morphe_settings_screen_info_title">Tietoja</string>
   <string name="morphe_settings_search_no_results_title">Tuloksia ei löytynyt haulle \"%s\"</string>
   <string name="morphe_settings_search_no_results_summary">Kokeile toista hakusanaa</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Näytä asetusten hakuhistoria</string>
   <string name="morphe_settings_search_bar_title">Näytä hakupalkki asetuksissa</string>
   <string name="morphe_settings_search_bar_summary">Asetusnäytöllä näkyy hakupalkki, jossa on Kieli- ja Tietoja-painikkeet, asetusten nimen ja haku-painikkeen sijaan</string>
-  <string name="morphe_settings_name_title">Morphe-asetuksen nimi</string>
+  <string name="morphe_settings_name_title">Ibrahim-asetuksen nimi</string>
   <string name="morphe_settings_name_default_item">Oletus</string>
   <string name="morphe_settings_name_entry_2">Lisäasetukset</string>
   <string name="morphe_settings_name_entry_3">Hienosäädöt</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Poista piste kaikista uusista asetuksista ja vaihtoehdoista</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Merkitäkö kaikki asetukset luetuiksi?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Piste poistetaan kaikista uusista asetuksista ja vaihtoehdoista. Tulevien päivitysten myötä lisätyt asetukset korostetaan edelleen.</string>
-  <string name="morphe_show_menu_icons_title">Näytä Morphe-asetuskuvakkeet</string>
+  <string name="morphe_show_menu_icons_title">Näytä Ibrahim-asetuskuvakkeet</string>
   <string name="morphe_settings_menu_copy_path">Kopioitu: %s</string>
-  <string name="morphe_language_title">Morphen kieli</string>
+  <string name="morphe_language_title">Ibrahimn kieli</string>
   <string name="morphe_language_ai_hint">Käytä sovellusta eri kielellä kuin puhelimessa</string>
   <string name="morphe_language_user_dialog_message">"Joidenkin kielten käännökset saattavat puuttua tai olla puutteellisia.
 
-Kääntääksesi uusia kieliä tai parantaaksesi olemassa olevia käännöksiä, vieraile osoitteessa morphe.software/translate"</string>
+Kääntääksesi uusia kieliä tai parantaaksesi olemassa olevia käännöksiä, vieraile osoitteessa translation page"</string>
   <string name="morphe_language_DEFAULT">Sovelluksen kieli</string>
   <string name="morphe_pref_import_export_title">Tuonti/vienti</string>
-  <string name="morphe_pref_import_export_summary">Tuo/vie Morphe-asetukset</string>
+  <string name="morphe_pref_import_export_summary">Tuo/vie Ibrahim-asetukset</string>
   <string name="morphe_settings_import_file">Tuo tiedostosta</string>
   <string name="morphe_settings_import_file_success">Asetusten tuonti onnistui, napauta Tallenna sovellettavaksi</string>
   <string name="morphe_settings_import_file_failed">Asetusten tuonti epäonnistui</string>
@@ -104,7 +104,7 @@ Vie asetukset tiedostoon tallentaaksesi ne kaikki tai kopioi ilman suurimpia ase
   <string name="morphe_settings_about_version">Versio</string>
   <string name="morphe_settings_about_prerelease">Esijulkaisu</string>
   <string name="morphe_settings_about_update_available">Päivitys saatavilla: %s</string>
-  <string name="morphe_settings_about_update_hint">Päivittääksesi korjaukset, käytä Morphe-sovellusta tämän sovelluksen uudelleenpäivitykseen</string>
+  <string name="morphe_settings_about_update_hint">Päivittääksesi korjaukset, käytä Ibrahim-sovellusta tämän sovelluksen uudelleenpäivitykseen</string>
   <string name="morphe_settings_about_links_header">Viralliset linkit</string>
   <string name="morphe_settings_about_links_website">Verkkosivusto</string>
   <string name="morphe_settings_about_links_donate">Lahjoita</string>
@@ -145,8 +145,8 @@ Vie asetukset tiedostoon tallentaaksesi ne kaikki tai kopioi ilman suurimpia ase
   <string name="morphe_debug_level_entry_disabled">Pois käytöstä</string>
   <string name="morphe_debug_level_entry_debug">Virheenkorjaus</string>
   <string name="morphe_debug_level_entry_verbose">Yksityiskohtainen</string>
-  <string name="morphe_debug_toast_on_error_title">Näytä toast-ilmoitus Morphen virhetilanteissa</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Virheilmoitusten poistaminen käytöstä piilottaa kaikki Morphe-virheilmoitukset.
+  <string name="morphe_debug_toast_on_error_title">Näytä toast-ilmoitus Ibrahimn virhetilanteissa</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Virheilmoitusten poistaminen käytöstä piilottaa kaikki Ibrahim-virheilmoitukset.
 
 Et saa ilmoituksia mistään odottamattomista tapahtumista"</string>
   <string name="morphe_debug_export_logs_title">Vie virheenkorjauslokit</string>
@@ -224,7 +224,7 @@ Toiminta katosi aiemmin haussa, joten mukana voi olla useampi lippu tai jokin va
 
 Päivitä MicroG uusimpaan versioon v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">Ohita</string>
-  <string name="gms_core_dialog_conflict_message">"Asennettua MicroG-versiota ei suositella Morphen toimesta:
+  <string name="gms_core_dialog_conflict_message">"Asennettua MicroG-versiota ei suositella Ibrahimn toimesta:
 
 %s
 
@@ -278,7 +278,7 @@ Jos haluat mahdollisimman toimintavarman kokemuksen, &lt;b&gt;poista&lt;/b&gt; t
   <string name="morphe_patches_update_notice_entry_stable">Vakaat julkaisut</string>
   <string name="morphe_patches_update_notice_entry_dev">Vakaat ja kehitysversio-julkaisut</string>
   <string name="morphe_patches_update_notice_dialog_title">Uusia lisäosia saatavilla</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (nykyinen: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (nykyinen: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Uudet ominaisuudet</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Virhekorjaukset</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Muut muutokset</string>
@@ -351,7 +351,7 @@ Jos haluat mahdollisimman toimintavarman kokemuksen, &lt;b&gt;poista&lt;/b&gt; t
   <string name="morphe_settings_assistant_model_indexing">Valmistellaan tekoälyhakua… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Lataus epäonnistui. Tarkista yhteys ja yritä uudelleen.</string>
   <string name="morphe_settings_assistant_model_no_space">Tallennustilaa ei ole riittävästi. Lataus vaatii %s vapaata tilaa.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe ei osaa vielä tehdä sitä</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim ei osaa vielä tehdä sitä</string>
   <string name="morphe_settings_assistant_reason_match">Vastaa hakua ”%s”</string>
   <string name="morphe_settings_assistant_linked_reason">%s mainitsi tämän yläpuolella</string>
   <string name="morphe_settings_assistant_more">Muita asetuksia, jotka voivat auttaa</string>

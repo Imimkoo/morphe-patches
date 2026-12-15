@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Рестартирајте ја апликацијата за оваа промена да стапи на сила</string>
   <string name="morphe_settings_restart">Рестартирај</string>
   <string name="morphe_settings_import">Импортирај</string>
-  <string name="morphe_settings_import_reset">Поставките на Morphe се вратени на стандардните вредности</string>
+  <string name="morphe_settings_import_reset">Поставките на Ibrahim се вратени на стандардните вредности</string>
   <string name="morphe_settings_import_success">Импортирани се %s поставки</string>
   <string name="morphe_settings_import_failure_parse">Импортирањето не успеа: %s</string>
   <string name="morphe_settings_navigate_up">Навигација нагоре</string>
   <string name="morphe_settings_search_hint">Пребарување на поставки</string>
   <string name="morphe_settings_search_bar_hint">Пребарај %s</string>
-  <string name="morphe_settings_search_idle_description">Пребарувај во поставките на Morphe</string>
+  <string name="morphe_settings_search_idle_description">Пребарувај во поставките на Ibrahim</string>
   <string name="morphe_settings_screen_info_title">За апликацијата</string>
   <string name="morphe_settings_search_no_results_title">Не се пронајдени резултати за „%s“</string>
   <string name="morphe_settings_search_no_results_summary">Обидете се со друг клуч</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Прикажи историја на пребарувања на поставки</string>
   <string name="morphe_settings_search_bar_title">Прикажи ја лентата за пребарување во поставките</string>
   <string name="morphe_settings_search_bar_summary">Екранот за поставки прикажува лента за пребарување со копчиња за Јазик и За нас, наместо името на поставките и копче за пребарување</string>
-  <string name="morphe_settings_name_title">Име на поставките за Morphe</string>
+  <string name="morphe_settings_name_title">Име на поставките за Ibrahim</string>
   <string name="morphe_settings_name_default_item">Стандардно</string>
   <string name="morphe_settings_name_entry_2">Дополнителни</string>
   <string name="morphe_settings_name_entry_3">Прилагодувања</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Отстрани ја точката од сите нови поставки и опции</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Обележи ги сите поставки како видени?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Точката е отстранета од сите нови поставки и опции. Поставките додадени со идни ажурирања сè уште ќе бидат истакнати.</string>
-  <string name="morphe_show_menu_icons_title">Прикажи икони за поставки Morphe</string>
+  <string name="morphe_show_menu_icons_title">Прикажи икони за поставки Ibrahim</string>
   <string name="morphe_settings_menu_copy_path">Копирано: %s</string>
-  <string name="morphe_language_title">Јазик на Morphe</string>
+  <string name="morphe_language_title">Јазик на Ibrahim</string>
   <string name="morphe_language_ai_hint">Користете ја апликацијата на јазик различен од јазикот на телефонот</string>
   <string name="morphe_language_user_dialog_message">"Преводи за некои јазици може да им недостигаат или да бидат нецелосни.
 
-За да преведете нови јазици или да ги подобрите постоечките преводи, посетете morphe.software/translate"</string>
+За да преведете нови јазици или да ги подобрите постоечките преводи, посетете translation page"</string>
   <string name="morphe_language_DEFAULT">Јазик на апликацијата</string>
   <string name="morphe_pref_import_export_title">Импорт / Експорт</string>
-  <string name="morphe_pref_import_export_summary">Импорт / Експорт на поставки Morphe</string>
+  <string name="morphe_pref_import_export_summary">Импорт / Експорт на поставки Ibrahim</string>
   <string name="morphe_settings_import_file">Импортирај од датотека</string>
   <string name="morphe_settings_import_file_success">Поставките се импортирани успешно, допрете Зачувај за да ги примените</string>
   <string name="morphe_settings_import_file_failed">Импортирањето на поставките не успеа</string>
@@ -104,7 +104,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_version">Верзија</string>
   <string name="morphe_settings_about_prerelease">Пред-издание</string>
   <string name="morphe_settings_about_update_available">Достапно ажурирање: %s</string>
-  <string name="morphe_settings_about_update_hint">За да ги ажурирате вашите поправки, користете го Morphe за повторно да ја поправите оваа апликација</string>
+  <string name="morphe_settings_about_update_hint">За да ги ажурирате вашите поправки, користете го Ibrahim за повторно да ја поправите оваа апликација</string>
   <string name="morphe_settings_about_links_header">Официјални линкови</string>
   <string name="morphe_settings_about_links_website">Веб-страница</string>
   <string name="morphe_settings_about_links_donate">Донирај</string>
@@ -145,12 +145,12 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_disabled">Оневозможено</string>
   <string name="morphe_debug_level_entry_debug">Дебаг</string>
   <string name="morphe_debug_level_entry_verbose">Детално</string>
-  <string name="morphe_debug_toast_on_error_title">Прикажи тост при грешка во Morphe</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Исклучувањето на нотификациите за грешки ги крие сите нотификации за грешки од Morphe.
+  <string name="morphe_debug_toast_on_error_title">Прикажи тост при грешка во Ibrahim</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Исклучувањето на нотификациите за грешки ги крие сите нотификации за грешки од Ibrahim.
 
 Нема да бидете известени за никакви неочекувани настани"</string>
   <string name="morphe_debug_export_logs_title">Извези дебаг дневници</string>
-  <string name="morphe_debug_export_logs_summary">Извези дебаг дневници од Morphe</string>
+  <string name="morphe_debug_export_logs_summary">Извези дебаг дневници од Ibrahim</string>
   <string name="morphe_debug_export_logs_success">Дебаг дневниците се извезени успешно</string>
   <string name="morphe_debug_export_logs_failed">Неуспешно извезување на дебаг дневниците</string>
   <string name="morphe_debug_logs_search_hint">Пребарај дебаг записници…</string>
@@ -224,7 +224,7 @@ Second \"item\" text"</string>
 
 Ве молиме ажурирајте го MicroG на најновата верзија v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">Игнорирај</string>
-  <string name="gms_core_dialog_conflict_message">"Инсталираниот MicroG не е препорачан од Morphe:
+  <string name="gms_core_dialog_conflict_message">"Инсталираниот MicroG не е препорачан од Ibrahim:
 
 %s
 
@@ -278,7 +278,7 @@ Second \"item\" text"</string>
   <string name="morphe_patches_update_notice_entry_stable">Стабилни изданија</string>
   <string name="morphe_patches_update_notice_entry_dev">Стабилни и развојни изданија</string>
   <string name="morphe_patches_update_notice_dialog_title">Достапни се нови поправки</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe поправки &lt;b&gt;%1$s&lt;/b&gt; (тековни: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim поправки &lt;b&gt;%1$s&lt;/b&gt; (тековни: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Нови функции</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Поправки на грешки</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Други промени</string>
@@ -351,7 +351,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_indexing">Подготовка на AI пребарување… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Преземањето не успеа. Проверете ја вашата конекција и обидете се повторно.</string>
   <string name="morphe_settings_assistant_model_no_space">Нема доволно простор. За преземањето е потребно %s слободен простор.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe сè уште не може да го направи тоа</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim сè уште не може да го направи тоа</string>
   <string name="morphe_settings_assistant_reason_match">Одговара на „%s“</string>
   <string name="morphe_settings_assistant_linked_reason">Споменато од %s погоре</string>
   <string name="morphe_settings_assistant_more">Други поставки кои можеби ќе помогнат</string>

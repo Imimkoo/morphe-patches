@@ -308,10 +308,10 @@ Second \"item\" text"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Көрүү</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Morphe\'ни «Жолдо» режиминде күйгүзүү</string>
+  <string name="morphe_on_the_go_title">Ibrahim\'ни «Жолдо» режиминде күйгүзүү</string>
   <string name="morphe_on_the_go_ai_hint">Аудио режим жана自定义 башкаруулары үчүн плеер менюсуна \"Жолдо\" кыска жолду кошуңуз</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Плеердин «жолдо» терезеси Morphe\'нин кастомдуу плеер башкарууларын ачат</string>
+  <string name="morphe_on_the_go_summary">Плеердин «жолдо» терезеси Ibrahim\'нин кастомдуу плеер башкарууларын ачат</string>
   <string name="morphe_on_the_go_audio_mode">Аудио режимине өтүү</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Жолдо</string>
@@ -447,7 +447,7 @@ Second \"item\" text"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Кезектен алынды</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Кезек %s сакталды</string>
   <string name="morphe_queue_manager_open_queue">Кезекти ачуу</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe кезеги</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim кезеги</string>
   <string name="morphe_queue_manager_remove_from_queue">Кезектен алып салуу</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Алып салып, кезекти ачуу</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Видеону алып салып, кайра жүктөө</string>
@@ -696,7 +696,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_4">Жыткыч</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Бул стиль сиздин түзмөгүңүз же YouTube версиясы тарабынан колдоого алынбашы мүмкүн жана бул макеттеги каталарга же колдонмонун иштебей калышына алып келиши мүмкүн</string>
   <string name="morphe_show_search_button_title">Издөө баскычын көрсөтүү</string>
-  <string name="morphe_show_settings_button_type_summary">Ишкерленогениңде, басуу Morphe жөндөөлөрүн, ал эми узак басуу YouTube жөндөөлөрүн ачат; алмаштыруу үчүн өчүрүңүз</string>
+  <string name="morphe_show_settings_button_type_summary">Ишкерленогениңде, басуу Ibrahim жөндөөлөрүн, ал эми узак басуу YouTube жөндөөлөрүн ачат; алмаштыруу үчүн өчүрүңүз</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">\"Кийинчерээк көрүү\" баскычын көрсөтүү</string>
   <string name="morphe_swap_create_with_notifications_button_title">«Жаратуу» баскычын «Билдирүүлөр» баскычы менен алмаштыруу</string>
@@ -1136,13 +1136,13 @@ Android жеткиликтүүлүк жөндөөлөрү жана баяпчы�
   <string name="morphe_native_queue_thumbnail_button_summary">Лентадагы видеолордун миниатюраларында кезек баскычы көрсөтүлөт. Аны бассаңыз, видео кезектин аягына кошулат, ал эми басып турсаңыз, видео кийинки болуп ойнотулат</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Миниатюрадагы кезек аракеттерин алмаштыруу</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Кезек баскычын бассаңыз, видео кийинки болуп ойнотулат, ал эми басып турсаңыз, видео кезектин аягына кошулат</string>
-  <string name="morphe_queue_flyout_title">Morphe кезегине кошуу</string>
+  <string name="morphe_queue_flyout_title">Ibrahim кезегине кошуу</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Кезектеги кийинкини ойнотуу түрү</string>
   <string name="morphe_queue_type_entry_1">Негизги</string>
   <string name="morphe_queue_type_entry_2">Түпкү кезек</string>
-  <string name="morphe_queue_type_entry_3">Morphe кезеги</string>
-  <string name="morphe_queue_type_entry_4">Morphe кезеги клиенттик тарапта</string>
+  <string name="morphe_queue_type_entry_3">Ibrahim кезеги</string>
+  <string name="morphe_queue_type_entry_4">Ibrahim кезеги клиенттик тарапта</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Түзмөктүн жасалышы</string>
   <string name="morphe_change_form_factor_ai_hint">Тиркемени планшеттин, ТВнын же унаанын версиясы сыяктуу көрсөтүңүз</string>
@@ -1391,7 +1391,7 @@ Android жеткиликтүүлүк жөндөөлөрү жана баяпчы�
   <string name="morphe_hide_comments_preview_comment_summary">Комментарийлар бөлүмүн ачуудан мурун видеонун астындагы комментарийлердин алдын ала көрүнүшүн жашырат</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Комментарийлердин алдын ала көрүнүүчү карталарын жашыруу</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Комментарийлер баскычында көрсөтүлгөн сыргылчу карталарды жана бет индикаторун жашырат</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Комментарий Morphe тарабынан жашырылган…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Комментарий Ibrahim тарабынан жашырылган…</string>
   <string name="morphe_hide_comments_section_title">Комментарийлер бөлүмүн жашыруу</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Башкы лентадагы комментарийлер бөлүмүн жашыруу</string>
   <string name="morphe_hide_comments_topics_title">\'Темаларды\' жашыруу</string>
@@ -1974,8 +1974,8 @@ Android жеткиликтүүлүк жөндөөлөрү жана баяпчы�
   <string name="morphe_splash_screen_duration_title">Баштапкы анимациянын узактыгы</string>
   <string name="morphe_splash_screen_duration_summary">Жылт эткен анимация канча убакыт ойнолору. Аны өткөрүп жиберүү үчүн анимацияны басыңыз</string>
   <string name="morphe_splash_screen_style_entry_6">Жалтырак</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Бул түзүлүш Glow жүктөө экранын колдобойт</string>
   <string name="morphe_theme_color_change_foreground_title">Алдыңкы түстү өзгөртүү</string>
   <string name="morphe_theme_color_change_foreground_summary">Текст жана иконкалар үчүн тема түсүн колдонуу</string>
@@ -2222,7 +2222,7 @@ AI жөнүндө гана талкуулаган же видеолорунун 
   <string name="morphe_ghost_play_view_history_summary_count">Түзмөктө %1$s видео сакталган (%2$s) — көрүү же улантуу үчүн басыңыз</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Билдирүүлөрдү YouTube snackbar-да көрсөтүү</string>
-  <string name="morphe_native_snackbar_summary">Morphe билдирүүлөрү, мисалы, оюнчу баскычынын ырастоосу, калкыма терезенин ордуна YouTube snackbar\'ында көрсөтүлөт</string>
+  <string name="morphe_native_snackbar_summary">Ibrahim билдирүүлөрү, мисалы, оюнчу баскычынын ырастоосу, калкыма терезенин ордуна YouTube snackbar\'ында көрсөтүлөт</string>
   <string name="morphe_restore_old_settings_menus_title">YouTube\'дун эски жөндөөлөр экранын калыбына келтирүү</string>
   <string name="morphe_settings_screen_07_seekbar_title">Издөө тилкеси</string>
   <string name="morphe_seekbar_screen_summary">Видео прогресс панелинин көрүнүшүн жана жүрүм-турумун ылайыктаңыз</string>

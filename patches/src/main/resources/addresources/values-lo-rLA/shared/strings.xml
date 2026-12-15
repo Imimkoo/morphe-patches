@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">ກະລຸນາເລີ່ມແອັບໃໝ່ ເພື່ອໃຫ້ການປ່ຽນແປງນີ້ມີຜົນ</string>
   <string name="morphe_settings_restart">ຣີສຕາດ</string>
   <string name="morphe_settings_import">ນຳເຂົ້າ</string>
-  <string name="morphe_settings_import_reset">ຣີເຊັດການຕັ້ງຄ່າ Morphe ເປັນຄ່າເລີ່ມຕົ້ນ</string>
+  <string name="morphe_settings_import_reset">ຣີເຊັດການຕັ້ງຄ່າ Ibrahim ເປັນຄ່າເລີ່ມຕົ້ນ</string>
   <string name="morphe_settings_import_success">ນຳເຂົ້າການຕັ້ງຄ່າ %s ແລ້ວ</string>
   <string name="morphe_settings_import_failure_parse">ການນຳເຂົ້າລົ້ມເຫຼວ: %s</string>
   <string name="morphe_settings_navigate_up">ໄປຂັ້ນເທິງ</string>
   <string name="morphe_settings_search_hint">ຄົ້ນຫາການຕັ້ງຄ່າ</string>
   <string name="morphe_settings_search_bar_hint">ຄົ້ນຫາ %s</string>
-  <string name="morphe_settings_search_idle_description">ຄົ້ນຫາການຕັ້ງຄ່າ Morphe</string>
+  <string name="morphe_settings_search_idle_description">ຄົ້ນຫາການຕັ້ງຄ່າ Ibrahim</string>
   <string name="morphe_settings_screen_info_title">ກ່ຽວກັບ</string>
   <string name="morphe_settings_search_no_results_title">ບໍ່ພົບຜົນລັດສຳລັບ \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">ລອງໃຊ້ຄຳຄົ້ນຫາອື່ນ</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">ສະແດງປະຫວັດການຄົ້ນຫາການຕັ້ງຄ່າ</string>
   <string name="morphe_settings_search_bar_title">ສະແດງແຖບຄົ້ນຫາໃນການຕັ້ງຄ່າ</string>
   <string name="morphe_settings_search_bar_summary">ໜ້າການຕັ້ງຄ່າສະແດງແຖບຄົ້ນຫາພ້ອມດ້ວຍປຸ່ມພາສາ ແລະ ປຸ່ມກ່ຽວກັບ, ແທນທີ່ຈະເປັນຊື່ການຕັ້ງຄ່າ ແລະ ປຸ່ມຄົ້ນຫາ</string>
-  <string name="morphe_settings_name_title">ຊື່ການຕັ້ງຄ່າ Morphe</string>
+  <string name="morphe_settings_name_title">ຊື່ການຕັ້ງຄ່າ Ibrahim</string>
   <string name="morphe_settings_name_default_item">ຄ່າເລີ່ມຕົ້ນ</string>
   <string name="morphe_settings_name_entry_2">ສ່ວນເສີມ</string>
   <string name="morphe_settings_name_entry_3">ການປັບແຕ່ງ</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">ລຶບຈຸດອອກຈາກການຕັ້ງຄ່າ ແລະ ຕົວເລືອກໃໝ່ທັງໝົດ</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">ໝາຍວ່າເບິ່ງການຕັ້ງຄ່າທັງໝົດແລ້ວບໍ?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">ຈຸດຈະຖືກລຶບອອກຈາກການຕັ້ງຄ່າ ແລະ ຕົວເລືອກໃໝ່ທັງໝົດ. ການຕັ້ງຄ່າທີ່ເພີ່ມເຂົ້າມາໃນການອັບເດດໃນອະນາຄົດຈະຍັງຄົງຖືກເນັ້ນໃຫ້ເຫັນ.</string>
-  <string name="morphe_show_menu_icons_title">ສະແດງໄອຄອນການຕັ້ງຄ່າ Morphe</string>
+  <string name="morphe_show_menu_icons_title">ສະແດງໄອຄອນການຕັ້ງຄ່າ Ibrahim</string>
   <string name="morphe_settings_menu_copy_path">ຄັດລອກແລ້ວ: %s</string>
-  <string name="morphe_language_title">ພາສາ Morphe</string>
+  <string name="morphe_language_title">ພາສາ Ibrahim</string>
   <string name="morphe_language_ai_hint">ໃຊ້ແອັບໃນພາສາທີ່ແຕກຕ່າງຈາກໂທລະສັບ</string>
   <string name="morphe_language_user_dialog_message">"ການແປສຳລັບບາງພາສາອາດຈະຂາດຫາຍ ຫຼື ບໍ່ສົມບູນ.
 
-ເພື່ອແປພາສາໃໝ່ ຫຼື ປັບປຸງການແປທີ່ມີຢູ່, ໃຫ້ໄປທີ່ morphe.software/translate"</string>
+ເພື່ອແປພາສາໃໝ່ ຫຼື ປັບປຸງການແປທີ່ມີຢູ່, ໃຫ້ໄປທີ່ translation page"</string>
   <string name="morphe_language_DEFAULT">ພາສາຂອງແອັບ</string>
   <string name="morphe_pref_import_export_title">ນຳເຂົ້າ / ສົ່ງອອກ</string>
-  <string name="morphe_pref_import_export_summary">ນຳເຂົ້າ / ສົ່ງອອກ ການຕັ້ງຄ່າ Morphe</string>
+  <string name="morphe_pref_import_export_summary">ນຳເຂົ້າ / ສົ່ງອອກ ການຕັ້ງຄ່າ Ibrahim</string>
   <string name="morphe_settings_import_file">ນຳເຂົ້າຈາກໄຟລ໌</string>
   <string name="morphe_settings_import_file_success">ນຳເຂົ້າການຕັ້ງຄ່າສຳເລັດແລ້ວ, ແຕະ ບັນທຶກ ເພື່ອປ່ຽນແປງ</string>
   <string name="morphe_settings_import_file_failed">ນຳເຂົ້າການຕັ້ງຄ່າບໍ່ສຳເລັດ</string>
@@ -104,7 +104,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_version">ເວີຊັນ</string>
   <string name="morphe_settings_about_prerelease">ເວີຊັນກ່ອນປ່ອຍຕົວຈິງ</string>
   <string name="morphe_settings_about_update_available">ມີການອັບເດດ: %s</string>
-  <string name="morphe_settings_about_update_hint">ເພື່ອອັບເດດແພັດຊ໌ຂອງທ່ານ, ໃຫ້ໃຊ້ Morphe ເພື່ອຕິດຕັ້ງແພັດຊ໌ໃຫ້ແອັບນີ້ອີກຄັ້ງ</string>
+  <string name="morphe_settings_about_update_hint">ເພື່ອອັບເດດແພັດຊ໌ຂອງທ່ານ, ໃຫ້ໃຊ້ Ibrahim ເພື່ອຕິດຕັ້ງແພັດຊ໌ໃຫ້ແອັບນີ້ອີກຄັ້ງ</string>
   <string name="morphe_settings_about_links_header">ລິງກ໌ທາງການ</string>
   <string name="morphe_settings_about_links_website">ເວັບໄຊທ໌</string>
   <string name="morphe_settings_about_links_donate">ບໍລິຈາກ</string>
@@ -145,12 +145,12 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_disabled">ປິດໃຊ້ງານ</string>
   <string name="morphe_debug_level_entry_debug">ດີບັກ</string>
   <string name="morphe_debug_level_entry_verbose">ລະອຽດ</string>
-  <string name="morphe_debug_toast_on_error_title">ສະແດງການແຈ້ງເຕືອນແບບ popup ເມື່ອເກີດຂໍ້ຜິດພາດໃນ Morphe</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"ການປິດການແຈ້ງເຕືອນຂໍ້ຜິດພາດແບບ toast ຈະເຊື່ອງທຸກການແຈ້ງເຕືອນຂໍ້ຜິດພາດຂອງ Morphe.
+  <string name="morphe_debug_toast_on_error_title">ສະແດງການແຈ້ງເຕືອນແບບ popup ເມື່ອເກີດຂໍ້ຜິດພາດໃນ Ibrahim</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"ການປິດການແຈ້ງເຕືອນຂໍ້ຜິດພາດແບບ toast ຈະເຊື່ອງທຸກການແຈ້ງເຕືອນຂໍ້ຜິດພາດຂອງ Ibrahim.
 
 ທ່ານຈະບໍ່ໄດ້ຮັບການແຈ້ງເຕືອນກ່ຽວກັບເຫດການທີ່ບໍ່ຄາດຄິດໃດໆ"</string>
   <string name="morphe_debug_export_logs_title">ສົ່ງອອກບັນທຶກການກວດສອບຂໍ້ຜິດພາດ</string>
-  <string name="morphe_debug_export_logs_summary">ສົ່ງອອກບັນທຶກການກວດສອບຂໍ້ຜິດພາດຂອງ Morphe</string>
+  <string name="morphe_debug_export_logs_summary">ສົ່ງອອກບັນທຶກການກວດສອບຂໍ້ຜິດພາດຂອງ Ibrahim</string>
   <string name="morphe_debug_export_logs_success">ສົ່ງອອກບັນທຶກການກວດສອບຂໍ້ຜິດພາດສຳເລັດແລ້ວ</string>
   <string name="morphe_debug_export_logs_failed">ການສົ່ງອອກບັນທຶກການກວດສອບຂໍ້ຜິດພາດລົ້ມເຫຼວ</string>
   <string name="morphe_debug_logs_search_hint">ຄົ້ນຫາບັນທຶກການດີບັກ…</string>
@@ -224,7 +224,7 @@ Second \"item\" text"</string>
 
 ກະລຸນາອັບເດດ MicroG ເປັນເວີຊັນຫຼ້າສຸດ v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">ເມີນເສີຍ</string>
-  <string name="gms_core_dialog_conflict_message">"MicroG ທີ່ຕິດຕັ້ງໄວ້ບໍ່ໄດ້ຮັບການແນະນຳໂດຍ Morphe:
+  <string name="gms_core_dialog_conflict_message">"MicroG ທີ່ຕິດຕັ້ງໄວ້ບໍ່ໄດ້ຮັບການແນະນຳໂດຍ Ibrahim:
 
 %s
 
@@ -278,7 +278,7 @@ Second \"item\" text"</string>
   <string name="morphe_patches_update_notice_entry_stable">ເວີຊັນທີ່ສະຖຽນ</string>
   <string name="morphe_patches_update_notice_entry_dev">ເວີຊັນທີ່ສະຖຽນ ແລະ ເວີຊັນພັດທະນາ</string>
   <string name="morphe_patches_update_notice_dialog_title">ມີແພັດຊ໌ໃໝ່ໃຫ້ອັບເດດ</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (ປັດຈຸບັນ: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (ປັດຈຸບັນ: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ ຄຸນສົມບັດໃໝ່</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 ແກ້ໄຂຂໍ້ຜິດພາດ</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 ການປ່ຽນແປງອື່ນໆ</string>
@@ -296,7 +296,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_quality_default_mobile_title">ຄຸນນະພາບວິດີໂອເລີ່ມຕົ້ນໃນເຄືອຂ່າຍມືຖື</string>
   <!-- Shared strings -->
   <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">ກ່ຽວກັບ Morphe</string>
+  <string name="morphe_about_screen_title">ກ່ຽວກັບ Ibrahim</string>
   <string name="morphe_ads_screen_title">ໂຄສະນາ</string>
   <string name="morphe_misc_screen_title">ອື່ນໆ</string>
   <string name="morphe_navigation_bar_screen_title">ແຖບນຳທາງ</string>
@@ -351,7 +351,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_indexing">ກຳລັງກຽມການຄົ້ນຫາ AI… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">ການດາວໂຫຼດລົ້ມເຫຼວ. ກະລຸນາກວດສອບການເຊື່ອມຕໍ່ຂອງທ່ານ ແລະ ລອງໃໝ່ອີກຄັ້ງ.</string>
   <string name="morphe_settings_assistant_model_no_space">ພື້ນທີ່ຈັດເກັບບໍ່ພຽງພໍ. ການດາວໂຫຼດຕ້ອງການພື້ນທີ່ວ່າງ %s.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe ຍັງບໍ່ທັນສາມາດເຮັດສິ່ງນັ້ນໄດ້ໃນຕອນນີ້</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim ຍັງບໍ່ທັນສາມາດເຮັດສິ່ງນັ້ນໄດ້ໃນຕອນນີ້</string>
   <string name="morphe_settings_assistant_reason_match">ກົງກັບ “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">ຖືກກ່າວເຖິງໂດຍ %s ຢູ່ຂ້າງເທິງ</string>
   <string name="morphe_settings_assistant_more">ການຕັ້ງຄ່າອື່ນໆທີ່ອາດຈະຊ່ວຍໄດ້</string>

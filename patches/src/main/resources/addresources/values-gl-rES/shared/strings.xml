@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Reinicia a aplicación para que o cambio teña efecto</string>
   <string name="morphe_settings_restart">Reiniciar</string>
   <string name="morphe_settings_import">Importar</string>
-  <string name="morphe_settings_import_reset">As configuracións de Morphe se restablecerán os valores predeterminados</string>
+  <string name="morphe_settings_import_reset">As configuracións de Ibrahim se restablecerán os valores predeterminados</string>
   <string name="morphe_settings_import_success">Configuracións %s importadas</string>
   <string name="morphe_settings_import_failure_parse">Importación falida: %s</string>
   <string name="morphe_settings_navigate_up">Navegar cara arriba</string>
   <string name="morphe_settings_search_hint">Buscar axustes</string>
   <string name="morphe_settings_search_bar_hint">Buscar en %s</string>
-  <string name="morphe_settings_search_idle_description">Buscar axustes de Morphe</string>
+  <string name="morphe_settings_search_idle_description">Buscar axustes de Ibrahim</string>
   <string name="morphe_settings_screen_info_title">Acerca de</string>
   <string name="morphe_settings_search_no_results_title">Sen resultados para \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Probe outra palabra clave</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Amosar o historial de busca da configuración</string>
   <string name="morphe_settings_search_bar_title">Amosar a barra de busca nos axustes</string>
   <string name="morphe_settings_search_bar_summary">A pantalla de Axustes mostra unha barra de busca cos botóns de Idioma e Sobre, en lugar do nome dos axustes e un botón de busca</string>
-  <string name="morphe_settings_name_title">Nome dos axustes de Morphe</string>
+  <string name="morphe_settings_name_title">Nome dos axustes de Ibrahim</string>
   <string name="morphe_settings_name_default_item">Predefinido</string>
   <string name="morphe_settings_name_entry_2">Extras</string>
   <string name="morphe_settings_name_entry_3">Ajustes</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Eliminar o punto de todos os axustes e opcións novos</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Marcar todos os axustes como vistos?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">O punto elimínase de todos os axustes e opcións novos. Os axustes engadidos por futuras actualizacións seguirán destacadas.</string>
-  <string name="morphe_show_menu_icons_title">Amosar os icones de configuración de Morphe</string>
+  <string name="morphe_show_menu_icons_title">Amosar os icones de configuración de Ibrahim</string>
   <string name="morphe_settings_menu_copy_path">Copiado: %s</string>
-  <string name="morphe_language_title">Idioma de Morphe</string>
+  <string name="morphe_language_title">Idioma de Ibrahim</string>
   <string name="morphe_language_ai_hint">Use a aplicación nun idioma diferente ao do teléfono</string>
   <string name="morphe_language_user_dialog_message">"As traducións de algunhas linguas poden faltar ou estar incompletas.
 
-Para traducir novas linguas ou mellorar as traducións existentes, visita morphe.software/translate"</string>
+Para traducir novas linguas ou mellorar as traducións existentes, visita translation page"</string>
   <string name="morphe_language_DEFAULT">Idioma da aplicación</string>
   <string name="morphe_pref_import_export_title">Importar / Exportar</string>
-  <string name="morphe_pref_import_export_summary">Importar / Exportar a configuración de Morphe</string>
+  <string name="morphe_pref_import_export_summary">Importar / Exportar a configuración de Ibrahim</string>
   <string name="morphe_settings_import_file">Importar desde ficheiro</string>
   <string name="morphe_settings_import_file_success">Ajustes importados con éxito, toca Garda para aplicalos</string>
   <string name="morphe_settings_import_file_failed">Non se puido importar os axustes</string>
@@ -104,7 +104,7 @@ Exporta a configuración a un ficheiro para gardala toda, ou cópiaa sen as conf
   <string name="morphe_settings_about_version">Versión</string>
   <string name="morphe_settings_about_prerelease">Pre-lanzamento</string>
   <string name="morphe_settings_about_update_available">Actualización dispoñible: %s</string>
-  <string name="morphe_settings_about_update_hint">Para actualizar os teus parches, usa Morphe para volver parchear esta aplicación</string>
+  <string name="morphe_settings_about_update_hint">Para actualizar os teus parches, usa Ibrahim para volver parchear esta aplicación</string>
   <string name="morphe_settings_about_links_header">Ligazóns oficiais</string>
   <string name="morphe_settings_about_links_website">Sitio web</string>
   <string name="morphe_settings_about_links_donate">Doar</string>
@@ -145,12 +145,12 @@ Exporta a configuración a un ficheiro para gardala toda, ou cópiaa sen as conf
   <string name="morphe_debug_level_entry_disabled">Desactivado</string>
   <string name="morphe_debug_level_entry_debug">Depuración</string>
   <string name="morphe_debug_level_entry_verbose">Detallado</string>
-  <string name="morphe_debug_toast_on_error_title">Mostrar mensaxe toast en caso de erro de Morphe</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Desactivar as mensaxes toast en caso de erro ocultará tódalas notificacións de erros de Morphe.
+  <string name="morphe_debug_toast_on_error_title">Mostrar mensaxe toast en caso de erro de Ibrahim</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Desactivar as mensaxes toast en caso de erro ocultará tódalas notificacións de erros de Ibrahim.
 
 Non se che notificará de ningún evento inesperado"</string>
   <string name="morphe_debug_export_logs_title">Exportar rexistros de depuración</string>
-  <string name="morphe_debug_export_logs_summary">Exportar rexistros de depuración de Morphe</string>
+  <string name="morphe_debug_export_logs_summary">Exportar rexistros de depuración de Ibrahim</string>
   <string name="morphe_debug_export_logs_success">Rexistros de depuración exportados con éxito</string>
   <string name="morphe_debug_export_logs_failed">Fallo ao exportar os rexistros de depuración</string>
   <string name="morphe_debug_logs_search_hint">Buscar nos rexistros de depuración…</string>
@@ -224,7 +224,7 @@ O comportamento desapareceu anteriormente na busca, polo que poden estar implica
 
 Actualiza MicroG á última versión v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">Ignorar</string>
-  <string name="gms_core_dialog_conflict_message">"O MicroG instalado non está recomendado por Morphe:
+  <string name="gms_core_dialog_conflict_message">"O MicroG instalado non está recomendado por Ibrahim:
 
 %s
 
@@ -278,7 +278,7 @@ Se queres a experiencia sen problemas, &lt;b&gt;desinstala&lt;/b&gt; esta e inst
   <string name="morphe_patches_update_notice_entry_stable">Lanzamentos estables</string>
   <string name="morphe_patches_update_notice_entry_dev">Lanzamentos estables e de desenvolvemento</string>
   <string name="morphe_patches_update_notice_dialog_title">Hai novos parches dispoñibles</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (actual: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (actual: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Novas funcións</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Correccións de erros</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Outros cambios</string>
@@ -351,7 +351,7 @@ Se queres a experiencia sen problemas, &lt;b&gt;desinstala&lt;/b&gt; esta e inst
   <string name="morphe_settings_assistant_model_indexing">Preparando a busca de IA… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Fallou a descarga. Comprobe a súa conexión e tente de novo.</string>
   <string name="morphe_settings_assistant_model_no_space">Non hai almacenamento suficiente. A descarga precisa de %s libres.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe aínda non pode facer iso</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim aínda non pode facer iso</string>
   <string name="morphe_settings_assistant_reason_match">Coincide con ¬%s«</string>
   <string name="morphe_settings_assistant_linked_reason">Mencionado por %s arriba</string>
   <string name="morphe_settings_assistant_more">Outros axustes que poden axudar</string>

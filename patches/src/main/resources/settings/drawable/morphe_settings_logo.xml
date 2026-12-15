@@ -1,44 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    Copyright 2025 Morphe. This is copyrighted content, and not licensed under open source terms.
-    See https://github.com/MorpheApp/morphe-branding
--->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="512"
-    android:viewportHeight="512">
-
-    <group
-        android:scaleX="0.6"
-        android:scaleY="0.6"
-        android:translateX="102.4"
-        android:translateY="102.4">
-
-        <path
-            android:fillColor="#1E5AA8"
-            android:pathData="M123,140c-21,0 -39,17 -40,38v192c1,21 19,38 40,38 21,0 39,-17 40,-38V178c-1,-21 -19,-38 -40,-38z" />
-        <path
-            android:fillColor="#00AFAE"
-            android:pathData="M349,285v85c1,21 19,38 40,38 21,0 39,-17 40,-38V182c-11,-14 -74,63 -80,103z" />
-        <path android:pathData="M127,108c-34,0 -44,25 -44,40v54c30,-33 75,27 80,33 28,32 44,87 93,89 48,-2 67,-56 93,-89 0,0 45,-74 80,-80 0,-28 -11,-47 -44,-47 -34,0 -58,50 -75,72 -17,22 -25,46 -54,46 -29,0 -38,-25 -54,-46 -17,-22 -41,-72 -75,-72z">
-            <aapt:attr name="android:fillColor">
-                <gradient
-                    android:endX="429.0"
-                    android:endY="216.0"
-                    android:startX="83.0"
-                    android:startY="216.0"
-                    android:type="linear">
-                    <item
-                        android:color="#1E5AA8"
-                        android:offset="0.0" />
-                    <item
-                        android:color="#00AFAE"
-                        android:offset="1.0" />
-                </gradient>
-            </aapt:attr>
-        </path>
-    </group>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="512" android:viewportHeight="512">
+<path android:fillColor="#FF0033" android:pathData="M141,106 H371 C400,106 424,130 424,159 V286 C424,315 400,339 371,339 H141 C112,339 88,315 88,286 V159 C88,130 112,106 141,106 Z"/>
+<path android:fillColor="#FFFFFFFF" android:pathData="M220,169 L220,276 L312,222.5 Z"/>
+<path android:fillColor="@android:color/transparent" android:strokeColor="#FFFFFFFF" android:strokeWidth="11" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M105,375 H129 M117,375 V425 M105,425 H129 M148,375 V425 M148,375 H166 Q184,375 166,400 H148 M166,400 Q184,425 166,425 H148 M192,425 V375 H210 Q228,375 210,400 H192 M210,400 L230,425 M246,425 L258,375 L270,425 M251,405 H265 M288,375 V425 M288,400 H312 M312,375 V425 M330,375 H354 M342,375 V425 M330,425 H354 M374,425 V375 L396,400 L418,375 V425"/>
 </vector>
-

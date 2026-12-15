@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Mulakan semula apl untuk perubahan ini berkuat kuasa</string>
   <string name="morphe_settings_restart">Mula semula</string>
   <string name="morphe_settings_import">Import</string>
-  <string name="morphe_settings_import_reset">Tetapan Morphe set semula ke lalai</string>
+  <string name="morphe_settings_import_reset">Tetapan Ibrahim set semula ke lalai</string>
   <string name="morphe_settings_import_success">Import %s tetapan berjaya</string>
   <string name="morphe_settings_import_failure_parse">Import gagal: %s</string>
   <string name="morphe_settings_navigate_up">Navigasi ke atas</string>
   <string name="morphe_settings_search_hint">Cari tetapan</string>
   <string name="morphe_settings_search_bar_hint">Carian %s</string>
-  <string name="morphe_settings_search_idle_description">Cari tetapan Morphe</string>
+  <string name="morphe_settings_search_idle_description">Cari tetapan Ibrahim</string>
   <string name="morphe_settings_screen_info_title">Mengenai</string>
   <string name="morphe_settings_search_no_results_title">Tiada keputusan ditemui untuk \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Cuba kata kunci lain</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Tunjukkan sejarah carian tetapan</string>
   <string name="morphe_settings_search_bar_title">Tunjukkan bar carian dalam tetapan</string>
   <string name="morphe_settings_search_bar_summary">Skrin Tetapan memaparkan bar carian dengan butang Bahasa dan Mengenai, menggantikan nama tetapan dan butang carian</string>
-  <string name="morphe_settings_name_title">Nama tetapan Morphe</string>
+  <string name="morphe_settings_name_title">Nama tetapan Ibrahim</string>
   <string name="morphe_settings_name_default_item">Lalai</string>
   <string name="morphe_settings_name_entry_2">Ekstra</string>
   <string name="morphe_settings_name_entry_3">Ubah suai</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Alihkan titik daripada semua tetapan dan pilihan baharu</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Tandakan semua tetapan sebagai dilihat?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Titik dialihkan daripada semua tetapan dan pilihan baharu. Tetapan yang ditambah oleh kemas kini masa hadapan masih akan diserlahkan.</string>
-  <string name="morphe_show_menu_icons_title">Tunjukkan ikon tetapan Morphe</string>
+  <string name="morphe_show_menu_icons_title">Tunjukkan ikon tetapan Ibrahim</string>
   <string name="morphe_settings_menu_copy_path">Disalin: %s</string>
-  <string name="morphe_language_title">Bahasa Morphe</string>
+  <string name="morphe_language_title">Bahasa Ibrahim</string>
   <string name="morphe_language_ai_hint">Gunakan apl dalam bahasa yang berbeza daripada telefon</string>
   <string name="morphe_language_user_dialog_message">"Terjemahan untuk beberapa bahasa mungkin hilang atau tidak lengkap.
 
-Untuk menterjemah bahasa baharu atau menambah baik terjemahan sedia ada, layari morphe.software/translate"</string>
+Untuk menterjemah bahasa baharu atau menambah baik terjemahan sedia ada, layari translation page"</string>
   <string name="morphe_language_DEFAULT">Bahasa aplikasi</string>
   <string name="morphe_pref_import_export_title">Import / Eksport</string>
-  <string name="morphe_pref_import_export_summary">Import / Eksport tetapan Morphe</string>
+  <string name="morphe_pref_import_export_summary">Import / Eksport tetapan Ibrahim</string>
   <string name="morphe_settings_import_file">Import daripada fail</string>
   <string name="morphe_settings_import_file_success">Tetapan telah diimport dengan jayanya, ketik Simpan untuk apply</string>
   <string name="morphe_settings_import_file_failed">Gagal mengimport tetapan</string>
@@ -104,7 +104,7 @@ Eksport tetapan ke fail untuk menyimpan semuanya, atau salin tanpa tetapan yang 
   <string name="morphe_settings_about_version">Versi</string>
   <string name="morphe_settings_about_prerelease">Pra-siaran</string>
   <string name="morphe_settings_about_update_available">Kemas kini tersedia: %s</string>
-  <string name="morphe_settings_about_update_hint">Untuk mengemas kini tampalan anda, gunakan Morphe untuk menampal semula aplikasi ini</string>
+  <string name="morphe_settings_about_update_hint">Untuk mengemas kini tampalan anda, gunakan Ibrahim untuk menampal semula aplikasi ini</string>
   <string name="morphe_settings_about_links_header">Pautan rasmi</string>
   <string name="morphe_settings_about_links_website">Laman web</string>
   <string name="morphe_settings_about_links_donate">Derma</string>
@@ -145,12 +145,12 @@ Eksport tetapan ke fail untuk menyimpan semuanya, atau salin tanpa tetapan yang 
   <string name="morphe_debug_level_entry_disabled">Dilumpuhkan</string>
   <string name="morphe_debug_level_entry_debug">Nyahpepijat</string>
   <string name="morphe_debug_level_entry_verbose">Terperinci</string>
-  <string name="morphe_debug_toast_on_error_title">Tunjukkan pemberitahuan pada ralat Morphe</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Menutup pemberitahuan ralat menyembunyikan semua pemberitahuan ralat Morphe.
+  <string name="morphe_debug_toast_on_error_title">Tunjukkan pemberitahuan pada ralat Ibrahim</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Menutup pemberitahuan ralat menyembunyikan semua pemberitahuan ralat Ibrahim.
 
 Anda tidak akan diberitahu tentang sebarang peristiwa tidak dijangka"</string>
   <string name="morphe_debug_export_logs_title">Bawa keluar log debug</string>
-  <string name="morphe_debug_export_logs_summary">Bawa keluar log debug Morphe</string>
+  <string name="morphe_debug_export_logs_summary">Bawa keluar log debug Ibrahim</string>
   <string name="morphe_debug_export_logs_success">Log debug berjaya dibawa keluar</string>
   <string name="morphe_debug_export_logs_failed">Gagal untuk mengeksport log debug</string>
   <string name="morphe_debug_logs_search_hint">Cari log debug…</string>
@@ -224,7 +224,7 @@ Tingkah laku tersebut hilang lebih awal dalam carian, jadi lebih daripada satu b
 
 Sila kemas kini MicroG kepada versi terkini v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">Abaikan</string>
-  <string name="gms_core_dialog_conflict_message">"MicroG yang dipasang tidak disyorkan oleh Morphe:
+  <string name="gms_core_dialog_conflict_message">"MicroG yang dipasang tidak disyorkan oleh Ibrahim:
 
 %s
 
@@ -278,7 +278,7 @@ Jika anda mahukan pengalaman yang paling bebas masalah, sila &lt;b&gt;nyahpasang
   <string name="morphe_patches_update_notice_entry_stable">Keluaran stabil</string>
   <string name="morphe_patches_update_notice_entry_dev">Keluaran stabil dan dev</string>
   <string name="morphe_patches_update_notice_dialog_title">Tampalan baharu tersedia</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (semasa: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (semasa: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Ciri baharu</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Pembetulan pepijat</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Perubahan lain</string>
@@ -351,7 +351,7 @@ Jika anda mahukan pengalaman yang paling bebas masalah, sila &lt;b&gt;nyahpasang
   <string name="morphe_settings_assistant_model_indexing">Menyediakan carian AI… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Muat turun gagal. Periksa sambungan anda dan cuba lagi.</string>
   <string name="morphe_settings_assistant_model_no_space">Storan tidak mencukupi. Muat turun memerlukan %s kosong.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe belum boleh melakukannya</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim belum boleh melakukannya</string>
   <string name="morphe_settings_assistant_reason_match">Padanan “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Disebut oleh %s di atas</string>
   <string name="morphe_settings_assistant_more">Tetapan lain yang mungkin membantu</string>

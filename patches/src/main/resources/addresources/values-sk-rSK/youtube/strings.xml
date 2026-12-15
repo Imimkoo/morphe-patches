@@ -308,10 +308,10 @@ Priečinok na export: %s"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Prehrať</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Povoliť Morphe v pohybe</string>
+  <string name="morphe_on_the_go_title">Povoliť Ibrahim v pohybe</string>
   <string name="morphe_on_the_go_ai_hint">Pridajte do menu prehrávača skratku \"Na ceste\" pre audio režim a prispôsobené ovládacie prvky</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Vyskakovacie okno prehrávača \"v pohybe\" otvorí vlastné ovládacie prvky prehrávača Morphe</string>
+  <string name="morphe_on_the_go_summary">Vyskakovacie okno prehrávača \"v pohybe\" otvorí vlastné ovládacie prvky prehrávača Ibrahim</string>
   <string name="morphe_on_the_go_audio_mode">Prepnúť do audio režimu</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">V pohybe</string>
@@ -447,7 +447,7 @@ Poznámka: Možno nebude fungovať na živých prenosoch"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Odstránené z fronty</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Fronta uložená do %s</string>
   <string name="morphe_queue_manager_open_queue">Otvoriť frontu</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe fronta</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim fronta</string>
   <string name="morphe_queue_manager_remove_from_queue">Odstrániť z fronty</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Odstrániť z fronty a otvoriť</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Odstrániť z fronty a znovu načítať video</string>
@@ -696,7 +696,7 @@ Ak chcete pristúpiť k Nastaveniam, povollte tlačidlo Nastavenia cez Navigáci
   <string name="morphe_navigation_bar_style_entry_4">Nepriehľadný</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Tento štýl nemusí byť podporovaný vaším zariadením alebo verziou YouTube, čo môže spôsobiť problémy s rozložením alebo pády</string>
   <string name="morphe_show_search_button_title">Zobraziť tlačidlo Hľadať</string>
-  <string name="morphe_show_settings_button_type_summary">Keď je táto možnosť zapnutá, klepnutie otvorí nastavenia Morphe a dlhé stlačenie otvorí nastavenia YouTube; vypnite pre prepnutie</string>
+  <string name="morphe_show_settings_button_type_summary">Keď je táto možnosť zapnutá, klepnutie otvorí nastavenia Ibrahim a dlhé stlačenie otvorí nastavenia YouTube; vypnite pre prepnutie</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Zobraziť tlačidlo Pozrieť neskôr</string>
   <string name="morphe_swap_create_with_notifications_button_title">Vymení tlačidlo Vytvoriť za tlačidlo Notifikácie</string>
@@ -1136,13 +1136,13 @@ Zmeny zahŕňajú:
   <string name="morphe_native_queue_thumbnail_button_summary">Na náhľadoch videí vo feede sa zobrazuje tlačidlo fronty. Klepnutím sa video pridá na koniec fronty a podržaním sa video prehrá ako ďalšie</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Premieniť akcie fronty na náhľadoch</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Klepnutím na tlačidlo fronty sa video prehrá ako ďalšie a podržaním sa video pridá na koniec fronty</string>
-  <string name="morphe_queue_flyout_title">Pridať do fronty Morphe</string>
+  <string name="morphe_queue_flyout_title">Pridať do fronty Ibrahim</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Typ zaradenia do rady ďalšieho prehrávania</string>
   <string name="morphe_queue_type_entry_1">Predvolený</string>
   <string name="morphe_queue_type_entry_2">Natívna rada</string>
-  <string name="morphe_queue_type_entry_3">Rada Morphe</string>
-  <string name="morphe_queue_type_entry_4">Klientská strana rady Morphe</string>
+  <string name="morphe_queue_type_entry_3">Rada Ibrahim</string>
+  <string name="morphe_queue_type_entry_4">Klientská strana rady Ibrahim</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Rozloženie zariadenia</string>
   <string name="morphe_change_form_factor_ai_hint">Nastavte vzhľad aplikácie tak, aby zodpovedal verzii pre tablet, televízor alebo auto</string>
@@ -1391,7 +1391,7 @@ Nastavenia → Prehrávanie (alebo Automatické prehrávanie) → Automaticky pr
   <string name="morphe_hide_comments_preview_comment_summary">Skryje náhľad komentára pod videom pred otvorením sekcie komentárov</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Skryť náhľadové karty komentárov</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Skryje posuvné karty a indikátor stránky zobrazené na tlačidle komentárov</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Komentár skrytý aplikáciou Morphe…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Komentár skrytý aplikáciou Ibrahim…</string>
   <string name="morphe_hide_comments_section_title">Skryť sekciu komentárov</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Skryť sekciu komentárov vo feede Domov</string>
   <string name="morphe_hide_comments_topics_title">Skryť „Témy“</string>
@@ -1978,8 +1978,8 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_splash_screen_duration_title">Dĺžka animácie pri spustení</string>
   <string name="morphe_splash_screen_duration_summary">Ako dlho sa prehráva animácia žiarenia. Klepnutím na animáciu ju preskočíte</string>
   <string name="morphe_splash_screen_style_entry_6">Žiarenie</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Toto zariadenie nepodporuje úvodnú obrazovku so žiarením</string>
   <string name="morphe_theme_color_change_foreground_title">Zmeniť farbu popredia</string>
   <string name="morphe_theme_color_change_foreground_summary">Použiť farbu témy pre text a ikony</string>
@@ -2226,7 +2226,7 @@ Zoznam sa sťahuje z GitHubu a videá sú filtrované vo vašom zariadení"</str
   <string name="morphe_ghost_play_view_history_summary_count">%1$s videí uchovaných na zariadení (%2$s) — prezrieť alebo obnoviť tapnutím</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Zobraziť správy v YouTube snackbare</string>
-  <string name="morphe_native_snackbar_summary">Správy aplikácie Morphe, ako je napríklad potvrdenie stlačenia tlačidla prehrávania, sa zobrazujú v snackbari YouTube namiesto vyskakovacieho okna</string>
+  <string name="morphe_native_snackbar_summary">Správy aplikácie Ibrahim, ako je napríklad potvrdenie stlačenia tlačidla prehrávania, sa zobrazujú v snackbari YouTube namiesto vyskakovacieho okna</string>
   <string name="morphe_restore_old_settings_menus_title">Obnoviť starú obrazovku nastavení YouTube</string>
   <string name="morphe_settings_screen_07_seekbar_title">Posuvník</string>
   <string name="morphe_seekbar_screen_summary">Prispôsobte si vzhľad a správanie lišty pokroku videa</string>

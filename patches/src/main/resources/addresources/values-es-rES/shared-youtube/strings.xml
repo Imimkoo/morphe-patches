@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">El logotipo animado que se muestra mientras la aplicación se abre al iniciarla</string>
   <string name="morphe_splash_screen_style_entry_1">Desactivado</string>
   <string name="morphe_splash_screen_style_entry_2">Color</string>
-  <string name="morphe_splash_screen_style_entry_3">Color de Morphe</string>
+  <string name="morphe_splash_screen_style_entry_3">Color de Ibrahim</string>
   <string name="morphe_splash_screen_style_entry_4">Monocromático</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe Monocromo</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim Monocromo</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Reiniciar para finalizar la configuración</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Verifica que el nombre del paquete sea correcto y que la aplicación esté insta
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Personalizado</string>
   <string name="morphe_custom_branding_icon_entry_1">Original</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe negro</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe oscuro</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe claro</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim negro</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim oscuro</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim claro</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe play claro</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim play claro</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe play negro</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim play negro</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Personalizado</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Esto cambia el icono que se muestra en el lanzador de aplicaciones.
@@ -109,9 +109,9 @@ Para cambiar el icono en todas partes, vuelve a parchear y cambia la opción de 
   <string name="morphe_custom_branding_notification_icon_title">Icono de notificación</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">El icono pequeño en la barra de estado y las notificaciones</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Coincidir con el icono de la aplicación</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Aviso de Morphe</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Aviso de Ibrahim</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Tu historial de reproducción no se está guardando.&lt;br&gt;&lt;br&gt;Probablemente sea por un bloqueador de anuncios DNS o proxy.&lt;br&gt;&lt;br&gt;Para solucionarlo, permite el dominio &lt;b&gt;s.youtube.com&lt;/b&gt; o desactiva los bloqueadores DNS y proxies</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Falsificar transmisiones de vídeo</string>
@@ -210,7 +210,7 @@ Para iniciar sesión, pulsa en continuar a continuación"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Sesión iniciada correctamente</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Autenticación guardada
 
-• Tus ajustes de Morphe no importarán ni exportarán la autenticación de Android VR
+• Tus ajustes de Ibrahim no importarán ni exportarán la autenticación de Android VR
 • Si esta aplicación no se utiliza durante 6 meses, Google eliminará esta autenticación
 • Tendrás que iniciar sesión de nuevo si cambias tu contraseña de Google o cancelas el registro de este dispositivo en tus ajustes de Google"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Inicio de sesión web</string>
@@ -230,7 +230,7 @@ Para iniciar sesión, pulsa en continuar a continuación"</string>
 Para iniciar sesión, pulsa continuar a continuación"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Inicio de sesión guardado
 
-• Los ajustes de Morphe no importarán/exportarán el inicio de sesión del sitio web de YouTube
+• Los ajustes de Ibrahim no importarán/exportarán el inicio de sesión del sitio web de YouTube
 • Si Google finaliza el inicio de sesión, los videos se reproducirán sin iniciar sesión hasta que vuelvas a iniciar sesión
 • Cerrar la sesión también cierra la sesión de este dispositivo en el sitio web de YouTube"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">El inicio de sesión web ha expirado, intenta iniciar sesión de nuevo</string>

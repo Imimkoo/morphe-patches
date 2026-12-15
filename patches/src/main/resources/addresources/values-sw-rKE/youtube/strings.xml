@@ -308,10 +308,10 @@ Folda ya uhamishaji: %s"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Tazama</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Washa Morphe ukiwa njiani</string>
+  <string name="morphe_on_the_go_title">Washa Ibrahim ukiwa njiani</string>
   <string name="morphe_on_the_go_ai_hint">Ongeza njia mkato ya On-the-go kwenye menyu ya kicheza kwa ajili ya modi ya sauti na vidhibiti vya kulingana na mahitaji</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Flyout ya kicheza video ya \'ukiwa njiani\' hufungua vidhibiti vya kicheza video vya Morphe</string>
+  <string name="morphe_on_the_go_summary">Flyout ya kicheza video ya \'ukiwa njiani\' hufungua vidhibiti vya kicheza video vya Ibrahim</string>
   <string name="morphe_on_the_go_audio_mode">Badili kwenda mfumo wa sauti</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Ukiwa njiani</string>
@@ -447,7 +447,7 @@ Info: Inaweza isifanye kazi kwenye mirutubisho ya moja kwa moja"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Imeondolewa kwenye foleni</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Foleni imehifadhiwa kwenye %s</string>
   <string name="morphe_queue_manager_open_queue">Fungua foleni</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe Queue</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim Queue</string>
   <string name="morphe_queue_manager_remove_from_queue">Ondoa kwenye foleni</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Ondoa na ufungue foleni</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Ondoa na upakie tena video</string>
@@ -696,7 +696,7 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia Urambazaji → Cho
   <string name="morphe_navigation_bar_style_entry_4">Isiyopitisha mwanga</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Mtindo huu huenda usiungwe mkono na kifaa chako au toleo la YouTube, na unaweza kusababisha matatizo ya mpangilio au kufunga kwa programu</string>
   <string name="morphe_show_search_button_title">Onyesha kitufe cha Tafuta</string>
-  <string name="morphe_show_settings_button_type_summary">Inapowashwa, kugusa hufungua mipangilio ya Morphe na kubonyeza kwa muda mrefu hufungua mipangilio ya YouTube, zima ili kubadilisha</string>
+  <string name="morphe_show_settings_button_type_summary">Inapowashwa, kugusa hufungua mipangilio ya Ibrahim na kubonyeza kwa muda mrefu hufungua mipangilio ya YouTube, zima ili kubadilisha</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Onyesha kitufe cha Tazama baadaye</string>
   <string name="morphe_swap_create_with_notifications_button_title">Badilisha kitufe cha Create na kitufe cha Arifa</string>
@@ -1136,13 +1136,13 @@ Mabadiliko ni pamoja na:
   <string name="morphe_native_queue_thumbnail_button_summary">Kitufe cha foleni huonyeshwa kwenye picha ndogo za video za feed. Kukigusa huongeza video mwishoni mwa foleni, na kukigusa na kukishikilia hucheza video inayofuata</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Badilisha vitendo vya foleni ya picha ndogo</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Kugusa kitufe cha foleni hucheza video inayofuata, na kukigusa na kukishikilia huongeza video mwishoni mwa foleni</string>
-  <string name="morphe_queue_flyout_title">Ongeza kwenye foleni ya Morphe</string>
+  <string name="morphe_queue_flyout_title">Ongeza kwenye foleni ya Ibrahim</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Cheza inayofuata kwenye foleni</string>
   <string name="morphe_queue_type_entry_1">Chaguo-msingi</string>
   <string name="morphe_queue_type_entry_2">Foleni asilia</string>
-  <string name="morphe_queue_type_entry_3">Foleni ya Morphe</string>
-  <string name="morphe_queue_type_entry_4">Foleni ya Morphe upande wa mteja</string>
+  <string name="morphe_queue_type_entry_3">Foleni ya Ibrahim</string>
+  <string name="morphe_queue_type_entry_4">Foleni ya Ibrahim upande wa mteja</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Mpangilio wa kifaa</string>
   <string name="morphe_change_form_factor_ai_hint">Fanya programu ionekane kama toleo la tablet, TV au gari</string>
@@ -1391,7 +1391,7 @@ Settings → Playback (au Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_comments_preview_comment_summary">Huficha muonekano wa awali wa maoni chini ya video kabla ya kufungua sehemu ya maoni</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ficha kadi za muonekano wa awali wa maoni</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Huficha kadi zinazoteleza na kiashiria cha ukurasa kinachoonyeshwa kwenye kitufe cha maoni</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Maoni yamefichwa na Morphe…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Maoni yamefichwa na Ibrahim…</string>
   <string name="morphe_hide_comments_section_title">Ficha sehemu ya maoni</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Ficha sehemu ya maoni katika feed ya Nyumbani</string>
   <string name="morphe_hide_comments_topics_title">Ficha \'Mada\'</string>
@@ -1978,8 +1978,8 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_splash_screen_duration_title">Muda wa uhuishaji wa kuanza</string>
   <string name="morphe_splash_screen_duration_summary">Muda ambao uhuishaji wa mwanga unacheza. Gusa uhuishaji ili kuuruka</string>
   <string name="morphe_splash_screen_style_entry_6">Mng\'ao</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Skrini ya kuanzia ya mwangaza haiungwi mkono na kifaa hiki</string>
   <string name="morphe_theme_color_change_foreground_title">Badilisha rangi ya mbele</string>
   <string name="morphe_theme_color_change_foreground_summary">Tumia rangi ya mandhari kwa maandishi na ikoni</string>
@@ -2226,7 +2226,7 @@ Orodha hii hupakuliwa kutoka GitHub na video huchujwa kwenye kifaa chako"</strin
   <string name="morphe_ghost_play_view_history_summary_count">Video %1$s zimehifadhiwa kwenye kifaa (%2$s) — gusa ili kuona au kuendelea</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Onyesha ujumbe katika snackbar ya YouTube</string>
-  <string name="morphe_native_snackbar_summary">Ujumbe wa Morphe, kama vile uthibitisho wa kitufe cha mchezaji, huonyeshwa kwenye snackbar ya YouTube badala ya popup</string>
+  <string name="morphe_native_snackbar_summary">Ujumbe wa Ibrahim, kama vile uthibitisho wa kitufe cha mchezaji, huonyeshwa kwenye snackbar ya YouTube badala ya popup</string>
   <string name="morphe_restore_old_settings_menus_title">Rejesha skrini ya zamani ya mipangilio ya YouTube</string>
   <string name="morphe_settings_screen_07_seekbar_title">Seekbar</string>
   <string name="morphe_seekbar_screen_summary">Badilisha mwonekano na utendaji wa chapa ya maendeleo ya video</string>

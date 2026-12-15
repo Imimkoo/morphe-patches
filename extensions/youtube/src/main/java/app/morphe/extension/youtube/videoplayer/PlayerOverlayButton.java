@@ -33,6 +33,7 @@ import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.WeakHashMap;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 
@@ -47,6 +48,19 @@ import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
 public class PlayerOverlayButton {
+
+    // Explicit backgrounds for add-on controls must not be overwritten by the source button.
+    private static final WeakHashMap<View, Drawable> CUSTOM_BACKGROUNDS = new WeakHashMap<>();
+
+    public static void setCustomBackground(View button, @Nullable Drawable background) {
+        if (button == null) return;
+        if (background == null) {
+            CUSTOM_BACKGROUNDS.remove(button);
+        } else {
+            CUSTOM_BACKGROUNDS.put(button, background);
+        }
+        button.setBackground(background);
+    }
 
     /**
      * The old buttons have no circle behind them and no shadow.
@@ -369,22 +383,29 @@ public class PlayerOverlayButton {
                 button.setY(positionY);
             }
 
-            Drawable sourceButtonBackground = source.getBackground();
-            Drawable.ConstantState newConstantState = sourceButtonBackground != null
-                    ? sourceButtonBackground.getConstantState()
-                    : null;
-            if (sourceBackgroundSnapshot != newConstantState) {
-                // Use newDrawable() instead of mutate() so each button gets a
-                // fully independent Drawable instance with its own hotspot/ripple
-                // state. mutate() only isolates color/alpha state but still shares
-                // the ConstantState hotspot, causing the ripple to fire on every
-                // button that references the same source drawable simultaneously.
-                Drawable newBackground = newConstantState != null
-                        ? newConstantState.newDrawable().mutate()
-                        : sourceButtonBackground;
-                button.setBackground(
-                        HidePlayerOverlayButtonsPatch.applyControlButtonsBackgroundOpacity(newBackground));
-                sourceBackgroundSnapshot = newConstantState;
+            Drawable customBackground = CUSTOM_BACKGROUNDS.get(button);
+            if (customBackground != null) {
+                if (button.getBackground() != customBackground) {
+                    button.setBackground(customBackground);
+                }
+            } else {
+                Drawable sourceButtonBackground = source.getBackground();
+                Drawable.ConstantState newConstantState = sourceButtonBackground != null
+                        ? sourceButtonBackground.getConstantState()
+                        : null;
+                if (sourceBackgroundSnapshot != newConstantState) {
+                    // Use newDrawable() instead of mutate() so each button gets a
+                    // fully independent Drawable instance with its own hotspot/ripple
+                    // state. mutate() only isolates color/alpha state but still shares
+                    // the ConstantState hotspot, causing the ripple to fire on every
+                    // button that references the same source drawable simultaneously.
+                    Drawable newBackground = newConstantState != null
+                            ? newConstantState.newDrawable().mutate()
+                            : sourceButtonBackground;
+                    button.setBackground(
+                            HidePlayerOverlayButtonsPatch.applyControlButtonsBackgroundOpacity(newBackground));
+                    sourceBackgroundSnapshot = newConstantState;
+                }
             }
 
             applyIconShadow(button);

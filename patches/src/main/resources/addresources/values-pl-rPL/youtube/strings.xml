@@ -308,10 +308,10 @@ Folder eksportu: %s"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Oglądaj</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Włącz tryb mobilny Morphe</string>
+  <string name="morphe_on_the_go_title">Włącz tryb mobilny Ibrahim</string>
   <string name="morphe_on_the_go_ai_hint">Dodaj skrót \"Tryb mobilny\" w menu odtwarzacza dla trybu dźwiękowego i własnych elementów sterowania</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Pozycja \"Tryb mobilny\" w menu odtwarzacza otwiera własne elementy sterujące odtwarzacza Morphe</string>
+  <string name="morphe_on_the_go_summary">Pozycja \"Tryb mobilny\" w menu odtwarzacza otwiera własne elementy sterujące odtwarzacza Ibrahim</string>
   <string name="morphe_on_the_go_audio_mode">Przełącz na tryb dźwięku</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Tryb mobilny</string>
@@ -447,7 +447,7 @@ Uwaga: Może nie działać na transmisjach na żywo"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Usunięto z kolejki</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Zapisano kolejkę na playliście %s</string>
   <string name="morphe_queue_manager_open_queue">Otwórz kolejkę</string>
-  <string name="morphe_queue_manager_playlist_title">Kolejka Morphe</string>
+  <string name="morphe_queue_manager_playlist_title">Kolejka Ibrahim</string>
   <string name="morphe_queue_manager_remove_from_queue">Usuń z kolejki</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Usuń i otwórz kolejkę</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Usuń i odśwież film</string>
@@ -696,7 +696,7 @@ Aby przejść do ustawień, włącz przycisk w menu: Nawigacja → Pasek narzęd
   <string name="morphe_navigation_bar_style_entry_4">Nieprzezroczysty</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Ten styl może nie być obsługiwany przez Twoje urządzenie lub wersję YouTube i może powodować błędy układu lub awarie aplikacji</string>
   <string name="morphe_show_search_button_title">Pokaż przycisk Szukaj</string>
-  <string name="morphe_show_settings_button_type_summary">Gdy włączone, dotknięcie otwiera ustawienia Morphe, a przytrzymanie ustawienia YouTube. Wyłącz, aby odwrócić te akcje</string>
+  <string name="morphe_show_settings_button_type_summary">Gdy włączone, dotknięcie otwiera ustawienia Ibrahim, a przytrzymanie ustawienia YouTube. Wyłącz, aby odwrócić te akcje</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Pokaż przycisk \"Do obejrzenia\"</string>
   <string name="morphe_swap_create_with_notifications_button_title">Zamień przycisk Utwórz z przyciskiem Powiadomienia</string>
@@ -1136,13 +1136,13 @@ Zmiany obejmują:
   <string name="morphe_native_queue_thumbnail_button_summary">Na miniaturkach filmów w kanale wyświetlany jest przycisk kolejki. Dotknięcie go dodaje film na koniec kolejki, a przytrzymanie odtwarza film jako następny</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Zamień akcje kolejki na miniaturkach</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Dotknięcie przycisku kolejki odtwarza film jako następny, a przytrzymanie dodaje film na koniec kolejki</string>
-  <string name="morphe_queue_flyout_title">Dodaj do kolejki Morphe</string>
+  <string name="morphe_queue_flyout_title">Dodaj do kolejki Ibrahim</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Typ opcji \"Odtwórz jako następny w kolejce\"</string>
   <string name="morphe_queue_type_entry_1">Domyślny</string>
   <string name="morphe_queue_type_entry_2">Natywna kolejka</string>
-  <string name="morphe_queue_type_entry_3">Kolejka Morphe</string>
-  <string name="morphe_queue_type_entry_4">Kolejka Morphe (po stronie klienta)</string>
+  <string name="morphe_queue_type_entry_3">Kolejka Ibrahim</string>
+  <string name="morphe_queue_type_entry_4">Kolejka Ibrahim (po stronie klienta)</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Układ urządzenia</string>
   <string name="morphe_change_form_factor_ai_hint">Spraw, aby aplikacja wyglądała jak wersja na tablet, telewizor lub do samochodu</string>
@@ -1390,7 +1390,7 @@ To ustawienie działa tylko wtedy, gdy autoodtwarzanie jest wyłączone. Możesz
   <string name="morphe_hide_comments_preview_comment_summary">Ukrywa podgląd komentarza pod filmem przed otwarciem sekcji komentarzy</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ukryj karty podglądu komentarzy</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Ukrywa przesuwane karty i wskaźnik strony wyświetlane na przycisku komentarzy</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Komentarz ukryty przez Morphe…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Komentarz ukryty przez Ibrahim…</string>
   <string name="morphe_hide_comments_section_title">Ukryj sekcję komentarzy</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Ukryj sekcję komentarzy na stronie głównej</string>
   <string name="morphe_hide_comments_topics_title">Ukryj \"Tematy\"</string>
@@ -1977,8 +1977,8 @@ Ograniczenia:
   <string name="morphe_splash_screen_duration_title">Czas trwania animacji startowej</string>
   <string name="morphe_splash_screen_duration_summary">Jak długo odtwarzana jest animacja \"Poświata\". Dotknij animacji, aby ją pominąć</string>
   <string name="morphe_splash_screen_style_entry_6">Poświata</string>
-  <string name="morphe_splash_screen_style_entry_7">Poświata Morphe 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Poświata Morphe 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Poświata Ibrahim 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Poświata Ibrahim 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Animacja startowa \"Poświata\" nie jest obsługiwana przez to urządzenie</string>
   <string name="morphe_theme_color_change_foreground_title">Zmień kolor pierwszego planu</string>
   <string name="morphe_theme_color_change_foreground_summary">Użyj koloru motywu dla tekstu i ikon</string>
@@ -2225,7 +2225,7 @@ Lista jest pobierana z GitHuba, a filmy są filtrowane na Twoim urządzeniu"</st
   <string name="morphe_ghost_play_view_history_summary_count">Filmy zapisane na urządzeniu: %1$s (%2$s). Dotknij, aby wyświetlić lub wznowić</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Pokaż komunikaty na pasku YouTube</string>
-  <string name="morphe_native_snackbar_summary">Komunikaty Morphe, takie jak potwierdzenie użycia przycisku odtwarzacza, są wyświetlane na dolnym pasku komunikatów YouTube zamiast w okienku</string>
+  <string name="morphe_native_snackbar_summary">Komunikaty Ibrahim, takie jak potwierdzenie użycia przycisku odtwarzacza, są wyświetlane na dolnym pasku komunikatów YouTube zamiast w okienku</string>
   <string name="morphe_restore_old_settings_menus_title">Przywróć stary ekran ustawień YouTube</string>
   <string name="morphe_settings_screen_07_seekbar_title">Pasek postępu filmu</string>
   <string name="morphe_seekbar_screen_summary">Dostosuj wygląd i działanie paska postępu filmu</string>

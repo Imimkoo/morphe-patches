@@ -308,10 +308,10 @@ Eksport papkasi: %s"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Ko\'rish</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Morphe\'ni yo\'l-yo\'lakay ishlatishni yoqing</string>
+  <string name="morphe_on_the_go_title">Ibrahim\'ni yo\'l-yo\'lakay ishlatishni yoqing</string>
   <string name="morphe_on_the_go_ai_hint">Pleyer menyusiga audio rejimi va maxsus boshqaruvlar uchun \"Yo\'lda\" qisqa yo\'lini qo\'shing</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Pleerning \'yo\'l-yo\'lakay\' menyusi Morphe\'ning maxsus pleer boshqaruvlarini ochadi</string>
+  <string name="morphe_on_the_go_summary">Pleerning \'yo\'l-yo\'lakay\' menyusi Ibrahim\'ning maxsus pleer boshqaruvlarini ochadi</string>
   <string name="morphe_on_the_go_audio_mode">Audio rejimiga o\'tish</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Yo\'l-yo\'lakay</string>
@@ -447,7 +447,7 @@ Ma'lumot: Jonli efirlarda ishlamasligi mumkin"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Navbatdan olib tashlandi</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Navbat %s ga saqlab qoʻyildi</string>
   <string name="morphe_queue_manager_open_queue">Navbatni ochish</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe Navbati</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim Navbati</string>
   <string name="morphe_queue_manager_remove_from_queue">Navbatdan olib tashlash</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Olib tashlash va navbatni ochish</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Olib tashlash va videoni qayta yuklash</string>
@@ -696,7 +696,7 @@ Sozlamalarga kirish uchun Navigation → Toolbar → Show Settings button orqali
   <string name="morphe_navigation_bar_style_entry_4">Yopiq</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Ushbu uslub qurilmangiz yoki YouTube versiyasi tomonidan qo\'llab-quvvatlanmasligi mumkin va bu maket muammolariga yoki ilovaning yopilib qolishiga olib kelishi mumkin</string>
   <string name="morphe_show_search_button_title">Qidiruv tugmasini koʻrsatish</string>
-  <string name="morphe_show_settings_button_type_summary">Yoqilganda bosish Morphe sozlamalarini ochadi, uzoq bosish YouTube sozlamalarini ochadi; almashtirish uchun o\'chiring</string>
+  <string name="morphe_show_settings_button_type_summary">Yoqilganda bosish Ibrahim sozlamalarini ochadi, uzoq bosish YouTube sozlamalarini ochadi; almashtirish uchun o\'chiring</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Keyinroq ko\'rish tugmasini ko\'rsatish</string>
   <string name="morphe_swap_create_with_notifications_button_title">Yaratish tugmasini bildirishnoma tugmasi bilan almashtirish</string>
@@ -1136,13 +1136,13 @@ O'zgarishlar quyidagilarni o'z ichiga oladi:
   <string name="morphe_native_queue_thumbnail_button_summary">Lenta videolarining miniatyuralarida navbat tugmasi ko\'rsatiladi. Uni bosish videoni navbat oxiriga qo\'shadi, bosib turish esa videoni keyingi bo\'lib ijro etadi</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Miniatyura navbat harakatlarini almashtirish</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Navbat tugmasini bosish videoni keyingi bo\'lib ijro etadi, bosib turish esa videoni navbat oxiriga qo\'shadi</string>
-  <string name="morphe_queue_flyout_title">Morphe navbatiga qo\'shish</string>
+  <string name="morphe_queue_flyout_title">Ibrahim navbatiga qo\'shish</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Navbatda keyingisini ijro etish turi</string>
   <string name="morphe_queue_type_entry_1">Standart</string>
   <string name="morphe_queue_type_entry_2">Tizim navbati</string>
-  <string name="morphe_queue_type_entry_3">Morphe navbati</string>
-  <string name="morphe_queue_type_entry_4">Morphe navbatining mijoz tomoni</string>
+  <string name="morphe_queue_type_entry_3">Ibrahim navbati</string>
+  <string name="morphe_queue_type_entry_4">Ibrahim navbatining mijoz tomoni</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Qurilma tuzilishi</string>
   <string name="morphe_change_form_factor_ai_hint">Ilovani planshet, televizor yoki avtomobil versiyasi ko\'rinishiga keltiring</string>
@@ -1391,7 +1391,7 @@ Sozlamalar → Oynatish (yoki Avtoijro) → Keyingi videoni avtomatik ravishda i
   <string name="morphe_hide_comments_preview_comment_summary">Izohlar bo\"limini ochishdan oldin video ostidagi izohlar previewini yashiradi</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Preview izoh kartalarini yashirish</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Izohlar tugmasida ko\'rsatilgan sirpanuvchi kartalar va sahifa ko\'rsatkichini yashiradi</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Izoh Morphe tomonidan yashirildi…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Izoh Ibrahim tomonidan yashirildi…</string>
   <string name="morphe_hide_comments_section_title">Izohlar bo\'limini yashirish</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Uy sahifasidagi izohlar bo\'limini yashirish</string>
   <string name="morphe_hide_comments_topics_title">\"Mavzular\"ni yashirish</string>
@@ -1978,8 +1978,8 @@ Cheklovlar:
   <string name="morphe_splash_screen_duration_title">Ishga tushirish animatsiyasi davomiyligi</string>
   <string name="morphe_splash_screen_duration_summary">Yorug\'lik animatsiyasi qancha vaqt davom etishi. Uni tashlab o\'tish uchun animatsiyaga bosing</string>
   <string name="morphe_splash_screen_style_entry_6">Yorug\'lik</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Ushbu qurilma Glow splash ekrani uslubini qo\'llab-quvvatlamaydi</string>
   <string name="morphe_theme_color_change_foreground_title">Oldingi plan rangini o\'zgartirish</string>
   <string name="morphe_theme_color_change_foreground_summary">Matn va piktogrammalar uchun mavzu rangidan foydalaning</string>
@@ -2226,7 +2226,7 @@ Ro'yxat GitHub'dan yuklab olinadi va videolar qurilmangizda filtrlanadi"</string
   <string name="morphe_ghost_play_view_history_summary_count">Qurilmada %1$s ta video saqlandi (%2$s) — ko\'rish yoki davom ettirish uchun bosing</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Xabarlarni YouTube snackbarida ko\'rsatish</string>
-  <string name="morphe_native_snackbar_summary">Morphe xabarlari, masalan, pleyer tugmasining tasdiqlanishi, popup o\'rniga YouTube snackbarida ko\'rsatiladi</string>
+  <string name="morphe_native_snackbar_summary">Ibrahim xabarlari, masalan, pleyer tugmasining tasdiqlanishi, popup o\'rniga YouTube snackbarida ko\'rsatiladi</string>
   <string name="morphe_restore_old_settings_menus_title">YouTube-ning eski sozlamalar ekranini tiklash</string>
   <string name="morphe_settings_screen_07_seekbar_title">Sekbar</string>
   <string name="morphe_seekbar_screen_summary">Video progress-barining ko\'rinishi va ishlashini sozlang</string>

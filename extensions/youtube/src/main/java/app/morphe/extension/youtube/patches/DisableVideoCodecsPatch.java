@@ -144,37 +144,86 @@ public class DisableVideoCodecsPatch {
     }
 
     /**
-     * @return The default codec setting, which is VP9 if the device cannot hardware decode AV1.
+     * @return DEFAULT when Android exposes a usable AV1 decoder, including software decoders.
+     *         VP9 is used only when no AV1 decoder is registered.
      */
     public static VideoCodec getDefaultVideoCodec() {
-        return hasHardwareAv1Decoder() ? VideoCodec.DEFAULT : VideoCodec.VP9;
+        return hasAv1Decoder() ? VideoCodec.DEFAULT : VideoCodec.VP9;
     }
 
-    private static boolean hasHardwareAv1Decoder() {
-        // Android 9 and older cannot report if a decoder is hardware accelerated,
-        // and devices with a hardware AV1 decoder all ship with Android 10 or newer.
+    private static boolean hasAv1Decoder() {
+        // AV1 decoder capability reporting is supported from Android 10 onward.
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             return false;
         }
 
         try {
             for (MediaCodecInfo info : new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()) {
-                if (info.isEncoder() || !info.isHardwareAccelerated()) {
+                if (info.isEncoder() || info.isAlias()) {
                     continue;
                 }
                 for (String type : info.getSupportedTypes()) {
-                    if (MIMETYPE_VIDEO_AV1.equalsIgnoreCase(type)) {
-                        Logger.printDebug(() -> "Found hardware AV1 decoder: " + info.getName());
-                        return true;
+                    if (!MIMETYPE_VIDEO_AV1.equalsIgnoreCase(type)) {
+                        continue;
                     }
+                    try {
+                        info.getCapabilitiesForType(type);
+                    } catch (Exception unsupported) {
+                        continue;
+                    }
+
+                    final String kind = info.isHardwareAccelerated()
+                            ? "hardware"
+                            : info.isSoftwareOnly() ? "software" : "unclassified";
+                    Logger.printDebug(() -> "Found AV1 decoder (" + kind + "): " + info.getName());
+                    return true;
                 }
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "hasHardwareAv1Decoder failure", ex);
+            Logger.printException(() -> "hasAv1Decoder failure", ex);
         }
 
-        Logger.printDebug(() -> "No hardware AV1 decoder found");
+        Logger.printDebug(() -> "No usable AV1 decoder found");
         return false;
+    }
+
+    /**
+     * Prioritize Android's dav1d AV1 software decoder. Other codec order is preserved,
+     * so this affects only AV1 decoder selection in ExoPlayer.
+     */
+    public static MediaCodecInfo[] preferDav1dAv1Decoder(MediaCodecInfo[] codecInfos) {
+        if (codecInfos == null || codecInfos.length < 2 || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            return codecInfos;
+        }
+
+        java.util.ArrayList<MediaCodecInfo> preferred = new java.util.ArrayList<>();
+        java.util.ArrayList<MediaCodecInfo> remaining = new java.util.ArrayList<>();
+
+        for (MediaCodecInfo info : codecInfos) {
+            boolean dav1dAv1 = false;
+            try {
+                if (!info.isEncoder() && !info.isAlias() && info.isSoftwareOnly()
+                        && info.getName().toLowerCase(java.util.Locale.ROOT).contains("dav1d")) {
+                    for (String type : info.getSupportedTypes()) {
+                        if (MIMETYPE_VIDEO_AV1.equalsIgnoreCase(type)) {
+                            info.getCapabilitiesForType(type);
+                            dav1dAv1 = true;
+                            break;
+                        }
+                    }
+                }
+            } catch (Exception ignored) {
+                dav1dAv1 = false;
+            }
+
+            if (dav1dAv1) preferred.add(info);
+            else remaining.add(info);
+        }
+
+        if (preferred.isEmpty()) return codecInfos;
+        preferred.addAll(remaining);
+        Logger.printDebug(() -> "Prioritizing Android dav1d AV1 decoder: " + preferred.get(0).getName());
+        return preferred.toArray(new MediaCodecInfo[0]);
     }
 
     private static VideoCodec resolveVideoCodec() {

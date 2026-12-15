@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">इस परिवर्तन को लागू करने के लिए ऐप को रीस्टार्ट करें।</string>
   <string name="morphe_settings_restart">रीस्टार्ट करें</string>
   <string name="morphe_settings_import">इंपोर्ट करें</string>
-  <string name="morphe_settings_import_reset">Morphe सेटिंग्स डिफ़ॉल्ट पर रीसेट हो गईं</string>
+  <string name="morphe_settings_import_reset">Ibrahim सेटिंग्स डिफ़ॉल्ट पर रीसेट हो गईं</string>
   <string name="morphe_settings_import_success">%s सेटिंग्स इंपोर्ट की गईं</string>
   <string name="morphe_settings_import_failure_parse">इंपोर्ट नहीं हो सका: %s</string>
   <string name="morphe_settings_navigate_up">वापस जाएँ</string>
   <string name="morphe_settings_search_hint">सेटिंग्स खोजें</string>
   <string name="morphe_settings_search_bar_hint">%s खोजें</string>
-  <string name="morphe_settings_search_idle_description">Morphe सेटिंग्स खोजें</string>
+  <string name="morphe_settings_search_idle_description">Ibrahim सेटिंग्स खोजें</string>
   <string name="morphe_settings_screen_info_title">इसके बारे में</string>
   <string name="morphe_settings_search_no_results_title">\'%s\' के लिए कोई परिणाम नहीं मिला</string>
   <string name="morphe_settings_search_no_results_summary">कोई दूसरा शब्द आज़माएँ</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">सेटिंग्स सर्च हिस्ट्री दिखाएँ</string>
   <string name="morphe_settings_search_bar_title">सेटिंग्स में सर्च बार दिखाएं</string>
   <string name="morphe_settings_search_bar_summary">सेटिंग्स स्क्रीन पर सेटिंग्स नाम और सर्च बटन के बजाय, लैंग्वेज और अबाउट बटन के साथ एक सर्च बार दिखाई देता है</string>
-  <string name="morphe_settings_name_title">Morphe सेटिंग्स का नाम</string>
+  <string name="morphe_settings_name_title">Ibrahim सेटिंग्स का नाम</string>
   <string name="morphe_settings_name_default_item">डिफ़ॉल्ट</string>
   <string name="morphe_settings_name_entry_2">अतिरिक्त</string>
   <string name="morphe_settings_name_entry_3">ट्विक्स</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">सभी नई सेटिंग्स और विकल्पों से डॉट हटाएँ</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">सभी सेटिंग्स को देखा गया चिह्नित करें?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">सभी नई सेटिंग्स और विकल्पों से डॉट हटा दिया गया है। भविष्य के अपडेट द्वारा जोड़ी गई सेटिंग्स अभी भी हाइलाइट की जाएंगी।</string>
-  <string name="morphe_show_menu_icons_title">Morphe सेटिंग्स आइकन दिखाएँ</string>
+  <string name="morphe_show_menu_icons_title">Ibrahim सेटिंग्स आइकन दिखाएँ</string>
   <string name="morphe_settings_menu_copy_path">कॉपी किया गया: %s</string>
-  <string name="morphe_language_title">Morphe की भाषा</string>
+  <string name="morphe_language_title">Ibrahim की भाषा</string>
   <string name="morphe_language_ai_hint">फ़ोन से अलग भाषा में ऐप का उपयोग करें</string>
   <string name="morphe_language_user_dialog_message">"कुछ भाषाओं के अनुवाद उपलब्ध नहीं हो सकते या अधूरे हो सकते हैं।
 
-नई भाषाओं का अनुवाद करने या मौजूदा अनुवादों को बेहतर बनाने के लिए, morphe.software/translate पर जाएँ"</string>
+नई भाषाओं का अनुवाद करने या मौजूदा अनुवादों को बेहतर बनाने के लिए, translation page पर जाएँ"</string>
   <string name="morphe_language_DEFAULT">ऐप की भाषा</string>
   <string name="morphe_pref_import_export_title">इम्पोर्ट / एक्सपोर्ट</string>
-  <string name="morphe_pref_import_export_summary">Morphe सेटिंग्स को इंपोर्ट / एक्सपोर्ट करें</string>
+  <string name="morphe_pref_import_export_summary">Ibrahim सेटिंग्स को इंपोर्ट / एक्सपोर्ट करें</string>
   <string name="morphe_settings_import_file">फ़ाइल से इंपोर्ट करें</string>
   <string name="morphe_settings_import_file_success">सेटिंग्स सफलतापूर्वक इंपोर्ट हो गईं, लागू करने के लिए सेव करें पर टैप करें</string>
   <string name="morphe_settings_import_file_failed">सेटिंग्स इंपोर्ट नहीं हो सकीं</string>
@@ -104,7 +104,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_version">संस्करण</string>
   <string name="morphe_settings_about_prerelease">प्री-रिलीज़</string>
   <string name="morphe_settings_about_update_available">अपडेट उपलब्ध है: %s</string>
-  <string name="morphe_settings_about_update_hint">अपने पैच को अपडेट करने के लिए, इस ऐप को फिर से पैच करने के लिए Morphe का उपयोग करें</string>
+  <string name="morphe_settings_about_update_hint">अपने पैच को अपडेट करने के लिए, इस ऐप को फिर से पैच करने के लिए Ibrahim का उपयोग करें</string>
   <string name="morphe_settings_about_links_header">आधिकारिक लिंक</string>
   <string name="morphe_settings_about_links_website">वेबसाइट</string>
   <string name="morphe_settings_about_links_donate">दान करें</string>
@@ -145,12 +145,12 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_disabled">बंद किया गया</string>
   <string name="morphe_debug_level_entry_debug">डीबग</string>
   <string name="morphe_debug_level_entry_verbose">वर्बोस</string>
-  <string name="morphe_debug_toast_on_error_title">Morphe त्रुटि पर टोस्ट दिखाएं</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"चुकी हुई गलती टोस्ट से Morphe की सभी त्रुटि सूचनाएं छिप जाती हैं।
+  <string name="morphe_debug_toast_on_error_title">Ibrahim त्रुटि पर टोस्ट दिखाएं</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"चुकी हुई गलती टोस्ट से Ibrahim की सभी त्रुटि सूचनाएं छिप जाती हैं।
 
 आपको किसी भी अप्रत्याशित घटना की सूचना नहीं मिलेगी"</string>
   <string name="morphe_debug_export_logs_title">डीबग लॉग एक्सपोर्ट करें</string>
-  <string name="morphe_debug_export_logs_summary">Morphe डिबग लॉग्स एक्सपोर्ट करें</string>
+  <string name="morphe_debug_export_logs_summary">Ibrahim डिबग लॉग्स एक्सपोर्ट करें</string>
   <string name="morphe_debug_export_logs_success">डिबग लॉग्स सफलतापूर्वक एक्सपोर्ट किए गए</string>
   <string name="morphe_debug_export_logs_failed">डिबग लॉग्स एक्सपोर्ट करने में विफल।</string>
   <string name="morphe_debug_logs_search_hint">डिबग लॉग खोजें…</string>
@@ -224,7 +224,7 @@ Second \"item\" text"</string>
 
 कृपया MicroG को नवीनतम वर्ज़न v%2$s पर अपडेट करें"</string>
   <string name="gms_core_dialog_ignore_text">अनदेखा करें</string>
-  <string name="gms_core_dialog_conflict_message">"इंस्टॉल किए गए MicroG को Morphe द्वारा रिकमेंड नहीं किया गया है:
+  <string name="gms_core_dialog_conflict_message">"इंस्टॉल किए गए MicroG को Ibrahim द्वारा रिकमेंड नहीं किया गया है:
 
 %s
 
@@ -278,7 +278,7 @@ MicroG के लिए बैटरी ऑप्टिमाइजेशन क
   <string name="morphe_patches_update_notice_entry_stable">स्थिर रिलीज़</string>
   <string name="morphe_patches_update_notice_entry_dev">स्थिर और देव रिलीज़</string>
   <string name="morphe_patches_update_notice_dialog_title">नए पैच उपलब्ध हैं</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe पैच &lt;b&gt;%1$s&lt;/b&gt; (वर्तमान: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim पैच &lt;b&gt;%1$s&lt;/b&gt; (वर्तमान: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ नई सुविधाएँ</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 बग फिक्स</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 अन्य परिवर्तन</string>
@@ -296,7 +296,7 @@ MicroG के लिए बैटरी ऑप्टिमाइजेशन क
   <string name="morphe_video_quality_default_mobile_title">मोबाइल नेटवर्क पर डिफ़ॉल्ट वीडियो क्वालिटी</string>
   <!-- Shared strings -->
   <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">Morphe के बारे में</string>
+  <string name="morphe_about_screen_title">Ibrahim के बारे में</string>
   <string name="morphe_ads_screen_title">विज्ञापन</string>
   <string name="morphe_misc_screen_title">विविध</string>
   <string name="morphe_navigation_bar_screen_title">नेविगेशन बार</string>
@@ -351,7 +351,7 @@ MicroG के लिए बैटरी ऑप्टिमाइजेशन क
   <string name="morphe_settings_assistant_model_indexing">AI सर्च तैयार हो रहा है… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">डाउनलोड विफल रहा। अपना कनेक्शन जांचें और फिर से प्रयास करें।</string>
   <string name="morphe_settings_assistant_model_no_space">पर्याप्त स्टोरेज नहीं है। डाउनलोड के लिए %s खाली जगह की आवश्यकता है।</string>
-  <string name="morphe_settings_assistant_no_match">Morphe अभी ऐसा नहीं कर सकता</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim अभी ऐसा नहीं कर सकता</string>
   <string name="morphe_settings_assistant_reason_match">“%s” से मेल खाता है</string>
   <string name="morphe_settings_assistant_linked_reason">ऊपर %s द्वारा उल्लेख किया गया</string>
   <string name="morphe_settings_assistant_more">अन्य सेटिंग्स जो मदद कर सकती हैं</string>

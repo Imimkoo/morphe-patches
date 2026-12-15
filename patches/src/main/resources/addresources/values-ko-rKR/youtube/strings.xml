@@ -308,10 +308,10 @@ Second \"item\" text"</string>
   <string name="morphe_native_playlist_queue_watch_mix">시청</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Morphe 이동 중 모드 활성화하기</string>
+  <string name="morphe_on_the_go_title">Ibrahim 이동 중 모드 활성화하기</string>
   <string name="morphe_on_the_go_ai_hint">플레이어 메뉴에 오디오 모드 및 맞춤 제어용 \'이동 중\' 바로가기를 추가하세요</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">플레이어 \'이동 중 모드\' 메뉴로 Morphe 사용자 정의 플레이어 컨트롤을 실행합니다</string>
+  <string name="morphe_on_the_go_summary">플레이어 \'이동 중 모드\' 메뉴로 Ibrahim 사용자 정의 플레이어 컨트롤을 실행합니다</string>
   <string name="morphe_on_the_go_audio_mode">오디오 모드로 전환</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">이동 중 모드</string>
@@ -449,7 +449,7 @@ Second \"item\" text"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">현재 재생목록에서 제거하였습니다</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">현재 재생목록을 \'%s\'에 저장하였습니다</string>
   <string name="morphe_queue_manager_open_queue">현재 재생목록 열기</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe 현재 재생목록</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim 현재 재생목록</string>
   <string name="morphe_queue_manager_remove_from_queue">현재 재생목록에서 제거</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">현재 재생목록에서 제거하고 현재 재생목록 열기</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">현재 재생목록에서 제거하고 동영상 새로고침</string>
@@ -698,7 +698,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_4">불투명</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">이 스타일은 사용자의 기기 또는 YouTube 버전에서 지원되지 않을 수 있으며, 레이아웃 문제나 충돌을 일으킬 수 있습니다</string>
   <string name="morphe_show_search_button_title">검색 버튼 표시하기</string>
-  <string name="morphe_show_settings_button_type_summary">활성화하면 버튼을 탭했을 경우에 Morphe 설정이 열리고, 길게 탭했을 경우에 YouTube 설정이 열립니다. 비활성화하면 작업이 반대로 바뀝니다</string>
+  <string name="morphe_show_settings_button_type_summary">활성화하면 버튼을 탭했을 경우에 Ibrahim 설정이 열리고, 길게 탭했을 경우에 YouTube 설정이 열립니다. 비활성화하면 작업이 반대로 바뀝니다</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">\'나중에 볼 동영상\' 버튼 표시하기</string>
   <string name="morphe_swap_create_with_notifications_button_title">만들기 버튼과 알림 버튼의 위치 교환하기</string>
@@ -1138,7 +1138,7 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_native_queue_thumbnail_button_summary">피드 동영상의 썸네일에 대기열 버튼이 표시됩니다. 버튼을 탭하면 동영상이 대기열 끝에 추가되고, 길게 누르면 다음 순서로 재생됩니다</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">썸네일 대기열 작업 교환하기</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">대기열 버튼을 탭하면 동영상이 다음 순서로 재생되고, 길게 누르면 대기열 끝에 추가됩니다</string>
-  <string name="morphe_queue_flyout_title">Morphe 현재 재생목록에 추가</string>
+  <string name="morphe_queue_flyout_title">Ibrahim 현재 재생목록에 추가</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">\'현재 재생목록에서 다음 순서로 재생\' 유형</string>
   <string name="morphe_queue_type_entry_1">기본값</string>
@@ -1392,7 +1392,7 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_hide_comments_preview_comment_summary">전체 댓글 섹션을 열기 전에 동영상 아래에 있는 댓글 미리보기를 숨깁니다</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">댓글 미리보기 카드 숨기기</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">댓글 버튼에 표시되는 슬라이딩 카드와 페이지 표시기를 숨깁니다</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Morphe에 의해 댓글이 숨겨졌습니다</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Ibrahim에 의해 댓글이 숨겨졌습니다</string>
   <string name="morphe_hide_comments_section_title">댓글 섹션 숨기기</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">홈 피드에서 댓글 섹션 숨기기</string>
   <string name="morphe_hide_comments_topics_title">\'주제\' 숨기기</string>
@@ -1979,8 +1979,8 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_splash_screen_duration_title">앱 시작 애니메이션 지속 시간</string>
   <string name="morphe_splash_screen_duration_summary">빛나는 애니메이션이 재생되는 시간을 지정하세요. 애니메이션을 건너뛰려면 탭하세요</string>
   <string name="morphe_splash_screen_style_entry_6">글로우</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe 글로우 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe 글로우 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim 글로우 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim 글로우 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">이 기기에서는 글로우 스플래시 화면을 지원하지 않습니다</string>
   <string name="morphe_theme_color_change_foreground_title">전경 색상 변경하기</string>
   <string name="morphe_theme_color_change_foreground_summary">텍스트와 아이콘에 테마 색상을 사용합니다</string>
@@ -2227,7 +2227,7 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_ghost_play_view_history_summary_count">기기에 %1$s개의 동영상이 저장됨 (%2$s) — 탭하여 보기 또는 이어보기</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">YouTube 스낵바에 메시지 표시하기</string>
-  <string name="morphe_native_snackbar_summary">플레이어 버튼 확인 메시지와 같은 Morphe 메시지를 팝업창 대신 YouTube 스낵바(팝업 메시지바)에 표시합니다</string>
+  <string name="morphe_native_snackbar_summary">플레이어 버튼 확인 메시지와 같은 Ibrahim 메시지를 팝업창 대신 YouTube 스낵바(팝업 메시지바)에 표시합니다</string>
   <string name="morphe_restore_old_settings_menus_title">이전 YouTube 설정 메뉴 복원하기</string>
   <string name="morphe_settings_screen_07_seekbar_title">재생바</string>
   <string name="morphe_seekbar_screen_summary">동영상 재생 바의 외형과 동작을 설정할 수 있습니다</string>

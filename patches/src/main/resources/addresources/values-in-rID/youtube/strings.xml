@@ -308,10 +308,10 @@ Folder ekspor: %s"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Tonton</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Aktifkan mode perjalanan Morphe</string>
+  <string name="morphe_on_the_go_title">Aktifkan mode perjalanan Ibrahim</string>
   <string name="morphe_on_the_go_ai_hint">Tambahkan pintasan On-the-go di menu pemutar untuk mode audio dan kontrol kustom</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Flyout pemutar \'mode perjalanan\' membuka kontrol pemutar kustom Morphe</string>
+  <string name="morphe_on_the_go_summary">Flyout pemutar \'mode perjalanan\' membuka kontrol pemutar kustom Ibrahim</string>
   <string name="morphe_on_the_go_audio_mode">Beralih ke mode audio</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Mode perjalanan</string>
@@ -447,7 +447,7 @@ Info: Mungkin tidak berfungsi pada siaran langsung"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Dihapus dari antrean</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Antrean disimpan ke %s</string>
   <string name="morphe_queue_manager_open_queue">Buka antrean</string>
-  <string name="morphe_queue_manager_playlist_title">Antrean Morphe</string>
+  <string name="morphe_queue_manager_playlist_title">Antrean Ibrahim</string>
   <string name="morphe_queue_manager_remove_from_queue">Hapus dari antrean</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Hapus dan buka antrean</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Hapus dan muat ulang video</string>
@@ -696,7 +696,7 @@ Untuk mengakses Setelan, aktifkan tombol Setelan melalui Navigasi → Bilah Alat
   <string name="morphe_navigation_bar_style_entry_4">Solid</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Gaya ini mungkin tidak didukung oleh perangkat atau versi YouTube Anda, dan dapat menyebabkan masalah tata letak atau crash</string>
   <string name="morphe_show_search_button_title">Tampilkan tombol Telusuri</string>
-  <string name="morphe_show_settings_button_type_summary">Saat diaktifkan, ketuk membuka setelan Morphe dan tahan membuka setelan YouTube, nonaktifkan untuk menukarnya</string>
+  <string name="morphe_show_settings_button_type_summary">Saat diaktifkan, ketuk membuka setelan Ibrahim dan tahan membuka setelan YouTube, nonaktifkan untuk menukarnya</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Tampilkan tombol Tonton Nanti</string>
   <string name="morphe_swap_create_with_notifications_button_title">Tukar tombol Buat dengan tombol Notifikasi</string>
@@ -1136,13 +1136,13 @@ Perubahan mencakup:
   <string name="morphe_native_queue_thumbnail_button_summary">Tombol antrean ditampilkan pada thumbnail video feed. Mengetuk tombol tersebut menambahkan video ke akhir antrean, dan mengetuk serta menahannya memutar video berikutnya</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Tukar tindakan antrean thumbnail</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Mengetuk tombol antrean memutar video berikutnya, dan mengetuk serta menahannya menambahkan video ke akhir antrean</string>
-  <string name="morphe_queue_flyout_title">Tambahkan ke antrean Morphe</string>
+  <string name="morphe_queue_flyout_title">Tambahkan ke antrean Ibrahim</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Jenis Putar video berikutnya dalam antrean</string>
   <string name="morphe_queue_type_entry_1">Bawaan</string>
   <string name="morphe_queue_type_entry_2">Antrean Native</string>
-  <string name="morphe_queue_type_entry_3">Antrean Morphe</string>
-  <string name="morphe_queue_type_entry_4">Antrean Morphe sisi klien</string>
+  <string name="morphe_queue_type_entry_3">Antrean Ibrahim</string>
+  <string name="morphe_queue_type_entry_4">Antrean Ibrahim sisi klien</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Tata letak perangkat</string>
   <string name="morphe_change_form_factor_ai_hint">Buat tampilan aplikasi seperti versi tablet, TV, atau mobil</string>
@@ -1391,7 +1391,7 @@ Setelan → Pemutaran (atau Pemutaran Otomatis) → Putar video berikutnya secar
   <string name="morphe_hide_comments_preview_comment_summary">Menyembunyikan pratinjau komentar di bawah video sebelum membuka bagian komentar</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Sembunyikan kartu pratinjau komentar</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Menyembunyikan kartu geser dan indikator halaman yang ditampilkan pada tombol komentar</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Komentar disembunyikan oleh Morphe…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Komentar disembunyikan oleh Ibrahim…</string>
   <string name="morphe_hide_comments_section_title">Sembunyikan bagian komentar</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Sembunyikan bagian komentar di feed Beranda</string>
   <string name="morphe_hide_comments_topics_title">Sembunyikan \'Topik\'</string>
@@ -1978,8 +1978,8 @@ Untuk menampilkan menu 'Trek Audio', ubah 'Palsukan aliran video' ke klien apa p
   <string name="morphe_splash_screen_duration_title">Durasi animasi startup</string>
   <string name="morphe_splash_screen_duration_summary">Berapa lama animasi glow diputar. Ketuk animasi untuk melewatinya</string>
   <string name="morphe_splash_screen_style_entry_6">Bercahaya</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Layar splash glow tidak didukung oleh perangkat ini</string>
   <string name="morphe_theme_color_change_foreground_title">Ubah warna latar depan</string>
   <string name="morphe_theme_color_change_foreground_summary">Gunakan warna tema untuk teks dan ikon</string>
@@ -2226,7 +2226,7 @@ Daftar diunduh dari GitHub dan video difilter di perangkat Anda"</string>
   <string name="morphe_ghost_play_view_history_summary_count">%1$s video tersimpan di perangkat (%2$s) — ketuk untuk melihat atau lanjutkan</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Tampilkan pesan di snackbar YouTube</string>
-  <string name="morphe_native_snackbar_summary">Pesan Morphe, seperti konfirmasi tombol pemutar, ditampilkan di snackbar YouTube, bukan popup</string>
+  <string name="morphe_native_snackbar_summary">Pesan Ibrahim, seperti konfirmasi tombol pemutar, ditampilkan di snackbar YouTube, bukan popup</string>
   <string name="morphe_restore_old_settings_menus_title">Pulihkan layar setelan lama YouTube</string>
   <string name="morphe_settings_screen_07_seekbar_title">Bilah geser</string>
   <string name="morphe_seekbar_screen_summary">Sesuaikan tampilan dan perilaku bilah progres video</string>

@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">الشعار المتحرك الذي يظهر عند فتح التطبيق عند الإطلاق</string>
   <string name="morphe_splash_screen_style_entry_1">معطّل</string>
   <string name="morphe_splash_screen_style_entry_2">اللون</string>
-  <string name="morphe_splash_screen_style_entry_3">لون Morphe</string>
+  <string name="morphe_splash_screen_style_entry_3">لون Ibrahim</string>
   <string name="morphe_splash_screen_style_entry_4">أحادي اللون</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe أحادي اللون</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim أحادي اللون</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">إعادة التشغيل لإنهاء الإعداد</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Second \"item\" text"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">مُخصّص</string>
   <string name="morphe_custom_branding_icon_entry_1">الأصلية</string>
-  <string name="morphe_custom_branding_icon_entry_2">أسود Morphe</string>
-  <string name="morphe_custom_branding_icon_entry_3">داكن Morphe</string>
-  <string name="morphe_custom_branding_icon_entry_4">فاتح Morphe</string>
+  <string name="morphe_custom_branding_icon_entry_2">أسود Ibrahim</string>
+  <string name="morphe_custom_branding_icon_entry_3">داكن Ibrahim</string>
+  <string name="morphe_custom_branding_icon_entry_4">فاتح Ibrahim</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe Play Light</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim Play Light</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe Play Black</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim Play Black</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">مُخصّص</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"يُغيّر هذا الإعداد الأيقونة المعروضة في الشاشة الرئيسية.
@@ -109,9 +109,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_notification_icon_title">رمز الإشعار</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">الأيقونة الصغيرة في شريط الحالة والإشعارات</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">مطابقة أيقونة التطبيق</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe Play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim Play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">إشعار Morphe</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">إشعار Ibrahim</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">لم يتم حفظ سجل المشاهدة الخاص بك.&lt;br&gt;&lt;br&gt;من المرجح أن يكون السبب في ذلك هو مانع إعلانات DNS أو وكيل الشبكة.&lt;br&gt;&lt;br&gt;لإصلاح هذه المشكلة، قم بإضافة &lt;b&gt;s.youtube.com&lt;/b&gt; إلى القائمة البيضاء أو قم بإيقاف تشغيل جميع أدوات حظر DNS ووكلاء البروكسي</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Spoof Video Streams</string>
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">تم تسجيل الدخول بنجاح</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"تم حفظ بيانات المصادقة
 
-• لن يتم استيراد/تصدير بيانات مصادقة Android VR من إعدادات Morphe الخاصة بك
+• لن يتم استيراد/تصدير بيانات مصادقة Android VR من إعدادات Ibrahim الخاصة بك
 • إذا لم يتم استخدام هذا التطبيق لمدة 6 أشهر، فستقوم Google بإزالة بيانات المصادقة هذه
 • ستحتاج إلى تسجيل الدخول مرة أخرى إذا قمت بتغيير كلمة مرور Google أو إلغاء تسجيل هذا الجهاز من إعدادات Google الخاصة بك"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">تسجيل الدخول إلى Web</string>
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 لتسجيل الدخول، اضغط على متابعة أدناه"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"تم حفظ تسجيل الدخول
 
-• لن تقوم إعدادات Morphe باستيراد/تصدير تسجيل الدخول إلى موقع YouTube الإلكتروني
+• لن تقوم إعدادات Ibrahim باستيراد/تصدير تسجيل الدخول إلى موقع YouTube الإلكتروني
 • إذا أنهى Google تسجيل الدخول، فسيتم تشغيل الفيديوهات دون تسجيل الدخول حتى تقوم بتسجيل الدخول مرة أخرى
 • يؤدي تسجيل الخروج أيضًا إلى تسجيل خروج هذا الجهاز من موقع YouTube الإلكتروني"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">انتهت صلاحية تسجيل الدخول إلى الويب، حاول تسجيل الدخول مرة أخرى</string>

@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Anzisha upya programu ili mabadiliko haya yaweze kufanya kazi</string>
   <string name="morphe_settings_restart">Anzisha upya</string>
   <string name="morphe_settings_import">Ingiza</string>
-  <string name="morphe_settings_import_reset">Mipangilio ya Morphe imewekwa upya hadi ya awali</string>
+  <string name="morphe_settings_import_reset">Mipangilio ya Ibrahim imewekwa upya hadi ya awali</string>
   <string name="morphe_settings_import_success">Mipangilio ya %s imeingizwa</string>
   <string name="morphe_settings_import_failure_parse">Uingizaji umeshindwa: %s</string>
   <string name="morphe_settings_navigate_up">Nenda juu</string>
   <string name="morphe_settings_search_hint">Tafuta mipangilio</string>
   <string name="morphe_settings_search_bar_hint">Tafuta %s</string>
-  <string name="morphe_settings_search_idle_description">Tafuta mipangilio ya Morphe</string>
+  <string name="morphe_settings_search_idle_description">Tafuta mipangilio ya Ibrahim</string>
   <string name="morphe_settings_screen_info_title">Kuhusu</string>
   <string name="morphe_settings_search_no_results_title">Hakuna matokeo yaliyopatikana kwa \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Jaribu neno lingine la utafutaji</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Onyesha historia ya utafutaji wa mipangilio</string>
   <string name="morphe_settings_search_bar_title">Onyesha upau wa utafutaji katika mipangilio</string>
   <string name="morphe_settings_search_bar_summary">Kioo cha mipangilio kinaonyesha upau wa utafutaji wenye vitufe vya Lugha na Kuhusu, badala ya jina la mipangilio na kitufe cha utafutaji</string>
-  <string name="morphe_settings_name_title">Jina la mipangilio ya Morphe</string>
+  <string name="morphe_settings_name_title">Jina la mipangilio ya Ibrahim</string>
   <string name="morphe_settings_name_default_item">Chaguo-msingi</string>
   <string name="morphe_settings_name_entry_2">Ziada</string>
   <string name="morphe_settings_name_entry_3">Marekebisho</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Ondoa nukta kwenye mipangilio na chaguzi zote mpya</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Weka mipangilio yote kama iliyoonekana?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Nukta imeondolewa kwenye mipangilio na chaguzi zote mpya. Mipangilio iliyoongezwa na sasisho za baadaye bado itaonyeshwa.</string>
-  <string name="morphe_show_menu_icons_title">Onyesha aikoni za mipangilio ya Morphe</string>
+  <string name="morphe_show_menu_icons_title">Onyesha aikoni za mipangilio ya Ibrahim</string>
   <string name="morphe_settings_menu_copy_path">Imenakiliwa: %s</string>
-  <string name="morphe_language_title">Lugha ya Morphe</string>
+  <string name="morphe_language_title">Lugha ya Ibrahim</string>
   <string name="morphe_language_ai_hint">Tumia programu katika lugha tofauti na ya simu</string>
   <string name="morphe_language_user_dialog_message">"Tafsiri za baadhi ya lugha zinaweza kuwa hazipo au hazijakamilika.
 
-Ili kutafsiri lugha mpya au kuboresha tafsiri zilizopo, tembelea morphe.software/translate"</string>
+Ili kutafsiri lugha mpya au kuboresha tafsiri zilizopo, tembelea translation page"</string>
   <string name="morphe_language_DEFAULT">Lugha ya programu</string>
   <string name="morphe_pref_import_export_title">Agiza / Toa</string>
-  <string name="morphe_pref_import_export_summary">Agiza / Toa mipangilio ya Morphe</string>
+  <string name="morphe_pref_import_export_summary">Agiza / Toa mipangilio ya Ibrahim</string>
   <string name="morphe_settings_import_file">Import kutoka kwenye faili</string>
   <string name="morphe_settings_import_file_success">Mipangilio imeingizwa kwa mafanikio, gusa Hifadhi ili kutumia</string>
   <string name="morphe_settings_import_file_failed">Imeshindwa kuingiza mipangilio</string>
@@ -104,7 +104,7 @@ Hamisha mipangilio kwenye faili ili kuhifadhi yote, au nakili bila mipangilio mi
   <string name="morphe_settings_about_version">Toleo</string>
   <string name="morphe_settings_about_prerelease">Toleo la awali</string>
   <string name="morphe_settings_about_update_available">Sasisho linapatikana: %s</string>
-  <string name="morphe_settings_about_update_hint">Ili kusasisha patch zako, tumia Morphe kupatch programu hii tena</string>
+  <string name="morphe_settings_about_update_hint">Ili kusasisha patch zako, tumia Ibrahim kupatch programu hii tena</string>
   <string name="morphe_settings_about_links_header">Viungo rasmi</string>
   <string name="morphe_settings_about_links_website">Tovuti</string>
   <string name="morphe_settings_about_links_donate">Changia</string>
@@ -145,12 +145,12 @@ Hamisha mipangilio kwenye faili ili kuhifadhi yote, au nakili bila mipangilio mi
   <string name="morphe_debug_level_entry_disabled">Zimwa</string>
   <string name="morphe_debug_level_entry_debug">Kutatua kosa</string>
   <string name="morphe_debug_level_entry_verbose">Maelezo ya kina</string>
-  <string name="morphe_debug_toast_on_error_title">Onyesha taarifu ya toast wakati wa hitilafu ya Morphe</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Kuzima toast za makosa huficha arifa zote za makosa za Morphe.
+  <string name="morphe_debug_toast_on_error_title">Onyesha taarifu ya toast wakati wa hitilafu ya Ibrahim</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Kuzima toast za makosa huficha arifa zote za makosa za Ibrahim.
 
 Hautataarifiwa kuhusu matukio yoyote yasiyotarajiwa"</string>
   <string name="morphe_debug_export_logs_title">Hamisha logi za debug</string>
-  <string name="morphe_debug_export_logs_summary">Hamisha rekodi za debug za Morphe</string>
+  <string name="morphe_debug_export_logs_summary">Hamisha rekodi za debug za Ibrahim</string>
   <string name="morphe_debug_export_logs_success">Kumbukumbu za debug zimehamishwa kikamilifu</string>
   <string name="morphe_debug_export_logs_failed">Imeshindwa kuhamisha kumbukumbu za debug</string>
   <string name="morphe_debug_logs_search_hint">Tafuta kumbukumbu za debug…</string>
@@ -224,7 +224,7 @@ Tabia hiyo ilitoweka mapema katika utafutaji, hivyo inawezekana bendera zaidi ya
 
 Tafadhali sasisha MicroG hadi toleo jipya zaidi v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">Puuza</string>
-  <string name="gms_core_dialog_conflict_message">"MicroG iliyosakinishwa haipendekezwi na Morphe:
+  <string name="gms_core_dialog_conflict_message">"MicroG iliyosakinishwa haipendekezwi na Ibrahim:
 
 %s
 
@@ -278,7 +278,7 @@ Ikiwa unataka uzoefu usio na matatizo zaidi, basi &lt;b&gt;ondoa&lt;/b&gt; hii n
   <string name="morphe_patches_update_notice_entry_stable">Toleo thabiti</string>
   <string name="morphe_patches_update_notice_entry_dev">Toleo thabiti na la dev</string>
   <string name="morphe_patches_update_notice_dialog_title">Patch mpya zinapatikana</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (ya sasa: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (ya sasa: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Vipengele vipya</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Marekebisho ya hitilafu</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Mabadiliko mengine</string>
@@ -296,7 +296,7 @@ Ikiwa unataka uzoefu usio na matatizo zaidi, basi &lt;b&gt;ondoa&lt;/b&gt; hii n
   <string name="morphe_video_quality_default_mobile_title">Ubora wa video wa kawaida kwenye mtandao wa simu</string>
   <!-- Shared strings -->
   <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">Kuhusu Morphe</string>
+  <string name="morphe_about_screen_title">Kuhusu Ibrahim</string>
   <string name="morphe_ads_screen_title">Matangazo</string>
   <string name="morphe_misc_screen_title">Mambo mbalimbali</string>
   <string name="morphe_navigation_bar_screen_title">Upau wa urambazaji</string>
@@ -351,7 +351,7 @@ Ikiwa unataka uzoefu usio na matatizo zaidi, basi &lt;b&gt;ondoa&lt;/b&gt; hii n
   <string name="morphe_settings_assistant_model_indexing">Inaandaa utafutaji wa AI… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Pakia imeshindwa. Angalia muunganisho wako na ujaribu tena.</string>
   <string name="morphe_settings_assistant_model_no_space">Hifadhi haitoshi. Pakia inahitaji nafasi ya %s.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe haiwezi kufanya hivyo bado</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim haiwezi kufanya hivyo bado</string>
   <string name="morphe_settings_assistant_reason_match">Inalingana na “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Imetajwa na %s hapo juu</string>
   <string name="morphe_settings_assistant_more">Mipangilio mingine inayoweza kusaidia</string>

@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Վերագործարկեք հավելվածը, որպեսզի այս փոփոխությունն ուժի մեջ մտնի</string>
   <string name="morphe_settings_restart">Վերագործարկել</string>
   <string name="morphe_settings_import">Ներմուծել</string>
-  <string name="morphe_settings_import_reset">Morphe-ի կարգավորումները վերակայվեցին լռելյայն արժեքներին</string>
+  <string name="morphe_settings_import_reset">Ibrahim-ի կարգավորումները վերակայվեցին լռելյայն արժեքներին</string>
   <string name="morphe_settings_import_success">Ներմուծվել է %s կարգավորում</string>
   <string name="morphe_settings_import_failure_parse">Ներմուծումը ձախողվեց՝ %s</string>
   <string name="morphe_settings_navigate_up">Նավարկել վերև</string>
   <string name="morphe_settings_search_hint">Որոնել կարգավորումները</string>
   <string name="morphe_settings_search_bar_hint">Որոնում %s</string>
-  <string name="morphe_settings_search_idle_description">Փնտրել Morphe-ի կարգավորումներում</string>
+  <string name="morphe_settings_search_idle_description">Փնտրել Ibrahim-ի կարգավորումներում</string>
   <string name="morphe_settings_screen_info_title">Մասին</string>
   <string name="morphe_settings_search_no_results_title">«%s»-ի համար արդյունքներ չեն գտնվել</string>
   <string name="morphe_settings_search_no_results_summary">Փորձեք մեկ այլ բանալի բառ</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Ցույց տալ կարգավորումների որոնման պատմությունը</string>
   <string name="morphe_settings_search_bar_title">Ցուցադրել որոնման տողը կարգավորումներում</string>
   <string name="morphe_settings_search_bar_summary">Կարգավորումների էկրանին ցուցադրվում է որոնման տող՝ Լեզվի և Մասին կոճակներով, փոխարեն կարգավորումների անվան և որոնման կոճակի</string>
-  <string name="morphe_settings_name_title">Morphe կարգավորումների անվանումը</string>
+  <string name="morphe_settings_name_title">Ibrahim կարգավորումների անվանումը</string>
   <string name="morphe_settings_name_default_item">Լռելյայն</string>
   <string name="morphe_settings_name_entry_2">Լրացուցիչ</string>
   <string name="morphe_settings_name_entry_3">Փոփոխություններ</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Հեռացնել կետը բոլոր նոր կարգավորումներից և տարբերակներից</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Նշե՞լ բոլոր կարգավորումները որպես տեսնված։</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Կետը հեռացվում է բոլոր նոր կարգավորումներից և տարբերակներից։ Ապագա թարմացումների միջոցով ավելացված կարգավորումները կշարունակեն ընդգծվել։</string>
-  <string name="morphe_show_menu_icons_title">Ցույց տալ Morphe կարգավորումների պատկերակները</string>
+  <string name="morphe_show_menu_icons_title">Ցույց տալ Ibrahim կարգավորումների պատկերակները</string>
   <string name="morphe_settings_menu_copy_path">Պատճենված է՝ %s</string>
-  <string name="morphe_language_title">Morphe լեզուն</string>
+  <string name="morphe_language_title">Ibrahim լեզուն</string>
   <string name="morphe_language_ai_hint">Օգտագործեք հավելվածը այլ լեզվով, քան հեռախոսինը</string>
   <string name="morphe_language_user_dialog_message">"Որոշ լեզուների թարգմանությունները կարող են բացակայել կամ լինել թերի:
 
-Թարգմանել նոր լեզուներ կամ բարելավել գոյություն ունեցող թարգմանությունները, այցելեք morphe.software/translate"</string>
+Թարգմանել նոր լեզուներ կամ բարելավել գոյություն ունեցող թարգմանությունները, այցելեք translation page"</string>
   <string name="morphe_language_DEFAULT">Հավելվածի լեզուն</string>
   <string name="morphe_pref_import_export_title">Ներմուծում / Արտահանում</string>
-  <string name="morphe_pref_import_export_summary">Ներմուծել / Արտահանել Morphe կարգավորումները</string>
+  <string name="morphe_pref_import_export_summary">Ներմուծել / Արտահանել Ibrahim կարգավորումները</string>
   <string name="morphe_settings_import_file">Ներմուծել ֆայլից</string>
   <string name="morphe_settings_import_file_success">Կարգավորումները հաջողությամբ ներմուծվեցին, սեղմեք «Պահպանել» կիրառելու համար</string>
   <string name="morphe_settings_import_file_failed">Կարգավորումների ներմուծումը ձախողվեց</string>
@@ -104,7 +104,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_version">Տարբերակ</string>
   <string name="morphe_settings_about_prerelease">Նախնական թողարկում</string>
   <string name="morphe_settings_about_update_available">Թարմացում հասանելի է. %s</string>
-  <string name="morphe_settings_about_update_hint">Պատչերը թարմացնելու համար օգտագործեք Morphe-ը՝ այս հավելվածը նորից պատչելու համար</string>
+  <string name="morphe_settings_about_update_hint">Պատչերը թարմացնելու համար օգտագործեք Ibrahim-ը՝ այս հավելվածը նորից պատչելու համար</string>
   <string name="morphe_settings_about_links_header">Պաշտոնական հղումներ</string>
   <string name="morphe_settings_about_links_website">Կայք</string>
   <string name="morphe_settings_about_links_donate">Նվիրաբերել</string>
@@ -145,12 +145,12 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_disabled">Անջատված</string>
   <string name="morphe_debug_level_entry_debug">Հատկացում</string>
   <string name="morphe_debug_level_entry_verbose">Մանրամասն</string>
-  <string name="morphe_debug_toast_on_error_title">Ցույց տալ ծանուցում Morphe-ի սխալի դեպքում</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Սխալների toast ծանուցումների անջատումը թաքցնում է Morphe-ի բոլոր սխալների ծանուցումները:
+  <string name="morphe_debug_toast_on_error_title">Ցույց տալ ծանուցում Ibrahim-ի սխալի դեպքում</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Սխալների toast ծանուցումների անջատումը թաքցնում է Ibrahim-ի բոլոր սխալների ծանուցումները:
 
 Դուք չեք ծանուցվի ցանկացած անսպասելի իրադարձության մասին"</string>
   <string name="morphe_debug_export_logs_title">Արտահանել debug լոգերը</string>
-  <string name="morphe_debug_export_logs_summary">Արտահանել Morphe-ի debug լոգերը</string>
+  <string name="morphe_debug_export_logs_summary">Արտահանել Ibrahim-ի debug լոգերը</string>
   <string name="morphe_debug_export_logs_success">Debug-ի լոգերը հաջողությամբ արտահանվեցին</string>
   <string name="morphe_debug_export_logs_failed">Debug-ի լոգերի արտահանումը ձախողվեց</string>
   <string name="morphe_debug_logs_search_hint">Փնտրել debug լոգերում…</string>
@@ -224,7 +224,7 @@ Second \"item\" text"</string>
 
 Խնդրում ենք թարմացնել MicroG-ն մինչև վերջին v%2$s տարբերակը"</string>
   <string name="gms_core_dialog_ignore_text">Անտեսել</string>
-  <string name="gms_core_dialog_conflict_message">"Տեղադրված MicroG-ն չի խորհուրդ տրվում Morphe-ի կողմից.
+  <string name="gms_core_dialog_conflict_message">"Տեղադրված MicroG-ն չի խորհուրդ տրվում Ibrahim-ի կողմից.
 
 %s
 
@@ -278,7 +278,7 @@ MicroG-ի համար մարտկոցի օպտիմիզացիայի անջատու�
   <string name="morphe_patches_update_notice_entry_stable">Կայուն թողարկումներ</string>
   <string name="morphe_patches_update_notice_entry_dev">Կայուն և փորձնական թողարկումներ</string>
   <string name="morphe_patches_update_notice_dialog_title">Հասանելի են նոր թարմացումներ</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (ընթացիկ՝ %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (ընթացիկ՝ %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Նոր հնարավորություններ</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Սխալների ուղղումներ</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Այլ փոփոխություններ</string>
@@ -296,7 +296,7 @@ MicroG-ի համար մարտկոցի օպտիմիզացիայի անջատու�
   <string name="morphe_video_quality_default_mobile_title">Տեսանյութի լռելյայն որակը բջջային ցանցում</string>
   <!-- Shared strings -->
   <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">Morphe-ի մասին</string>
+  <string name="morphe_about_screen_title">Ibrahim-ի մասին</string>
   <string name="morphe_ads_screen_title">Գովազդներ</string>
   <string name="morphe_misc_screen_title">Տարբեր</string>
   <string name="morphe_navigation_bar_screen_title">Նավիգացիայի շերտ</string>
@@ -351,7 +351,7 @@ MicroG-ի համար մարտկոցի օպտիմիզացիայի անջատու�
   <string name="morphe_settings_assistant_model_indexing">Պատրաստվում է AI որոնումը… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Ներբեռնումը ձախողվեց: Ստուգեք կապը և փորձեք նորից:</string>
   <string name="morphe_settings_assistant_model_no_space">Պահեստային տարածքը բավարար չէ: Ներբեռնման համար անհրաժեշտ է %s ազատ տարածք:</string>
-  <string name="morphe_settings_assistant_no_match">Morphe-ն դեռ չի կարող դա անել</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim-ն դեռ չի կարող դա անել</string>
   <string name="morphe_settings_assistant_reason_match">Համընկնում է «%s»-ի հետ</string>
   <string name="morphe_settings_assistant_linked_reason">Նշված է %s-ի կողմից վերևում</string>
   <string name="morphe_settings_assistant_more">Այլ կարգավորումներ, որոնք կարող են օգնել</string>

@@ -120,6 +120,7 @@ public class SharedYouTubeSettings extends BaseSettings {
 
     // Spoof video streams
     public static final BooleanSetting SPOOF_VIDEO_STREAMS = new BooleanSetting("morphe_spoof_video_streams", TRUE, true, "morphe_spoof_video_streams_user_dialog_message");
+    public static final BooleanSetting IBRAHIM_WELCOME_SHOWN = new BooleanSetting("morphe_ibrahim_welcome_shown", FALSE, false, false);
     /** Maximum video buffer target requested by SABR, in tenths of a second. */
     public static final IntegerSetting SABR_VIDEO_READAHEAD_TENTHS = new IntegerSetting("morphe_sabr_video_readahead_tenths", 30, true, parent(SPOOF_VIDEO_STREAMS));
     /** Conservative target used until playback has remained stable for the configured duration. */

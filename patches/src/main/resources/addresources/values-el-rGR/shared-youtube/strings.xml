@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">Το κινούμενο λογότυπο που εμφανίζεται κατά την εκκίνηση της εφαρμογής</string>
   <string name="morphe_splash_screen_style_entry_1">Απενεργοποιημένο</string>
   <string name="morphe_splash_screen_style_entry_2">Χρωματιστή</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe Έγχρωμο</string>
+  <string name="morphe_splash_screen_style_entry_3">Ibrahim Έγχρωμο</string>
   <string name="morphe_splash_screen_style_entry_4">Μονόχρωμο</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe Μονόχρωμο</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim Μονόχρωμο</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Επανεκκινήστε για να ολοκληρωθεί η διαδικασία</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Second \"item\" text"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Προσαρμοσμένο</string>
   <string name="morphe_custom_branding_icon_entry_1">Αρχικό</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe μαύρο</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe σκοτεινό</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe φωτεινό</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim μαύρο</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim σκοτεινό</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim φωτεινό</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe παιχνίδι φως</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim παιχνίδι φως</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe παιχνίδι μαύρο</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim παιχνίδι μαύρο</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Προσαρμοσμένο</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Αυτό αλλάζει το εικονίδιο που εμφανίζεται στο πρόγραμμα εκκίνησης εφαρμογών σας.
@@ -109,9 +109,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_notification_icon_title">Εικονίδιο ειδοποίησης</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">Το μικρό εικονίδιο στη γραμμή κατάστασης και στις ειδοποιήσεις</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Ίδιο με το εικονίδιο της εφαρμογής</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Ειδοποίηση Morphe</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Ειδοποίηση Ibrahim</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Το ιστορικό παρακολούθησης δεν αποθηκεύεται.&lt;br&gt;&lt;br&gt;Πιθανότατα αυτό οφείλεται σε κάποιο DNS που μπλοκάρει διαφημίσεις ή σε διακομιστή μεσολάβησης δικτύου.&lt;br&gt;&lt;br&gt;Για να το διορθώσετε, προσθέστε στη λίστα επιτρεπόμενων το &lt;b&gt;s.youtube.com&lt;/b&gt; ή απενεργοποιήστε όλα τα DNS και τους διακομιστές μεσολάβησης δικτύου</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Πλαστογράφηση ροών βίντεο</string>
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Η είσοδος ολοκληρώθηκε με επιτυχία</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Η ταυτοποίηση αποθηκεύτηκε
 
-• Οι ρυθμίσεις του Morphe δεν θα εισάγουν/εξάγουν την ταυτοποίηση Android VR
+• Οι ρυθμίσεις του Ibrahim δεν θα εισάγουν/εξάγουν την ταυτοποίηση Android VR
 • Εάν η εφαρμογή παραμείνει αχρησιμοποίητη για 6 μήνες, η Google θα αφαιρέσει αυτή την ταυτοποίηση
 • Θα χρειαστεί να συνδεθείτε ξανά, εάν αλλάξετε το κωδικό πρόσβασης της Google ή απεγράψετε αυτή την συσκευή από τις ρυθμίσεις της Google"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Σύνδεση μέσω ιστού</string>
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 Για να συνδεθείτε, πατήστε συνέχεια παρακάτω"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Η σύνδεση αποθηκεύτηκε
 
-• Οι ρυθμίσεις του Morphe δεν θα εισαγάγουν/εξαγάγουν τη σύνδεση στον ιστότοπο του YouTube
+• Οι ρυθμίσεις του Ibrahim δεν θα εισαγάγουν/εξαγάγουν τη σύνδεση στον ιστότοπο του YouTube
 • Εάν η Google τερματίσει τη σύνδεση, τα βίντεο αναπαράγονται χωρίς σύνδεση μέχρι να συνδεθείτε ξανά
 • Η αποσύνδεση αποσυνδέει επίσης αυτή τη συσκευή από τον ιστότοπο του YouTube"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Η σύνδεση στον ιστότοπο έληξε, προσπαθήστε να συνδεθείτε ξανά</string>

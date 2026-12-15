@@ -308,10 +308,10 @@ Second \"item\" text"</string>
   <string name="morphe_native_playlist_queue_watch_mix">ნახვა</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">გააქტიურეთ Morphe მოგზაურობისას</string>
+  <string name="morphe_on_the_go_title">გააქტიურეთ Ibrahim მოგზაურობისას</string>
   <string name="morphe_on_the_go_ai_hint">დაამატეთ „გზაში“ ჩაკვეთი მოთამაშის მენიუში აუდიო რეჟიმისა და მორგებული კონტროლებისთვის</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">პლეერის „მოგზაურობისას“ მენიუ ხსნის Morphe-ის პლეერის მორგებულ მართვებს</string>
+  <string name="morphe_on_the_go_summary">პლეერის „მოგზაურობისას“ მენიუ ხსნის Ibrahim-ის პლეერის მორგებულ მართვებს</string>
   <string name="morphe_on_the_go_audio_mode">გადართეთ აუდიო რეჟიმზე</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">მოგზაურობისას</string>
@@ -447,7 +447,7 @@ Second \"item\" text"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">ამოღებულია რიგიდან</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">რიგი შეინახა %s-ში</string>
   <string name="morphe_queue_manager_open_queue">გახსენით რიგი</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe-ის რიგი</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim-ის რიგი</string>
   <string name="morphe_queue_manager_remove_from_queue">ამოიღეთ რიგიდან</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">ამოიღეთ და გახსენით რიგი</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">ამოიღეთ და გადატვირთეთ ვიდეო</string>
@@ -696,7 +696,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_4">გაუმჭვირვალე</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">ეს სტილი შესაძლოა არ იყოს მხარდაჭერილი თქვენი მოწყობილობის ან YouTube-ის ვერსიის მიერ, რამაც შეიძლება გამოიწვიოს განლაგების პრობლემები ან გათიშვები</string>
   <string name="morphe_show_search_button_title">აჩვენეთ ძიების ღილაკი</string>
-  <string name="morphe_show_settings_button_type_summary">გააქტიურების შემთხვევაში, დაჭერა ხსნის Morphe-ის პარამეტრებს, ხოლო გრძელვადიანი დაჭერა - YouTube-ის პარამეტრებს; გასაწყვეტად გამორთეთ</string>
+  <string name="morphe_show_settings_button_type_summary">გააქტიურების შემთხვევაში, დაჭერა ხსნის Ibrahim-ის პარამეტრებს, ხოლო გრძელვადიანი დაჭერა - YouTube-ის პარამეტრებს; გასაწყვეტად გამორთეთ</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">აჩვენეთ ღილაკი „მოგვიანებით ნახვა“</string>
   <string name="morphe_swap_create_with_notifications_button_title">შექმნის ღილაკის შეცვლა შეტყობინებების ღილაკით</string>
@@ -1136,13 +1136,13 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_native_queue_thumbnail_button_summary">ვრცელვად განლაგებული ვიდეოების მინიატურებზე ჩნდება რიგის ღილაკი. მისი დაჭერით ვიდეო რიგის ბოლოში ემატება, ხოლო დაჭერითა და გრძელვად დაჭერით ვიდეო შემდეგი განთავსდება</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">მინიატურის რიგის მოქმედებების შეცვლა</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">რიგის ღილაკზე დაჭერით ვიდეო შემდეგი განთავსდება, ხოლო დაჭერითა და გრძელვად დაჭერით ვიდეო რიგის ბოლოში ემატება</string>
-  <string name="morphe_queue_flyout_title">დაამატეთ Morphe-ის რიგში</string>
+  <string name="morphe_queue_flyout_title">დაამატეთ Ibrahim-ის რიგში</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">შემდეგად რიგში დაკვრის ტიპი</string>
   <string name="morphe_queue_type_entry_1">ნაგულისხმები</string>
   <string name="morphe_queue_type_entry_2">ნატიური რიგი</string>
-  <string name="morphe_queue_type_entry_3">Morphe რიგი</string>
-  <string name="morphe_queue_type_entry_4">Morphe რიგი კლიენტის მხარეს</string>
+  <string name="morphe_queue_type_entry_3">Ibrahim რიგი</string>
+  <string name="morphe_queue_type_entry_4">Ibrahim რიგი კლიენტის მხარეს</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">მოწყობილობის განლაგება</string>
   <string name="morphe_change_form_factor_ai_hint">გაუკეთეთ აპლიკაციას პლანშეტის, ტელევიზორის ან ავტომობილის ვერსიის იერიშე</string>
@@ -1391,7 +1391,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_hide_comments_preview_comment_summary">მალავს კომენტარების წინსწრებადნახვას ვიდეოს ქვემოთ, კომენტარების სექციის გახსნამდე</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">კომენტარების წინსწრებადნახვის ბარათების დამალვა</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">მალავს მოძრავ ბარათებსა და გვერდის ინდიკატორს, რომლებიც ჩანს კომენტარების ღილაკზე</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">კომენტარი დამალულია Morphe-ის მიერ…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">კომენტარი დამალულია Ibrahim-ის მიერ…</string>
   <string name="morphe_hide_comments_section_title">კომენტარების სექციის დამალვა</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">კომენტარების სექციის დამალვა მთავარ ფიდზე</string>
   <string name="morphe_hide_comments_topics_title">დამალეთ \"თემები\"</string>
@@ -1978,8 +1978,8 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_splash_screen_duration_title">გაშვების ანიმაციის ხანგრძლივობა</string>
   <string name="morphe_splash_screen_duration_summary">რამდენ ხანს გრძელდება განათების ანიმაცია. ანიმაციის გამოსატოვებლად დააჭირეთ მას</string>
   <string name="morphe_splash_screen_style_entry_6">ნათება</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Glow ეფექტის საწყისი ეკრანი არ არის მხარდაჭერილი ამ მოწყობილობის მიერ</string>
   <string name="morphe_theme_color_change_foreground_title">წინა პლანის ფერის შეცვლა</string>
   <string name="morphe_theme_color_change_foreground_summary">თემის ფერის გამოყენება ტექსტისა და ხატულებისთვის</string>
@@ -2226,7 +2226,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_ghost_play_view_history_summary_count">%1$s ვიდეო შენახულია მოწყობილობაზე (%2$s) — დააჭირეთ სანახავად ან გასაგრძელებლად</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">შეტყობინებების ჩვენება YouTube-ის snackbar-ში</string>
-  <string name="morphe_native_snackbar_summary">Morphe-ის შეტყობინებები, მაგალითად, პლეერის ღილაკის დადასტურება, ჩნდება YouTube-ის snackbar-ში და არა popup ფანჯარაში</string>
+  <string name="morphe_native_snackbar_summary">Ibrahim-ის შეტყობინებები, მაგალითად, პლეერის ღილაკის დადასტურება, ჩნდება YouTube-ის snackbar-ში და არა popup ფანჯარაში</string>
   <string name="morphe_restore_old_settings_menus_title">YouTube-ის პარამეტრების ძველი ეკრანის აღდგენა</string>
   <string name="morphe_settings_screen_07_seekbar_title">გადახვევის ზოლი</string>
   <string name="morphe_seekbar_screen_summary">მორგეთ ვიდეოს პროგრესის პანელის გარეგნული სახე და ქცევა</string>

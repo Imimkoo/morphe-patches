@@ -308,10 +308,10 @@ Pasta de exportação: %s"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Assistir</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Ativar Morphe em qualquer lugar</string>
+  <string name="morphe_on_the_go_title">Ativar Ibrahim em qualquer lugar</string>
   <string name="morphe_on_the_go_ai_hint">Adicione um atalho \"On-the-go\" no menu do player para o modo de áudio e controles personalizados</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">O flyout do reprodutor \"em qualquer lugar\" abre os controles personalizados do reprodutor Morphe</string>
+  <string name="morphe_on_the_go_summary">O flyout do reprodutor \"em qualquer lugar\" abre os controles personalizados do reprodutor Ibrahim</string>
   <string name="morphe_on_the_go_audio_mode">Mudar para o modo de áudio</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Em qualquer lugar</string>
@@ -447,7 +447,7 @@ Nota: pode não funcionar em transmissões ao vivo"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Removido da fila</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Fila salva em %s</string>
   <string name="morphe_queue_manager_open_queue">Abrir a fila</string>
-  <string name="morphe_queue_manager_playlist_title">Fila do Morphe</string>
+  <string name="morphe_queue_manager_playlist_title">Fila do Ibrahim</string>
   <string name="morphe_queue_manager_remove_from_queue">Remover da fila</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Remover e abrir fila</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Remover e recarregar vídeo</string>
@@ -696,7 +696,7 @@ Para acessar as Configurações, ative o botão Configurações via Navegação 
   <string name="morphe_navigation_bar_style_entry_4">Opaco</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Este estilo pode não ser suportado pelo seu dispositivo ou versão do YouTube, e pode causar problemas de layout ou travamentos</string>
   <string name="morphe_show_search_button_title">Mostrar botão Pesquisar</string>
-  <string name="morphe_show_settings_button_type_summary">Quando ativado, toque abre as configurações do Morphe e pressionar longamente abre as configurações do YouTube, desative para inverter</string>
+  <string name="morphe_show_settings_button_type_summary">Quando ativado, toque abre as configurações do Ibrahim e pressionar longamente abre as configurações do YouTube, desative para inverter</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Mostrar botão Assistir mais tarde</string>
   <string name="morphe_swap_create_with_notifications_button_title">Trocar o botão Criar pelo botão Notificações</string>
@@ -1139,13 +1139,13 @@ Changes include:
   <string name="morphe_native_queue_thumbnail_button_summary">Um botão de fila é exibido nas miniaturas dos vídeos do feed. Tocar nele adiciona o vídeo ao final da fila, e tocar e segurar faz com que o vídeo seja reproduzido a seguir</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Trocar ações de fila da miniatura</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Tocar no botão de fila reproduz o vídeo a seguir, e tocar e segurar adiciona o vídeo ao final da fila</string>
-  <string name="morphe_queue_flyout_title">Adicionar à fila do Morphe</string>
+  <string name="morphe_queue_flyout_title">Adicionar à fila do Ibrahim</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Tipo de fila</string>
   <string name="morphe_queue_type_entry_1">Padrão</string>
   <string name="morphe_queue_type_entry_2">Fila nativa</string>
-  <string name="morphe_queue_type_entry_3">Fila do Morphe</string>
-  <string name="morphe_queue_type_entry_4">Fila do Morphe no cliente</string>
+  <string name="morphe_queue_type_entry_3">Fila do Ibrahim</string>
+  <string name="morphe_queue_type_entry_4">Fila do Ibrahim no cliente</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Layout do dispositivo</string>
   <string name="morphe_change_form_factor_ai_hint">Faça o app parecer a versão para tablet, TV ou carro</string>
@@ -1393,7 +1393,7 @@ Configurações → Reprodução (ou Reprodução automática) → Reproduzir o 
   <string name="morphe_hide_comments_preview_comment_summary">Oculta a pré-visualização do comentário abaixo do vídeo antes de abrir a seção de comentários</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ocultar cartões de pré-visualização de comentários</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Oculta os cartões deslizantes e o indicador de página exibidos no botão de comentários</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Comentário oculto por Morphe…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Comentário oculto por Ibrahim…</string>
   <string name="morphe_hide_comments_section_title">Ocultar seção de comentários</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Ocultar seção de comentários no feed Início</string>
   <string name="morphe_hide_comments_topics_title">Ocultar \"Tópicos\"</string>
@@ -1980,8 +1980,8 @@ Para mostrar o menu 'Faixa de áudio', altere 'Simular streams de vídeo' para q
   <string name="morphe_splash_screen_duration_title">Duração da animação de inicialização</string>
   <string name="morphe_splash_screen_duration_summary">Quanto tempo a animação de brilho é reproduzida. Toque na animação para ignorá-la</string>
   <string name="morphe_splash_screen_style_entry_6">Brilho</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">A tela de abertura Glow não é suportada por este dispositivo</string>
   <string name="morphe_theme_color_change_foreground_title">Alterar a cor do primeiro plano</string>
   <string name="morphe_theme_color_change_foreground_summary">Use a cor do tema para texto e ícones</string>
@@ -2228,7 +2228,7 @@ A lista é baixada do GitHub e os vídeos são filtrados no seu dispositivo"</st
   <string name="morphe_ghost_play_view_history_summary_count">%1$s vídeos armazenados no dispositivo (%2$s) — toque para exibir ou retomar</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Mostrar mensagens no snackbar do YouTube</string>
-  <string name="morphe_native_snackbar_summary">As mensagens do Morphe, como a confirmação de um botão do jogador, são exibidas no snackbar do YouTube em vez de uma caixa de diálogo pop-up</string>
+  <string name="morphe_native_snackbar_summary">As mensagens do Ibrahim, como a confirmação de um botão do jogador, são exibidas no snackbar do YouTube em vez de uma caixa de diálogo pop-up</string>
   <string name="morphe_restore_old_settings_menus_title">Restaurar menus de configurações antigos</string>
   <string name="morphe_settings_screen_07_seekbar_title">Barra de progresso</string>
   <string name="morphe_seekbar_screen_summary">Personalize a aparência e o comportamento da barra de progresso do vídeo</string>

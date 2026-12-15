@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">El logotip animat que es mostra mentre l\'aplicació s\'obre en l\'inici</string>
   <string name="morphe_splash_screen_style_entry_1">Desactivada</string>
   <string name="morphe_splash_screen_style_entry_2">Color</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe Color</string>
+  <string name="morphe_splash_screen_style_entry_3">Ibrahim Color</string>
   <string name="morphe_splash_screen_style_entry_4">Monocrom</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe Monocrom</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim Monocrom</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Reinicia per acabar la configuració</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Verifiqueu que el nom del paquet sigui correcte i que l'aplicació estigui insta
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Personalitzat</string>
   <string name="morphe_custom_branding_icon_entry_1">Original</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe negre</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe fosc</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe clar</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim negre</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim fosc</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim clar</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe play clar</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim play clar</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe play negre</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim play negre</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Personalitzat</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Això canvia la icona que apareix al llançador d'aplicacions.
@@ -109,9 +109,9 @@ Per canviar la icona a tot arreu, aplica el patch novament i canvia l'opció de 
   <string name="morphe_custom_branding_notification_icon_title">Icona de notificació</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">La icona petita a la barra d\'estat i les notificacions</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Igual que la icona de l\'app</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Avís de Morphe</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Avís de Ibrahim</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">L\'historial de visionat no s\'està desant.&lt;br&gt;&lt;br&gt; Això és causat molt probablement per un bloquejador d\'anuncis DNS o un proxy de xarxa.&lt;br&gt;&lt;br&gt; Per solucionar-ho, afegiu &lt;b&gt;s.youtube.com&lt;/b&gt; a la llista blanca o desactiveu tots els bloquejadors DNS i proxies</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Simular fluxos de vídeo</string>
@@ -210,7 +210,7 @@ Per iniciar la sessió, premeu continuar a continuació"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">S\'ha iniciat la sessió correctament</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Autenticació desada
 
-• La configuració de Morphe no importarà/exportarà l'autenticació d'Android VR
+• La configuració de Ibrahim no importarà/exportarà l'autenticació d'Android VR
 • Si aquesta aplicació no s'utilitza durant 6 mesos, Google eliminarà aquesta autenticació
 • Haurà de tornar a iniciar la sessió si canvia la contrasenya de Google o desregistra aquest dispositiu de la configuració de Google"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Inici de sessió web</string>
@@ -230,7 +230,7 @@ Per iniciar la sessió, premeu continuar a continuació"</string>
 Per iniciar la sessió, premeu continuar a continuació"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Inici de sessió desat
 
-• Els vostres ajusts de Morphe no importaran/exportaran l'inici de sessió del lloc web de YouTube
+• Els vostres ajusts de Ibrahim no importaran/exportaran l'inici de sessió del lloc web de YouTube
 • Si Google finalitza l'inici de sessió, els vídeos es reproduiran sense iniciar sessió fins que torneu a iniciar-la
 • Tancar la sessió també tancarà la sessió d'aquest dispositiu al lloc web de YouTube"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">L\'inici de sessió web ha caducat, intenteu iniciar sessió novament</string>

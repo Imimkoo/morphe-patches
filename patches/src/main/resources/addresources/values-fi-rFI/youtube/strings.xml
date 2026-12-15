@@ -308,10 +308,10 @@ Vientikansio: %s"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Katso</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Ota Morphe käyttöön liikkeellä ollessa</string>
+  <string name="morphe_on_the_go_title">Ota Ibrahim käyttöön liikkeellä ollessa</string>
   <string name="morphe_on_the_go_ai_hint">Lisää soittimen valikkoon On-the-go-pikanäppäin äänitilalle ja mukautetuille ohjaimille</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Soittimen \'Liikkumalla\' -valikko avaa Morphen mukautetut soittimen ohjaimet</string>
+  <string name="morphe_on_the_go_summary">Soittimen \'Liikkumalla\' -valikko avaa Ibrahimn mukautetut soittimen ohjaimet</string>
   <string name="morphe_on_the_go_audio_mode">Vaihda äänitilaan</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Liikkumalla</string>
@@ -447,7 +447,7 @@ Tieto: Ei välttämättä toimi suoratoistoissa"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Poistettu jonosta</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Jono tallennettu osoitteeseen %s</string>
   <string name="morphe_queue_manager_open_queue">Avaa jono</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe-jono</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim-jono</string>
   <string name="morphe_queue_manager_remove_from_queue">Poista jonosta</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Poista jonosta ja avaa jono</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Poista jonosta ja lataa video uudelleen</string>
@@ -696,7 +696,7 @@ Päästäksesi asetuksiin, ota Asetukset-painike käyttöön kohdassa Navigointi
   <string name="morphe_navigation_bar_style_entry_4">Peittävä</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Laitteesi tai YouTube-versiosi ei välttämättä tue tätä tyyliä, mikä voi aiheuttaa asetteluongelmia tai kaatumisia</string>
   <string name="morphe_show_search_button_title">Näytä Haku-painike</string>
-  <string name="morphe_show_settings_button_type_summary">Kun tämä on käytössä, napautus avaa Morphe-asetukset ja pitkä painallus avaa YouTube-asetukset; poista käytöstä vaihtaaksesi nämä päittäin</string>
+  <string name="morphe_show_settings_button_type_summary">Kun tämä on käytössä, napautus avaa Ibrahim-asetukset ja pitkä painallus avaa YouTube-asetukset; poista käytöstä vaihtaaksesi nämä päittäin</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Näytä Katso myöhemmin -painike</string>
   <string name="morphe_swap_create_with_notifications_button_title">Vaihdetaan Luo-painike Ilmoitukset-painikkeen kanssa</string>
@@ -1136,13 +1136,13 @@ Muutoksia ovat muun muassa:
   <string name="morphe_native_queue_thumbnail_button_summary">Syötteen videoiden pikkukuvissa näytetään jonopainike. Napauttamalla sitä video lisätään jonon loppuun, ja pitkällä painalluksella video toistetaan seuraavana</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Vaihda pikkukuvien jonotoiminnot</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Jonopainikkeen napauttaminen toistaa videon seuraavana, ja pitkä painallus lisää videon jonon loppuun</string>
-  <string name="morphe_queue_flyout_title">Lisää Morphe-jonoon</string>
+  <string name="morphe_queue_flyout_title">Lisää Ibrahim-jonoon</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Seuraavaksi jonossa -toiminnon tyyppi</string>
   <string name="morphe_queue_type_entry_1">Oletus</string>
   <string name="morphe_queue_type_entry_2">Alkuperäinen jono</string>
-  <string name="morphe_queue_type_entry_3">Morphen jono</string>
-  <string name="morphe_queue_type_entry_4">Morphen jono asiakaspuolella</string>
+  <string name="morphe_queue_type_entry_3">Ibrahimn jono</string>
+  <string name="morphe_queue_type_entry_4">Ibrahimn jono asiakaspuolella</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Laitteen asettelu</string>
   <string name="morphe_change_form_factor_ai_hint">Säädä sovelluksen ulkoasu vastaamaan tabletin, television tai auton versiota</string>
@@ -1391,7 +1391,7 @@ Asetukset → Toisto (tai Automaattinen toisto) → Toista seuraava video"</stri
   <string name="morphe_hide_comments_preview_comment_summary">Piilottaa kommenttien esikatselun videon alta ennen kommenttiosion avaamista</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Piilota esikatselukummenttikortit</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Piilottaa kommenttipainikkeessa näkyvät liukuvat kortit ja sivun osoittimen</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Morphen piilottama kommentti…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Ibrahimn piilottama kommentti…</string>
   <string name="morphe_hide_comments_section_title">Piilota kommenttiosio</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Piilota kommentiosio Koti-syötteessä</string>
   <string name="morphe_hide_comments_topics_title">Piilota \"Aiheet\"</string>
@@ -1978,8 +1978,8 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_splash_screen_duration_title">Käynnistysanimaation kesto</string>
   <string name="morphe_splash_screen_duration_summary">Kuinka kauan hehkuanimaatio kestää. Napauta animaatiota ohittaaksesi sen</string>
   <string name="morphe_splash_screen_style_entry_6">Hehku</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Tämä laite ei tue Glow-aloitusnäyttöä</string>
   <string name="morphe_theme_color_change_foreground_title">Vaihda etualan väriä</string>
   <string name="morphe_theme_color_change_foreground_summary">Käytä teeman väriä tekstiin ja kuvakkeisiin</string>
@@ -2226,7 +2226,7 @@ Luettelo ladataan GitHubista ja videot suodatetaan laitteellasi."</string>
   <string name="morphe_ghost_play_view_history_summary_count">%1$s videota tallennettu laitteelle (%2$s) — napauta katsellaksesi tai jatkaaksesi</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Näytä YouTube-snackbarissa olevat viestit</string>
-  <string name="morphe_native_snackbar_summary">Morphe-viestit, kuten pelaajan painikkeen vahvistus, näytetään YouTube-snackbarissa ponnahdusikkunan sijaan</string>
+  <string name="morphe_native_snackbar_summary">Ibrahim-viestit, kuten pelaajan painikkeen vahvistus, näytetään YouTube-snackbarissa ponnahdusikkunan sijaan</string>
   <string name="morphe_restore_old_settings_menus_title">Palauta vanhat YouTube-asetusvalikot</string>
   <string name="morphe_settings_screen_07_seekbar_title">Etenemispalkki</string>
   <string name="morphe_seekbar_screen_summary">Mukauta videon edistymispalkin ulkoasua ja toimintaa</string>

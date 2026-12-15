@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Επανεκκινήστε την εφαρμογή για να εφαρμοστεί αυτή η αλλαγή</string>
   <string name="morphe_settings_restart">Επανεκκίνηση</string>
   <string name="morphe_settings_import">Εισαγωγή</string>
-  <string name="morphe_settings_import_reset">Επαναφέρθηκαν οι προεπιλεγμένες ρυθμίσεις του Morphe</string>
+  <string name="morphe_settings_import_reset">Επαναφέρθηκαν οι προεπιλεγμένες ρυθμίσεις του Ibrahim</string>
   <string name="morphe_settings_import_success">Έγινε εισαγωγή %s ρυθμίσεων</string>
   <string name="morphe_settings_import_failure_parse">Η εισαγωγή απέτυχε: %s</string>
   <string name="morphe_settings_navigate_up">Μετάβαση προς τα πάνω</string>
   <string name="morphe_settings_search_hint">Ρυθμίσεις αναζήτησης</string>
   <string name="morphe_settings_search_bar_hint">Αναζήτηση %s</string>
-  <string name="morphe_settings_search_idle_description">Αναζήτηση ρυθμίσεων Morphe</string>
+  <string name="morphe_settings_search_idle_description">Αναζήτηση ρυθμίσεων Ibrahim</string>
   <string name="morphe_settings_screen_info_title">Πληροφορίες</string>
   <string name="morphe_settings_search_no_results_title">Δε βρέθηκαν αποτελέσματα για \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Δοκιμάστε άλλη λέξη-κλειδί</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Εμφάνιση ιστορικού αναζήτησης ρυθμίσεων</string>
   <string name="morphe_settings_search_bar_title">Εμφάνιση γραμμής αναζήτησης στις ρυθμίσεις</string>
   <string name="morphe_settings_search_bar_summary">Η οθόνη ρυθμίσεων εμφανίζει μια γραμμή αναζήτησης με κουμπιά Γλώσσα και เกี่ยวกับ, αντί για το όνομα των ρυθμίσεων και ένα κουμπί αναζήτησης</string>
-  <string name="morphe_settings_name_title">Όνομα ρυθμίσεων Morphe</string>
+  <string name="morphe_settings_name_title">Όνομα ρυθμίσεων Ibrahim</string>
   <string name="morphe_settings_name_default_item">Προεπιλογή</string>
   <string name="morphe_settings_name_entry_2">Επιπλέον</string>
   <string name="morphe_settings_name_entry_3">Προσαρμογές</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Αφαίρεση της τελείας από όλες τις νέες ρυθμίσεις και επιλογές</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Σήμανση όλων των ρυθμίσεων ως προβλεφθείσες;</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Η τελεία αφαιρείται από όλες τις νέες ρυθμίσεις και επιλογές. Οι ρυθμίσεις που θα προστεθούν σε μελλοντικές ενημερώσεις θα συνεχίσουν να εμφανίζονται έντονα.</string>
-  <string name="morphe_show_menu_icons_title">Εμφάνιση εικονιδίων στις ρυθμίσεις του Morphe</string>
+  <string name="morphe_show_menu_icons_title">Εμφάνιση εικονιδίων στις ρυθμίσεις του Ibrahim</string>
   <string name="morphe_settings_menu_copy_path">Αντιγράφηκε: %s</string>
-  <string name="morphe_language_title">Γλώσσα ρυθμίσεων του Morphe</string>
+  <string name="morphe_language_title">Γλώσσα ρυθμίσεων του Ibrahim</string>
   <string name="morphe_language_ai_hint">Χρήση της εφαρμογής σε διαφορετική γλώσσα από αυτή του τηλεφώνου</string>
   <string name="morphe_language_user_dialog_message">"Οι μεταφράσεις για κάποιες γλώσσες ενδέχεται να λείπουν ή να είναι ελλιπείς.
 
-Για να μεταφράσετε σε νέες γλώσσες ή να βελτιώσετε τις υπάρχουσες μεταφράσεις, επισκεφθείτε τη διεύθυνση morphe.software/translate"</string>
+Για να μεταφράσετε σε νέες γλώσσες ή να βελτιώσετε τις υπάρχουσες μεταφράσεις, επισκεφθείτε τη διεύθυνση translation page"</string>
   <string name="morphe_language_DEFAULT">Γλώσσα εφαρμογής</string>
   <string name="morphe_pref_import_export_title">Εισαγωγή / Εξαγωγή</string>
-  <string name="morphe_pref_import_export_summary">Εισαγωγή / Εξαγωγή ρυθμίσεων του Morphe</string>
+  <string name="morphe_pref_import_export_summary">Εισαγωγή / Εξαγωγή ρυθμίσεων του Ibrahim</string>
   <string name="morphe_settings_import_file">Εισαγωγή από αρχείο</string>
   <string name="morphe_settings_import_file_success">Οι ρυθμίσεις εισήχθησαν επιτυχώς, πατήστε Αποθήκευση για να τις εφαρμόσετε</string>
   <string name="morphe_settings_import_file_failed">Αποτυχία εισαγωγής ρυθμίσεων</string>
@@ -104,7 +104,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_version">Έκδοση</string>
   <string name="morphe_settings_about_prerelease">Πρώιμη έκδοση</string>
   <string name="morphe_settings_about_update_available">Διαθέσιμη ενημέρωση: %s</string>
-  <string name="morphe_settings_about_update_hint">Για να ενημερώσετε τα patches σας, χρησιμοποιήστε το Morphe για να εφαρμόσετε ξανά τα patches σε αυτήν την εφαρμογή</string>
+  <string name="morphe_settings_about_update_hint">Για να ενημερώσετε τα patches σας, χρησιμοποιήστε το Ibrahim για να εφαρμόσετε ξανά τα patches σε αυτήν την εφαρμογή</string>
   <string name="morphe_settings_about_links_header">Επίσημοι σύνδεσμοι</string>
   <string name="morphe_settings_about_links_website">Ιστότοπος</string>
   <string name="morphe_settings_about_links_donate">Δωρεά</string>
@@ -145,12 +145,12 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_disabled">Απενεργοποιημένο</string>
   <string name="morphe_debug_level_entry_debug">Εντοπισμός σφαλμάτων</string>
   <string name="morphe_debug_level_entry_verbose">Λεπτομερής</string>
-  <string name="morphe_debug_toast_on_error_title">Εμφάνιση μηνυμάτων σφαλμάτων του Morphe</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Η απενεργοποίηση των μηνυμάτων σφαλμάτων κρύβει όλες τις ειδοποιήσεις σφαλμάτων που αφορούν το Morphe.
+  <string name="morphe_debug_toast_on_error_title">Εμφάνιση μηνυμάτων σφαλμάτων του Ibrahim</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Η απενεργοποίηση των μηνυμάτων σφαλμάτων κρύβει όλες τις ειδοποιήσεις σφαλμάτων που αφορούν το Ibrahim.
 
 Δε θα ειδοποιηθείτε για τυχόν απρόβλεπτα γεγονότα"</string>
   <string name="morphe_debug_export_logs_title">Εξαγωγή αρχείων καταγραφής εντοπισμού σφαλμάτων</string>
-  <string name="morphe_debug_export_logs_summary">Εξαγωγή αρχείων καταγραφής εντοπισμού σφαλμάτων του Morphe</string>
+  <string name="morphe_debug_export_logs_summary">Εξαγωγή αρχείων καταγραφής εντοπισμού σφαλμάτων του Ibrahim</string>
   <string name="morphe_debug_export_logs_success">Τα αρχεία καταγραφής εντοπισμού σφαλμάτων εξήχθησαν επιτυχώς</string>
   <string name="morphe_debug_export_logs_failed">Αποτυχία εξαγωγής αρχείων καταγραφής εντοπισμού σφαλμάτων</string>
   <string name="morphe_debug_logs_search_hint">Αναζήτηση στα αρχεία καταγραφής εντοπισμού σφαλμάτων</string>
@@ -224,7 +224,7 @@ Second \"item\" text"</string>
 
 Παρακαλούμε ενημερώστε το MicroG στην τελευταία έκδοση v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">Αγνόηση</string>
-  <string name="gms_core_dialog_conflict_message">"Το εγκατεστημένο MicroG δεν συνιστάται από το Morphe:
+  <string name="gms_core_dialog_conflict_message">"Το εγκατεστημένο MicroG δεν συνιστάται από το Ibrahim:
 
 %s
 
@@ -278,7 +278,7 @@ Second \"item\" text"</string>
   <string name="morphe_patches_update_notice_entry_stable">Σταθερές εκδόσεις</string>
   <string name="morphe_patches_update_notice_entry_dev">Σταθερές και αναπτυξιακές εκδόσεις</string>
   <string name="morphe_patches_update_notice_dialog_title">Νέες διαθέσιμες τροποποιήσεις</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (τρέχουσα: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (τρέχουσα: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Νέα χαρακτηριστικά</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Διορθώσεις σφαλμάτων</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Άλλες αλλαγές</string>
@@ -351,7 +351,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_indexing">Προετοιμασία αναζήτησης AI… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Η λήψη απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
   <string name="morphe_settings_assistant_model_no_space">Ανεπαρκής αποθηκευτικός χώρος. Η λήψη απαιτεί %s ελεύθερο.</string>
-  <string name="morphe_settings_assistant_no_match">Το Morphe δεν μπορεί να το κάνει αυτό ακόμα</string>
+  <string name="morphe_settings_assistant_no_match">Το Ibrahim δεν μπορεί να το κάνει αυτό ακόμα</string>
   <string name="morphe_settings_assistant_reason_match">Συμβά upίτει με το “%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Αναφέρθηκε από τον/την %s παραπάνω</string>
   <string name="morphe_settings_assistant_more">Άλλες ρυθμίσεις που ενδέχεται να βοηθήσουν</string>

@@ -334,6 +334,8 @@ public final class VideoInformation extends BaseVideoInformation {
             lastBufferSessionVideoId = videoId;
             lastBufferSessionPositionMs = -1L;
             SpoofVideoStreamsPatch.onPlaybackStarted();
+            PlaybackBufferPatch.onPlaybackStarted();
+            app.morphe.extension.shared.patches.VideoFormat.resetLastConfiguredVideoCodec();
         } catch (Exception ex) {
             Logger.printException(() -> "Could not update Ibrahim buffer session", ex);
         }
@@ -345,6 +347,7 @@ public final class VideoInformation extends BaseVideoInformation {
         long previousPositionMs = lastBufferSessionPositionMs;
         if (previousPositionMs >= 0L && positionMs + 2000L < previousPositionMs) {
             SpoofVideoStreamsPatch.onPlaybackStarted();
+            PlaybackBufferPatch.onPlaybackStarted();
         }
         lastBufferSessionPositionMs = positionMs;
         SpoofVideoStreamsPatch.onPlaybackTime(positionMs);

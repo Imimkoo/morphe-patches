@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">Die geanimeerde logo wat gewys word terwyl die toepassing by bekendstelling oopmaak</string>
   <string name="morphe_splash_screen_style_entry_1">Deaktiveer</string>
   <string name="morphe_splash_screen_style_entry_2">Kleur</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe Kleur</string>
+  <string name="morphe_splash_screen_style_entry_3">Ibrahim Kleur</string>
   <string name="morphe_splash_screen_style_entry_4">Monochroom</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe Monochroom</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim Monochroom</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Herbegin om die opstelling te voltooi</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Verifieer dat die pakketnaam korrek is en die app geïnstalleer is"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Pasgemaak</string>
   <string name="morphe_custom_branding_icon_entry_1">Oorspronklik</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe swart</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe donker</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe lig</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim swart</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim donker</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim lig</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe speel lig</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim speel lig</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe speel swart</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim speel swart</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Pasgemaak</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Dit verander die ikoon wat in jou toepassingslanseerder gewys word.
@@ -109,9 +109,9 @@ Om die ikoon oral te verander, pas die patch weer toe en verander die patchopsie
   <string name="morphe_custom_branding_notification_icon_title">Kennisgewingikoon</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">Die klein ikoon in die statusbalk en kennisgewings</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Pas by app-ikoon</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe speel</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim speel</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe Kennisgewing</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Ibrahim Kennisgewing</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Jou kykgeskiedenis word nie gestoor nie.&lt;br&gt;&lt;br&gt;Dit word heel waarskynlik veroorsaak deur \'n DNS-advertensieblokkeerder of \'n netwerkproxy.&lt;br&gt;&lt;br&gt;Om dit op te los, voeg &lt;b&gt;s.youtube.com&lt;/b&gt; by die witlys of skakel alle DNS-blokkeerders en -proxies af</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Videostrome naboots</string>
@@ -210,7 +210,7 @@ Om aan te meld, tik hieronder op Gaan voort"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Suksesvol annteken</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Verifikasie is gestoor
 
-• U Morphe-instellings sal nie Android VR-verifikasie invoer/uitvoer nie.
+• U Ibrahim-instellings sal nie Android VR-verifikasie invoer/uitvoer nie.
 • Indien hierdie app vir 6 maande nie gebruik word nie, sal Google hierdie verifikasie verwyder nie.
 • U moet weer aanteken indien u u Google-wagwoord verander of hierdie toestel van u Google-instellings deregistreer."</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Web-intekening</string>
@@ -230,7 +230,7 @@ Om aan te meld, tik hieronder op Gaan voort"</string>
 Om in te teken, druk voortgaan hieronder"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Teken-in gestoor
 
-• Jou Morphe-instellings sal nie die YouTube-webwerf teken-in invoer/uitvoer nie
+• Jou Ibrahim-instellings sal nie die YouTube-webwerf teken-in invoer/uitvoer nie
 • As Google die teken-in beëindig, word video's sonder teken-in gespeel totdat jy weer teken in
 • Deur uit te teken, teken hierdie toestel ook uit van die YouTube-webwerf"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Web teken-in het verval, probeer om weer teken in</string>

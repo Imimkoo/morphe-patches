@@ -83,7 +83,7 @@ Second \"item\" text"</string>
     <string name="morphe_language_ai_hint">Use the app in a different language than the phone</string>
     <string name="morphe_language_user_dialog_message">"Translations for some languages may be missing or incomplete.
 
-To translate new languages or improve the existing translations, visit morphe.software/translate"</string>
+To translate new languages or improve the existing translations, visit translation page"</string>
     <string name="morphe_language_DEFAULT">App language</string>
     <string name="morphe_pref_import_export_title">Import / Export</string>
     <string name="morphe_pref_import_export_summary">Import / Export Ibrahim settings</string>

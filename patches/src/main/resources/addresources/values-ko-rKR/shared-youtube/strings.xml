@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">앱 실행 시 표시되는 애니메이션 로고</string>
   <string name="morphe_splash_screen_style_entry_1">사용 안함</string>
   <string name="morphe_splash_screen_style_entry_2">컬러</string>
-  <string name="morphe_splash_screen_style_entry_3">Morphe 컬러</string>
+  <string name="morphe_splash_screen_style_entry_3">Ibrahim 컬러</string>
   <string name="morphe_splash_screen_style_entry_4">흑백</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe 흑백</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim 흑백</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">설정을 완료하려면 다시 시작하세요</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Second \"item\" text"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">사용자 정의</string>
   <string name="morphe_custom_branding_icon_entry_1">원본</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe Black</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe Dark</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe Light</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim Black</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim Dark</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim Light</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe Play Light</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim Play Light</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe Play Black</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim Play Black</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">사용자 정의</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"이 설정은 앱 런처에 표시되는 아이콘을 변경합니다
@@ -109,9 +109,9 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_notification_icon_title">알림 아이콘</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">상태 표시줄 및 알림에 표시되는 작은 아이콘</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">앱 아이콘과 맞추기</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe Play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim Play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe 알림</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Ibrahim 알림</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">시청 기록이 저장되지 않습니다.&lt;br&gt;&lt;br&gt; DNS 광고 차단기 또는 네트워크 프록시로 인하여 발생한 문제일 가능성이 높습니다.&lt;br&gt;&lt;br&gt; 이 문제를 해결하려면 &lt;b&gt;s.youtube.com&lt;/b&gt;을 허용 목록에서 제외하거나 모든 DNS 차단기 및 프록시를 해제하세요</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">동영상 스트림 속이기</string>
@@ -202,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 
 1. 아래에 있는 '웹사이트 열기'를 탭하여 '기기 연결' 웹사이트를 엽니다
 2. 위에 표시된 활성화 코드를 클립보드로부터 붙여넣거나 입력합니다
-3. 로그인이 요청되면 Google에 로그인합니다. 계정이 여러 개인 경우에는 Morphe에서 사용하는 YouTube 계정을 선택합니다
+3. 로그인이 요청되면 Google에 로그인합니다. 계정이 여러 개인 경우에는 Ibrahim에서 사용하는 YouTube 계정을 선택합니다
 4. YouTube VR 액세스를 허용합니다
 5. '기기에 연결됨' 메시지가 표시되면 이 앱으로 돌아옵니다"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">활성화 코드를 발급할 수 없습니다</string>
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">로그인 성공</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"인증을 저장하였습니다
 
-• Morphe 설정에서 Android VR 인증을 가져오거나 내보낼 수 없습니다
+• Ibrahim 설정에서 Android VR 인증을 가져오거나 내보낼 수 없습니다
 • 이 앱을 6개월 동안 사용하지 않으면 Google에서 이 인증을 취소합니다
 • Google 암호를 변경하거나 Google 설정에서 이 기기 등록을 해제하면 다시 로그인해야 합니다"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">웹 로그인</string>
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 로그인하려면 아래의 계속 버튼을 누르세요"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"로그인이 저장되었습니다
 
-• Morphe 설정은 YouTube 웹사이트 로그인을 가져오거나 내보내지 않습니다
+• Ibrahim 설정은 YouTube 웹사이트 로그인을 가져오거나 내보내지 않습니다
 • Google에서 로그인을 종료하면 다시 로그인할 때까지 로그아웃 상태로 동영상이 재생됩니다
 • 로그아웃하면 이 기기의 YouTube 웹사이트에서도 로그아웃됩니다"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">웹 로그인이 만료되었습니다. 다시 로그인하세요</string>

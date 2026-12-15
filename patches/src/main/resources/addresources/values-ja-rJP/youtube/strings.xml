@@ -308,10 +308,10 @@ Second \"item\" text"</string>
   <string name="morphe_native_playlist_queue_watch_mix">視聴</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Morphe の外出先モードを有効化</string>
+  <string name="morphe_on_the_go_title">Ibrahim の外出先モードを有効化</string>
   <string name="morphe_on_the_go_ai_hint">オーディオモードとカスタムコントロール用に、プレーヤーメニューに「オンザゴー」ショートカットを追加します</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">プレーヤーのフライアウト メニューの「外出先」をタップしたときに、Morphe がカスタマイズした外出先モードのプレーヤー コントロールを開きます</string>
+  <string name="morphe_on_the_go_summary">プレーヤーのフライアウト メニューの「外出先」をタップしたときに、Ibrahim がカスタマイズした外出先モードのプレーヤー コントロールを開きます</string>
   <string name="morphe_on_the_go_audio_mode">オーディオモードに切り替える</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">外出先</string>
@@ -447,7 +447,7 @@ Second \"item\" text"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">キューから削除しました</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">キューを %s に保存しました</string>
   <string name="morphe_queue_manager_open_queue">キューを開く</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe キュー</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim キュー</string>
   <string name="morphe_queue_manager_remove_from_queue">キューから削除</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">削除してキューを開く</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">削除して動画を再読み込み</string>
@@ -696,7 +696,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_4">全く透けない</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">このスタイルは、デバイスや YouTube のバージョンによってはサポートされていない場合があり、レイアウトの問題やクラッシュを引き起こす可能性があります</string>
   <string name="morphe_show_search_button_title">検索ボタンを表示</string>
-  <string name="morphe_show_settings_button_type_summary">この設定がオンの場合、タップすると Morphe の設定を、長押しすると YouTube の設定を開きます。オフの場合は動作が入れ替わります</string>
+  <string name="morphe_show_settings_button_type_summary">この設定がオンの場合、タップすると Ibrahim の設定を、長押しすると YouTube の設定を開きます。オフの場合は動作が入れ替わります</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">「後で見る」ボタンを表示</string>
   <string name="morphe_swap_create_with_notifications_button_title">作成ボタンと通知ボタンを入れ替える</string>
@@ -1136,13 +1136,13 @@ Androidのユーザー補助設定や、配信者が意図的に配置した設�
   <string name="morphe_native_queue_thumbnail_button_summary">フィード動画のサムネイルにキューボタンが表示されます。タップすると動画がキューの最後に追加され、長押しすると次に再生されます</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">サムネイル キューの操作を入れ替える</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">キューボタンをタップすると動画が次に再生され、長押しするとキューの最後に追加されます</string>
-  <string name="morphe_queue_flyout_title">Morphe キューに追加</string>
+  <string name="morphe_queue_flyout_title">Ibrahim キューに追加</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">「キューの最初に追加」のタイプ</string>
   <string name="morphe_queue_type_entry_1">デフォルト</string>
   <string name="morphe_queue_type_entry_2">ネイティブ キュー</string>
-  <string name="morphe_queue_type_entry_3">Morphe キュー</string>
-  <string name="morphe_queue_type_entry_4">Morphe キュー（クライアント側）</string>
+  <string name="morphe_queue_type_entry_3">Ibrahim キュー</string>
+  <string name="morphe_queue_type_entry_4">Ibrahim キュー（クライアント側）</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">レイアウトの種類</string>
   <string name="morphe_change_form_factor_ai_hint">アプリの見た目をタブレット、TV、または車載版のように変更します</string>
@@ -1391,7 +1391,7 @@ Automotive レイアウト
   <string name="morphe_hide_comments_preview_comment_summary">コメント欄を開く前に動画の下に表示される、コメントのプレビューを非表示にします</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">コメントのプレビューカードを非表示</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">コメントボタンに表示されるスライディングカードとページインジケーターを非表示にします</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Morphe によってコメントが非表示になりました…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Ibrahim によってコメントが非表示になりました…</string>
   <string name="morphe_hide_comments_section_title">コメント セクションを非表示</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">ホームフィードでのコメント欄を非表示</string>
   <string name="morphe_hide_comments_topics_title">「トピック」を非表示</string>
@@ -1978,8 +1978,8 @@ Automotive レイアウト
   <string name="morphe_splash_screen_duration_title">起動アニメーションの長さ</string>
   <string name="morphe_splash_screen_duration_summary">グローアニメーションが再生される時間です。アニメーションをタップするとスキップできます</string>
   <string name="morphe_splash_screen_style_entry_6">フラッシュ</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe（フラッシュ 1）</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe（フラッシュ 2）</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim（フラッシュ 1）</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim（フラッシュ 2）</string>
   <string name="morphe_splash_screen_style_glow_not_supported">このデバイスはフラッシュ系の起動アニメーションには対応していません</string>
   <string name="morphe_theme_color_change_foreground_title">テーマを背景以外にも適用</string>
   <string name="morphe_theme_color_change_foreground_summary">設定したテーマの色をテキストやアイコンなどにも適用します</string>
@@ -2227,7 +2227,7 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_ghost_play_view_history_summary_count">デバイスに %1$s 本の動画が保存されています (%2$s) — タップして表示または再開</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">YouTube のスナックバー通知にメッセージを表示</string>
-  <string name="morphe_native_snackbar_summary">プレーヤー ボタンの確認など、Morphe からのメッセージは、ポップアップではなく YouTube のスナックバー通知に表示されます</string>
+  <string name="morphe_native_snackbar_summary">プレーヤー ボタンの確認など、Ibrahim からのメッセージは、ポップアップではなく YouTube のスナックバー通知に表示されます</string>
   <string name="morphe_restore_old_settings_menus_title">YouTube の設定メニューを旧仕様に戻す</string>
   <string name="morphe_settings_screen_07_seekbar_title">シークバー</string>
   <string name="morphe_seekbar_screen_summary">ビデオプログレスバーの外観と動作をカスタマイズします</string>

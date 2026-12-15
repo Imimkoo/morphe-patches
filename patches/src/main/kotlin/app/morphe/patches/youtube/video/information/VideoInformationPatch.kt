@@ -526,6 +526,25 @@ val videoInformationPatch = patch(
             }
         }
 
+        // Record the decoder and MIME only after MediaCodec.configure succeeds. The
+        // helper ignores audio formats, so the player HUD reports the active video decoder.
+        VideoCodecConfigureFingerprint.matchAll().forEach { match ->
+            val index = match.instructionMatches.first().index
+            val instruction = match.method.getInstruction(index)
+            val registers = when (instruction) {
+                is FiveRegisterInstruction -> instruction.registerC to instruction.registerD
+                is com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction ->
+                    instruction.startRegister to (instruction.startRegister + 1)
+                else -> return@forEach
+            }
+            match.method.addInstruction(
+                index + 1,
+                "invoke-static { v${registers.first}, v${registers.second} }, " +
+                    "Lapp/morphe/extension/shared/patches/VideoFormat;->" +
+                    "recordConfiguredVideoDecoder(Landroid/media/MediaCodec;Landroid/media/MediaFormat;)V"
+            )
+        }
+
         addExoPlayerHooks(EXTENSION_CLASS)
 
         onCreateHook(EXTENSION_CLASS, "initialize")

@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Endurræstu forritið til að breytingin taki gildi</string>
   <string name="morphe_settings_restart">Endurræsa</string>
   <string name="morphe_settings_import">Flytja inn</string>
-  <string name="morphe_settings_import_reset">Morphe stillingar endurstillaðar að sjálfgefnu gildi</string>
+  <string name="morphe_settings_import_reset">Ibrahim stillingar endurstillaðar að sjálfgefnu gildi</string>
   <string name="morphe_settings_import_success">Stillingar fluttar inn: %s</string>
   <string name="morphe_settings_import_failure_parse">Innflutning mistókst: %s</string>
   <string name="morphe_settings_navigate_up">Fara upp</string>
   <string name="morphe_settings_search_hint">Leita í stillingum</string>
   <string name="morphe_settings_search_bar_hint">Leita í %s</string>
-  <string name="morphe_settings_search_idle_description">Leita í Morphe-stillingum</string>
+  <string name="morphe_settings_search_idle_description">Leita í Ibrahim-stillingum</string>
   <string name="morphe_settings_screen_info_title">Um</string>
   <string name="morphe_settings_search_no_results_title">Engar niðurstöður fundust fyrir \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Reyndu annað leitarorð</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Sýna leitarsögu</string>
   <string name="morphe_settings_search_bar_title">Sýna leitstól í stillingum</string>
   <string name="morphe_settings_search_bar_summary">Stillingaskjá sýnir leitibar með hnöppum fyrir Tungumál og Um, í stað þess að sýna heiti stillinganna og leitihnapp</string>
-  <string name="morphe_settings_name_title">Morphe-stillingaheiti</string>
+  <string name="morphe_settings_name_title">Ibrahim-stillingaheiti</string>
   <string name="morphe_settings_name_default_item">Sjálfgefið</string>
   <string name="morphe_settings_name_entry_2">Viðbætur</string>
   <string name="morphe_settings_name_entry_3">Fínstillingar</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Fjarlæga punktinn úr öllum nýjum stillingum og valkostum</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Merkja allar stillingar sem sínar?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Punkturinn er fjarlægður úr öllum nýjum stillingum og valkostum. Stillingar sem bætast við í næstu uppfærslum verða samt hálitnar.</string>
-  <string name="morphe_show_menu_icons_title">Sýna Morphe stillingartákn</string>
+  <string name="morphe_show_menu_icons_title">Sýna Ibrahim stillingartákn</string>
   <string name="morphe_settings_menu_copy_path">Afritað: %s</string>
-  <string name="morphe_language_title">Morphe tungumál</string>
+  <string name="morphe_language_title">Ibrahim tungumál</string>
   <string name="morphe_language_ai_hint">Notað appið á öðru tungumáli en síminn</string>
   <string name="morphe_language_user_dialog_message">"Þýðingar fyrir sum tungumál gætu vantað eða verið ófullkomnar.
 
-Til að þýða ný tungumál eða bæta núverandi þýðingar skaltu heimsækja morphe.software/translate"</string>
+Til að þýða ný tungumál eða bæta núverandi þýðingar skaltu heimsækja translation page"</string>
   <string name="morphe_language_DEFAULT">Tungumál forrits</string>
   <string name="morphe_pref_import_export_title">Innflutningur / Útflutningur</string>
-  <string name="morphe_pref_import_export_summary">Flytja inn / út Morphe stillingar</string>
+  <string name="morphe_pref_import_export_summary">Flytja inn / út Ibrahim stillingar</string>
   <string name="morphe_settings_import_file">Flytja inn úr skrá</string>
   <string name="morphe_settings_import_file_success">Stillingar fluttar inn, ýttu á Vista til að virkja</string>
   <string name="morphe_settings_import_file_failed">Innflutning mistókst</string>
@@ -104,7 +104,7 @@ flyttu stillingarnar í skrá til að vista þær allar, eða afrita án stærst
   <string name="morphe_settings_about_version">Útgáfa</string>
   <string name="morphe_settings_about_prerelease">Fyrir útgáfu</string>
   <string name="morphe_settings_about_update_available">Uppfærsla tiltæk: %s</string>
-  <string name="morphe_settings_about_update_hint">Til að uppfæra bætur þínar, notaðu Morphe til að bæta þetta forrit aftur</string>
+  <string name="morphe_settings_about_update_hint">Til að uppfæra bætur þínar, notaðu Ibrahim til að bæta þetta forrit aftur</string>
   <string name="morphe_settings_about_links_header">Opinberar tenglar</string>
   <string name="morphe_settings_about_links_website">Vefsíða</string>
   <string name="morphe_settings_about_links_donate">Styrkja</string>
@@ -145,12 +145,12 @@ flyttu stillingarnar í skrá til að vista þær allar, eða afrita án stærst
   <string name="morphe_debug_level_entry_disabled">Óvirkt</string>
   <string name="morphe_debug_level_entry_debug">Villuleit</string>
   <string name="morphe_debug_level_entry_verbose">Ísmálsleg</string>
-  <string name="morphe_debug_toast_on_error_title">Sýna tilkynningu við Morphe villu</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Með því að slökkva á villuboðum eru öll Morphe villutilkynningar falin.
+  <string name="morphe_debug_toast_on_error_title">Sýna tilkynningu við Ibrahim villu</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Með því að slökkva á villuboðum eru öll Ibrahim villutilkynningar falin.
 
 Þú færð engar tilkynningar um óvænt atburði"</string>
   <string name="morphe_debug_export_logs_title">Útflutningur debug log</string>
-  <string name="morphe_debug_export_logs_summary">Útflutningur Morphe debug log</string>
+  <string name="morphe_debug_export_logs_summary">Útflutningur Ibrahim debug log</string>
   <string name="morphe_debug_export_logs_success">Villuskrár fluttar út</string>
   <string name="morphe_debug_export_logs_failed">Útflutningur debug log mistókst</string>
   <string name="morphe_debug_logs_search_hint">Leita í villuskrám…</string>
@@ -224,7 +224,7 @@ Hegðunin hvarf fyrr í leitinni, svo líklega eru fleiri en eitt flögg að ver
 
 Uppfærðu MicroG í nýjustu útgáfuna v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">Hunsa</string>
-  <string name="gms_core_dialog_conflict_message">"Uppsett útgáfa af MicroG er ekki mælt með af Morphe:
+  <string name="gms_core_dialog_conflict_message">"Uppsett útgáfa af MicroG er ekki mælt með af Ibrahim:
 
 %s
 
@@ -278,7 +278,7 @@ Ef þú vilt sem minnst vesen, þá skaltu &lt;b&gt;fjarlægja&lt;/b&gt; þetta 
   <string name="morphe_patches_update_notice_entry_stable">Stöðugar útgáfur</string>
   <string name="morphe_patches_update_notice_entry_dev">Stöðugar og þróunarútgáfur</string>
   <string name="morphe_patches_update_notice_dialog_title">Nýjar lagaingar í boði</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (núverandi: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (núverandi: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Nýjar eiginleikar</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Lagranir á villum</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Aðrar breytingar</string>
@@ -351,7 +351,7 @@ Ef þú vilt sem minnst vesen, þá skaltu &lt;b&gt;fjarlægja&lt;/b&gt; þetta 
   <string name="morphe_settings_assistant_model_indexing">Búir til AI leit… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Niðurhaling mislaukast. Athugaðu tenginguna og prófaðu aftur.</string>
   <string name="morphe_settings_assistant_model_no_space">Ekki nóg pláss. Niðurhalingin þarf %s frítt pláss.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe getur ekki gert það enn þá</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim getur ekki gert það enn þá</string>
   <string name="morphe_settings_assistant_reason_match">Samsvarar „%s“</string>
   <string name="morphe_settings_assistant_linked_reason">Nefnt af %s að ofan</string>
   <string name="morphe_settings_assistant_more">Aðrar stillingar sem gætu hjálpað</string>

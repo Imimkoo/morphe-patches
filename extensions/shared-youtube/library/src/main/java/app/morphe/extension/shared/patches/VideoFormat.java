@@ -7,6 +7,12 @@
 
 package app.morphe.extension.shared.patches;
 
+import android.media.MediaCodec;
+import android.media.MediaCodecInfo;
+import android.media.MediaCodecList;
+import android.media.MediaFormat;
+import android.os.Build;
+
 import java.util.List;
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -19,6 +25,129 @@ import app.morphe.extension.shared.Utils;
 
 @SuppressWarnings("unused")
 public final class VideoFormat {
+
+    private static volatile String lastConfiguredVideoCodec = "--";
+    private static volatile String lastConfiguredVideoDecoder = "--";
+
+    /** Clear stale telemetry when YouTube switches to a different video. */
+    public static void resetLastConfiguredVideoCodec() {
+        lastConfiguredVideoCodec = "--";
+        lastConfiguredVideoDecoder = "--";
+    }
+
+    /** The codec actually configured by MediaCodec, not the list of offered adaptive formats. */
+    public static String getLastConfiguredVideoCodec() {
+        return lastConfiguredVideoCodec;
+    }
+
+    /** Called immediately after MediaCodec.configure succeeds. Audio tracks are ignored. */
+    public static void recordConfiguredVideoDecoder(MediaCodec codec, MediaFormat format) {
+        try {
+            if (format == null || !format.containsKey(MediaFormat.KEY_MIME)) return;
+            String mime = format.getString(MediaFormat.KEY_MIME);
+            if (mime == null || !mime.toLowerCase(java.util.Locale.ROOT).startsWith("video/")) return;
+
+            String family = codecName(mime);
+            if (family == null) return;
+            lastConfiguredVideoCodec = family;
+            lastConfiguredVideoDecoder = codec == null ? "MediaCodec" : codec.getName();
+        } catch (Exception ignored) {
+            // Telemetry must never interrupt decoder configuration or playback.
+        }
+    }
+
+    /** Diagnostic decoder name, useful when testing software versus hardware decoding. */
+    public static String getLastConfiguredVideoDecoder() {
+        return lastConfiguredVideoDecoder;
+    }
+
+    /**
+     * Lists regular AV1 decoder components exposed by Android's MediaCodec registry.
+     * This is diagnostic only: it does not create a codec, select one, or alter YouTube's choice.
+     */
+    /**
+     * Lists every video decoder exposed by Android MediaCodec, including software and hardware codecs.
+     * This is an inventory of device capabilities; it does not force a specific decoder.
+     */
+    public static String getAvailableVideoDecoders() {
+        return getAvailableDecoders("video/", false);
+    }
+
+    /** Lists all registered audio and video decoders on the device. */
+    public static String getAvailableMediaDecoders() {
+        return getAvailableDecoders(null, false);
+    }
+
+    /** Lists all registered AV1 decoders, retained for existing callers. */
+    public static String getAvailableAv1Decoders() {
+        return getAvailableDecoders("video/", true);
+    }
+
+    private static String getAvailableDecoders(String typePrefix, boolean av1Only) {
+        try {
+            Set<String> decoders = new LinkedHashSet<>();
+            MediaCodecInfo[] codecInfos = new MediaCodecList(MediaCodecList.ALL_CODECS).getCodecInfos();
+            for (MediaCodecInfo info : codecInfos) {
+                if (info.isEncoder()) continue;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && info.isAlias()) continue;
+
+                Set<String> videoTypes = new LinkedHashSet<>();
+                for (String type : info.getSupportedTypes()) {
+                    String normalized = type.toLowerCase(java.util.Locale.ROOT);
+                    if (typePrefix != null && !normalized.startsWith(typePrefix)) continue;
+                    if (av1Only && !("video/av01".equals(normalized) || "video/av1".equals(normalized))) {
+                        continue;
+                    }
+
+                    // Only include MIME types for which Android returns decoder capabilities.
+                    try {
+                        info.getCapabilitiesForType(type);
+                    } catch (Exception unsupported) {
+                        continue;
+                    }
+                    videoTypes.add(normalized);
+                }
+                if (videoTypes.isEmpty()) continue;
+
+                String kind = "غير مصنف";
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    if (info.isHardwareAccelerated()) {
+                        kind = "عتادي";
+                    } else if (info.isSoftwareOnly()) {
+                        kind = "برمجي";
+                    }
+                }
+
+                StringBuilder entry = new StringBuilder(info.getName());
+                entry.append(" — ");
+                boolean firstType = true;
+                for (String type : videoTypes) {
+                    if (!firstType) entry.append(", ");
+                    entry.append(type);
+                    firstType = false;
+                }
+                entry.append(" (").append(kind).append(")");
+                decoders.add(entry.toString());
+            }
+
+            if (decoders.isEmpty()) {
+                return av1Only
+                        ? "لا يوجد مفكك AV1 مسجل في Android MediaCodec."
+                        : typePrefix == null
+                            ? "لا توجد مفككات صوت أو فيديو مسجلة في Android MediaCodec."
+                            : "لا توجد مفككات فيديو مسجلة في Android MediaCodec.";
+            }
+
+            StringBuilder result = new StringBuilder();
+            for (String decoder : decoders) {
+                if (result.length() > 0) result.append("\n");
+                result.append("• ").append(decoder);
+            }
+            return result.toString();
+        } catch (Exception ex) {
+            return "تعذر قراءة قائمة مفككات MediaCodec: " + ex.getClass().getSimpleName();
+        }
+    }
 
     /** Codec families reported in the adaptive formats for each video; never changes selection. */
     private static final Map<String, String> videoCodecSummaries = new ConcurrentHashMap<>();

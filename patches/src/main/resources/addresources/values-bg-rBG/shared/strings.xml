@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Рестартирайте приложението, за да влязат в сила тези промени</string>
   <string name="morphe_settings_restart">Рестарт</string>
   <string name="morphe_settings_import">Импортиране</string>
-  <string name="morphe_settings_import_reset">Настройките на Morphe са възстановени по подразбиране.</string>
+  <string name="morphe_settings_import_reset">Настройките на Ibrahim са възстановени по подразбиране.</string>
   <string name="morphe_settings_import_success">Импортирани са %s настройки</string>
   <string name="morphe_settings_import_failure_parse">Неуспешно импортиране: %s</string>
   <string name="morphe_settings_navigate_up">Навигация нагоре</string>
   <string name="morphe_settings_search_hint">Търсене на настройки</string>
   <string name="morphe_settings_search_bar_hint">Търсене в %s</string>
-  <string name="morphe_settings_search_idle_description">Търсене в настройките на Morphe</string>
+  <string name="morphe_settings_search_idle_description">Търсене в настройките на Ibrahim</string>
   <string name="morphe_settings_screen_info_title">Относно</string>
   <string name="morphe_settings_search_no_results_title">Не са открити резултати за \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Опитайте друга ключова дума</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Покажи история търсене на настройки</string>
   <string name="morphe_settings_search_bar_title">Показване на лента за търсене в настройките</string>
   <string name="morphe_settings_search_bar_summary">Екранът Настройки показва лента за търсене с бутони Език и Относно, вместо името на настройките и бутон за търсене</string>
-  <string name="morphe_settings_name_title">Име на настройките Morphe</string>
+  <string name="morphe_settings_name_title">Име на настройките Ibrahim</string>
   <string name="morphe_settings_name_default_item">По подразбиране</string>
   <string name="morphe_settings_name_entry_2">Екстри</string>
   <string name="morphe_settings_name_entry_3">Модификации</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Премахни точката от всички нови настройки и опции</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Маркирай всички настройки като видени?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Точката се премахва от всички нови настройки и опции. Настройките, добавени чрез бъдещи актуализации, ще бъдат подчертани.</string>
-  <string name="morphe_show_menu_icons_title">Покажи икони за настройки на Morphe</string>
+  <string name="morphe_show_menu_icons_title">Покажи икони за настройки на Ibrahim</string>
   <string name="morphe_settings_menu_copy_path">Копирано: %s</string>
-  <string name="morphe_language_title">Език на Morphe</string>
+  <string name="morphe_language_title">Език на Ibrahim</string>
   <string name="morphe_language_ai_hint">Използвайте приложението на език, различен от този на телефона</string>
   <string name="morphe_language_user_dialog_message">"Преводи за някои езици може да липсват или да са незавършени.
 
-За да преведете нови езици или подобрите съществуващите преводи, посетете morphe.software/translate"</string>
+За да преведете нови езици или подобрите съществуващите преводи, посетете translation page"</string>
   <string name="morphe_language_DEFAULT">Език на приложението</string>
   <string name="morphe_pref_import_export_title">Импорт / Експорт</string>
-  <string name="morphe_pref_import_export_summary">Импорт / Експор на настройките на Morphe</string>
+  <string name="morphe_pref_import_export_summary">Импорт / Експор на настройките на Ibrahim</string>
   <string name="morphe_settings_import_file">Импортиране от файл</string>
   <string name="morphe_settings_import_file_success">Настройките бяха импортирани успешно, докоснете Запази, за да ги приложите</string>
   <string name="morphe_settings_import_file_failed">Неуспешно импортиране на настройки</string>
@@ -104,7 +104,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_version">Версия</string>
   <string name="morphe_settings_about_prerelease">Предварителна версия</string>
   <string name="morphe_settings_about_update_available">Достигна достъпно обновление: %s</string>
-  <string name="morphe_settings_about_update_hint">За да актуализирате пачовете си, използвайте Morphe, за да пачовате отново това приложение</string>
+  <string name="morphe_settings_about_update_hint">За да актуализирате пачовете си, използвайте Ibrahim, за да пачовате отново това приложение</string>
   <string name="morphe_settings_about_links_header">Официални линкове</string>
   <string name="morphe_settings_about_links_website">Уебсайт</string>
   <string name="morphe_settings_about_links_donate">Дарение</string>
@@ -145,12 +145,12 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_disabled">Изключено</string>
   <string name="morphe_debug_level_entry_debug">Отлӑчване</string>
   <string name="morphe_debug_level_entry_verbose">Подробно</string>
-  <string name="morphe_debug_toast_on_error_title">Показване на уведомление при грешка в Morphe</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Изключването на изскачащи съобщения за грешки крие всички известия за грешки на Morphe.
+  <string name="morphe_debug_toast_on_error_title">Показване на уведомление при грешка в Ibrahim</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Изключването на изскачащи съобщения за грешки крие всички известия за грешки на Ibrahim.
 
 Няма да бъдете уведомени за неочаквани събития"</string>
   <string name="morphe_debug_export_logs_title">Експортиране на логове за отстраняване на грешки</string>
-  <string name="morphe_debug_export_logs_summary">Експортиране на логове за отстраняване на грешки на Morphe</string>
+  <string name="morphe_debug_export_logs_summary">Експортиране на логове за отстраняване на грешки на Ibrahim</string>
   <string name="morphe_debug_export_logs_success">Логовете за отстраняване на грешки бяха експортирани успешно</string>
   <string name="morphe_debug_export_logs_failed">Неуспешно експортиране на логове за отстраняване на грешки</string>
   <string name="morphe_debug_logs_search_hint">Търсене в логовете за отстраняване на грешки…</string>
@@ -224,7 +224,7 @@ Second \"item\" text"</string>
 
 Моля, актуализирайте MicroG до последната версия v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">Игнорирай</string>
-  <string name="gms_core_dialog_conflict_message">"Инсталираният MicroG не се препоръчва от Morphe:
+  <string name="gms_core_dialog_conflict_message">"Инсталираният MicroG не се препоръчва от Ibrahim:
 
 %s
 
@@ -278,7 +278,7 @@ Second \"item\" text"</string>
   <string name="morphe_patches_update_notice_entry_stable">Стабилни версии</string>
   <string name="morphe_patches_update_notice_entry_dev">Стабилни и разработчистки версии</string>
   <string name="morphe_patches_update_notice_dialog_title">Достъпни са нови патчове</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe патчове &lt;b&gt;%1$s&lt;/b&gt; (текущи: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim патчове &lt;b&gt;%1$s&lt;/b&gt; (текущи: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Нови функции</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Корекции на грешки</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Други промени</string>
@@ -351,7 +351,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_indexing">Подготовка на AI търсене… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Изтеглянето не успя. Проверете връзката си и опитайте отново.</string>
   <string name="morphe_settings_assistant_model_no_space">Недостатъчно място за съхранение. За изтеглянето са необходими %s свободно място.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe все още не може да направи това</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim все още не може да направи това</string>
   <string name="morphe_settings_assistant_reason_match">Съвпада с „%s“</string>
   <string name="morphe_settings_assistant_linked_reason">Споменато от %s по-горе</string>
   <string name="morphe_settings_assistant_more">Други настройки, които може да помогнат</string>

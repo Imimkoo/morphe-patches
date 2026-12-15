@@ -308,10 +308,10 @@ Exportmapp: %s"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Titta</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Aktivera Morphe på språng</string>
+  <string name="morphe_on_the_go_title">Aktivera Ibrahim på språng</string>
   <string name="morphe_on_the_go_ai_hint">Lägg till en genväg för \"On-the-go\" i spelarmenyn för ljudläge och anpassade kontroller</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Spelarens flytmeny \"På språng\" öppnar Morphes anpassade spelarkontroller</string>
+  <string name="morphe_on_the_go_summary">Spelarens flytmeny \"På språng\" öppnar Ibrahims anpassade spelarkontroller</string>
   <string name="morphe_on_the_go_audio_mode">Byt till ljudläge</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">På språng</string>
@@ -447,7 +447,7 @@ Information: Kanske inte fungerar i livestreamar"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Borttagen från kön</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Kön sparad till %s</string>
   <string name="morphe_queue_manager_open_queue">Öppna kön</string>
-  <string name="morphe_queue_manager_playlist_title">Morphe-kö</string>
+  <string name="morphe_queue_manager_playlist_title">Ibrahim-kö</string>
   <string name="morphe_queue_manager_remove_from_queue">Ta bort från kön</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Ta bort och öppna kön</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Ta bort och ladda om video</string>
@@ -696,7 +696,7 @@ För att komma åt Inställningar, aktivera knappen Inställningar via Navigerin
   <string name="morphe_navigation_bar_style_entry_4">Opak</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Den här stilen stöds eventuellt inte av din enhet eller YouTube-version, vilket kan orsaka layoutproblem eller krascher</string>
   <string name="morphe_show_search_button_title">Dölj knappen Sök</string>
-  <string name="morphe_show_settings_button_type_summary">När det här alternativet är aktiverat öppnar ett tryck Morphe-inställningarna och ett långt tryck YouTube-inställningarna. Inaktivera för att byta</string>
+  <string name="morphe_show_settings_button_type_summary">När det här alternativet är aktiverat öppnar ett tryck Ibrahim-inställningarna och ett långt tryck YouTube-inställningarna. Inaktivera för att byta</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Visa knappen Titta senare</string>
   <string name="morphe_swap_create_with_notifications_button_title">Byt knappen Skapa mot knappen Aviseringar</string>
@@ -1136,13 +1136,13 @@ Vissa serverbaserade layouts kanske inte återgår.
   <string name="morphe_native_queue_thumbnail_button_summary">En köknapp visas på miniatyrbilderna för videor i flödet. Om du trycker på den läggs videon till i slutet av kön, och om du trycker och håller kvar spelas videon härnäst</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Byt åtgärder för kö i miniatyrbild</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Om du trycker på köknappen spelas videon härnäst, och om du trycker och håller kvar läggs videon till i slutet av kön</string>
-  <string name="morphe_queue_flyout_title">Lägg till i Morphe-kön</string>
+  <string name="morphe_queue_flyout_title">Lägg till i Ibrahim-kön</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Typ av Spela nästa i kö</string>
   <string name="morphe_queue_type_entry_1">Standard</string>
   <string name="morphe_queue_type_entry_2">Inbyggd kön</string>
-  <string name="morphe_queue_type_entry_3">Morphe-kö</string>
-  <string name="morphe_queue_type_entry_4">Morphe-kö på klientsidan</string>
+  <string name="morphe_queue_type_entry_3">Ibrahim-kö</string>
+  <string name="morphe_queue_type_entry_4">Ibrahim-kö på klientsidan</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Enhetslayout</string>
   <string name="morphe_change_form_factor_ai_hint">Få appen att se ut som versionen för surfplatta, TV eller bil</string>
@@ -1391,7 +1391,7 @@ Inställningar → Uppspelning (eller Autouppspelning) → Autouppspela nästa v
   <string name="morphe_hide_comments_preview_comment_summary">Döljer förhandsvisningen av kommentarer under videon innan kommentarsfältet öppnas</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Dölj förhandsvisningskort för kommentarer</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Döljer de glidande korten och sidindikatorn som visas på kommentarsknappen</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Kommentar dolt av Morphe…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Kommentar dolt av Ibrahim…</string>
   <string name="morphe_hide_comments_section_title">Dölj kommentarsfältet</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Dölj kommentarsfältet i hemflödet</string>
   <string name="morphe_hide_comments_topics_title">Dölj \"Ämnen\"</string>
@@ -1978,8 +1978,8 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_splash_screen_duration_title">Varaktighet för startanimation</string>
   <string name="morphe_splash_screen_duration_summary">Hur länge glödanimationen spelas. Tryck på animationen för att hoppa över den</string>
   <string name="morphe_splash_screen_style_entry_6">Glöd</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Glow-startskärmen stöds inte av den här enheten</string>
   <string name="morphe_theme_color_change_foreground_title">Ändra förgrundsfärg</string>
   <string name="morphe_theme_color_change_foreground_summary">Använd temafärgen för text och ikoner</string>
@@ -2226,7 +2226,7 @@ Listan laddas ner från GitHub och videor filtreras på din enhet"</string>
   <string name="morphe_ghost_play_view_history_summary_count">%1$s videor sparade på enheten (%2$s) – tryck för att visa eller återuppta</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Visa meddelanden i YouTube-snackbar</string>
-  <string name="morphe_native_snackbar_summary">Morphe-meddelanden, såsom bekräftelse av en spelarknapp, visas i YouTube-snackbar istället för ett popupfönster</string>
+  <string name="morphe_native_snackbar_summary">Ibrahim-meddelanden, såsom bekräftelse av en spelarknapp, visas i YouTube-snackbar istället för ett popupfönster</string>
   <string name="morphe_restore_old_settings_menus_title">Återställ gamla YouTube-inställningsskärmen</string>
   <string name="morphe_settings_screen_07_seekbar_title">Sökreglage</string>
   <string name="morphe_seekbar_screen_summary">Anpassa utseendet och beteendet för videons framstegsfält</string>

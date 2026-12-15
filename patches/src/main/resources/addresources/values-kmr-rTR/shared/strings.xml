@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Ji bo ku ev guhertin bikeve kar, serlêdanê ji nû ve veke</string>
   <string name="morphe_settings_restart">Nûtinê bike</string>
   <string name="morphe_settings_import">Importe kirin</string>
-  <string name="morphe_settings_import_reset">Mîhengên Morphe vegerandin ser ya bixweber</string>
+  <string name="morphe_settings_import_reset">Mîhengên Ibrahim vegerandin ser ya bixweber</string>
   <string name="morphe_settings_import_success">Mîhengên %s hatin importkirin</string>
   <string name="morphe_settings_import_failure_parse">Importkirin serneket: %s</string>
   <string name="morphe_settings_navigate_up">Biçe jor</string>
   <string name="morphe_settings_search_hint">Mîhengan bigere</string>
   <string name="morphe_settings_search_bar_hint">%s Lêgerîn</string>
-  <string name="morphe_settings_search_idle_description">Li mîhengên Morphe bigere</string>
+  <string name="morphe_settings_search_idle_description">Li mîhengên Ibrahim bigere</string>
   <string name="morphe_settings_screen_info_title">Derbarê</string>
   <string name="morphe_settings_search_no_results_title">Ji bo \'%s\' tu encam ne dîtin</string>
   <string name="morphe_settings_search_no_results_summary">Peyveke din biceribîne</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Dîroka lêgerînên mîhengan nîşan bide</string>
   <string name="morphe_settings_search_bar_title">Şirîta lêgeran di mîhengên de nîşan bide</string>
   <string name="morphe_settings_search_bar_summary">Ekranê mîhengên şirîteke lêgerînê bi butonên Ziman û Derbarê re nîşan dide, li şûna navê mîhengan û butoneke lêgerînê</string>
-  <string name="morphe_settings_name_title">Navê mîhengên Morphe</string>
+  <string name="morphe_settings_name_title">Navê mîhengên Ibrahim</string>
   <string name="morphe_settings_name_default_item">Bixweber</string>
   <string name="morphe_settings_name_entry_2">Zêdekirin</string>
   <string name="morphe_settings_name_entry_3">Tweak</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Xala nîşander ji hemû mîheng û vebijarkên nû rake</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Hemû mîheng wekî dîtî nîşan bidin?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Xal ji hemû mîheng û vebijarkên nû hat rakirin. Ew mîhengên ku bi nûkirinên pejeng dê hatin zêdekirin hîşta nayên jêbirin.</string>
-  <string name="morphe_show_menu_icons_title">Îkonên mîhengên Morphe nîşan bide</string>
+  <string name="morphe_show_menu_icons_title">Îkonên mîhengên Ibrahim nîşan bide</string>
   <string name="morphe_settings_menu_copy_path">Kopîkirî: %s</string>
-  <string name="morphe_language_title">Zimanê Morphe</string>
+  <string name="morphe_language_title">Zimanê Ibrahim</string>
   <string name="morphe_language_ai_hint">Appê bi zimanekî cuda ji ya telefonê bikar bîne</string>
   <string name="morphe_language_user_dialog_message">"Wergerandinên hin zimanan dibe ku tune an ne temam bin.
 
-Ji bo wergerandina zimanên nû an baştirkirina wergerandinên heyî, here morphe.software/translate."</string>
+Ji bo wergerandina zimanên nû an baştirkirina wergerandinên heyî, here translation page."</string>
   <string name="morphe_language_DEFAULT">Zimanê sepanê</string>
   <string name="morphe_pref_import_export_title">Importe kirin / Export kirin</string>
-  <string name="morphe_pref_import_export_summary">Importe kirin / Export kirin sazkirina Morphe</string>
+  <string name="morphe_pref_import_export_summary">Importe kirin / Export kirin sazkirina Ibrahim</string>
   <string name="morphe_settings_import_file">Ji pelê import bike</string>
   <string name="morphe_settings_import_file_success">Mîheng bi serkeftî hatin importkirin, ji bo sepandinê li \"Hilîne\" bitikîne</string>
   <string name="morphe_settings_import_file_failed">Importkirina mîhengan neserket</string>
@@ -104,7 +104,7 @@ Mîhengan ji bo hemanîyê bi fayleyekê dernîşe, an bêyî mîhengên herî m
   <string name="morphe_settings_about_version">Versiyon</string>
   <string name="morphe_settings_about_prerelease">Berî berhemê</string>
   <string name="morphe_settings_about_update_available">Nûvekirin heye: %s</string>
-  <string name="morphe_settings_about_update_hint">Ji bo nûkirina patchên xwe, Morphe bikar bîne da ku vê appê dîsa patch bike</string>
+  <string name="morphe_settings_about_update_hint">Ji bo nûkirina patchên xwe, Ibrahim bikar bîne da ku vê appê dîsa patch bike</string>
   <string name="morphe_settings_about_links_header">Girêdanên fermî</string>
   <string name="morphe_settings_about_links_website">Malper</string>
   <string name="morphe_settings_about_links_donate">Bexşîn</string>
@@ -145,12 +145,12 @@ Mîhengan ji bo hemanîyê bi fayleyekê dernîşe, an bêyî mîhengên herî m
   <string name="morphe_debug_level_entry_disabled">Vemirandî</string>
   <string name="morphe_debug_level_entry_debug">Debuggerkirin</string>
   <string name="morphe_debug_level_entry_verbose">VERBOSE</string>
-  <string name="morphe_debug_toast_on_error_title">Li ser xeleta Morphe toastekê nîşan bide</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Girtina toastên çewtiyan hemû agahdariyên çewtiya Morphe vedişêre.
+  <string name="morphe_debug_toast_on_error_title">Li ser xeleta Ibrahim toastekê nîşan bide</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Girtina toastên çewtiyan hemû agahdariyên çewtiya Ibrahim vedişêre.
 
 Tu ê ji bûyerên nedîtî agahdar nebî"</string>
   <string name="morphe_debug_export_logs_title">Logên debugê export bike</string>
-  <string name="morphe_debug_export_logs_summary">Logên debugê yên Morphe export bike</string>
+  <string name="morphe_debug_export_logs_summary">Logên debugê yên Ibrahim export bike</string>
   <string name="morphe_debug_export_logs_success">Logên debugê bi serkeftî hatin exportkirin</string>
   <string name="morphe_debug_export_logs_failed">Exportkirina logên debugê neserket</string>
   <string name="morphe_debug_logs_search_hint">Logên debugê bigerin…</string>
@@ -224,7 +224,7 @@ Tevger di destpêka lêgerînê de winda bû, ji ber vê yekê dibe ku ji yekê 
 
 Ji kerema xwe MicroG bo guhertoya herî dawî v%2$s nûve bikin"</string>
   <string name="gms_core_dialog_ignore_text">Paşguh kirin</string>
-  <string name="gms_core_dialog_conflict_message">"MicroG ya sazkirî ji aliyê Morphe ve nayê pêşniyar kirin:
+  <string name="gms_core_dialog_conflict_message">"MicroG ya sazkirî ji aliyê Ibrahim ve nayê pêşniyar kirin:
 
 %s
 
@@ -278,7 +278,7 @@ Heke hûn ezmûna herî bêpirsgirêk dixwazin, vê yekê &lt;b&gt;rakin&lt;/b&g
   <string name="morphe_patches_update_notice_entry_stable">Berhemên îstehkir</string>
   <string name="morphe_patches_update_notice_entry_dev">Berhemên îstehkir û geşepêdanê</string>
   <string name="morphe_patches_update_notice_dialog_title">Patchên nû hene</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (niha: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim Patches &lt;b&gt;%1$s&lt;/b&gt; (niha: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Taybetmendiyên nû</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Çareseriyên bugan</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Guherînên din</string>
@@ -351,7 +351,7 @@ Heke hûn ezmûna herî bêpirsgirêk dixwazin, vê yekê &lt;b&gt;rakin&lt;/b&g
   <string name="morphe_settings_assistant_model_indexing">Lêgerîna AI tê amadekirin… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Daxîyandin bi ser neket. Girêdana xwe kontrol bike û dîsa biceribîne.</string>
   <string name="morphe_settings_assistant_model_no_space">Cihê vala nîn e. Ji bo daxîyandinê %s cihê vala pêwîst e.</string>
-  <string name="morphe_settings_assistant_no_match">Morphe hîn nikare wê bikar bîne</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim hîn nikare wê bikar bîne</string>
   <string name="morphe_settings_assistant_reason_match">Li gel “%s” diguhere</string>
   <string name="morphe_settings_assistant_linked_reason">Li jor ji hêla %s ve hatî gotin</string>
   <string name="morphe_settings_assistant_more">Mîsakên din ên mîhengên ku dibe ku alîkar bin</string>

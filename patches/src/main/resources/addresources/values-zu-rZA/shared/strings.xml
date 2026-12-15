@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">Qala futhi uhlelo lwe-app ukuze lolu shintsho lusebenze</string>
   <string name="morphe_settings_restart">Qalisa kabusha</string>
   <string name="morphe_settings_import">Ngenisa</string>
-  <string name="morphe_settings_import_reset">Izilungiselelo zeMorphe zibuyiselwe ekusetshenzisweni kwazo okwokuqala</string>
+  <string name="morphe_settings_import_reset">Izilungiselelo zeIbrahim zibuyiselwe ekusetshenzisweni kwazo okwokuqala</string>
   <string name="morphe_settings_import_success">Kungeniswe izilungiselelo ezi- %s</string>
   <string name="morphe_settings_import_failure_parse">Ukungenisa kuhlulekile: %s</string>
   <string name="morphe_settings_navigate_up">Hamba uye phezulu</string>
   <string name="morphe_settings_search_hint">Funa izilungiselelo</string>
   <string name="morphe_settings_search_bar_hint">Funa u-%s</string>
-  <string name="morphe_settings_search_idle_description">Funa izilungiselelo ze-Morphe</string>
+  <string name="morphe_settings_search_idle_description">Funa izilungiselelo ze-Ibrahim</string>
   <string name="morphe_settings_screen_info_title">Mayelana</string>
   <string name="morphe_settings_search_no_results_title">Akukho imiphumela etholakele ngo \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Zama elinye igama lokufuna</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Khombisa umlando wokusesha wezilungiselelo</string>
   <string name="morphe_settings_search_bar_title">Khombisa ibha yokusesha ezilungelweni</string>
   <string name="morphe_settings_search_bar_summary">Isikrini sezilungiselelo sikhombisa ibha yokusesha enamathuba eLimi kanye nezakhiwo ze-About, esikhundleni segama lezilungiselelo nobani wokusesha</string>
-  <string name="morphe_settings_name_title">Igama lezilungiselelo ze-Morphe</string>
+  <string name="morphe_settings_name_title">Igama lezilungiselelo ze-Ibrahim</string>
   <string name="morphe_settings_name_default_item">Okujwayelekile</string>
   <string name="morphe_settings_name_entry_2">Okwezengezwe</string>
   <string name="morphe_settings_name_entry_3">Ukulungisa</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Susa iphuzu kuzo zonke izilungiselelo nezinketho ezintsha</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Maka izilungiselelo zonke njengezibonwe?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Iphuzu lisuswe kuzo zonke izilungiselelo nezinketho ezintsha. Izilungiselelo ezengeziwe ngokuvutha okuzayo zisazogqamisa.</string>
-  <string name="morphe_show_menu_icons_title">Khombisa ama-icon ezilungiselelo ze-Morphe</string>
+  <string name="morphe_show_menu_icons_title">Khombisa ama-icon ezilungiselelo ze-Ibrahim</string>
   <string name="morphe_settings_menu_copy_path">Kukopishwe: %s</string>
-  <string name="morphe_language_title">Ulimi lwe-Morphe</string>
+  <string name="morphe_language_title">Ulimi lwe-Ibrahim</string>
   <string name="morphe_language_ai_hint">Sebenzisa i-app olimini oluhlukile kolu lwefoni</string>
   <string name="morphe_language_user_dialog_message">"Izihumushi zezilimi ezithile zingase zingabikho noma zingaphelele.
 
-Ukuze uhumushe izilimi ezintsha noma uthuthukise izihumushi ezikhona, vusela i-morphe.software/translate"</string>
+Ukuze uhumushe izilimi ezintsha noma uthuthukise izihumushi ezikhona, vusela i-translation page"</string>
   <string name="morphe_language_DEFAULT">Ulimi lwe-App</string>
   <string name="morphe_pref_import_export_title">Ngenisa / Khipha</string>
-  <string name="morphe_pref_import_export_summary">Ngenisa / Khipha izilungiselelo ze-Morphe</string>
+  <string name="morphe_pref_import_export_summary">Ngenisa / Khipha izilungiselelo ze-Ibrahim</string>
   <string name="morphe_settings_import_file">Ngenisa kusuka kufayela</string>
   <string name="morphe_settings_import_file_success">Izilungiselelo zingeniswe ngempumelelo, thinta uSave ukuze usebenzise</string>
   <string name="morphe_settings_import_file_failed">Kuhleleke ukungenisa izilungiselelo</string>
@@ -104,7 +104,7 @@ Thumela izilungiselelo kufayela ukuze uzigcine zonke, noma ukopishe ngaphandle k
   <string name="morphe_settings_about_version">Inguqulo</string>
   <string name="morphe_settings_about_prerelease">Inguqulo yokuqala</string>
   <string name="morphe_settings_about_update_available">Ukuvuselelwa okutholakalayo: %s</string>
-  <string name="morphe_settings_about_update_hint">Ukuze uvuselele ama-patches akho, sebenzisa iMorphe ukuze ufake phinda ama-patch kule app</string>
+  <string name="morphe_settings_about_update_hint">Ukuze uvuselele ama-patches akho, sebenzisa iIbrahim ukuze ufake phinda ama-patch kule app</string>
   <string name="morphe_settings_about_links_header">Izixhumeli ezisemthethweni</string>
   <string name="morphe_settings_about_links_website">Iwebhusayithi</string>
   <string name="morphe_settings_about_links_donate">Nikela</string>
@@ -145,12 +145,12 @@ Thumela izilungiselelo kufayela ukuze uzigcine zonke, noma ukopishe ngaphandle k
   <string name="morphe_debug_level_entry_disabled">Kukhishwe</string>
   <string name="morphe_debug_level_entry_debug">Ukulungisa amaphutha</string>
   <string name="morphe_debug_level_entry_verbose">Okuningi</string>
-  <string name="morphe_debug_toast_on_error_title">Khombisa isaziso se-toast lapho kukhona iphutha le-Morphe</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"Ukucima ama-toast amaphutha kufihla zonke izaziso zamaphutha ze-Morphe.
+  <string name="morphe_debug_toast_on_error_title">Khombisa isaziso se-toast lapho kukhona iphutha le-Ibrahim</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"Ukucima ama-toast amaphutha kufihla zonke izaziso zamaphutha ze-Ibrahim.
 
 Angeke waziswa nganoma yiziphi izigameko ezingalindelekile"</string>
   <string name="morphe_debug_export_logs_title">Thumela ama-debug logs ngaphandle</string>
-  <string name="morphe_debug_export_logs_summary">Thumela ama-debug logs e-Morphe ngaphandle</string>
+  <string name="morphe_debug_export_logs_summary">Thumela ama-debug logs e-Ibrahim ngaphandle</string>
   <string name="morphe_debug_export_logs_success">Ama-debug logs athunyelwe ngaphandle ngempumelelo</string>
   <string name="morphe_debug_export_logs_failed">Kuhlulekile ukuthumela ama-debug logs ngaphandle</string>
   <string name="morphe_debug_logs_search_hint">Funa ema-log okuhlola…</string>
@@ -224,7 +224,7 @@ Ukuziphatha kunyamalale ekuqaleni kokusesha, ngakho kungenzeka ukuthi kukhona iz
 
 Ngicela uthuthukise iMicroG ibe ngu-version yakamuva v%2$s"</string>
   <string name="gms_core_dialog_ignore_text">Yigunde</string>
-  <string name="gms_core_dialog_conflict_message">"IMicroG efakwe ayikhuthazwa yiMorphe:
+  <string name="gms_core_dialog_conflict_message">"IMicroG efakwe ayikhuthazwa yiIbrahim:
 
 %s
 
@@ -278,7 +278,7 @@ Uma ufuna uhlelo olungenazo izinkinga, &lt;b&gt;susa&lt;/b&gt; lolu bese ufaka i
   <string name="morphe_patches_update_notice_entry_stable">Izikhala ezizinzile</string>
   <string name="morphe_patches_update_notice_entry_dev">Izikhala ezizinzile nezothuthukiso</string>
   <string name="morphe_patches_update_notice_dialog_title">Kukhona ama-patch amasha</string>
-  <string name="morphe_patches_update_notice_dialog_message">Ama-Patch e-Morphe &lt;b&gt;%1$s&lt;/b&gt; (amanje: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ama-Patch e-Ibrahim &lt;b&gt;%1$s&lt;/b&gt; (amanje: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Izici ezintsha</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Ukulungiswa kwamaphutha</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Ezinye izinguquko</string>
@@ -296,7 +296,7 @@ Uma ufuna uhlelo olungenazo izinkinga, &lt;b&gt;susa&lt;/b&gt; lolu bese ufaka i
   <string name="morphe_video_quality_default_mobile_title">Ikhwalithi yevidiyo evamile kunethiwekhi yeselula</string>
   <!-- Shared strings -->
   <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">Mayelana neMorphe</string>
+  <string name="morphe_about_screen_title">Mayelana neIbrahim</string>
   <string name="morphe_ads_screen_title">Izikhangiso</string>
   <string name="morphe_misc_screen_title">Okunye</string>
   <string name="morphe_navigation_bar_screen_title">Ibha yokuzulazula</string>
@@ -351,7 +351,7 @@ Uma ufuna uhlelo olungenazo izinkinga, &lt;b&gt;susa&lt;/b&gt; lolu bese ufaka i
   <string name="morphe_settings_assistant_model_indexing">Kulungiswa kwe-AI search… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Ukulanda kwephuthe. Hlola ukuxhumana kwakho bese uzama futhi.</string>
   <string name="morphe_settings_assistant_model_no_space">Isikhala sokugcina asanele. Ukulanda kudinga %s okukhululekile.</string>
-  <string name="morphe_settings_assistant_no_match">UMorphe akakwazi ukwenza lokho okwamanje</string>
+  <string name="morphe_settings_assistant_no_match">UIbrahim akakwazi ukwenza lokho okwamanje</string>
   <string name="morphe_settings_assistant_reason_match">Kufana ne“%s”</string>
   <string name="morphe_settings_assistant_linked_reason">Kubalulwe ngu %s phezulu</string>
   <string name="morphe_settings_assistant_more">Ezinye izilungiselelo ezingasiza</string>

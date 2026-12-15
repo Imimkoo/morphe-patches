@@ -308,10 +308,10 @@ Folder de export: %s"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Privește</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Activați Morphe în mișcare</string>
+  <string name="morphe_on_the_go_title">Activați Ibrahim în mișcare</string>
   <string name="morphe_on_the_go_ai_hint">Adaugă o scurtătură On-the-go în meniul playerului pentru modul audio și controale personalizate</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Flyout-ul de redare „În deplasare” deschide controalele personalizate ale playerului Morphe</string>
+  <string name="morphe_on_the_go_summary">Flyout-ul de redare „În deplasare” deschide controalele personalizate ale playerului Ibrahim</string>
   <string name="morphe_on_the_go_audio_mode">Trecere la modul audio</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">În deplasare</string>
@@ -447,7 +447,7 @@ Info: S-ar putea să nu funcționeze pe transmisiuni live"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Înlăturat din coadă</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Coada a fost salvată în %s</string>
   <string name="morphe_queue_manager_open_queue">Deschide coada</string>
-  <string name="morphe_queue_manager_playlist_title">Coada Morphe</string>
+  <string name="morphe_queue_manager_playlist_title">Coada Ibrahim</string>
   <string name="morphe_queue_manager_remove_from_queue">Înlătură din coadă</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Înlătură din coadă și deschide coada</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Înlătură din coadă și reîncarcă video</string>
@@ -696,7 +696,7 @@ Pentru a accesa Setările, activați butonul de Setări prin Navigare → Bara d
   <string name="morphe_navigation_bar_style_entry_4">Opac</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Acest stil s-ar putea să nu fie suportat de dispozitivul tău sau de versiunea de YouTube și poate cauza probleme de layout sau prăbușiri</string>
   <string name="morphe_show_search_button_title">Afișează butonul Căutare</string>
-  <string name="morphe_show_settings_button_type_summary">Când este activată, atingerea deschide setările Morphe, iar apăsarea lungă deschide setările YouTube; dezactivați pentru a inversa</string>
+  <string name="morphe_show_settings_button_type_summary">Când este activată, atingerea deschide setările Ibrahim, iar apăsarea lungă deschide setările YouTube; dezactivați pentru a inversa</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Afișează butonul Vizionare mai târziu</string>
   <string name="morphe_swap_create_with_notifications_button_title">Inversează butonul Creare cu butonul Notificări</string>
@@ -1136,13 +1136,13 @@ Modificările includ:
   <string name="morphe_native_queue_thumbnail_button_summary">Pe miniaturile videoclipurilor din feed este afișat un buton de coadă. Atingerea acestuia adaugă videoclipul la sfârșitul cozii, iar atingerea și menținerea acestuia redă videoclipul în continuare</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Schimbă acțiunile de coadă pentru miniatură</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Atingerea butonului de coadă redă videoclipul în continuare, iar atingerea și menținerea acestuia adaugă videoclipul la sfârșitul cozii</string>
-  <string name="morphe_queue_flyout_title">Adaugă în coada Morphe</string>
+  <string name="morphe_queue_flyout_title">Adaugă în coada Ibrahim</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Tip de redare următorul în coadă</string>
   <string name="morphe_queue_type_entry_1">Implicit</string>
   <string name="morphe_queue_type_entry_2">Coadă nativă</string>
-  <string name="morphe_queue_type_entry_3">Coadă Morphe</string>
-  <string name="morphe_queue_type_entry_4">Coadă Morphe client</string>
+  <string name="morphe_queue_type_entry_3">Coadă Ibrahim</string>
+  <string name="morphe_queue_type_entry_4">Coadă Ibrahim client</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Aspect dispozitiv</string>
   <string name="morphe_change_form_factor_ai_hint">Face aplicația să arate ca versiunea pentru tabletă, TV sau mașină</string>
@@ -1391,7 +1391,7 @@ Setări → Redare (sau Redare automată) → Redare automată următorul videoc
   <string name="morphe_hide_comments_preview_comment_summary">Ascunde previzualizarea comentariului de sub videoclip înainte de deschiderea secțiunii de comentarii</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Ascunde cardurile de previzualizare a comentariilor</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Ascunde cardurile glisante și indicatorul de pagină afișate pe butonul de comentarii</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Comentariu ascuns de Morphe…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Comentariu ascuns de Ibrahim…</string>
   <string name="morphe_hide_comments_section_title">Ascunde secțiunea comentarii</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Ascunde secțiunea comentarii în fluxul principal</string>
   <string name="morphe_hide_comments_topics_title">Ascunde \"Subiecte\"</string>
@@ -1978,8 +1978,8 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_splash_screen_duration_title">Durata animației de pornire</string>
   <string name="morphe_splash_screen_duration_summary">Cât de mult timp rulează animația de strălucire. Atinge animația pentru a o omite</string>
   <string name="morphe_splash_screen_style_entry_6">Strălucire</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Ecranul de pornire Glow nu este suportat de acest dispozitiv</string>
   <string name="morphe_theme_color_change_foreground_title">Schimbați culoarea prim-planului</string>
   <string name="morphe_theme_color_change_foreground_summary">Folosiți culoarea temei pentru text și pictograme</string>
@@ -2226,7 +2226,7 @@ Lista este descărcată de pe GitHub și videoclipurile sunt filtrate pe dispozi
   <string name="morphe_ghost_play_view_history_summary_count">%1$s videoclipuri stocate pe dispozitiv (%2$s) — apasă pentru a vizualiza sau a relua</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Afișează mesajele în snackbar-ul YouTube</string>
-  <string name="morphe_native_snackbar_summary">Mesajele Morphe, cum ar fi confirmarea unui buton al playerului, sunt afișate în snackbar-ul YouTube în loc de o fereastră pop-up</string>
+  <string name="morphe_native_snackbar_summary">Mesajele Ibrahim, cum ar fi confirmarea unui buton al playerului, sunt afișate în snackbar-ul YouTube în loc de o fereastră pop-up</string>
   <string name="morphe_restore_old_settings_menus_title">Restaurare meniuri setări vechi</string>
   <string name="morphe_settings_screen_07_seekbar_title">Bară de progres</string>
   <string name="morphe_seekbar_screen_summary">Personalizați aspectul și comportamentul barei de progres a videoclipului</string>

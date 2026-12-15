@@ -28,9 +28,9 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_ai_hint">Logoya anemîz ku di dema vekirina appê de tê nîşandan</string>
   <string name="morphe_splash_screen_style_entry_1">Neçalak</string>
   <string name="morphe_splash_screen_style_entry_2">Reng</string>
-  <string name="morphe_splash_screen_style_entry_3">Rengê Morphe</string>
+  <string name="morphe_splash_screen_style_entry_3">Rengê Ibrahim</string>
   <string name="morphe_splash_screen_style_entry_4">Monokrom</string>
-  <string name="morphe_splash_screen_style_entry_5">Morphe Monochrome</string>
+  <string name="morphe_splash_screen_style_entry_5">Ibrahim Monochrome</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Dest pê bike ku sazkirinê temam bike</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -88,13 +88,13 @@ Bi cih bike ku navê pakêtê rast e û serlêdan sazkirî ye"</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Xwerî</string>
   <string name="morphe_custom_branding_icon_entry_1">Orjînal</string>
-  <string name="morphe_custom_branding_icon_entry_2">Morphe reş</string>
-  <string name="morphe_custom_branding_icon_entry_3">Morphe tarî</string>
-  <string name="morphe_custom_branding_icon_entry_4">Morphe ronahî</string>
+  <string name="morphe_custom_branding_icon_entry_2">Ibrahim reş</string>
+  <string name="morphe_custom_branding_icon_entry_3">Ibrahim tarî</string>
+  <string name="morphe_custom_branding_icon_entry_4">Ibrahim ronahî</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_5">Morphe play ronahî</string>
+  <string name="morphe_custom_branding_icon_entry_5">Ibrahim play ronahî</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe play reş</string>
+  <string name="morphe_custom_branding_icon_entry_6">Ibrahim play reş</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Xwerî</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"Ev îkona ku di lîsteya serlêdanên we de xuya dike diguherîne.
@@ -109,9 +109,9 @@ Ji bo guhertina îkonê li her derê, dîsa patch bikin û vebijarka patch-a 'Ap
   <string name="morphe_custom_branding_notification_icon_title">Aîkona notifikasyonê</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">Îkona piçûk di şirîtê statusê û agahdariyên de</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Wekî îkona serlêdanê</string>
-  <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
+  <string name="morphe_custom_branding_notification_icon_entry_3">Ibrahim play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
-  <string name="morphe_check_watch_history_domain_name_dialog_title">Îlanê Morphe</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_title">Îlanê Ibrahim</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Dîroka lêdirîna we nayê paranormalkirin.&lt;br&gt;&lt;br&gt;Ev yek bi gelemperî ji ber blokerê DNS-ê yê reklamên yan proxyyên torê ye.&lt;br&gt;&lt;br&gt;Ji bo rastkirina vê, &lt;b&gt;s.youtube.com&lt;/b&gt; bike whitelists yan jî hemû blokerên DNS û proxyyan bigire</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Sextekirina streamên vîdyoyê</string>
@@ -210,7 +210,7 @@ Ji bo têketinê, li jêr bitikîne 'Berdewam bike'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Bi serkeftî hat têketin</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Rastandin hat tomarkirin
 
-• Mîhengên Morphe rastandina Android VR import/export nakin
+• Mîhengên Ibrahim rastandina Android VR import/export nakin
 • Heke ev serlêdan 6 mehan neyê bikaranîn, Google dê vê rastandinê rake
 • Heke şîfreya Google-a xwe biguherînî an vê alavê ji mîhengên Google-ê rakî, wê demê divê tu dîsa têkevî"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Têketina webê</string>
@@ -230,7 +230,7 @@ Ji bo têketinê, li jêr bitikîne 'Berdewam bike'"</string>
 Ji bo têketinê, li jêr li ser berdewam bikin"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Têketin hatlekirin
 
-• Mîhengên Morphe yên we nayên veguhastin/derxistin ji malpera YouTube
+• Mîhengên Ibrahim yên we nayên veguhastin/derxistin ji malpera YouTube
 • Ger Google têketinê bi dawî bike, vîdyo bêyî têketinê tên lîstkirin heta ku hûn dîsa têkevin
 • Derketina ji têketinê her wiha vê amûrê ji malpera YouTube derdixe"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Têketina web qediya, hewl bidin dîsa têkevin</string>

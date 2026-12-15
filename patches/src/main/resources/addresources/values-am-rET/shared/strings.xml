@@ -34,13 +34,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_restart_dialog_message">ይህ ለውጥ ተፈጻሚ እንዲሆን መተግበሪያውን እንደገና ያስጀምሩ</string>
   <string name="morphe_settings_restart">እንደገና አስጀምር</string>
   <string name="morphe_settings_import">አስገባ</string>
-  <string name="morphe_settings_import_reset">የMorphe ቅንብሮች ወደ መጀመሪያው ተመልሰዋል</string>
+  <string name="morphe_settings_import_reset">የIbrahim ቅንብሮች ወደ መጀመሪያው ተመልሰዋል</string>
   <string name="morphe_settings_import_success">%s ቅንብሮች ወደ ውስጥ ገብተዋል</string>
   <string name="morphe_settings_import_failure_parse">ማስገባት አልተሳካም: %s</string>
   <string name="morphe_settings_navigate_up">ወደ ላይ ተመለስ</string>
   <string name="morphe_settings_search_hint">ቅንብሮችን ፈልግ</string>
   <string name="morphe_settings_search_bar_hint">%s ፈልግ</string>
-  <string name="morphe_settings_search_idle_description">የMorphe ቅንብሮችን ፈልግ</string>
+  <string name="morphe_settings_search_idle_description">የIbrahim ቅንብሮችን ፈልግ</string>
   <string name="morphe_settings_screen_info_title">ስለ እኛ</string>
   <string name="morphe_settings_search_no_results_title">ለ \'%s\' ምንም ውጤት አልተገኘም</string>
   <string name="morphe_settings_search_no_results_summary">ሌላ ቁልፍ ቃል ይሞክሩ</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">የቅንብሮች ፍለጋ ታሪክን አሳይ</string>
   <string name="morphe_settings_search_bar_title">የፍለጋ አሞሌን በቅንብሮች ውስጥ አሳይ</string>
   <string name="morphe_settings_search_bar_summary">የቅንብሮች ስክሪን ከቅንብሮች ስም እና ከፍለጋ ቁልፍ ይልቅ የቋንቋ እና ስለ እኛ ቁልፎችን የያዘ የፍለጋ አሞላል ያሳያል</string>
-  <string name="morphe_settings_name_title">የMorphe ቅንብሮች ስም</string>
+  <string name="morphe_settings_name_title">የIbrahim ቅንብሮች ስም</string>
   <string name="morphe_settings_name_default_item">መደበኛ</string>
   <string name="morphe_settings_name_entry_2">ተጨማሪዎች</string>
   <string name="morphe_settings_name_entry_3">ማስተካከያዎች</string>
@@ -76,16 +76,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">ከሁሉም አዳዲስ ቅንብሮች እና አማራጮች ላይ ነጥቡን አስወግድ</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">ሁሉንም ቅንብሮች እንደታዩ ምልክት አድርግ?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">ነጥቡ ከሁሉም አዳዲስ ቅንብሮች እና አማራጮች ላይ ተወግዷል። ወደፊት በሚደረጉ ማሻሻያዎች የሚጨመሩ ቅንብሮች አሁንም ጎልተው ይታያሉ።</string>
-  <string name="morphe_show_menu_icons_title">የMorphe የቅንብር አዶዎችን አሳይ</string>
+  <string name="morphe_show_menu_icons_title">የIbrahim የቅንብር አዶዎችን አሳይ</string>
   <string name="morphe_settings_menu_copy_path">ተቀድቷል: %s</string>
-  <string name="morphe_language_title">የMorphe ቋንቋ</string>
+  <string name="morphe_language_title">የIbrahim ቋንቋ</string>
   <string name="morphe_language_ai_hint">መተግበሪያውን ከስልኩ የተለየ ቋንቋ በመጠቀም ይጠቀሙ</string>
   <string name="morphe_language_user_dialog_message">"ለአንዳንድ ቋንቋዎች ትርጉሞች ላይጎድሉ ወይም ያልተሟሉ ሊሆኑ ይችላሉ።
 
-አዳዲስ ቋንቋዎችን ለመተርጎም ወይም ያሉትን ትርጉሞች ለማሻሻል morphe.software/translate ይጎብኙ"</string>
+አዳዲስ ቋንቋዎችን ለመተርጎም ወይም ያሉትን ትርጉሞች ለማሻሻል translation page ይጎብኙ"</string>
   <string name="morphe_language_DEFAULT">የመተግበሪያ ቋንቋ</string>
   <string name="morphe_pref_import_export_title">አስገባ / ላክ</string>
-  <string name="morphe_pref_import_export_summary">የMorphe ቅንብሮችን አስገባ / ላክ</string>
+  <string name="morphe_pref_import_export_summary">የIbrahim ቅንብሮችን አስገባ / ላክ</string>
   <string name="morphe_settings_import_file">ከፋይል ወደ ውስጥ አስገባ</string>
   <string name="morphe_settings_import_file_success">ቅንብሮች በተሳካ ሁኔታ ወደ ውስጥ ገብተዋል፣ ለመተግበር \'አስቀምጥ\' የሚለውን ይጫኑ</string>
   <string name="morphe_settings_import_file_failed">ቅንብሮችን ወደ ውስጥ ማስገባት አልተቻለም</string>
@@ -104,7 +104,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_version">ትዕይንት</string>
   <string name="morphe_settings_about_prerelease">ቅድመ-ልቀት</string>
   <string name="morphe_settings_about_update_available">ማዘመኛ ይገኛል: %s</string>
-  <string name="morphe_settings_about_update_hint">ፓቾችዎን ለማዘመን፣ ይህንን መተግበሪያ እንደገና ለመፓች Morpheን ይጠቀሙ</string>
+  <string name="morphe_settings_about_update_hint">ፓቾችዎን ለማዘመን፣ ይህንን መተግበሪያ እንደገና ለመፓች Ibrahimን ይጠቀሙ</string>
   <string name="morphe_settings_about_links_header">ይፋዊ ሊንኮች</string>
   <string name="morphe_settings_about_links_website">ድረ-ገጽ</string>
   <string name="morphe_settings_about_links_donate">ልገሳ ያድርጉ</string>
@@ -145,12 +145,12 @@ Second \"item\" text"</string>
   <string name="morphe_debug_level_entry_disabled">ተሰርዟል</string>
   <string name="morphe_debug_level_entry_debug">ዲባግ</string>
   <string name="morphe_debug_level_entry_verbose">ዝርዝር</string>
-  <string name="morphe_debug_toast_on_error_title">በ Morphe ስህተት ላይ የቶስት ማሳወቂያ አሳይ</string>
-  <string name="morphe_debug_toast_on_error_user_dialog_message">"የስህተት ማሳወቂያዎችን ማጥፋት ሁሉንም የ Morphe የስህተት ማሳወቂያዎች ይደብቃል።
+  <string name="morphe_debug_toast_on_error_title">በ Ibrahim ስህተት ላይ የቶስት ማሳወቂያ አሳይ</string>
+  <string name="morphe_debug_toast_on_error_user_dialog_message">"የስህተት ማሳወቂያዎችን ማጥፋት ሁሉንም የ Ibrahim የስህተት ማሳወቂያዎች ይደብቃል።
 
 ማንኛውም ያልተጠበቁ ክስተቶች ሲያጋጥሙ አይነገሩዎትም"</string>
   <string name="morphe_debug_export_logs_title">የዲባግ ሎጎችን ላክ</string>
-  <string name="morphe_debug_export_logs_summary">የMorphe ዲባግ ሎጎችን ወደ ውጭ ላክ</string>
+  <string name="morphe_debug_export_logs_summary">የIbrahim ዲባግ ሎጎችን ወደ ውጭ ላክ</string>
   <string name="morphe_debug_export_logs_success">የዲባግ ሎጎች በተሳካ ሁኔታ ወደ ውጭ ተላኩ</string>
   <string name="morphe_debug_export_logs_failed">የዲባግ ሎጎችን ወደ ውጭ ለመላክ አልተቻለም</string>
   <string name="morphe_debug_logs_search_hint">የዲባግ መዝገቦችን ይፈልጉ…</string>
@@ -224,7 +224,7 @@ Second \"item\" text"</string>
 
 እባክዎ MicroGን ወደ አዲሱ ስሪት v%2$s ያዘምኑ"</string>
   <string name="gms_core_dialog_ignore_text">ችላ በል</string>
-  <string name="gms_core_dialog_conflict_message">"የተጫነው MicroG በ Morphe አይመከርም፦
+  <string name="gms_core_dialog_conflict_message">"የተጫነው MicroG በ Ibrahim አይመከርም፦
 
 %s
 
@@ -278,7 +278,7 @@ Second \"item\" text"</string>
   <string name="morphe_patches_update_notice_entry_stable">የተረጋጉ ስሪቶች</string>
   <string name="morphe_patches_update_notice_entry_dev">የተረጋጉ እና የልማት ስሪቶች</string>
   <string name="morphe_patches_update_notice_dialog_title">አዳዲስ ፓቾች ይገኛሉ</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe ፓቾች &lt;b&gt;%1$s&lt;/b&gt; (አሁን ያለው: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_message">Ibrahim ፓቾች &lt;b&gt;%1$s&lt;/b&gt; (አሁን ያለው: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ አዳዲስ ባህሪያት</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 የባግ ጥገናዎች</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 ሌሎች ለውጦች</string>
@@ -296,7 +296,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_quality_default_mobile_title">በሞባይል ኔትወርክ ላይ መደበኛ የቪዲዮ ጥራት</string>
   <!-- Shared strings -->
   <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">ስለ Morphe</string>
+  <string name="morphe_about_screen_title">ስለ Ibrahim</string>
   <string name="morphe_ads_screen_title">ማስታወቂያዎች</string>
   <string name="morphe_misc_screen_title">ልዩ ልዩ</string>
   <string name="morphe_navigation_bar_screen_title">የማሰማሚያ ባር</string>
@@ -351,7 +351,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_indexing">የAI ፍለጋ እየተዘጋጀ ነው… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">ማውረድ አልተሳካም። እባክዎ ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።</string>
   <string name="morphe_settings_assistant_model_no_space">በቂ የክምችት ቦታ የለም። ለማውረድ %s ነፃ ቦታ ያስፈልጋል።</string>
-  <string name="morphe_settings_assistant_no_match">Morphe ገና ይህንን ማድረግ አይችልም</string>
+  <string name="morphe_settings_assistant_no_match">Ibrahim ገና ይህንን ማድረግ አይችልም</string>
   <string name="morphe_settings_assistant_reason_match">ከ“%s” ጋር ይዛመዳል</string>
   <string name="morphe_settings_assistant_linked_reason">ከላይ በ%s ተጠቅሷል</string>
   <string name="morphe_settings_assistant_more">ሊረዱ የሚችሉ ሌሎች ቅንብሮች</string>

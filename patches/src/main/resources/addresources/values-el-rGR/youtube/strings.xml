@@ -308,10 +308,10 @@ Second \"item\" text"</string>
   <string name="morphe_native_playlist_queue_watch_mix">Παρακολούθηση</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_title">Ενεργοποίηση του Morphe εν κινήσει</string>
+  <string name="morphe_on_the_go_title">Ενεργοποίηση του Ibrahim εν κινήσει</string>
   <string name="morphe_on_the_go_ai_hint">Προσθέστε μια συντόμευση «Εν κινήσει» στο μενού του προγράμματος αναπαραγωγής για τη λειτουργία ήχου και τους προσαρμοσμένους ελέγχους</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
-  <string name="morphe_on_the_go_summary">Το αναδυόμενο παράθυρο του παίκτη \"εν κινήσει\" ανοίγει τους προσαρμοσμένους χειριστήρια αναπαραγωγής του Morphe</string>
+  <string name="morphe_on_the_go_summary">Το αναδυόμενο παράθυρο του παίκτη \"εν κινήσει\" ανοίγει τους προσαρμοσμένους χειριστήρια αναπαραγωγής του Ibrahim</string>
   <string name="morphe_on_the_go_audio_mode">Μεταключение σε λειτουργία ήχου</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_panel_title">Εν κινήσει</string>
@@ -447,7 +447,7 @@ Second \"item\" text"</string>
   <string name="morphe_queue_manager_fetch_succeeded_remove">Αφαιρέθηκε από την ουρά</string>
   <string name="morphe_queue_manager_fetch_succeeded_save">Η ουρά αποθηκεύτηκε στο %s</string>
   <string name="morphe_queue_manager_open_queue">Άνοιγμα ουράς</string>
-  <string name="morphe_queue_manager_playlist_title">Ουρά Morphe</string>
+  <string name="morphe_queue_manager_playlist_title">Ουρά Ibrahim</string>
   <string name="morphe_queue_manager_remove_from_queue">Αφαίρεση από την ουρά</string>
   <string name="morphe_queue_manager_remove_from_queue_and_open_queue">Αφαίρεση και άνοιγμα ουράς</string>
   <string name="morphe_queue_manager_remove_from_queue_and_reload_video">Αφαίρεση και επαναφόρτωση βίντεο</string>
@@ -696,7 +696,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_4">Αδιαφανές</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Αυτό το στυλ ενδέχεται να μην υποστηρίζεται από τη συσκευή σας ή την έκδοση του YouTube και μπορεί να προκαλέσει προβλήματα στη διάταξη ή κατάρρευση της εφαρμογής</string>
   <string name="morphe_show_search_button_title">Εμφάνιση κουμπιού «Αναζήτηση»</string>
-  <string name="morphe_show_settings_button_type_summary">Όταν είναι ενεργοποιημένο, το απλό πάτημα ανοίγει τις ρυθμίσεις Morphe και το παρατεταμένο πάτημα τις ρυθμίσεις YouTube. Απενεργοποιήστε για αντιστροφή</string>
+  <string name="morphe_show_settings_button_type_summary">Όταν είναι ενεργοποιημένο, το απλό πάτημα ανοίγει τις ρυθμίσεις Ibrahim και το παρατεταμένο πάτημα τις ρυθμίσεις YouTube. Απενεργοποιήστε για αντιστροφή</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Εμφάνιση κουμπιού Παρακολούθηση αργότερα</string>
   <string name="morphe_swap_create_with_notifications_button_title">Ανταλλάξτε το κουμπί Δημιουργία με το κουμπί Ειδοποιήσεις</string>
@@ -1136,13 +1136,13 @@ Second \"item\" text"</string>
   <string name="morphe_native_queue_thumbnail_button_summary">Στις μικρογραφίες των βίντεο του feed εμφανίζεται ένα κουμπί ουράς. Με ένα πάτημα, το βίντεο προστίθεται στο τέλος της ουράς και με πάτημα και συγκράτηση, το βίντεο αναπαράγεται στη συνέχεια</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_title">Αλλαγή ενεργειών ουράς στις μικρογραφίες</string>
   <string name="morphe_native_queue_thumbnail_swap_actions_summary">Με ένα πάτημα στο κουμπί ουράς, το βίντεο αναπαράγεται στη συνέχεια και με πάτημα και συγκράτηση, το βίντεο προστίθεται στο τέλος της ουράς</string>
-  <string name="morphe_queue_flyout_title">Προσθήκη στην ουρά Morphe</string>
+  <string name="morphe_queue_flyout_title">Προσθήκη στην ουρά Ibrahim</string>
   <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
   <string name="morphe_queue_type_title">Τύπος αναπαραγωγής επόμενου στην ουρά</string>
   <string name="morphe_queue_type_entry_1">Προεπιλογή</string>
   <string name="morphe_queue_type_entry_2">Ενσωματωμένη ουρά</string>
-  <string name="morphe_queue_type_entry_3">Ουρά Morphe</string>
-  <string name="morphe_queue_type_entry_4">Ουρά Morphe από την πλευρά του πελάτη</string>
+  <string name="morphe_queue_type_entry_3">Ουρά Ibrahim</string>
+  <string name="morphe_queue_type_entry_4">Ουρά Ibrahim από την πλευρά του πελάτη</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Διάταξη συσκευής</string>
   <string name="morphe_change_form_factor_ai_hint">Κάντε την εφαρμογή να μοιάζει με την έκδοση για tablet, TV ή αυτοκίνητο</string>
@@ -1391,7 +1391,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_summary">Απόκρυψη της προεπισκόπησης σχολίου κάτω από το βίντεο πριν το άνοιγμα της ενότητας σχολίων</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Απόκρυψη καρτών προεπισκόπησης σχολίων</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Απόκρυψη των ολισθητικών καρτών και του δείκτη σελίδας που εμφανίζονται στο κουμπί σχολίων</string>
-  <string name="morphe_hide_comments_preview_comment_hidden">Σχόλιο κρυμμένο από Morphe…</string>
+  <string name="morphe_hide_comments_preview_comment_hidden">Σχόλιο κρυμμένο από Ibrahim…</string>
   <string name="morphe_hide_comments_section_title">Ενότητα σχολίων</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Απόκρυψη ενότητας σχολίων στο Home feed</string>
   <string name="morphe_hide_comments_topics_title">Απόκρυψη \"Θέμάτων\"</string>
@@ -1978,8 +1978,8 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_duration_title">Διάρκεια κινούμενου σχεδίου εκκίνησης</string>
   <string name="morphe_splash_screen_duration_summary">Πόσο χρόνο αναπαράγεται το κινούμενο σχέδιο λάμψης. Πατήστε το κινούμενο σχέδιο για να το παραλείψετε</string>
   <string name="morphe_splash_screen_style_entry_6">Λάμψη</string>
-  <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
-  <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
+  <string name="morphe_splash_screen_style_entry_7">Ibrahim Glow 1</string>
+  <string name="morphe_splash_screen_style_entry_8">Ibrahim Glow 2</string>
   <string name="morphe_splash_screen_style_glow_not_supported">Η οθόνη έναρξης με λάμψη δεν υποστηρίζεται από αυτή τη συσκευή</string>
   <string name="morphe_theme_color_change_foreground_title">Αλλαγή χρώματος προσκηνίου</string>
   <string name="morphe_theme_color_change_foreground_summary">Χρήση του χρώματος θέματος για κείμενο και εικονίδια</string>
@@ -2226,7 +2226,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_view_history_summary_count">%1$s βίντεο αποθηκευμένα στη συσκευή (%2$s) — нажмите για προβολή ή συνέχιση</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Εμφάνιση μηνυμάτων στο snackbar του YouTube</string>
-  <string name="morphe_native_snackbar_summary">Τα μηνύματα του Morphe, όπως η επιβεβαίωση ενός κουμπιού αναπαραγωγής, εμφανίζονται στο snackbar του YouTube αντί για παράθυρο διαλόγου</string>
+  <string name="morphe_native_snackbar_summary">Τα μηνύματα του Ibrahim, όπως η επιβεβαίωση ενός κουμπιού αναπαραγωγής, εμφανίζονται στο snackbar του YouTube αντί για παράθυρο διαλόγου</string>
   <string name="morphe_restore_old_settings_menus_title">Επαναφορά του παλιού μενού ρυθμίσεων YouTube</string>
   <string name="morphe_settings_screen_07_seekbar_title">Γραμμή προόδου</string>
   <string name="morphe_seekbar_screen_summary">Προσαρμόστε την εμφάνιση και τη συμπεριφορά της γραμμής προόδου του βίντεο</string>
