@@ -23,6 +23,7 @@ import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/DisableVideoCodecsPatch;"
@@ -73,6 +74,19 @@ val disableVideoCodecsPatch = patch(
                 nop
             """
         )
+
+        // Put Android's dav1d AV1 software decoder first in MediaCodec's list.
+        // ExoPlayer filters this ordered list by MIME type and then tries the first usable decoder.
+        MediaCodecListGetCodecInfosFingerprint.matchAllMethodIndicesForEach { index ->
+            val resultRegister = getInstruction<OneRegisterInstruction>(index + 1).registerA
+            addInstructions(
+                index + 2,
+                """
+                    invoke-static/range { v$resultRegister .. v$resultRegister }, $EXTENSION_CLASS->preferDav1dAv1Decoder([Landroid/media/MediaCodecInfo;)[Landroid/media/MediaCodecInfo;
+                    move-result-object v$resultRegister
+                """
+            )
+        }
 
         HDRCapabilityFingerprint.matchAllMethodIndicesForEach { index ->
             val instruction = getInstruction<FiveRegisterInstruction>(index)
