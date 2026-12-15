@@ -66,10 +66,9 @@ jobs:
           test -x "$SDKMANAGER"
           printf 'y\n%.0s' {1..100} | "$SDKMANAGER" --licenses >/dev/null
           "$SDKMANAGER" --install "ndk;27.2.12479018" "cmake;3.22.1"
-          if [ ! -d "$NDK_PATH" ]; then
-            sdkmanager "ndk;27.2.12479018" "cmake;3.22.1"
-          fi
+          export PATH="$ANDROID_HOME/cmake/3.22.1/bin:$PATH"
           test -d "$NDK_PATH/toolchains/llvm/prebuilt/linux-x86_64"
+          command -v cmake
           git clone --depth 1 https://github.com/google/cpu_features.git "$AV1_MODULE_PATH/jni/cpu_features"
           git clone --depth 1 --branch 1.5.4 https://code.videolan.org/videolan/dav1d.git "$AV1_MODULE_PATH/jni/dav1d"
           chmod +x "$AV1_MODULE_PATH/jni/build_dav1d.sh"
