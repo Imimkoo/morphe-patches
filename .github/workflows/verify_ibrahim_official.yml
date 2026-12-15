@@ -73,7 +73,7 @@ jobs:
           git clone --depth 1 --branch 1.5.4 https://code.videolan.org/videolan/dav1d.git "$AV1_MODULE_PATH/jni/dav1d"
           chmod +x "$AV1_MODULE_PATH/jni/build_dav1d.sh"
           "$AV1_MODULE_PATH/jni/build_dav1d.sh" "$AV1_MODULE_PATH" "$NDK_PATH" "linux-x86_64"
-          cmake -S "$AV1_MODULE_PATH/jni" -B "$RUNNER_TEMP/dav1d-jni-arm64" -DCMAKE_TOOLCHAIN_FILE="$NDK_PATH/build/cmake/android.toolchain.cmake" -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-26 -DANDROID_STL=c++_static -DCMAKE_BUILD_TYPE=Release -DCMAKE_MAKE_PROGRAM="$(command -v ninja)"
+          cmake -G Ninja -S "$AV1_MODULE_PATH/jni" -B "$RUNNER_TEMP/dav1d-jni-arm64" -DCMAKE_TOOLCHAIN_FILE="$NDK_PATH/build/cmake/android.toolchain.cmake" -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-26 -DANDROID_STL=c++_static -DCMAKE_BUILD_TYPE=Release -DCMAKE_MAKE_PROGRAM="$(command -v ninja)"
           cmake --build "$RUNNER_TEMP/dav1d-jni-arm64" --target dav1dJNI --parallel 2
           JNI_SO="$RUNNER_TEMP/dav1d-jni-arm64/libdav1dJNI.so"
           test -s "$JNI_SO"
