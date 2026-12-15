@@ -33,7 +33,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo "23088557b306ea9197073f0976316b85d9cd7f88e48e948f48f839b9ff8f522f  base-mpp/Ibrahim-Official-YouTube-21.35.448.mpp" | sha256sum -c -
+          BASE_MPP="$(find base-mpp -maxdepth 1 -type f -print -quit)"
+          test -n "$BASE_MPP"
+          echo "23088557b306ea9197073f0976316b85d9cd7f88e48e948f48f839b9ff8f522f  $BASE_MPP" | sha256sum -c -
 
       - name: Setup Java
         uses: actions/setup-java@v6
