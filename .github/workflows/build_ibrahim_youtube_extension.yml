@@ -48,9 +48,49 @@ jobs:
           test -n "$apk"
           unzip -t "$apk" >/dev/null
           mkdir -p audit
-          unzip -p "$apk" classes.dex > audit/classes.dex
-          if ! strings audit/classes.dex | grep -Eq 'org/videolan/libvlc/LibVLC|org.videolan.libvlc.LibVLC'; then
-            echo "LibVLC Java classes were not found in the extension APK."
+          found_libvlc=false
+          while IFS= read -r dex; do
+            unzip -p "$apk" "$dex" > "audit/$dex"
+            if strings "audit/$dex" | grep -Eq 'org/videolan/libvlc/LibVLC|org.videolan.libvlc.LibVLC'; then
+              found_libvlc=true
+            fi
+          done < <(unzip -Z1 "$apk" | grep -E '^classes([0-9]+)?\\.dex          if unzip -l "$apk" | grep -Eq 'lib/arm64-v8a/lib(vlc|vlcjni|c\+\+_shared)\.so'; then
+            echo "Unexpected native LibVLC library in extension APK; these are supplied by the patched YouTube host."
+            exit 1
+          fi
+          cp "$apk" audit/Ibrahim-YouTube-Extension-LibVLC.apk
+          sha256sum audit/Ibrahim-YouTube-Extension-LibVLC.apk > audit/SHA256SUMS.txt
+          ls -lh audit/Ibrahim-YouTube-Extension-LibVLC.apk
+
+      - name: Upload extension APK
+        uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          name: Ibrahim-YouTube-Extension-LibVLC
+          path: |
+            audit/Ibrahim-YouTube-Extension-LibVLC.apk
+            audit/SHA256SUMS.txt
+)
+          if [ "$found_libvlc" != true ]; then
+            echo "LibVLC Java classes were not found in any DEX file in the extension APK."
+            echo "APK DEX entries:"
+            unzip -Z1 "$apk" | grep -E '^classes([0-9]+)?\\.dex          if unzip -l "$apk" | grep -Eq 'lib/arm64-v8a/lib(vlc|vlcjni|c\+\+_shared)\.so'; then
+            echo "Unexpected native LibVLC library in extension APK; these are supplied by the patched YouTube host."
+            exit 1
+          fi
+          cp "$apk" audit/Ibrahim-YouTube-Extension-LibVLC.apk
+          sha256sum audit/Ibrahim-YouTube-Extension-LibVLC.apk > audit/SHA256SUMS.txt
+          ls -lh audit/Ibrahim-YouTube-Extension-LibVLC.apk
+
+      - name: Upload extension APK
+        uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          name: Ibrahim-YouTube-Extension-LibVLC
+          path: |
+            audit/Ibrahim-YouTube-Extension-LibVLC.apk
+            audit/SHA256SUMS.txt
+ || true
             exit 1
           fi
           if unzip -l "$apk" | grep -Eq 'lib/arm64-v8a/lib(vlc|vlcjni|c\+\+_shared)\.so'; then
