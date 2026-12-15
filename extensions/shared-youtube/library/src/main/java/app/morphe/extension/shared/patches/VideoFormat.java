@@ -70,15 +70,20 @@ public final class VideoFormat {
      * This is an inventory of device capabilities; it does not force a specific decoder.
      */
     public static String getAvailableVideoDecoders() {
-        return getAvailableDecoders(false);
+        return getAvailableDecoders("video/", false);
+    }
+
+    /** Lists all registered audio and video decoders on the device. */
+    public static String getAvailableMediaDecoders() {
+        return getAvailableDecoders(null, false);
     }
 
     /** Lists all registered AV1 decoders, retained for existing callers. */
     public static String getAvailableAv1Decoders() {
-        return getAvailableDecoders(true);
+        return getAvailableDecoders("video/", true);
     }
 
-    private static String getAvailableDecoders(boolean av1Only) {
+    private static String getAvailableDecoders(String typePrefix, boolean av1Only) {
         try {
             Set<String> decoders = new LinkedHashSet<>();
             MediaCodecInfo[] codecInfos = new MediaCodecList(MediaCodecList.ALL_CODECS).getCodecInfos();
@@ -89,7 +94,7 @@ public final class VideoFormat {
                 Set<String> videoTypes = new LinkedHashSet<>();
                 for (String type : info.getSupportedTypes()) {
                     String normalized = type.toLowerCase(java.util.Locale.ROOT);
-                    if (!normalized.startsWith("video/")) continue;
+                    if (typePrefix != null && !normalized.startsWith(typePrefix)) continue;
                     if (av1Only && !("video/av01".equals(normalized) || "video/av1".equals(normalized))) {
                         continue;
                     }
@@ -128,7 +133,9 @@ public final class VideoFormat {
             if (decoders.isEmpty()) {
                 return av1Only
                         ? "لا يوجد مفكك AV1 مسجل في Android MediaCodec."
-                        : "لا توجد مفككات فيديو مسجلة في Android MediaCodec.";
+                        : typePrefix == null
+                            ? "لا توجد مفككات صوت أو فيديو مسجلة في Android MediaCodec."
+                            : "لا توجد مفككات فيديو مسجلة في Android MediaCodec.";
             }
 
             StringBuilder result = new StringBuilder();

@@ -167,14 +167,14 @@ public final class IbrahimVideoControlButton {
         content.addView(status);
 
         TextView decoderTitle = new TextView(context);
-        decoderTitle.setText("مفككات الفيديو المسجلة في الهاتف");
+        decoderTitle.setText("مفككات الصوت والفيديو المسجلة في الهاتف");
         decoderTitle.setTextSize(13);
         decoderTitle.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         decoderTitle.setPadding(0, dp(context, 10), 0, dp(context, 4));
         content.addView(decoderTitle);
 
         TextView decoderInventory = new TextView(context);
-        decoderInventory.setText(VideoFormat.getAvailableVideoDecoders());
+        decoderInventory.setText(VideoFormat.getAvailableMediaDecoders());
         decoderInventory.setTextSize(11);
         content.addView(decoderInventory);
 
