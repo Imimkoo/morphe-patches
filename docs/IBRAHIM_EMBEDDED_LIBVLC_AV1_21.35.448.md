@@ -55,6 +55,27 @@ The complete audit artifact is named `Ibrahim-LibVLC-3.7.8-ARM64-Audit`.
 - Added a patch-time resource copier that injects those libraries into the target APK only when the target contains ARM64 native code.
 - Removed the previous hook that reordered the phone's MediaCodec decoders in the AV1 path.
 
+
+## Extension packaging verification (2026-12-15)
+
+The release extension APK initially omitted LibVLC Java classes even though the dependency resolved, because the global extension ProGuard rules retain only the Morphe namespace. Added an explicit keep rule for `org.videolan.**`.
+
+A subsequent release APK inspection passed:
+
+- `org.videolan.libvlc.LibVLC` and its related Java API classes are present in `classes.dex`.
+- Native `.so` files are intentionally absent from the extension APK; they are injected into the patched YouTube host by the MPP resource bundle.
+- The extension release APK assembles successfully.
+- Diagnostic build: https://github.com/Imimkoo/morphe-patches/actions/runs/49650231709
+- Diagnostic artifact: `Ibrahim-YouTube-Extension-Diagnostic`.
+
+This closes the Java API packaging gap only. It does not yet initialize LibVLC in the playback path or decode YouTube AV1 streams.
+
+## Remaining integration gate
+
+The next implementation must establish a safe way to pass the selected YouTube AV1 media to LibVLC or to a dav1d-backed Media3 renderer. Do not call LibVLC's native loader automatically during player initialization until the process-level native library path and lifecycle are tested; LibVLC 3.7.8's loader can terminate the process if a required native library fails to load.
+
+A real playback implementation must also preserve YouTube's authenticated request headers, selected adaptive format, audio track, SABR/DASH behavior, seek, playback rate, surface lifecycle, and the existing buffer UI. No decoder-active label is valid until runtime telemetry confirms the actual VideoLAN dav1d decoder.
+
 ## Next technical gate — a real ExoPlayer decoder
 
 The ARM64 binary audit proves the VideoLAN dav1d implementation is present and its C API symbols are exported. It does not yet prove that YouTube uses it.
