@@ -107,7 +107,7 @@ public final class VideoFormat {
 
             StringBuilder result = new StringBuilder();
             for (String decoder : decoders) {
-                if (result.length() > 0) result.append("\\n");
+                if (result.length() > 0) result.append("\n");
                 result.append("• ").append(decoder);
             }
             return result.toString();
