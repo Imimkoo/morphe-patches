@@ -150,7 +150,7 @@ public final class PlaybackBufferPatch {
     }
 
     private static void lastBufferUpdate() {
-        lastBufferUpdateMs = SystemClock.elapsedRealtime();
+        lastObservedBufferUpdateMs = SystemClock.elapsedRealtime();
     }
 
     /** Kept for source compatibility; the Ibrahim controller deliberately does not change it. */
