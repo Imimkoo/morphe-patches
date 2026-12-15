@@ -108,6 +108,22 @@ private var setPlaybackRateMethodIndex = -1
 
 private lateinit var playerStatusMethodRef : WeakReference<MutableMethod>
 
+/**
+ * Force Media3's built-in optional-renderer path to prefer its dav1d extension.
+ * In Media3 1.11.0 EXTENSION_RENDERER_MODE_PREFER is 2; p2 is the mode argument
+ * of DefaultRenderersFactory.buildVideoRenderers(Context, int, ...).
+ */
+private fun installIbrahimDav1dRenderer() {
+    val factory = mutableClassDefBy("Landroidx/media3/exoplayer/DefaultRenderersFactory;")
+    val buildVideoRenderers = factory.methods.firstOrNull {
+        it.name == "buildVideoRenderers" && it.parameterTypes.size == 8
+    } ?: throw PatchException(
+        "Media3 DefaultRenderersFactory.buildVideoRenderers was not found; cannot attach the bundled dav1d AV1 renderer."
+    )
+
+    buildVideoRenderers.addInstruction(0, "const/4 p2, 0x2")
+}
+
 val videoInformationPatch = patch(
     description = "Hooks YouTube to get information about the current playing video.",
 ) {
