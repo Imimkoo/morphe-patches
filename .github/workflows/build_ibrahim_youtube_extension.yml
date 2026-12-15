@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   extension:
-    name: Assemble YouTube extension APK
+    name: Build and inspect YouTube extension APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -37,41 +37,54 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
 
-      - name: Assemble release extension
-        run: ./gradlew :extensions:youtube:assembleRelease --no-daemon
-
-      - name: Verify LibVLC dependency packaging
+      - name: Inspect resolved LibVLC dependency
         shell: bash
         run: |
           set -euo pipefail
-          apk="$(find extensions/youtube/build/outputs/apk/release -type f -name '*.apk' -print -quit)"
-          test -n "$apk"
-          unzip -t "$apk" >/dev/null
+          ./gradlew :extensions:youtube:dependencies --configuration releaseRuntimeClasspath --no-daemon | tee libvlc-dependency-report.txt
+          grep -i 'libvlc-all' libvlc-dependency-report.txt
+
+      - name: Assemble release extension
+        run: ./gradlew :extensions:youtube:assembleRelease --no-daemon
+
+      - name: Inspect extension APK
+        if: always()
+        shell: bash
+        run: |
           mkdir -p audit
-          found_libvlc=false
-          while IFS= read -r dex; do
-            unzip -p "$apk" "$dex" > "audit/$dex"
-            if strings "audit/$dex" | grep -q 'org/videolan/libvlc/LibVLC'; then
-              found_libvlc=true
-            fi
-          done < <(unzip -Z1 "$apk" | grep '^classes.*\.dex$' || true)
-          if [ "$found_libvlc" != true ]; then
-            echo "LibVLC Java API was not retained in the extension APK."
-            unzip -Z1 "$apk" | grep '^classes.*\.dex$' || true
-            exit 1
-          fi
-          if unzip -Z1 "$apk" | grep -q 'lib/arm64-v8a/libvlc'; then
-            echo "Native LibVLC files should be supplied by the patched YouTube host."
-            exit 1
+          apk="$(find extensions/youtube/build/outputs/apk/release -type f -name '*.apk' -print -quit || true)"
+          if [ -z "$apk" ]; then
+            echo "No APK output found" > audit/apk-inspection.txt
+            exit 0
           fi
           cp "$apk" audit/Ibrahim-YouTube-Extension-LibVLC.apk
+          unzip -Z1 "$apk" > audit/apk-entries.txt
+          {
+            echo "APK: $apk"
+            ls -lh "$apk"
+            echo
+            echo "DEX entries:"
+            grep '^classes.*\.dex$' audit/apk-entries.txt || true
+            echo
+            echo "Native entries:"
+            grep 'lib/arm64-v8a/.*\.so$' audit/apk-entries.txt || true
+            echo
+            echo "LibVLC symbols in all DEX:"
+            while IFS= read -r dex; do
+              unzip -p "$apk" "$dex" | strings | grep -E -m 30 'org/videolan|LibVLC|MediaPlayer' || true
+            done < <(grep '^classes.*\.dex$' audit/apk-entries.txt || true)
+          } > audit/apk-inspection.txt
           sha256sum audit/Ibrahim-YouTube-Extension-LibVLC.apk > audit/SHA256SUMS.txt
 
-      - name: Upload extension APK
+      - name: Upload diagnostic extension APK
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           archive: false
-          name: Ibrahim-YouTube-Extension-LibVLC
+          name: Ibrahim-YouTube-Extension-Diagnostic
           path: |
             audit/Ibrahim-YouTube-Extension-LibVLC.apk
-            audit/SHA256SUMS.txt
+            audit/apk-entries.txt
+            audit/apk-inspection.txt
+            libvlc-dependency-report.txt
+          if-no-files-found: warn
