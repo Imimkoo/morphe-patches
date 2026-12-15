@@ -187,6 +187,45 @@ public class DisableVideoCodecsPatch {
         return false;
     }
 
+    /**
+     * Prioritize Android's dav1d AV1 software decoder. Other codec order is preserved,
+     * so this affects only AV1 decoder selection in ExoPlayer.
+     */
+    public static MediaCodecInfo[] preferDav1dAv1Decoder(MediaCodecInfo[] codecInfos) {
+        if (codecInfos == null || codecInfos.length < 2 || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            return codecInfos;
+        }
+
+        java.util.ArrayList<MediaCodecInfo> preferred = new java.util.ArrayList<>();
+        java.util.ArrayList<MediaCodecInfo> remaining = new java.util.ArrayList<>();
+
+        for (MediaCodecInfo info : codecInfos) {
+            boolean dav1dAv1 = false;
+            try {
+                if (!info.isEncoder() && !info.isAlias() && info.isSoftwareOnly()
+                        && info.getName().toLowerCase(java.util.Locale.ROOT).contains("dav1d")) {
+                    for (String type : info.getSupportedTypes()) {
+                        if (MIMETYPE_VIDEO_AV1.equalsIgnoreCase(type)) {
+                            info.getCapabilitiesForType(type);
+                            dav1dAv1 = true;
+                            break;
+                        }
+                    }
+                }
+            } catch (Exception ignored) {
+                dav1dAv1 = false;
+            }
+
+            if (dav1dAv1) preferred.add(info);
+            else remaining.add(info);
+        }
+
+        if (preferred.isEmpty()) return codecInfos;
+        preferred.addAll(remaining);
+        Logger.printDebug(() -> "Prioritizing Android dav1d AV1 decoder: " + preferred.get(0).getName());
+        return preferred.toArray(new MediaCodecInfo[0]);
+    }
+
     private static VideoCodec resolveVideoCodec() {
         VideoCodec codec = Settings.VIDEO_CODEC.get();
         if (codec == VideoCodec.AVC && !isAvcAvailable()) {
