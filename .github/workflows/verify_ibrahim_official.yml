@@ -27,15 +27,16 @@ jobs:
           run-id: 49392494949
           github-token: ${{ github.token }}
           path: base-mpp
-          archive: false
+          archive: true
 
       - name: Verify exact base MPP SHA-256
         shell: bash
         run: |
           set -euo pipefail
-          BASE_MPP="$(find base-mpp -maxdepth 1 -type f -print -quit)"
-          test -n "$BASE_MPP"
-          echo "23088557b306ea9197073f0976316b85d9cd7f88e48e948f48f839b9ff8f522f  $BASE_MPP" | sha256sum -c -
+          ARTIFACT_ZIP="$(find base-mpp -maxdepth 1 -type f -name '*.zip' -print -quit)"
+          test -n "$ARTIFACT_ZIP"
+          unzip -p "$ARTIFACT_ZIP" Ibrahim-Official-YouTube-21.35.448.mpp > "$RUNNER_TEMP/Ibrahim-Official-YouTube-21.35.448.mpp"
+          echo "23088557b306ea9197073f0976316b85d9cd7f88e48e948f48f839b9ff8f522f  $RUNNER_TEMP/Ibrahim-Official-YouTube-21.35.448.mpp" | sha256sum -c -
 
       - name: Setup Java
         uses: actions/setup-java@v6
