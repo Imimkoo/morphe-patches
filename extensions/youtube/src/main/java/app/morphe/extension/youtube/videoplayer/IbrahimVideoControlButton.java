@@ -1,12 +1,10 @@
 package app.morphe.extension.youtube.videoplayer;
 
-import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Context;
-import android.content.ContextWrapper;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.Gravity;
@@ -23,10 +21,9 @@ import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
 import app.morphe.extension.youtube.patches.PlaybackBufferPatch;
 import app.morphe.extension.youtube.patches.VideoFormat;
-import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 
-/** Compact live buffer/codec badge and the Ibrahim buffer controls. */
+/** Lightweight Ibrahim buffer controller with live buffer and codec telemetry. */
 @SuppressWarnings("unused")
 public final class IbrahimVideoControlButton {
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
@@ -52,11 +49,10 @@ public final class IbrahimVideoControlButton {
         button.setMinWidth(0);
         button.setMinHeight(0);
         button.setShadowLayer(dp(button.getContext(), 2), 0, 0, Color.BLACK);
-        // Use the same transparent button slot as the other player controls. Only its
-        // small text is visible; the live video remains the background.
         button.setPadding(sourceButton.getPaddingLeft(), sourceButton.getPaddingTop(),
                 sourceButton.getPaddingRight(), sourceButton.getPaddingBottom());
         PlayerOverlayButton.setCustomBackground(button, new ColorDrawable(Color.TRANSPARENT));
+
         ViewGroup.LayoutParams params = button.getLayoutParams();
         ViewGroup.LayoutParams sourceParams = sourceButton.getLayoutParams();
         if (params != null && sourceParams != null) {
@@ -73,7 +69,7 @@ public final class IbrahimVideoControlButton {
             }
             button.setLayoutParams(params);
         }
-        button.setContentDescription("Ibrahim: live video buffer and codec");
+        button.setContentDescription("Ibrahim buffer controls");
 
         Runnable updater = new Runnable() {
             @Override public void run() {
@@ -83,19 +79,21 @@ public final class IbrahimVideoControlButton {
                         ? String.format(Locale.ROOT, "%.1fs", bufferedMs / 1000.0)
                         : "--";
                 String codec = getActiveCodecLabel();
-                // One compact line sits in the normal control row: buffer first, codec second.
                 button.setText(buffer + " " + codec);
                 button.setContentDescription("Ibrahim. Buffer " + buffer + ". Codec " + codec);
-                MAIN.postDelayed(this, 350);
+                MAIN.postDelayed(this, 500);
             }
         };
         button.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-            @Override public void onViewAttachedToWindow(View v) { MAIN.removeCallbacks(updater); MAIN.post(updater); }
-            @Override public void onViewDetachedFromWindow(View v) { MAIN.removeCallbacks(updater); }
+            @Override public void onViewAttachedToWindow(View v) {
+                MAIN.removeCallbacks(updater);
+                MAIN.post(updater);
+            }
+            @Override public void onViewDetachedFromWindow(View v) {
+                MAIN.removeCallbacks(updater);
+            }
         });
         if (button.isAttachedToWindow()) MAIN.post(updater);
-
-        showWelcome(contextFor(button.getContext()));
     }
 
     private static long getLiveBufferedDurationMs() {
@@ -114,27 +112,6 @@ public final class IbrahimVideoControlButton {
         return "--";
     }
 
-    private static Activity contextFor(Context context) {
-        Context current = context;
-        while (current instanceof ContextWrapper && !(current instanceof Activity)) {
-            current = ((ContextWrapper) current).getBaseContext();
-        }
-        return current instanceof Activity ? (Activity) current : null;
-    }
-
-    private static void showWelcome(Activity activity) {
-        if (activity == null || Settings.IBRAHIM_WELCOME_SHOWN.get()) return;
-        Settings.IBRAHIM_WELCOME_SHOWN.save(true);
-        activity.getWindow().getDecorView().post(() -> {
-            if (activity.isFinishing() || activity.isDestroyed()) return;
-            new AlertDialog.Builder(activity)
-                    .setTitle("مرحبًا إبراهيم")
-                    .setMessage("مرحبًا بك في إعدادات إبراهيم للفيديو.\nرقم التواصل: 01099684558")
-                    .setPositiveButton("ابدأ", null)
-                    .show();
-        });
-    }
-
     private static void showDialog(Context context) {
         final int[] pending = {
                 SharedYouTubeSettings.SABR_VIDEO_READAHEAD_TENTHS.get(),
@@ -145,27 +122,58 @@ public final class IbrahimVideoControlButton {
 
         LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(dp(context, 18), dp(context, 4), dp(context, 18), dp(context, 2));
+        content.setPadding(dp(context, 18), dp(context, 14), dp(context, 18), dp(context, 8));
+
+        TextView heading = new TextView(context);
+        heading.setText("التحكم الفعلي في البفر");
+        heading.setTextSize(18);
+        heading.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        content.addView(heading);
+
+        TextView subtitle = new TextView(context);
+        subtitle.setText("أربع إعدادات تتحكم في طلبات الفيديو واستئناف التحميل.");
+        subtitle.setTextSize(12);
+        subtitle.setTextColor(Color.GRAY);
+        subtitle.setPadding(0, dp(context, 3), 0, dp(context, 12));
+        content.addView(subtitle);
+
+        LinearLayout statusCard = new LinearLayout(context);
+        statusCard.setOrientation(LinearLayout.VERTICAL);
+        statusCard.setPadding(dp(context, 12), dp(context, 10), dp(context, 12), dp(context, 10));
+        GradientDrawable statusBackground = new GradientDrawable();
+        statusBackground.setColor(0x12000000);
+        statusBackground.setCornerRadius(dp(context, 12));
+        statusBackground.setStroke(dp(context, 1), 0x22808080);
+        statusCard.setBackground(statusBackground);
 
         long aheadMs = getLiveBufferedDurationMs();
         String buffer = aheadMs >= 0
                 ? String.format(Locale.ROOT, "%.1f ثانية", aheadMs / 1000.0)
-                : "غير متاح لهذا المسار";
-        TextView status = new TextView(context);
-        status.setText("الترميز النشط: " + getActiveCodecLabel() + "  •  البفر الحالي: " + buffer);
-        status.setTextSize(12);
-        status.setPadding(0, 0, 0, dp(context, 8));
-        content.addView(status);
+                : "غير متاح حاليًا";
+        addStatusLine(context, statusCard, "البفر الحالي", buffer);
+        addStatusLine(context, statusCard, "الترميز النشط", getActiveCodecLabel());
+        content.addView(statusCard);
 
-        addSlider(context, content, "حد البفر الأساسي", pending, 0, 5, 300, 1, true);
-        addSlider(context, content, "البفر أثناء التقديم والإرجاع", pending, 1, 5, 100, 1, true);
-        addSlider(context, content, "حد استئناف التحميل", pending, 2, 1, 100, 1, true);
-        addSlider(context, content, "مدة الاستقرار", pending, 3, 5, 300, 5, false);
+        addSlider(context, content, "الحد الأساسي للبفر",
+                "السقف أثناء التشغيل المستقر.", pending, 0, 5, 300, 1, true);
+        addDivider(context, content);
+        addSlider(context, content, "هدف البفر بعد التنقل",
+                "يُستخدم مؤقتًا بعد التقديم أو الإرجاع.", pending, 1, 5, 100, 1, true);
+        addDivider(context, content);
+        addSlider(context, content, "حد استئناف التحميل",
+                "عند الوصول إليه يُسمح بتحميل الفيديو من جديد.", pending, 2, 1, 100, 1, true);
+        addDivider(context, content);
+        addSlider(context, content, "مدة الاستقرار",
+                "الوقت المطلوب قبل العودة إلى الحد الأساسي.", pending, 3, 5, 300, 5, false);
+
+        ScrollView scroll = new ScrollView(context);
+        scroll.setFillViewport(false);
+        scroll.addView(content);
 
         new AlertDialog.Builder(context)
                 .setTitle("إعدادات إبراهيم")
-                .setView(content)
-                .setNegativeButton("إغلاق", null)
+                .setView(scroll)
+                .setNegativeButton("إلغاء", null)
                 .setPositiveButton("حفظ", (dialog, which) -> {
                     SharedYouTubeSettings.SABR_VIDEO_READAHEAD_TENTHS.save(pending[0]);
                     SharedYouTubeSettings.SABR_VIDEO_READAHEAD_LOW_TENTHS.save(pending[1]);
@@ -175,19 +183,57 @@ public final class IbrahimVideoControlButton {
                 .show();
     }
 
-    private static void addSlider(Context context, LinearLayout parent, String title,
+    private static void addStatusLine(Context context, LinearLayout parent, String label, String value) {
+        LinearLayout row = new LinearLayout(context);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+
+        TextView labelView = new TextView(context);
+        labelView.setText(label);
+        labelView.setTextSize(12);
+        labelView.setTextColor(Color.GRAY);
+        row.addView(labelView, new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView valueView = new TextView(context);
+        valueView.setText(value);
+        valueView.setTextSize(13);
+        valueView.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        row.addView(valueView);
+        parent.addView(row);
+    }
+
+    private static void addSlider(Context context, LinearLayout parent, String title, String description,
                                   int[] pending, int index, int min, int max, int step,
                                   boolean tenthsOfSecond) {
+        LinearLayout section = new LinearLayout(context);
+        section.setOrientation(LinearLayout.VERTICAL);
+        section.setPadding(0, dp(context, 9), 0, dp(context, 7));
+
+        LinearLayout heading = new LinearLayout(context);
+        heading.setGravity(Gravity.CENTER_VERTICAL);
+        heading.setOrientation(LinearLayout.HORIZONTAL);
+
         TextView titleView = new TextView(context);
         titleView.setText(title);
-        titleView.setTextSize(13);
-        titleView.setPadding(0, dp(context, 5), 0, 0);
-        parent.addView(titleView);
+        titleView.setTextSize(14);
+        titleView.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        heading.addView(titleView, new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         TextView valueView = new TextView(context);
         valueView.setText(formatValue(pending[index], tenthsOfSecond));
-        valueView.setTextSize(12);
-        parent.addView(valueView);
+        valueView.setTextSize(13);
+        valueView.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        heading.addView(valueView);
+        section.addView(heading);
+
+        TextView descriptionView = new TextView(context);
+        descriptionView.setText(description);
+        descriptionView.setTextSize(11);
+        descriptionView.setTextColor(Color.GRAY);
+        descriptionView.setPadding(0, dp(context, 2), 0, 0);
+        section.addView(descriptionView);
 
         SeekBar seekBar = new SeekBar(context);
         seekBar.setMax((max - min) / step);
@@ -200,7 +246,15 @@ public final class IbrahimVideoControlButton {
             @Override public void onStartTrackingTouch(SeekBar bar) {}
             @Override public void onStopTrackingTouch(SeekBar bar) {}
         });
-        parent.addView(seekBar);
+        section.addView(seekBar);
+        parent.addView(section);
+    }
+
+    private static void addDivider(Context context, LinearLayout parent) {
+        View divider = new View(context);
+        divider.setBackgroundColor(0x22808080);
+        parent.addView(divider, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(context, 1)));
     }
 
     private static String formatValue(int value, boolean tenthsOfSecond) {

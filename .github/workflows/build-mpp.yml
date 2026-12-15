@@ -10,6 +10,7 @@ on:
     branches:
       - ibrahim/fix-paused-av1-vp9-lifecycle
       - ibrahim/background-audio-video-surface-only
+      - ibrahim/clean-buffer-controls-codec-recognition
   workflow_dispatch:
 
 permissions:
