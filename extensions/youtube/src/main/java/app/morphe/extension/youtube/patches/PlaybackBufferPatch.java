@@ -8,6 +8,7 @@ package app.morphe.extension.youtube.patches;
 import android.os.SystemClock;
 
 import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
+import app.morphe.extension.shared.spoof.VideoBufferPolicy;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -72,10 +73,10 @@ public final class PlaybackBufferPatch {
     }
 
     /**
-     * Apply the same target/resume policy as SABR to ExoPlayer's real buffered-duration input.
-     * Returning 0 below target makes the native load controller continue filling; returning a
-     * value above its stop threshold pauses loading. The original byte limit is still applied
-     * separately by scaleByteLimit(), so this does not remove ExoPlayer's memory guard.
+     * Apply the shared target/resume hysteresis to ExoPlayer's real buffered-duration input.
+     * The real duration is recorded first for telemetry. A separate LoadControl signal is then
+     * used to enforce the selected target without changing the recorded value. The original byte
+     * limit is still applied separately by scaleByteLimit(), preserving ExoPlayer's memory guard.
      */
     public static long adjustBufferedDurationUs(long bufferedDurationUs) {
         if (bufferedDurationUs < 0L) return bufferedDurationUs;
@@ -99,24 +100,21 @@ public final class PlaybackBufferPatch {
             current.holding = false;
         }
 
-        final long targetUs = Math.max(500_000L, configuredTargetMs * 1000L);
-        final long configuredResumeMs = SpoofVideoStreamsPatch.getVideoBufferResumeMs(configuredTargetMs);
-        final long resumeUs = Math.max(100_000L,
-                Math.min(configuredResumeMs * 1000L, targetUs - 100_000L));
+        final long targetMs = VideoBufferPolicy.normalizeTargetMs(configuredTargetMs);
+        final long targetUs = targetMs * 1000L;
+        final long configuredResumeMs = SpoofVideoStreamsPatch.getVideoBufferResumeMs(targetMs);
+        final long resumeMs = VideoBufferPolicy.clampResumeMs(configuredResumeMs, targetMs);
+        final long resumeUs = resumeMs * 1000L;
 
+        current.holding = VideoBufferPolicy.shouldHold(
+                current.holding, bufferedDurationUs / 1000L, targetMs, resumeMs);
         if (current.holding) {
-            if (bufferedDurationUs <= resumeUs) {
-                current.holding = false;
-            } else {
-                return FORCED_STOP_BUFFERED_US;
-            }
-        }
-
-        if (bufferedDurationUs >= targetUs) {
-            current.holding = true;
             return FORCED_STOP_BUFFERED_US;
         }
 
+        // Zero is an intentional LoadControl signal, not a telemetry value: it keeps the native
+        // time threshold from stopping below Ibrahim's chosen target. The real duration was saved
+        // above and remains the value shown by the dashboard. The byte-based memory guard is intact.
         return 0L;
     }
 
