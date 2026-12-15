@@ -22,6 +22,7 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
+import app.morphe.extension.shared.spoof.VideoBufferPolicy;
 
 /**
  * Limits how much media SABR streams buffer ahead of the playback position.
@@ -165,7 +166,7 @@ final class SabrReadaheadLimit {
         final int targetTenths = stable
                 ? SharedYouTubeSettings.SABR_VIDEO_READAHEAD_TENTHS.get()
                 : SharedYouTubeSettings.SABR_VIDEO_READAHEAD_LOW_TENTHS.get();
-        return Math.max(500L, targetTenths * 100L);
+        return VideoBufferPolicy.normalizeTargetMs(targetTenths * 100L);
     }
 
     /** Current received video buffer ahead of the playback clock, or -1 when unknown. */
@@ -178,24 +179,23 @@ final class SabrReadaheadLimit {
 
     static long getConfiguredVideoResumeMs(long targetMs) {
         final long configuredResumeMs = SharedYouTubeSettings.SABR_VIDEO_READAHEAD_RESUME_TENTHS.get() * 100L;
-        return Math.max(100L, Math.min(configuredResumeMs, targetMs - 100L));
+        return VideoBufferPolicy.clampResumeMs(configuredResumeMs, targetMs);
     }
 
     private static long getVideoReadaheadLimitMs(long memoryLimitMs) {
-        final long targetMs = Math.max(500L, Math.min(memoryLimitMs, getConfiguredVideoTargetMs()));
+        final long targetMs = VideoBufferPolicy.clampTargetMs(getConfiguredVideoTargetMs(), memoryLimitMs);
         final long resumeMs = getConfiguredVideoResumeMs(targetMs);
 
         synchronized (videoBufferLock) {
             if (lastPlaybackPositionMs >= 0 && furthestBufferedVideoEndMs >= 0) {
                 final long bufferedAheadMs = furthestBufferedVideoEndMs - lastPlaybackPositionMs;
-                if (holdingVideoRequests) {
-                    if (bufferedAheadMs <= resumeMs) {
-                        holdingVideoRequests = false;
-                        Logger.printDebug(() -> "SABR video readahead resumed at " + bufferedAheadMs + "ms ahead");
-                    }
-                } else if (bufferedAheadMs >= targetMs) {
-                    holdingVideoRequests = true;
+                final boolean wasHolding = holdingVideoRequests;
+                holdingVideoRequests = VideoBufferPolicy.shouldHold(
+                        holdingVideoRequests, bufferedAheadMs, targetMs, resumeMs);
+                if (!wasHolding && holdingVideoRequests) {
                     Logger.printDebug(() -> "SABR video readahead held at " + bufferedAheadMs + "ms ahead");
+                } else if (wasHolding && !holdingVideoRequests) {
+                    Logger.printDebug(() -> "SABR video readahead resumed at " + bufferedAheadMs + "ms ahead");
                 }
             }
             return Math.max(100L, Math.min(memoryLimitMs, holdingVideoRequests ? resumeMs : targetMs));
