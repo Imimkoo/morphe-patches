@@ -18,3 +18,5 @@
 }
 -dontwarn java.lang.reflect.AnnotatedType
 -dontwarn javax.lang.model.element.Modifier
+# Keep the embedded VideoLAN LibVLC Java API; native ARM64 libraries are supplied by the patched YouTube host.
+-keep class org.videolan.** { *; }
