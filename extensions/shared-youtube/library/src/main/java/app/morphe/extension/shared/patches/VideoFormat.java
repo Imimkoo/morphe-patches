@@ -65,30 +65,44 @@ public final class VideoFormat {
      * Lists regular AV1 decoder components exposed by Android's MediaCodec registry.
      * This is diagnostic only: it does not create a codec, select one, or alter YouTube's choice.
      */
+    /**
+     * Lists every video decoder exposed by Android MediaCodec, including software and hardware codecs.
+     * This is an inventory of device capabilities; it does not force a specific decoder.
+     */
+    public static String getAvailableVideoDecoders() {
+        return getAvailableDecoders(false);
+    }
+
+    /** Lists all registered AV1 decoders, retained for existing callers. */
     public static String getAvailableAv1Decoders() {
+        return getAvailableDecoders(true);
+    }
+
+    private static String getAvailableDecoders(boolean av1Only) {
         try {
             Set<String> decoders = new LinkedHashSet<>();
-            MediaCodecInfo[] codecInfos = new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos();
+            MediaCodecInfo[] codecInfos = new MediaCodecList(MediaCodecList.ALL_CODECS).getCodecInfos();
             for (MediaCodecInfo info : codecInfos) {
                 if (info.isEncoder()) continue;
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && info.isAlias()) continue;
 
-                String av1Type = null;
+                Set<String> videoTypes = new LinkedHashSet<>();
                 for (String type : info.getSupportedTypes()) {
                     String normalized = type.toLowerCase(java.util.Locale.ROOT);
-                    if ("video/av01".equals(normalized) || "video/av1".equals(normalized)) {
-                        av1Type = type;
-                        break;
+                    if (!normalized.startsWith("video/")) continue;
+                    if (av1Only && !("video/av01".equals(normalized) || "video/av1".equals(normalized))) {
+                        continue;
                     }
-                }
-                if (av1Type == null) continue;
 
-                // Confirm the component exposes usable capabilities for this MIME type.
-                try {
-                    info.getCapabilitiesForType(av1Type);
-                } catch (Exception unsupported) {
-                    continue;
+                    // Only include MIME types for which Android returns decoder capabilities.
+                    try {
+                        info.getCapabilitiesForType(type);
+                    } catch (Exception unsupported) {
+                        continue;
+                    }
+                    videoTypes.add(normalized);
                 }
+                if (videoTypes.isEmpty()) continue;
 
                 String kind = "غير مصنف";
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -98,11 +112,23 @@ public final class VideoFormat {
                         kind = "برمجي";
                     }
                 }
-                decoders.add(info.getName() + " (" + kind + ")");
+
+                StringBuilder entry = new StringBuilder(info.getName());
+                entry.append(" — ");
+                boolean firstType = true;
+                for (String type : videoTypes) {
+                    if (!firstType) entry.append(", ");
+                    entry.append(type);
+                    firstType = false;
+                }
+                entry.append(" (").append(kind).append(")");
+                decoders.add(entry.toString());
             }
 
             if (decoders.isEmpty()) {
-                return "لا يوجد مفكك AV1 مسجل في Android MediaCodec.";
+                return av1Only
+                        ? "لا يوجد مفكك AV1 مسجل في Android MediaCodec."
+                        : "لا توجد مفككات فيديو مسجلة في Android MediaCodec.";
             }
 
             StringBuilder result = new StringBuilder();
