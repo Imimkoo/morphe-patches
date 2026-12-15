@@ -8,8 +8,8 @@ package app.morphe.extension.youtube.videoplayer;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
 import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.Gravity;
@@ -23,16 +23,14 @@ import android.widget.TextView;
 import java.util.Locale;
 
 import app.morphe.extension.shared.patches.VideoFormat;
-import app.morphe.extension.shared.settings.SharedYouTubeSettings;
-import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
 import app.morphe.extension.youtube.patches.PlaybackBufferPatch;
+import app.morphe.extension.youtube.settings.Settings;
 
 /**
- * Ibrahim's compact in-player buffer dashboard.
+ * Ibrahim's in-player panel.
  *
- * The codec line reports the video MIME family last configured successfully by MediaCodec.
- * The buffer figure reports live SABR video-media ahead when available, then fresh ExoPlayer
- * buffered duration; unknown values remain -- rather than showing stale or offered formats.
+ * All live buffer values come from ExoPlayer's shouldContinueLoading input.
+ * AV1 inventory is read from Android MediaCodec and is display-only.
  */
 @SuppressWarnings("unused")
 public final class IbrahimVideoControlButton {
@@ -67,16 +65,16 @@ public final class IbrahimVideoControlButton {
             button.setElevation(0f);
             button.setStateListAnimator(null);
             button.setShadowLayer(0f, 0f, 0f, Color.TRANSPARENT);
-            button.setContentDescription("Ibrahim live video buffer and active decoder");
+            button.setContentDescription("Ibrahim live ExoPlayer buffer and active decoder");
 
             Runnable updater = new Runnable() {
                 @Override
                 public void run() {
                     if (!button.isAttachedToWindow()) return;
-                    String buffer = formatBuffer(getBufferedAheadMs());
+                    String buffer = formatBuffer(PlaybackBufferPatch.getLastObservedBufferedDurationMs());
                     String codec = getCodecSummary();
                     button.setText(buffer + " " + codec);
-                    button.setContentDescription("Ibrahim. Video buffer: " + buffer
+                    button.setContentDescription("Ibrahim. ExoPlayer buffer: " + buffer
                             + ". Active video codec: " + codec);
                     MAIN.postDelayed(this, 750);
                 }
@@ -96,20 +94,18 @@ public final class IbrahimVideoControlButton {
             });
             if (button.isAttachedToWindow()) MAIN.post(updater);
         } catch (Exception ignored) {
-            // A dashboard button failure must never interfere with YouTube's player controls.
+            // A dashboard failure must never interfere with YouTube's player controls.
         }
-    }
-
-    private static long getBufferedAheadMs() {
-        long sabrBufferedMs = SpoofVideoStreamsPatch.getVideoBufferedAheadMs();
-        return sabrBufferedMs >= 0L
-                ? sabrBufferedMs
-                : PlaybackBufferPatch.getLastObservedBufferedDurationMs();
     }
 
     private static String getCodecSummary() {
         String codec = VideoFormat.getLastConfiguredVideoCodec();
         return codec == null || codec.isEmpty() ? "--" : codec;
+    }
+
+    private static String getDecoderSummary() {
+        String decoder = VideoFormat.getLastConfiguredVideoDecoder();
+        return decoder == null || decoder.isEmpty() ? "--" : decoder;
     }
 
     private static String formatBuffer(long bufferedMs) {
@@ -120,10 +116,8 @@ public final class IbrahimVideoControlButton {
 
     private static void showDashboard(Context context) {
         final int[] pending = {
-                SharedYouTubeSettings.SABR_VIDEO_READAHEAD_TENTHS.get(),
-                SharedYouTubeSettings.SABR_VIDEO_READAHEAD_RESUME_TENTHS.get(),
-                SharedYouTubeSettings.SABR_VIDEO_READAHEAD_LOW_TENTHS.get(),
-                SharedYouTubeSettings.SABR_VIDEO_READAHEAD_STABLE_SECONDS.get()
+                Settings.IBRAHIM_BUFFER_TARGET_TENTHS.get(),
+                Settings.IBRAHIM_BUFFER_RESUME_TENTHS.get()
         };
 
         LinearLayout content = new LinearLayout(context);
@@ -137,14 +131,31 @@ public final class IbrahimVideoControlButton {
         content.addView(status, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        addSlider(context, content, "البفر الأمامي المستهدف", pending, 0,
+        addSlider(context, content, "الحد الأقصى لبفر التشغيل", pending, 0,
                 5, 300, 1, true);
-        addSlider(context, content, "عتبة استئناف التحميل", pending, 1,
-                1, 100, 1, true);
-        addSlider(context, content, "البفر أثناء عدم الاستقرار", pending, 2,
-                5, 100, 1, true);
-        addSlider(context, content, "مدة الاستقرار قبل رفع البفر", pending, 3,
-                5, 300, 5, false);
+        addSlider(context, content, "عتبة استئناف تحميل الفيديو", pending, 1,
+                1, 299, 1, true);
+
+        TextView decoderTitle = new TextView(context);
+        decoderTitle.setText("مفككات AV1 المسجلة في Android");
+        decoderTitle.setTextSize(13);
+        decoderTitle.setTextColor(resolveTextColor(context));
+        decoderTitle.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        decoderTitle.setPadding(0, dp(context, 14), 0, dp(context, 5));
+        content.addView(decoderTitle);
+
+        TextView decoders = new TextView(context);
+        decoders.setText(VideoFormat.getAvailableAv1Decoders());
+        decoders.setTextSize(12);
+        decoders.setTextColor(resolveTextColor(context));
+        content.addView(decoders);
+
+        TextView note = new TextView(context);
+        note.setText("القائمة للتعرّف فقط؛ لا نفرض مفككًا ولا نغيّر اختيار يوتيوب. التحكم هنا في بفر التشغيل داخل المشغل فقط، وليس في الكاش أو التنزيلات.");
+        note.setTextSize(11);
+        note.setTextColor(0xFF9E9E9E);
+        note.setPadding(0, dp(context, 12), 0, 0);
+        content.addView(note);
 
         ScrollView scrollView = new ScrollView(context);
         scrollView.setFillViewport(false);
@@ -155,10 +166,10 @@ public final class IbrahimVideoControlButton {
                 .setView(scrollView)
                 .setNegativeButton("إغلاق", null)
                 .setPositiveButton("حفظ الإعدادات", (ignored, which) -> {
-                    SharedYouTubeSettings.SABR_VIDEO_READAHEAD_TENTHS.save(pending[0]);
-                    SharedYouTubeSettings.SABR_VIDEO_READAHEAD_RESUME_TENTHS.save(pending[1]);
-                    SharedYouTubeSettings.SABR_VIDEO_READAHEAD_LOW_TENTHS.save(pending[2]);
-                    SharedYouTubeSettings.SABR_VIDEO_READAHEAD_STABLE_SECONDS.save(pending[3]);
+                    int target = Math.max(5, Math.min(300, pending[0]));
+                    int resume = Math.max(1, Math.min(pending[1], target - 1));
+                    Settings.IBRAHIM_BUFFER_TARGET_TENTHS.save(target);
+                    Settings.IBRAHIM_BUFFER_RESUME_TENTHS.save(resume);
                 })
                 .create();
 
@@ -166,25 +177,35 @@ public final class IbrahimVideoControlButton {
             @Override
             public void run() {
                 if (!dialog.isShowing()) return;
-                long bufferedMs = getBufferedAheadMs();
-                long targetMs = SpoofVideoStreamsPatch.getVideoBufferTargetMs();
-                long resumeMs = SpoofVideoStreamsPatch.getVideoBufferResumeMs(targetMs);
-                String target = targetMs < 0 ? "--" : String.format(Locale.ROOT, "%.1fs", targetMs / 1000.0);
-                String resume = targetMs < 0 ? "--" : String.format(Locale.ROOT, "%.1fs", resumeMs / 1000.0);
-                status.setText("البفر الفعلي: " + formatBuffer(bufferedMs)
-                        + "\nالترميز الفعلي: " + getCodecSummary()
-                        + "\nالهدف الحالي: " + target
+
+                long bufferedMs = PlaybackBufferPatch.getLastObservedBufferedDurationMs();
+                long targetMs = PlaybackBufferPatch.getConfiguredTargetMs();
+                long resumeMs = PlaybackBufferPatch.getConfiguredResumeMs();
+                String target = formatBuffer(targetMs);
+                String resume = formatBuffer(resumeMs);
+                String state = PlaybackBufferPatch.isHoldingLoading()
+                        ? "إيقاف التحميل عند الحد"
+                        : "السماح بتحميل المزيد";
+
+                status.setText("بفر المشغل الفعلي: " + formatBuffer(bufferedMs)
+                        + "\nحالة التحكم: " + state
+                        + "\nالمفكك النشط: " + getCodecSummary()
+                        + "\nاسم المفكك النشط: " + getDecoderSummary()
+                        + "\nحد الإيقاف: " + target
                         + "   •   الاستئناف: " + resume);
-                MAIN.postDelayed(this, 1000);
+                MAIN.postDelayed(this, 750);
             }
         };
+
         dialog.setOnDismissListener(ignored -> MAIN.removeCallbacks(statusUpdater));
         dialog.setOnShowListener(ignored -> {
             statusUpdater.run();
-            dialog.getWindow().setLayout(
-                    Math.min(context.getResources().getDisplayMetrics().widthPixels - dp(context, 36), dp(context, 520)),
-                    ViewGroup.LayoutParams.WRAP_CONTENT
-            );
+            if (dialog.getWindow() != null) {
+                dialog.getWindow().setLayout(
+                        Math.min(context.getResources().getDisplayMetrics().widthPixels - dp(context, 36), dp(context, 520)),
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                );
+            }
         });
         dialog.show();
     }
