@@ -101,10 +101,8 @@ public final class PlaybackBufferPatch {
         }
 
         final long targetMs = VideoBufferPolicy.normalizeTargetMs(configuredTargetMs);
-        final long targetUs = targetMs * 1000L;
         final long configuredResumeMs = SpoofVideoStreamsPatch.getVideoBufferResumeMs(targetMs);
         final long resumeMs = VideoBufferPolicy.clampResumeMs(configuredResumeMs, targetMs);
-        final long resumeUs = resumeMs * 1000L;
 
         current.holding = VideoBufferPolicy.shouldHold(
                 current.holding, bufferedDurationUs / 1000L, targetMs, resumeMs);
