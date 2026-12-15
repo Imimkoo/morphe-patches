@@ -124,6 +124,8 @@ val videoInformationPatch = patch(
 
     execute {
         check(copyIbrahimLibVlcResources()) { "Ibrahim LibVLC requires an ARM64 YouTube APK." }
+        check(copyIbrahimDav1dResources()) { "Ibrahim dav1d AV1 decoding requires an ARM64 YouTube APK and the generated JNI runtime." }
+        installIbrahimDav1dRenderer()
 
         val playerInitMethod = PlayerInitFingerprint.classDef.methods.first {
             MethodUtil.isConstructor(it)
