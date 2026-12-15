@@ -527,8 +527,10 @@ public class Settings extends SharedYouTubeSettings {
             "morphe_spoof_device_dimensions_user_dialog_message");
 
     // Spoof video streams (Miscellaneous)
-    public static final EnumSetting<ClientType> SPOOF_VIDEO_STREAMS_CLIENT_TYPE = new EnumSetting<>("morphe_spoof_video_streams_client_type", ClientType.TV_SABR, true, parent(SPOOF_VIDEO_STREAMS));
-    public static final BooleanSetting SPOOF_VIDEO_STREAMS_AV1 = new BooleanSetting("morphe_spoof_video_streams_av1", FALSE, true,
+    public static final EnumSetting<ClientType> SPOOF_VIDEO_STREAMS_CLIENT_TYPE = new EnumSetting<>("morphe_spoof_video_streams_client_type", ClientType.VISIONOS_1_06, true, parent(SPOOF_VIDEO_STREAMS));
+    /** One-time migration to the AV1-capable Ibrahim stream profile. */
+    public static final BooleanSetting IBRAHIM_AV1_PROFILE_INITIALIZED = new BooleanSetting("morphe_ibrahim_av1_profile_initialized", FALSE, false, false);
+    public static final BooleanSetting SPOOF_VIDEO_STREAMS_AV1 = new BooleanSetting("morphe_spoof_video_streams_av1", TRUE, true,
             "morphe_spoof_video_streams_av1_user_dialog_message", new SpoofClientAv1Availability());
 
     // Player
@@ -1616,6 +1618,14 @@ public class Settings extends SharedYouTubeSettings {
                 || splashScreenStyle.isRiveGlowMorphe() && !VersionCheckPatch.IS_21_30_OR_GREATER) {
             Logger.printInfo(() -> "Resetting Rive splash screen animation style");
             SharedYouTubeSettings.SPLASH_SCREEN_STYLE.resetToDefault();
+        }
+
+        // Apply the AV1-capable Ibrahim profile once for existing installs. Later user edits remain intact.
+        if (!IBRAHIM_AV1_PROFILE_INITIALIZED.get()) {
+            SPOOF_VIDEO_STREAMS.save(true);
+            SPOOF_VIDEO_STREAMS_CLIENT_TYPE.save(ClientType.VISIONOS_1_06);
+            SPOOF_VIDEO_STREAMS_AV1.save(true);
+            IBRAHIM_AV1_PROFILE_INITIALIZED.save(true);
         }
 
         // The Android XR and visionOS AV1 clients are not selectable in the settings and are selected by spoof stream patch if needed.
