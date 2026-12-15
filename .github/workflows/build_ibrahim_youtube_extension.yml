@@ -1,0 +1,71 @@
+name: Build Ibrahim YouTube Extension with LibVLC
+
+on:
+  push:
+    branches:
+      - ibrahim/embedded-libvlc-av1-21.35.448
+    paths:
+      - "extensions/youtube/**"
+      - "gradle/**"
+      - "build.gradle.kts"
+      - "settings.gradle.kts"
+      - ".github/workflows/build_ibrahim_youtube_extension.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extension:
+    name: Assemble ARM64-compatible YouTube extension APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Cache Gradle
+        uses: burrunan/gradle-cache-action@v3
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Assemble release extension
+        run: ./gradlew :extensions:youtube:assembleRelease --no-daemon
+
+      - name: Verify LibVLC Java API is packaged and JNI is host-provided
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="$(find extensions/youtube/build/outputs/apk/release -type f -name '*.apk' -print -quit)"
+          test -n "$apk"
+          unzip -t "$apk" >/dev/null
+          mkdir -p audit
+          unzip -p "$apk" classes.dex > audit/classes.dex
+          if ! strings audit/classes.dex | grep -Eq 'org/videolan/libvlc/LibVLC|org.videolan.libvlc.LibVLC'; then
+            echo "LibVLC Java classes were not found in the extension APK."
+            exit 1
+          fi
+          if unzip -l "$apk" | grep -Eq 'lib/arm64-v8a/lib(vlc|vlcjni|c\+\+_shared)\.so'; then
+            echo "Unexpected native LibVLC library in extension APK; these are supplied by the patched YouTube host."
+            exit 1
+          fi
+          cp "$apk" audit/Ibrahim-YouTube-Extension-LibVLC.apk
+          sha256sum audit/Ibrahim-YouTube-Extension-LibVLC.apk > audit/SHA256SUMS.txt
+          ls -lh audit/Ibrahim-YouTube-Extension-LibVLC.apk
+
+      - name: Upload extension APK
+        uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          name: Ibrahim-YouTube-Extension-LibVLC
+          path: |
+            audit/Ibrahim-YouTube-Extension-LibVLC.apk
+            audit/SHA256SUMS.txt
