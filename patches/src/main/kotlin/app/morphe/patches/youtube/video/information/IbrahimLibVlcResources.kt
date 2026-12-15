@@ -41,3 +41,27 @@ internal fun copyIbrahimLibVlcResources(): Boolean {
 
     return true
 }
+
+
+/**
+ * Copies the Media3 dav1d JNI runtime into the host YouTube APK.
+ * The Java renderer uses this library directly; it does not call Android MediaCodec for AV1.
+ */
+internal fun copyIbrahimDav1dResources(): Boolean {
+    val appAbis = listApkEntries("lib/").mapNotNullTo(mutableSetOf()) { path ->
+        path.split('/').getOrNull(1)
+    }
+
+    if (ABI !in appAbis) return false
+
+    val path = "lib/$ABI/libdav1dJNI.so"
+    val destination = resourceFile(path, copy = false)
+    destination.parentFile.mkdirs()
+    checkNotNull(inputStreamFromBundledResource("ibrahim-dav1d", path)) {
+        "Missing bundled dav1d JNI runtime: ibrahim-dav1d/$path. Build the ARM64 dav1d native payload before creating the MPP."
+    }.use { input ->
+        destination.outputStream().use(input::copyTo)
+    }
+
+    return true
+}
