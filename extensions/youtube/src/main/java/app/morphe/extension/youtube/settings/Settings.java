@@ -1152,6 +1152,10 @@ public class Settings extends SharedYouTubeSettings {
 
     // Video
     public static final EnumSetting<PlaybackBufferSize> PLAYBACK_BUFFER_SIZE = new EnumSetting<>("morphe_playback_buffer_size", PlaybackBufferSize.DEFAULT, true);
+    /** Ibrahim's real ExoPlayer forward-buffer target, in tenths of a second. */
+    public static final IntegerSetting IBRAHIM_BUFFER_TARGET_TENTHS = new IntegerSetting("morphe_ibrahim_buffer_target_tenths", 30);
+    /** Ibrahim's ExoPlayer low-water mark for resuming loading, in tenths of a second. */
+    public static final IntegerSetting IBRAHIM_BUFFER_RESUME_TENTHS = new IntegerSetting("morphe_ibrahim_buffer_resume_tenths", 20);
     public static final IntegerSetting VIDEO_DELAY = new IntegerSetting("morphe_video_delay", 0);
     public static final BooleanSetting VIDEO_DELAY_BLUETOOTH_ONLY = new BooleanSetting("morphe_video_delay_bluetooth_only", TRUE);
     public static final BooleanSetting DISABLE_HDR_VIDEO = new BooleanSetting("morphe_disable_hdr_video", FALSE);
