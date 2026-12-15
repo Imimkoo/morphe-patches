@@ -49,6 +49,7 @@ import app.morphe.patches.youtube.video.videoid.hookBackgroundPlayVideoId
 import app.morphe.patches.youtube.video.videoid.hookPlayerResponsePlaylistId
 import app.morphe.patches.youtube.video.videoid.hookPlayerResponseVideoId
 import app.morphe.patches.youtube.video.videoid.hookVideoId
+import app.morphe.patches.youtube.video.information.copyIbrahimLibVlcResources
 import app.morphe.patches.youtube.video.videoid.videoIdPatch
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -123,6 +124,8 @@ val videoInformationPatch = patch(
     )
 
     execute {
+        check(copyIbrahimLibVlcResources()) { "Ibrahim LibVLC requires an ARM64 YouTube APK." }
+
         val playerInitMethod = PlayerInitFingerprint.classDef.methods.first {
             MethodUtil.isConstructor(it)
         }
