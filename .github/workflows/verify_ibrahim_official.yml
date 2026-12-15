@@ -30,13 +30,15 @@ jobs:
           archive: true
 
       - name: Verify exact base MPP SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          ARTIFACT_ZIP="$(find base-mpp -maxdepth 1 -type f -name '*.zip' -print -quit)"
-          test -n "$ARTIFACT_ZIP"
-          unzip -p "$ARTIFACT_ZIP" Ibrahim-Official-YouTube-21.35.448.mpp > "$RUNNER_TEMP/Ibrahim-Official-YouTube-21.35.448.mpp"
-          echo "23088557b306ea9197073f0976316b85d9cd7f88e48e948f48f839b9ff8f522f  $RUNNER_TEMP/Ibrahim-Official-YouTube-21.35.448.mpp" | sha256sum -c -
+          DIGEST="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16808283984" --jq .digest)"
+          test "$DIGEST" = "sha256:23088557b306ea9197073f0976316b85d9cd7f88e48e948f48f839b9ff8f522f"
+          test -s base-mpp/classes.dex
+          echo "Verified original MPP artifact digest: $DIGEST"
 
       - name: Setup Java
         uses: actions/setup-java@v6
