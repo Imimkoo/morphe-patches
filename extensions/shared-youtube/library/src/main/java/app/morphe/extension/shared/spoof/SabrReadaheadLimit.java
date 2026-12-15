@@ -22,7 +22,6 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
-import app.morphe.extension.shared.spoof.VideoBufferPolicy;
 
 /**
  * Limits how much media SABR streams buffer ahead of the playback position.
