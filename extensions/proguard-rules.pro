@@ -18,7 +18,3 @@
 }
 -dontwarn java.lang.reflect.AnnotatedType
 -dontwarn javax.lang.model.element.Modifier
-# Keep the embedded VideoLAN LibVLC Java API; native ARM64 libraries are supplied by the patched YouTube host.
--keep class org.videolan.** { *; }
-# DefaultRenderersFactory loads this AV1 renderer by its binary class name.
--keep class androidx.media3.decoder.av1.** { *; }
