@@ -114,16 +114,23 @@ private lateinit var playerStatusMethodRef : WeakReference<MutableMethod>
  * of DefaultRenderersFactory.buildVideoRenderers(Context, int, ...).
  */
 private fun installIbrahimDav1dRenderer() {
-    val factory = mutableClassDefBy("Landroidx/media3/exoplayer/DefaultRenderersFactory;")
+    // YouTube 21.35.448 does not ship the unobfuscated Media3
+    // DefaultRenderersFactory descriptor. The player classes are obfuscated/host-owned,
+    // so attempting mutableClassDefBy() here aborts the entire patch chain before any
+    // extension can be applied. Keep this integration optional until a verified host
+    // renderer factory fingerprint is available; never fail unrelated patches because
+    // the optional Media3 factory is absent.
+    val factory = runCatching {
+        mutableClassDefBy("Landroidx/media3/exoplayer/DefaultRenderersFactory;")
+    }.getOrNull() ?: return
+
     val buildVideoRenderers = factory.methods.firstOrNull { method ->
         method.parameterTypes.size == 8 && method.implementation?.instructions?.any {
             it.toString().contains("Libdav1dVideoRenderer")
         } == true
     } ?: factory.methods.firstOrNull {
         it.name == "buildVideoRenderers" && it.parameterTypes.size == 8
-    } ?: throw PatchException(
-        "Media3 DefaultRenderersFactory has no AV1 extension-renderer loader; cannot attach the bundled dav1d AV1 renderer."
-    )
+    } ?: return
 
     buildVideoRenderers.addInstruction(0, "const/4 p2, 0x2")
 }
