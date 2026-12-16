@@ -29,7 +29,6 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.misc.litho.context.conversionContextPatch
 import app.morphe.patches.shared.misc.textcomponent.hookSpannableString
 import app.morphe.patches.shared.misc.textcomponent.textComponentPatch
-import app.morphe.patches.shared.misc.videoinformation.ExoPlayerImplConstructorFingerprint
 import app.morphe.patches.shared.misc.videoinformation.PlaybackParametersSetterFingerprint
 import app.morphe.patches.shared.misc.videoinformation.PlaybackParametersToStringFingerprint
 import app.morphe.patches.shared.misc.videoinformation.PlayerControllerSetTimeReferenceFingerprint
@@ -120,55 +119,6 @@ private lateinit var playerStatusMethodRef : WeakReference<MutableMethod>
  * Media3 ABI and returns the original array unchanged when the bundled renderer
  * cannot be loaded, preventing an optional decoder mismatch from crashing YouTube.
  */
-private fun installIbrahimDav1dRenderer() {
-    val rendererArrayDescriptor = "[Landroidx/media3/exoplayer/Renderer;"
-    val bridgeDescriptor =
-        "Lapp/morphe/extension/youtube/patches/IbrahimDav1dRendererFactory;"
-
-    val hookSites = mutableListOf<Pair<MutableMethod, Int>>()
-    ExoPlayerImplConstructorFingerprint.matchAll().forEach { match ->
-        val method = match.method
-        val instructions = method.implementation?.instructions ?: return@forEach
-        instructions.forEachIndexed { index, instruction ->
-            val target = (instruction as? ReferenceInstruction)?.reference as? MethodReference
-                ?: return@forEachIndexed
-
-            // RenderersFactory.createRenderers has a Renderer[] return and begins
-            // with the event Handler. Match the ABI rather than a possibly renamed factory class.
-            if (target.returnType != rendererArrayDescriptor ||
-                target.parameterTypes.size != 5 ||
-                target.parameterTypes.firstOrNull() != "Landroid/os/Handler;"
-            ) {
-                return@forEachIndexed
-            }
-
-            if (instructions.getOrNull(index + 1)?.opcode == Opcode.MOVE_RESULT_OBJECT) {
-                hookSites += method to index
-            }
-        }
-    }
-
-    check(hookSites.isNotEmpty()) {
-        "Could not find ExoPlayer RenderersFactory.createRenderers() in YouTube 21.35.448. " +
-            "Refusing to package dav1d as if it were connected to playback."
-    }
-
-    // Insert from the end of each method so earlier instruction indexes remain valid.
-    hookSites.groupBy { it.first }.forEach { (method, sites) ->
-        sites.map { it.second }.distinct().sortedDescending().forEach { callIndex ->
-            val resultRegister = method.getInstruction<OneRegisterInstruction>(callIndex + 1).registerA
-            method.addInstructions(
-                callIndex + 2,
-                """
-                    invoke-static/range { v$resultRegister .. v$resultRegister }, $bridgeDescriptor->inject(Ljava/lang/Object;)Ljava/lang/Object;
-                    move-result-object v$resultRegister
-                    check-cast v$resultRegister, $rendererArrayDescriptor
-                """
-            )
-        }
-    }
-}
-
 val videoInformationPatch = patch(
     description = "Hooks YouTube to get information about the current playing video.",
 ) {
@@ -184,9 +134,9 @@ val videoInformationPatch = patch(
     )
 
     execute {
-        check(copyIbrahimLibVlcResources()) { "Ibrahim LibVLC requires an ARM64 YouTube APK." }
-        check(copyIbrahimDav1dResources()) { "Ibrahim dav1d AV1 decoding requires an ARM64 YouTube APK and the generated JNI runtime." }
-        installIbrahimDav1dRenderer()
+        check(copyIbrahimFfmpegResources()) {
+            "Ibrahim Player FFmpeg/libdav1d requires an ARM64 YouTube APK and its verified native payload."
+        }
 
         val playerInitMethod = PlayerInitFingerprint.classDef.methods.first {
             MethodUtil.isConstructor(it)
