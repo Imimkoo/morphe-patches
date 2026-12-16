@@ -34,6 +34,30 @@ public final class IbrahimDav1dRendererFactory {
     private IbrahimDav1dRendererFactory() {}
 
     /**
+     * Check the app-bundled dav1d bridge, not Android's MediaCodec registry.
+     * This is used by YouTube's default codec policy before it decides whether AV1
+     * should be offered to the track selector.
+     */
+    public static boolean isAvailable() {
+        try {
+            ClassLoader loader = IbrahimDav1dRendererFactory.class.getClassLoader();
+            Class<?> libraryClass = Class.forName(DAV1D_LIBRARY, true, loader);
+            Object available = libraryClass.getMethod("isAvailable").invoke(null);
+            boolean result = Boolean.TRUE.equals(available);
+            if (result) {
+                setStatus("Ibrahim bundled VideoLAN dav1d is available");
+            } else {
+                setStatus("Ibrahim bundled VideoLAN dav1d JNI is unavailable");
+            }
+            return result;
+        } catch (Throwable error) {
+            setStatus("Ibrahim dav1d unavailable: " + error.getClass().getSimpleName());
+            Log.w(TAG, status, error);
+            return false;
+        }
+    }
+
+    /**
      * Insert the dav1d renderer immediately before the first existing video renderer.
      * Returns the exact original array on any ABI, class-loading, or native-library failure.
      */
