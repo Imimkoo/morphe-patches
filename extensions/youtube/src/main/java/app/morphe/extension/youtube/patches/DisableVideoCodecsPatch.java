@@ -142,21 +142,21 @@ public class DisableVideoCodecsPatch {
     }
 
     /**
-     * @return DEFAULT when Ibrahim's bundled dav1d bridge is available, or Android exposes
-     *         a usable AV1 MediaCodec decoder. VP9 is only the fallback when neither path exists.
+     * @return DEFAULT when the Ibrahim-linked Media3 dav1d JNI library is available.
+     *         VP9 is selected when the bundled software decoder cannot be loaded.
      */
     public static VideoCodec getDefaultVideoCodec() {
         return hasAv1Decoder() ? VideoCodec.DEFAULT : VideoCodec.VP9;
     }
 
     private static boolean hasAv1Decoder() {
-        // Only Ibrahim Player's bundled VideoLAN dav1d counts as an AV1 decoder.
-        // Ignore Android MediaCodec entirely: the phone's AV1 implementations are
-        // deliberately excluded from YouTube's AV1 selection policy.
-        boolean available = IbrahimDav1dRendererFactory.isAvailable();
+        // YouTube's existing Media3 renderer loads the dav1dJNI library by this API.
+        // The MPP replaces that JNI binary with Ibrahim's adapter linked to VideoLAN
+        // dav1d inside libvlc.so. Android MediaCodec is deliberately not used as fallback.
+        boolean available = androidx.media3.decoder.av1.Dav1dLibrary.isAvailable();
         Logger.printDebug(() -> available
-                ? "Ibrahim bundled VideoLAN dav1d is the only accepted AV1 decoder"
-                : "Ibrahim bundled dav1d unavailable; AV1 disabled and VP9 fallback selected");
+                ? "Ibrahim VideoLAN-linked dav1d JNI is available"
+                : "Ibrahim dav1d JNI unavailable; AV1 disabled and VP9 fallback selected");
         return available;
     }
 
