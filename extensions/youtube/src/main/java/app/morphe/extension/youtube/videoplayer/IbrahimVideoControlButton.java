@@ -13,7 +13,6 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
@@ -116,11 +115,6 @@ public final class IbrahimVideoControlButton {
         return codec == null || codec.isEmpty() ? "--" : codec;
     }
 
-    private static String getActiveDecoderLabel() {
-        String decoder = VideoFormat.getLastConfiguredVideoDecoder();
-        return decoder == null || decoder.isEmpty() ? "--" : decoder;
-    }
-
     private static Activity contextFor(Context context) {
         Context current = context;
         while (current instanceof ContextWrapper && !(current instanceof Activity)) {
@@ -154,42 +148,14 @@ public final class IbrahimVideoControlButton {
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(dp(context, 18), dp(context, 4), dp(context, 18), dp(context, 2));
 
-        long aheadMs = getLiveBufferedDurationMs();
-        String buffer = aheadMs >= 0
-                ? String.format(Locale.ROOT, "%.1f ثانية", aheadMs / 1000.0)
-                : "غير متاح لهذا المسار";
-        TextView status = new TextView(context);
-        status.setText("الترميز النشط: " + getActiveCodecLabel()
-                + "  •  المفكك النشط: " + getActiveDecoderLabel()
-                + "  •  البفر الحالي: " + buffer);
-        status.setTextSize(12);
-        status.setPadding(0, 0, 0, dp(context, 8));
-        content.addView(status);
-
-        TextView decoderTitle = new TextView(context);
-        decoderTitle.setText("مفككات الصوت والفيديو المسجلة في الهاتف");
-        decoderTitle.setTextSize(13);
-        decoderTitle.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        decoderTitle.setPadding(0, dp(context, 10), 0, dp(context, 4));
-        content.addView(decoderTitle);
-
-        TextView decoderInventory = new TextView(context);
-        decoderInventory.setText(VideoFormat.getAvailableMediaDecoders());
-        decoderInventory.setTextSize(11);
-        content.addView(decoderInventory);
-
         addSlider(context, content, "حد البفر الأساسي", pending, 0, 5, 300, 1, true);
         addSlider(context, content, "البفر أثناء التقديم والإرجاع", pending, 1, 5, 100, 1, true);
         addSlider(context, content, "حد استئناف التحميل", pending, 2, 1, 100, 1, true);
         addSlider(context, content, "مدة الاستقرار", pending, 3, 5, 300, 5, false);
 
-        ScrollView scrollView = new ScrollView(context);
-        scrollView.setFillViewport(false);
-        scrollView.addView(content);
-
         new AlertDialog.Builder(context)
-                .setTitle("إعدادات إبراهيم")
-                .setView(scrollView)
+                .setTitle("تحكم البفر")
+                .setView(content)
                 .setNegativeButton("إغلاق", null)
                 .setPositiveButton("حفظ", (dialog, which) -> {
                     SharedYouTubeSettings.SABR_VIDEO_READAHEAD_TENTHS.save(pending[0]);
