@@ -32,6 +32,7 @@ import androidx.media3.exoplayer.DecoderReuseEvaluation;
 import androidx.media3.exoplayer.RendererCapabilities;
 import androidx.media3.exoplayer.video.DecoderVideoRenderer;
 import androidx.media3.exoplayer.video.VideoRendererEventListener;
+import app.morphe.extension.youtube.patches.IbrahimDav1dRendererFactory;
 
 /** Decodes and renders video using libdav1d decoder. */
 @UnstableApi
@@ -173,6 +174,7 @@ public class Libdav1dVideoRenderer extends DecoderVideoRenderer {
             maxFrameDelay,
             useCustomAllocator);
     this.decoder = decoder;
+    IbrahimDav1dRendererFactory.onDecoderCreated();
     TraceUtil.endSection();
     return decoder;
   }
@@ -186,6 +188,7 @@ public class Libdav1dVideoRenderer extends DecoderVideoRenderer {
     }
     try {
       decoder.renderToSurface(outputBuffer, surface);
+      IbrahimDav1dRendererFactory.onFrameRendered();
     } finally {
       outputBuffer.release();
     }
