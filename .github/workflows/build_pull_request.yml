@@ -14,9 +14,9 @@ jobs:
     name: Build
     permissions:
       contents: read
-      # settings.gradle.kts reads GitHub Packages with this token.
       packages: read
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -26,14 +26,133 @@ jobs:
       - name: Setup Java
         uses: actions/setup-java@v6
         with:
-          distribution: 'temurin'
-          java-version: '21'
+          distribution: temurin
+          java-version: "21"
 
       - name: Cache Gradle
         uses: burrunan/gradle-cache-action@v3
-        
+
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
+
+      - name: Install Android NDK 30
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="/usr/local/lib/android/sdk"
+          SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager 2>/dev/null | sort -V | tail -n 1)"
+          if [ -z "$SDKMANAGER" ]; then
+            echo "Android SDK command-line tools not found under $SDK_ROOT"
+            find /usr/local/lib/android "$HOME" -type f -name sdkmanager 2>/dev/null | head -20 || true
+            exit 1
+          fi
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "ndk;30.0.16248370"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$SDK_ROOT/ndk/30.0.16248370" >> "$GITHUB_ENV"
+
+      - name: Download and verify the exact Ibrahim Player Build 85
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ibrahim-player-native"
+          curl --fail --location --retry 4 --retry-delay 2 \
+            "https://github.com/Imimkoo/ibrahim-android-apps/releases/download/ibrahim-player-mpv-v1.2.0-build-85/Ibrahim-Player-MPV-1.2.0-ARM64.apk" \
+            -o "$RUNNER_TEMP/ibrahim-player-build-85.apk"
+          echo "b135c2b5bb4e2220b8aadc422581bc0ef5c1c626ac974fe20816526333e75d90  $RUNNER_TEMP/ibrahim-player-build-85.apk" \
+            | sha256sum --check
+          unzip -t "$RUNNER_TEMP/ibrahim-player-build-85.apk" >/dev/null
+          for lib in libavcodec.so libavutil.so libswresample.so libswscale.so; do
+            unzip -p "$RUNNER_TEMP/ibrahim-player-build-85.apk" "lib/arm64-v8a/$lib" \
+              > "$RUNNER_TEMP/ibrahim-player-native/$lib"
+            test -s "$RUNNER_TEMP/ibrahim-player-native/$lib"
+          done
+          sha256sum "$RUNNER_TEMP/ibrahim-player-native/"*.so > "$RUNNER_TEMP/ffmpeg-library-sha256.txt"
+
+      - name: Configure pinned FFmpeg 9.0 headers for Android ARM64
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch n9.0 https://github.com/FFmpeg/FFmpeg.git "$RUNNER_TEMP/ffmpeg-n9"
+          TOOLCHAIN="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          CC="$TOOLCHAIN/aarch64-linux-android26-clang"
+          "$RUNNER_TEMP/ffmpeg-n9/configure" \
+            --target-os=android \
+            --arch=aarch64 \
+            --cpu=armv8-a \
+            --enable-cross-compile \
+            --cross-prefix=aarch64-linux-android- \
+            --cc="$CC" \
+            --nm="$TOOLCHAIN/llvm-nm" \
+            --ar="$TOOLCHAIN/llvm-ar" \
+            --ranlib="$TOOLCHAIN/llvm-ranlib" \
+            --disable-everything \
+            --disable-programs \
+            --disable-doc \
+            --disable-autodetect \
+            --disable-encoders \
+            --disable-muxers \
+            --disable-demuxers \
+            --disable-parsers \
+            --disable-bsfs \
+            --disable-protocols \
+            --disable-avdevice \
+            --disable-avfilter \
+            --disable-network \
+            --disable-debug
+          test -s "$RUNNER_TEMP/ffmpeg-n9/config.h"
+          test -s "$RUNNER_TEMP/ffmpeg-n9/libavutil/avconfig.h"
+
+      - name: Compile JNI adapter against the player's FFmpeg ABI
+        shell: bash
+        run: |
+          set -euo pipefail
+          TOOLCHAIN="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          CC="$TOOLCHAIN/aarch64-linux-android26-clang"
+          NATIVE="$RUNNER_TEMP/ibrahim-player-native"
+          OUT="$RUNNER_TEMP/ibrahim-jni"
+          mkdir -p "$OUT"
+          "$CC" \
+            -std=c11 -O2 -fPIC -fvisibility=hidden -Wall -Wextra \
+            -I"$RUNNER_TEMP/ffmpeg-n9" \
+            -I"$RUNNER_TEMP/ffmpeg-n9/libavutil" \
+            -shared \
+            -Wl,-soname,libdav1dJNI.so \
+            -Wl,--no-undefined \
+            -Wl,--no-as-needed \
+            "$GITHUB_WORKSPACE/native/ibrahim-ffmpeg-dav1d/ibrahim_ffmpeg_dav1d_jni.c" \
+            -L"$NATIVE" \
+            -lavcodec -lswscale -lavutil -lswresample \
+            -landroid -llog -lm -ldl -lz \
+            -pthread \
+            -o "$OUT/libdav1dJNI.so"
+          file "$OUT/libdav1dJNI.so"
+          readelf -d "$OUT/libdav1dJNI.so" | tee "$OUT/dynamic-dependencies.txt"
+          nm -D --defined-only "$OUT/libdav1dJNI.so" | grep 'Java_androidx_media3_decoder_av1_Dav1dDecoder_' \
+            | tee "$OUT/jni-exports.txt"
+          grep -q 'libavcodec.so' "$OUT/dynamic-dependencies.txt"
+          grep -q 'libswscale.so' "$OUT/dynamic-dependencies.txt"
+          grep -q 'Java_androidx_media3_decoder_av1_Dav1dDecoder_dav1dInit' "$OUT/jni-exports.txt"
+          grep -q 'Java_androidx_media3_decoder_av1_Dav1dDecoder_dav1dGetFrame' "$OUT/jni-exports.txt"
+
+      - name: Stage the exact player FFmpeg runtime inside the MPP resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          TARGET="$GITHUB_WORKSPACE/patches/build/generated/ibrahim-ffmpeg-resources/ibrahim-ffmpeg/lib/arm64-v8a"
+          mkdir -p "$TARGET"
+          cp "$RUNNER_TEMP/ibrahim-jni/libdav1dJNI.so" "$TARGET/libdav1dJNI.so"
+          for lib in libavcodec.so libavutil.so libswresample.so libswscale.so; do
+            cp "$RUNNER_TEMP/ibrahim-player-native/$lib" "$TARGET/$lib"
+          done
+          {
+            echo "YouTube 21.35.448 stock libdav1dJNI.so is replaced by the FFmpeg-backed JNI adapter."
+            echo "The FFmpeg libraries are taken from Ibrahim Player MPV 1.2.0 Build 85."
+            echo "FFmpeg headers/API tag: n9.0; decoder selected at runtime: libdav1d."
+            echo
+            cat "$RUNNER_TEMP/ffmpeg-library-sha256.txt"
+            sha256sum "$TARGET"/*.so
+          } > "$TARGET/BUILD-INFO.txt"
 
       - name: Check string resources
         run: ./gradlew :patches:checkStringResources --no-daemon
@@ -42,13 +161,36 @@ jobs:
         timeout-minutes: 30
         run: ./gradlew :patches:test :extensions:youtube:testDebugUnitTest :extensions:music:testDebugUnitTest --no-daemon
 
-      # buildAndroid adds DEX to the jar in place. A later JVM task can recreate
-      # that same archive without DEX, so Android packaging must run last.
+      # buildAndroid adds DEX to the jar in place. Android packaging must run last.
       - name: Build Android bundle
         run: ./gradlew :patches:buildAndroid -PpatchesName="Ibrahim Official" --no-daemon
 
-      - name: Upload artifacts
+      - name: Verify MPP includes the decoder runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build-mpp-reports
+          MPP="$(find patches/build/libs -maxdepth 1 -type f -name '*.mpp' -print -quit)"
+          test -n "$MPP"
+          test -s "$MPP"
+          unzip -t "$MPP" >/dev/null
+          unzip -Z1 "$MPP" | grep '^ibrahim-ffmpeg/lib/arm64-v8a/' | sort \
+            | tee build-mpp-reports/mpp-native-entries.txt
+          for lib in libdav1dJNI.so libavcodec.so libavutil.so libswresample.so libswscale.so; do
+            grep -q "ibrahim-ffmpeg/lib/arm64-v8a/$lib" build-mpp-reports/mpp-native-entries.txt
+          done
+          cp "$MPP" build-mpp-reports/Ibrahim-Official-YouTube-21.35.448-FFmpeg-AV1.mpp
+          sha256sum build-mpp-reports/Ibrahim-Official-YouTube-21.35.448-FFmpeg-AV1.mpp \
+            > build-mpp-reports/SHA256SUMS.txt
+          cp "$RUNNER_TEMP/ibrahim-jni/dynamic-dependencies.txt" build-mpp-reports/
+          cp "$RUNNER_TEMP/ibrahim-jni/jni-exports.txt" build-mpp-reports/
+          cp "$RUNNER_TEMP/ffmpeg-library-sha256.txt" build-mpp-reports/
+
+      - name: Upload installable MPP and verification reports
         uses: actions/upload-artifact@v7
         with:
+          name: Ibrahim-Official-YouTube-21.35.448-FFmpeg-AV1-MPP
           archive: false
-          path: patches/build/libs
+          path: |
+            patches/build/libs/*.mpp
+            build-mpp-reports/
