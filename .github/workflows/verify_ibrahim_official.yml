@@ -41,6 +41,27 @@ jobs:
           test -s base-mpp/classes.dex
           echo "Verified original MPP artifact digest: $DIGEST"
 
+      - name: Download verified Ibrahim LibVLC runtime reference
+        uses: actions/download-artifact@v4
+        with:
+          name: Ibrahim-Official-YouTube-21.35.448
+          repository: ${{ github.repository }}
+          run-id: 49691715708
+          github-token: ${{ github.token }}
+          path: reference-runtime
+          archive: true
+
+      - name: Verify LibVLC runtime reference digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          DIGEST="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16950214472" --jq .digest)"
+          test "$DIGEST" = "sha256:e7e099b93a0f2ed07bf66c6cdda6fc98e08cc73e357630eda3f613abdaeb0793"
+          test -s reference-runtime/ibrahim-libvlc/lib/arm64-v8a/libvlc.so
+          echo "Verified Ibrahim LibVLC 3.7.8 runtime artifact digest: $DIGEST"
+
       - name: Setup Java
         uses: actions/setup-java@v6
         with:
@@ -76,14 +97,10 @@ jobs:
           # the exported VideoLAN dav1d 1.5.4 API (API major 7). Link Media3's
           # JNI adapter to those exact symbols instead of building a second
           # private copy of dav1d into libdav1dJNI.so.
-          LIBVLC_AAR="$RUNNER_TEMP/libvlc-all-3.7.8.aar"
-          LIBVLC_SO="$RUNNER_TEMP/libvlc-arm64/libvlc.so"
-          curl --fail --location --retry 3 \
-            https://repo.maven.apache.org/maven2/org/videolan/android/libvlc-all/3.7.8/libvlc-all-3.7.8.aar \
-            --output "$LIBVLC_AAR"
-          echo "ee3392ee90b8dc36bee683191aed1c77a250e8329b8688630d05f8f9486ed726  $LIBVLC_AAR" | sha256sum --check
-          mkdir -p "$(dirname "$LIBVLC_SO")"
-          unzip -p "$LIBVLC_AAR" jni/arm64-v8a/libvlc.so > "$LIBVLC_SO"
+          # Reuse the exact LibVLC 3.7.8 ARM64 runtime from the last successful
+          # Ibrahim MPP artifact. This avoids intermittent Maven Central 429 errors.
+          # The artifact digest is pinned and checked in the preceding workflow step.
+          LIBVLC_SO="$GITHUB_WORKSPACE/reference-runtime/ibrahim-libvlc/lib/arm64-v8a/libvlc.so"
           test -s "$LIBVLC_SO"
           "$NDK_PATH/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-nm" -D --defined-only "$LIBVLC_SO" > "$RUNNER_TEMP/libvlc-dav1d-exports.txt"
           for symbol in dav1d_default_settings dav1d_open dav1d_close dav1d_data_wrap dav1d_send_data dav1d_get_picture dav1d_picture_unref dav1d_flush dav1d_version dav1d_version_api; do
