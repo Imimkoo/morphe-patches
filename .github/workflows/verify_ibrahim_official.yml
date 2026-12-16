@@ -44,12 +44,11 @@ jobs:
       - name: Download verified Ibrahim LibVLC runtime reference
         uses: actions/download-artifact@v4
         with:
-          name: Ibrahim-Official-YouTube-21.35.448
+          name: Ibrahim-Official-YouTube-21.35.448.mpp
           repository: ${{ github.repository }}
           run-id: 49691715708
           github-token: ${{ github.token }}
           path: reference-runtime
-          archive: true
 
       - name: Verify LibVLC runtime reference digest
         env:
