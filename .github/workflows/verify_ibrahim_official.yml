@@ -173,6 +173,15 @@ jobs:
           cp "$artifact" dist/Ibrahim-Official-YouTube-21.35.448.mpp
           unzip -t dist/Ibrahim-Official-YouTube-21.35.448.mpp >/dev/null
           unzip -l dist/Ibrahim-Official-YouTube-21.35.448.mpp | grep -q "ibrahim-dav1d/lib/arm64-v8a/libdav1dJNI.so"
+          for entry in \
+            "ibrahim-libvlc/lib/arm64-v8a/libvlc.so" \
+            "ibrahim-libvlc/lib/arm64-v8a/libvlcjni.so" \
+            "ibrahim-libvlc/lib/arm64-v8a/libc++_shared.so"; do
+            unzip -l dist/Ibrahim-Official-YouTube-21.35.448.mpp | grep -Fq "$entry" || {
+              echo "Missing Ibrahim Player runtime dependency in MPP: $entry" >&2
+              exit 1
+            }
+          done
 
       - name: Upload MPP
         uses: actions/upload-artifact@v7
