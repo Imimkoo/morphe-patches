@@ -1,4 +1,4 @@
-name: Inspect YouTube 21.35.448 renderer bytecode
+name: Inspect YouTube 21.35.448 native AV1 path
 
 on:
   push:
@@ -30,9 +30,8 @@ jobs:
             | sha256sum --check
           unzip -t target/youtube-21.35.448-stock.apk >/dev/null
           unzip -j target/youtube-21.35.448-stock.apk 'classes*.dex' -d target/dex >/dev/null
-          ls -lh target/dex
 
-      - name: Parse DEX references without decompiling the whole app
+      - name: Parse the stock AV1 renderer and factory ABI
         shell: bash
         run: |
           set -euo pipefail
@@ -40,90 +39,109 @@ jobs:
           python3 - <<'PY'
           from androguard.core.dex import DEX
           from pathlib import Path
-          import json, re, traceback
+          import json, zipfile
 
-          out = []
-          for dex_path in sorted(Path("target/dex").glob("classes*.dex")):
-              print(f"Parsing {dex_path.name} ({dex_path.stat().st_size} bytes)", flush=True)
-              try:
-                  dex = DEX(dex_path.read_bytes())
-                  classes = dex.get_classes()
-                  print(f"  classes={len(classes)}", flush=True)
-                  for cls in classes:
-                      owner = cls.get_name()
-                      interfaces = list(cls.get_interfaces() or [])
-                      class_has_exoplayer = any("ExoPlayer" in x or "Renderer" in x for x in interfaces)
-                      for method in cls.get_methods():
-                          code = method.get_code()
-                          if code is None:
-                              continue
-                          try:
-                              instructions = list(code.get_bc().get_instructions())
-                          except Exception:
-                              continue
-                          outputs = [ins.get_output() for ins in instructions]
-                          for index, ins in enumerate(instructions):
-                              ins_name = ins.get_name()
-                              ins_output = outputs[index]
-                              # Androguard includes the referenced owner, name and descriptor in invoke output.
-                              if "createRenderers" in ins_output or (
-                                  "Renderer;" in ins_output and ins_name.startswith("invoke-")
-                              ):
-                                  item = {
-                                      "dex": dex_path.name,
-                                      "class": owner,
-                                      "interfaces": interfaces,
-                                      "method": method.get_name(),
-                                      "method_descriptor": method.get_descriptor(),
-                                      "instruction_index": index,
-                                      "opcode": ins_name,
-                                      "instruction": ins_output,
-                                      "context": outputs[max(0, index-4):min(len(outputs), index+5)],
-                                      "class_has_exoplayer_interface": class_has_exoplayer,
-                                  }
-                                  out.append(item)
-                  # Also record ExoPlayer implementation types by declared interfaces and parent classes.
-                  for cls in classes:
-                      interfaces = list(cls.get_interfaces() or [])
-                      if any("ExoPlayer" in x for x in interfaces):
-                          out.append({
-                              "dex": dex_path.name,
-                              "type": "class_implements_exoplayer",
-                              "class": cls.get_name(),
-                              "superclass": cls.get_superclassname(),
-                              "interfaces": interfaces,
-                          })
-              except Exception as exc:
-                  out.append({"dex": dex_path.name, "error": repr(exc), "trace": traceback.format_exc()})
-                  print(f"  ERROR {exc!r}", flush=True)
-
-          Path("report/renderer-dex-audit.json").write_text(json.dumps(out, indent=2))
-          with Path("report/renderer-dex-audit.txt").open("w") as f:
-              f.write("YouTube 21.35.448 exact DEX renderer call audit\n")
-              f.write("Stock APK SHA256: c50a1b38130c2ba59e7672a9a9ccaa92d0d7fd49e495219f3d354a48bb5da4c6\n\n")
-              for item in out:
-                  if item.get("type") == "class_implements_exoplayer":
-                      f.write(f"EXOPLAYER CLASS {item['class']} extends {item['superclass']} interfaces={item['interfaces']}\n")
+          wanted = {
+              "Landroidx/media3/decoder/av1/Libdav1dVideoRenderer;",
+              "Landroidx/media3/decoder/av1/Dav1dDecoder;",
+              "Landroidx/media3/decoder/av1/Dav1dLibrary;",
+              "Lanxp;",
+              "Lanxo;",
+              "Ldmo;",
+          }
+          result = []
+          for path in sorted(Path("target/dex").glob("classes*.dex")):
+              dex = DEX(path.read_bytes())
+              for cls in dex.get_classes():
+                  owner = cls.get_name()
+                  if owner not in wanted:
                       continue
-                  if "instruction" in item:
-                      f.write(f"\nDEX={item['dex']}\nCLASS={item['class']}\nMETHOD={item['method']}{item['method_descriptor']}\n")
-                      f.write(f"CALL={item['opcode']} {item['instruction']}\n")
-                      f.write("CONTEXT:\n" + "\n".join("  "+x for x in item['context']) + "\n")
-                  elif "error" in item:
-                      f.write(f"ERROR {item['dex']}: {item['error']}\n{item['trace']}\n")
-              f.write(f"\nTotal matched DEX references: {len(out)}\n")
-          print(Path("report/renderer-dex-audit.txt").read_text())
-          if not any("createRenderers" in x.get("instruction", "") for x in out):
-              raise SystemExit("No literal createRenderers method reference found; inspect Renderer[] calls in JSON.")
+                  item = {
+                      "dex": path.name,
+                      "class": owner,
+                      "superclass": cls.get_superclassname(),
+                      "interfaces": list(cls.get_interfaces() or []),
+                      "methods": [],
+                  }
+                  for method in cls.get_methods():
+                      code = method.get_code()
+                      record = {
+                          "name": method.get_name(),
+                          "descriptor": method.get_descriptor(),
+                          "has_code": code is not None,
+                      }
+                      if code is not None:
+                          insns = list(code.get_bc().get_instructions())
+                          record["instructions"] = [
+                              {"opcode": ins.get_name(), "output": ins.get_output()}
+                              for ins in insns
+                              if (
+                                  "dav1d" in ins.get_output().lower()
+                                  or "renderer" in ins.get_output().lower()
+                                  or "exoplayer" in ins.get_output().lower()
+                                  or "createRenderers" in ins.get_output()
+                              )
+                          ]
+                      item["methods"].append(record)
+                  result.append(item)
+
+          Path("report/av1-class-abi.json").write_text(json.dumps(result, indent=2))
+          with zipfile.ZipFile("target/youtube-21.35.448-stock.apk") as apk:
+              native = [n for n in apk.namelist() if n.startswith("lib/") and n.endswith(".so")]
+              Path("report/native-libraries.txt").write_text("\n".join(native) + "\n")
+              for abi in ("arm64-v8a", "armeabi-v7a"):
+                  for name in (
+                      f"lib/{abi}/libdav1dJNI.so",
+                      f"lib/{abi}/libvlc.so",
+                      f"lib/{abi}/libvlcjni.so",
+                  ):
+                      if name in native:
+                          out = Path("report") / f"{abi}-{Path(name).name}"
+                          out.write_bytes(apk.read(name))
+                          print(f"Extracted {name}: {out.stat().st_size} bytes")
+
+          lines = ["YouTube 21.35.448 native AV1 path audit",
+                   "Stock SHA256: c50a1b38130c2ba59e7672a9a9ccaa92d0d7fd49e495219f3d354a48bb5da4c6",
+                   "", "Native libraries:"]
+          lines.extend(native)
+          for item in result:
+              lines += ["", f"CLASS {item['class']} extends {item['superclass']} interfaces={item['interfaces']}"]
+              for method in item["methods"]:
+                  lines.append(f"  METHOD {method['name']}{method['descriptor']} has_code={method['has_code']}")
+                  for ins in method.get("instructions", []):
+                      lines.append(f"    {ins['opcode']} {ins['output']}")
+          Path("report/av1-class-abi.txt").write_text("\n".join(lines) + "\n")
+          print(Path("report/av1-class-abi.txt").read_text())
           PY
 
-      - name: Upload DEX audit even when parsing fails
+      - name: Inspect bundled native objects
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq binutils
+          {
+            for f in report/arm64-v8a-*.so report/armeabi-v7a-*.so; do
+              [ -f "$f" ] || continue
+              echo "===== $f ====="
+              file "$f"
+              readelf -d "$f" 2>/dev/null | grep NEEDED || true
+              readelf -Ws "$f" 2>/dev/null | grep -Ei 'dav1d|JNI_OnLoad|Java_.*Dav1d' | head -100 || true
+              strings "$f" | grep -Ei 'dav1d|1\.5\.[0-9]|1\.4\.[0-9]|1\.3\.[0-9]' | head -100 || true
+            done
+          } > report/native-symbol-audit.txt
+          cat report/native-symbol-audit.txt
+
+      - name: Upload native AV1 audit
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: YouTube-21.35.448-Renderer-DEX-Audit
+          name: YouTube-21.35.448-Native-AV1-Audit
           path: |
-            report/renderer-dex-audit.txt
-            report/renderer-dex-audit.json
+            report/av1-class-abi.txt
+            report/av1-class-abi.json
+            report/native-libraries.txt
+            report/native-symbol-audit.txt
+            report/*.so
           if-no-files-found: warn
           retention-days: 7
