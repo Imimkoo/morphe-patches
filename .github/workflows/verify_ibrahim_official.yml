@@ -95,30 +95,44 @@ jobs:
           grep -q "#define DAV1D_API_VERSION_MAJOR 7" "$AV1_MODULE_PATH/jni/dav1d/include/dav1d/version.h"
           strings "$LIBVLC_SO" | grep -Fxq "1.5.4"
 
-          # Replace AndroidX's default static-libdav1d link with the exact
-          # libvlc.so already packaged in the patched YouTube APK.
+          # Replace AndroidX's static dav1d link with the exact LibVLC runtime
+          # shipped by Ibrahim Player. Generate the file from explicit lines to avoid
+          # shell/YAML escaping differences in CMake newline sequences.
           python3 - "$AV1_MODULE_PATH/jni/CMakeLists.txt" <<'PY'
           from pathlib import Path
           import sys
+
           p = Path(sys.argv[1])
-          s = p.read_text()
-          s = s.replace(
-              'set(DAV1D_LIB_PATH "${libdav1d_jni_root}/nativelib/${ANDROID_ABI}/libdav1d.a")',
-              'if(NOT DEFINED IBRAHIM_LIBVLC_SO OR NOT EXISTS "${IBRAHIM_LIBVLC_SO}")\n'
-              '    message(FATAL_ERROR "IBRAHIM_LIBVLC_SO must point to Ibrahim Player libvlc.so")\n'
-              'endif()\n'
-              'add_library(ibrahim_libvlc SHARED IMPORTED GLOBAL)\n'
-              'set_target_properties(ibrahim_libvlc PROPERTIES IMPORTED_LOCATION "${IBRAHIM_LIBVLC_SO}")'
-          )
-          s = s.replace('PRIVATE ${DAV1D_LIB_PATH}', 'PRIVATE ibrahim_libvlc')
-          if 'PRIVATE ${DAV1D_LIB_PATH}' in s or 'set(DAV1D_LIB_PATH' in s:
-              raise SystemExit("Could not replace AndroidX static dav1d link")
-          if 'PRIVATE ibrahim_libvlc' not in s:
-              raise SystemExit("CMake does not link the Ibrahim LibVLC shared object")
-          s += '\ntarget_link_options(dav1dJNI PRIVATE "-Wl,--no-undefined")\n'
-          p.write_text(s)
+          lines = [
+              "cmake_minimum_required(VERSION 3.21.0 FATAL_ERROR)",
+              "set(CMAKE_CXX_STANDARD 14)",
+              "project(libdav1dJNI C CXX)",
+              'if(${ANDROID_ABI} MATCHES "armeabi-v7a")',
+              '    add_compile_options("-mfpu=neon")',
+              '    add_compile_options("-marm")',
+              '    add_compile_options("-fPIC")',
+              "endif()",
+              'string(TOLOWER "${CMAKE_BUILD_TYPE}" build_type)',
+              'if(build_type MATCHES "^rel")',
+              '    add_compile_options("-O2")',
+              "endif()",
+              "set(libdav1d_jni_root ${CMAKE_CURRENT_SOURCE_DIR})",
+              'add_subdirectory("${libdav1d_jni_root}/cpu_features" EXCLUDE_FROM_ALL)',
+              'include_directories("${libdav1d_jni_root}/dav1d/include")',
+              'if(NOT DEFINED IBRAHIM_LIBVLC_SO OR NOT EXISTS "${IBRAHIM_LIBVLC_SO}")',
+              '    message(FATAL_ERROR "IBRAHIM_LIBVLC_SO must point to Ibrahim Player libvlc.so")',
+              "endif()",
+              "add_library(ibrahim_libvlc SHARED IMPORTED GLOBAL)",
+              'set_target_properties(ibrahim_libvlc PROPERTIES IMPORTED_LOCATION "${IBRAHIM_LIBVLC_SO}")',
+              "add_library(dav1dJNI SHARED dav1d_jni.cc cpu_info.cc cpu_info.h)",
+              "find_library(android_log_lib log)",
+              "target_link_libraries(dav1dJNI PRIVATE android PRIVATE cpu_features PRIVATE ibrahim_libvlc PRIVATE ${android_log_lib})",
+              'target_link_options(dav1dJNI PRIVATE "-Wl,--no-undefined")',
+          ]
+          p.write_text(chr(10).join(lines) + chr(10))
           PY
 
+          nl -ba "$AV1_MODULE_PATH/jni/CMakeLists.txt"
           cmake -G Ninja -S "$AV1_MODULE_PATH/jni" -B "$RUNNER_TEMP/dav1d-jni-arm64" -DCMAKE_TOOLCHAIN_FILE="$NDK_PATH/build/cmake/android.toolchain.cmake" -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-26 -DANDROID_STL=c++_static -DIBRAHIM_LIBVLC_SO="$LIBVLC_SO" -DCMAKE_BUILD_TYPE=Release -DCMAKE_MAKE_PROGRAM="$(command -v ninja)"
           cmake --build "$RUNNER_TEMP/dav1d-jni-arm64" --target dav1dJNI --parallel 2
           JNI_SO="$RUNNER_TEMP/dav1d-jni-arm64/libdav1dJNI.so"
