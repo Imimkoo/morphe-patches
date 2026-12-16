@@ -13,7 +13,7 @@ import app.morphe.util.inputStreamFromBundledResource
 
 private const val BUNDLE = "ibrahim-libvlc"
 private const val ABI = "arm64-v8a"
-private val LIBRARIES = listOf("libvlc.so", "libvlcjni.so", "libc++_shared.so")
+private val LIBRARIES = listOf("libvlc.so", "libc++_shared.so")
 
 /**
  * Copies Ibrahim Player's exact VideoLAN ARM64 runtime into the patched YouTube APK.
