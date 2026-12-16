@@ -162,10 +162,11 @@ public class DisableVideoCodecsPatch {
         } catch (ReflectiveOperationException | LinkageError error) {
             Logger.printDebug(() -> "Ibrahim dav1d JNI unavailable: " + error.getClass().getSimpleName());
         }
-        Logger.printDebug(() -> available
+        final boolean decoderAvailable = available;
+        Logger.printDebug(() -> decoderAvailable
                 ? "Ibrahim VideoLAN-linked dav1d JNI is available"
                 : "Ibrahim dav1d JNI unavailable; AV1 disabled and VP9 fallback selected");
-        return available;
+        return decoderAvailable;
     }
 
     private static VideoCodec resolveVideoCodec() {
