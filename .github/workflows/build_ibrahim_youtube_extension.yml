@@ -38,12 +38,15 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
 
-      - name: Inspect resolved LibVLC dependency
+      - name: Verify the YouTube extension does not package duplicate decoder classes
         shell: bash
         run: |
           set -euo pipefail
-          ./gradlew :extensions:youtube:dependencies --configuration releaseRuntimeClasspath --no-daemon | tee libvlc-dependency-report.txt
-          grep -i 'libvlc-all' libvlc-dependency-report.txt
+          ./gradlew :extensions:youtube:dependencies --configuration releaseRuntimeClasspath --no-daemon | tee extension-dependency-report.txt
+          if grep -Eiq 'org\\.videolan\\.android:libvlc-all' extension-dependency-report.txt; then
+            echo "LibVLC Java wrappers must not be bundled; only the pinned native runtime is supplied by the MPP resources." >&2
+            exit 1
+          fi
 
       - name: Assemble release extension
         run: ./gradlew :extensions:youtube:assembleRelease --no-daemon
@@ -87,5 +90,5 @@ jobs:
             audit/Ibrahim-YouTube-Extension-LibVLC.apk
             audit/apk-entries.txt
             audit/apk-inspection.txt
-            libvlc-dependency-report.txt
+            extension-dependency-report.txt
           if-no-files-found: warn
