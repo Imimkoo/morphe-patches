@@ -124,72 +124,50 @@ private fun installIbrahimDav1dRenderer() {
     val bridgeDescriptor =
         "Lapp/morphe/extension/youtube/patches/IbrahimDav1dRendererFactory;"
 
-    // Hook the factory implementation at its return point, not only the ExoPlayerImpl
-    // constructor call. YouTube 21.35.448 can route renderer creation through a wrapper,
-    // so searching one constructor for a single hard-coded five-argument call is brittle.
-    val fingerprints = listOf(
-        Fingerprint(
-            name = "createRenderers",
-            returnType = rendererArrayDescriptor,
-        ),
-        Fingerprint(
-            returnType = rendererArrayDescriptor,
-            custom = { method, _ ->
-                method.parameterTypes.firstOrNull() == "Landroid/os/Handler;"
-            },
-        ),
-        // Last-resort ABI-safe scan: a method returning Media3 Renderer[] is itself
-        // a valid boundary. The injected Java bridge verifies the component type before
-        // changing the array and returns the original array if the host ABI differs.
-        Fingerprint(returnType = rendererArrayDescriptor),
-    )
+    // Media3 creates renderers before constructing ExoPlayerImpl, then passes the
+    // resulting Renderer[] into the implementation constructor. Hook that real
+    // constructor argument rather than searching the constructor body for the
+    // earlier RenderersFactory.createRenderers() call.
+    val constructorMethods = ExoPlayerImplConstructorFingerprint.matchAll()
+        .map { it.method }
+        .distinctBy { method ->
+            method.definingClass + "->" + method.name +
+                method.parameterTypes.joinToString(prefix = "(", postfix = ")")
+        }
 
-    var hookMethods = emptyList<MutableMethod>()
-    for (fingerprint in fingerprints) {
-        val candidates = fingerprint.matchAllOrNull()
-            .orEmpty()
-            .map { it.method }
-            .distinctBy { it.definingClass + "->" + it.name + it.parameterTypes.joinToString() }
-            .filter { method ->
-                val instructions = method.implementation?.instructions ?: return@filter false
-                instructions.any { it.opcode == Opcode.RETURN_OBJECT }
+    var injectedMethods = 0
+    constructorMethods.forEach { method ->
+        var parameterRegister = 1 // p0 is 'this' in an instance constructor.
+        val rendererRegisters = mutableListOf<Int>()
+
+        method.parameterTypes.forEach { parameterType ->
+            val descriptor = parameterType.toString()
+            if (descriptor == rendererArrayDescriptor) {
+                rendererRegisters += parameterRegister
             }
-        if (candidates.isNotEmpty()) {
-            hookMethods = candidates
-            break
+            parameterRegister += if (descriptor == "J" || descriptor == "D") 2 else 1
+        }
+
+        if (rendererRegisters.isNotEmpty()) {
+            val instructions = buildString {
+                rendererRegisters.forEach { register ->
+                    appendLine("invoke-static { p$register }, $bridgeDescriptor->inject(Ljava/lang/Object;)Ljava/lang/Object;")
+                    appendLine("move-result-object p$register")
+                    appendLine("check-cast p$register, $rendererArrayDescriptor")
+                }
+            }
+            method.addInstructions(0, instructions)
+            injectedMethods++
         }
     }
 
-    check(hookMethods.isNotEmpty()) {
-        "Could not find a Media3 Renderer[] factory implementation in YouTube 21.35.448. " +
-            "Refusing to package dav1d as if it were connected to playback."
-    }
-
-    var insertedReturnCount = 0
-    hookMethods.forEach { method ->
-        val returnSites = method.implementation!!.instructions
-            .mapIndexedNotNull { index, instruction ->
-                if (instruction.opcode == Opcode.RETURN_OBJECT) index else null
-            }
-            .sortedDescending()
-
-        returnSites.forEach { returnIndex ->
-            val resultRegister =
-                method.getInstruction<OneRegisterInstruction>(returnIndex).registerA
-            method.addInstructions(
-                returnIndex,
-                """
-                    invoke-static/range { v$resultRegister .. v$resultRegister }, $bridgeDescriptor->inject(Ljava/lang/Object;)Ljava/lang/Object;
-                    move-result-object v$resultRegister
-                    check-cast v$resultRegister, $rendererArrayDescriptor
-                """
-            )
-            insertedReturnCount++
+    check(injectedMethods > 0) {
+        val signatures = constructorMethods.joinToString(separator = "; ") { method ->
+            method.definingClass + "->" + method.name +
+                method.parameterTypes.joinToString(prefix = "(", postfix = ")")
         }
-    }
-
-    check(insertedReturnCount > 0) {
-        "Found Media3 Renderer[] methods but no return sites to hook in YouTube 21.35.448."
+        "Could not find the Media3 Renderer[] constructor parameter in YouTube 21.35.448. " +
+            "The dav1d renderer was not injected. ExoPlayerImpl constructors found: $signatures"
     }
 }
 
