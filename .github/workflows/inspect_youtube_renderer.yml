@@ -50,6 +50,12 @@ jobs:
               "Lanxo;",
               "Ldmo;",
               "Ldlv;",
+              "Ldnx;",
+              "Ldns;",
+              "Ldnm;",
+              "Ldls;",
+              "Lanxo;",
+              "Lanxp;",
           }
           result = []
           for path in sorted(Path("target/dex").glob("classes*.dex")):
@@ -78,7 +84,7 @@ jobs:
                               {"opcode": ins.get_name(), "output": ins.get_output()}
                               for ins in insns
                               if (
-                                  owner in {"Ldmo;", "Ldlv;"}
+                                  owner in {"Ldmo;", "Ldlv;", "Ldnx;", "Ldns;", "Ldnm;", "Ldls;", "Lanxo;", "Lanxp;"}
                                   or "dav1d" in ins.get_output().lower()
                                   or "renderer" in ins.get_output().lower()
                                   or "exoplayer" in ins.get_output().lower()
@@ -111,11 +117,11 @@ jobs:
                       if ("androidx/media3/exoplayer/Renderer" in desc
                               or "RenderersFactory" in desc
                               or method.get_name() == "createRenderers"
-                              or owner in {"Ldmo;", "Ldlv;"}):
+                              or owner in {"Ldmo;", "Ldlv;", "Ldnx;", "Ldns;", "Ldnm;", "Ldls;", "Lanxo;", "Lanxp;"}):
                           item = {"name": method.get_name(), "descriptor": desc}
                           code = method.get_code()
                           if code is not None and (
-                                  owner in {"Ldmo;", "Ldlv;"}
+                                  owner in {"Ldmo;", "Ldlv;", "Ldnx;", "Ldns;", "Ldnm;", "Ldls;", "Lanxo;", "Lanxp;"}
                                   or method.get_name() == "createRenderers"):
                               item["instructions"] = [
                                   {"opcode": ins.get_name(), "output": ins.get_output()}
