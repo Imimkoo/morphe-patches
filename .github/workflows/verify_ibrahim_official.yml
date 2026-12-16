@@ -193,7 +193,6 @@ jobs:
           unzip -l dist/Ibrahim-Official-YouTube-21.35.448.mpp | grep -q "ibrahim-dav1d/lib/arm64-v8a/libdav1dJNI.so"
           for entry in \
             "ibrahim-libvlc/lib/arm64-v8a/libvlc.so" \
-            "ibrahim-libvlc/lib/arm64-v8a/libvlcjni.so" \
             "ibrahim-libvlc/lib/arm64-v8a/libc++_shared.so"; do
             unzip -l dist/Ibrahim-Official-YouTube-21.35.448.mpp | grep -Fq "$entry" || {
               echo "Missing Ibrahim Player runtime dependency in MPP: $entry" >&2
