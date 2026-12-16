@@ -49,6 +49,7 @@ jobs:
               "Lanxp;",
               "Lanxo;",
               "Ldmo;",
+              "Ldlv;",
           }
           result = []
           for path in sorted(Path("target/dex").glob("classes*.dex")):
@@ -77,7 +78,8 @@ jobs:
                               {"opcode": ins.get_name(), "output": ins.get_output()}
                               for ins in insns
                               if (
-                                  "dav1d" in ins.get_output().lower()
+                                  owner in {"Ldmo;", "Ldlv;"}
+                                  or "dav1d" in ins.get_output().lower()
                                   or "renderer" in ins.get_output().lower()
                                   or "exoplayer" in ins.get_output().lower()
                                   or "createRenderers" in ins.get_output()
@@ -87,6 +89,43 @@ jobs:
                   result.append(item)
 
           Path("report/av1-class-abi.json").write_text(json.dumps(result, indent=2))
+          renderer_index = []
+          for path in sorted(Path("target/dex").glob("classes*.dex")):
+              dex = DEX(path.read_bytes())
+              for cls in dex.get_classes():
+                  owner = cls.get_name()
+                  entry = {
+                      "dex": path.name,
+                      "class": owner,
+                      "superclass": cls.get_superclassname(),
+                      "interfaces": list(cls.get_interfaces() or []),
+                      "fields": [],
+                      "methods": [],
+                  }
+                  for field in cls.get_fields():
+                      desc = field.get_descriptor()
+                      if "androidx/media3/exoplayer/Renderer" in desc or "RenderersFactory" in desc:
+                          entry["fields"].append({"name": field.get_name(), "descriptor": desc})
+                  for method in cls.get_methods():
+                      desc = method.get_descriptor()
+                      if ("androidx/media3/exoplayer/Renderer" in desc
+                              or "RenderersFactory" in desc
+                              or method.get_name() == "createRenderers"
+                              or owner in {"Ldmo;", "Ldlv;"}):
+                          item = {"name": method.get_name(), "descriptor": desc}
+                          code = method.get_code()
+                          if code is not None and (
+                                  owner in {"Ldmo;", "Ldlv;"}
+                                  or method.get_name() == "createRenderers"):
+                              item["instructions"] = [
+                                  {"opcode": ins.get_name(), "output": ins.get_output()}
+                                  for ins in code.get_bc().get_instructions()
+                              ]
+                          entry["methods"].append(item)
+                  if entry["fields"] or entry["methods"]:
+                      renderer_index.append(entry)
+          Path("report/renderer-index.json").write_text(json.dumps(renderer_index, indent=2))
+
           with zipfile.ZipFile("target/youtube-21.35.448-stock.apk") as apk:
               native = [n for n in apk.namelist() if n.startswith("lib/") and n.endswith(".so")]
               Path("report/native-libraries.txt").write_text("\n".join(native) + "\n")
@@ -109,6 +148,15 @@ jobs:
               lines += ["", f"CLASS {item['class']} extends {item['superclass']} interfaces={item['interfaces']}"]
               for method in item["methods"]:
                   lines.append(f"  METHOD {method['name']}{method['descriptor']} has_code={method['has_code']}")
+                  for ins in method.get("instructions", []):
+                      lines.append(f"    {ins['opcode']} {ins['output']}")
+          lines += ["", "==== GLOBAL RENDERER ABI INDEX ===="]
+          for item in renderer_index:
+              lines += ["", f"CLASS {item['class']} extends {item['superclass']} interfaces={item['interfaces']}"]
+              for field in item["fields"]:
+                  lines.append(f"  FIELD {field['name']}:{field['descriptor']}")
+              for method in item["methods"]:
+                  lines.append(f"  METHOD {method['name']}{method['descriptor']}")
                   for ins in method.get("instructions", []):
                       lines.append(f"    {ins['opcode']} {ins['output']}")
           Path("report/av1-class-abi.txt").write_text("\n".join(lines) + "\n")
@@ -141,6 +189,7 @@ jobs:
           path: |
             report/av1-class-abi.txt
             report/av1-class-abi.json
+            report/renderer-index.json
             report/native-libraries.txt
             report/native-symbol-audit.txt
             report/*.so
