@@ -19,7 +19,6 @@ dependencies {
     // These are compile-only APIs; the patch replaces the host dav1dJNI native library.
     compileOnly("androidx.media3:media3-common:1.11.0")
     compileOnly("androidx.media3:media3-decoder:1.11.0")
-    compileOnly("androidx.media3:media3-decoder-av1:1.11.0")
     compileOnly("androidx.media3:media3-exoplayer:1.11.0")
     // A program dependency, so R8 removes the annotations from the extension.
     implementation(libs.annotation)
