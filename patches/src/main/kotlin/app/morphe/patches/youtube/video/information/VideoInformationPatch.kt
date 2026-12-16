@@ -55,6 +55,9 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ThreeRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -109,30 +112,61 @@ private var setPlaybackRateMethodIndex = -1
 private lateinit var playerStatusMethodRef : WeakReference<MutableMethod>
 
 /**
- * Force Media3's built-in optional-renderer path to prefer its dav1d extension.
- * In Media3 1.11.0 EXTENSION_RENDERER_MODE_PREFER is 2; p2 is the mode argument
- * of DefaultRenderersFactory.buildVideoRenderers(Context, int, ...).
+ * Insert the embedded VideoLAN dav1d renderer into the actual ExoPlayer renderer
+ * array. This hooks the RenderersFactory.createRenderers() result in ExoPlayerImpl,
+ * so it does not depend on DefaultRenderersFactory being present or unobfuscated.
+ *
+ * The helper intentionally accepts/returns Object. It reflectively checks the host
+ * Media3 ABI and returns the original array unchanged when the bundled renderer
+ * cannot be loaded, preventing an optional decoder mismatch from crashing YouTube.
  */
 private fun installIbrahimDav1dRenderer() {
-    // YouTube 21.35.448 does not ship the unobfuscated Media3
-    // DefaultRenderersFactory descriptor. The player classes are obfuscated/host-owned,
-    // so attempting mutableClassDefBy() here aborts the entire patch chain before any
-    // extension can be applied. Keep this integration optional until a verified host
-    // renderer factory fingerprint is available; never fail unrelated patches because
-    // the optional Media3 factory is absent.
-    val factory = runCatching {
-        mutableClassDefBy("Landroidx/media3/exoplayer/DefaultRenderersFactory;")
-    }.getOrNull() ?: return
+    val rendererArrayDescriptor = "[Landroidx/media3/exoplayer/Renderer;"
+    val bridgeDescriptor =
+        "Lapp/morphe/extension/youtube/patches/IbrahimDav1dRendererFactory;"
 
-    val buildVideoRenderers = factory.methods.firstOrNull { method ->
-        method.parameterTypes.size == 8 && method.implementation?.instructions?.any {
-            it.toString().contains("Libdav1dVideoRenderer")
-        } == true
-    } ?: factory.methods.firstOrNull {
-        it.name == "buildVideoRenderers" && it.parameterTypes.size == 8
-    } ?: return
+    val hookSites = mutableListOf<Pair<MutableMethod, Int>>()
+    ExoPlayerImplConstructorFingerprint.matchAll().forEach { match ->
+        val method = match.method
+        val instructions = method.implementation?.instructions ?: return@forEach
+        instructions.forEachIndexed { index, instruction ->
+            val target = (instruction as? ReferenceInstruction)?.reference as? MethodReference
+                ?: return@forEachIndexed
 
-    buildVideoRenderers.addInstruction(0, "const/4 p2, 0x2")
+            // RenderersFactory.createRenderers has a Renderer[] return and begins
+            // with the event Handler. Match the ABI rather than a possibly renamed factory class.
+            if (target.returnType != rendererArrayDescriptor ||
+                target.parameterTypes.size != 5 ||
+                target.parameterTypes.firstOrNull() != "Landroid/os/Handler;"
+            ) {
+                return@forEachIndexed
+            }
+
+            if (instructions.getOrNull(index + 1)?.opcode == Opcode.MOVE_RESULT_OBJECT) {
+                hookSites += method to index
+            }
+        }
+    }
+
+    check(hookSites.isNotEmpty()) {
+        "Could not find ExoPlayer RenderersFactory.createRenderers() in YouTube 21.35.448. " +
+            "Refusing to package dav1d as if it were connected to playback."
+    }
+
+    // Insert from the end of each method so earlier instruction indexes remain valid.
+    hookSites.groupBy { it.first }.forEach { (method, sites) ->
+        sites.map { it.second }.distinct().sortedDescending().forEach { callIndex ->
+            val resultRegister = method.getInstruction<OneRegisterInstruction>(callIndex + 1).registerA
+            method.addInstructions(
+                callIndex + 2,
+                """
+                    invoke-static/range { v$resultRegister .. v$resultRegister }, $bridgeDescriptor->inject(Ljava/lang/Object;)Ljava/lang/Object;
+                    move-result-object v$resultRegister
+                    check-cast v$resultRegister, $rendererArrayDescriptor
+                """
+            )
+        }
+    }
 }
 
 val videoInformationPatch = patch(
