@@ -71,14 +71,64 @@ jobs:
           command -v cmake
           git clone --depth 1 https://github.com/google/cpu_features.git "$AV1_MODULE_PATH/jni/cpu_features"
           git clone --depth 1 --branch 1.5.4 https://code.videolan.org/videolan/dav1d.git "$AV1_MODULE_PATH/jni/dav1d"
-          chmod +x "$AV1_MODULE_PATH/jni/build_dav1d.sh"
-          "$AV1_MODULE_PATH/jni/build_dav1d.sh" "$AV1_MODULE_PATH" "$NDK_PATH" "linux-x86_64"
-          cmake -G Ninja -S "$AV1_MODULE_PATH/jni" -B "$RUNNER_TEMP/dav1d-jni-arm64" -DCMAKE_TOOLCHAIN_FILE="$NDK_PATH/build/cmake/android.toolchain.cmake" -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-26 -DANDROID_STL=c++_static -DCMAKE_BUILD_TYPE=Release -DCMAKE_MAKE_PROGRAM="$(command -v ninja)"
+
+          # Ibrahim Player ships libvlc-all 3.7.8. Its ARM64 libvlc.so contains
+          # the exported VideoLAN dav1d 1.5.4 API (API major 7). Link Media3's
+          # JNI adapter to those exact symbols instead of building a second
+          # private copy of dav1d into libdav1dJNI.so.
+          LIBVLC_AAR="$RUNNER_TEMP/libvlc-all-3.7.8.aar"
+          LIBVLC_SO="$RUNNER_TEMP/libvlc-arm64/libvlc.so"
+          curl --fail --location --retry 3 \
+            https://repo.maven.apache.org/maven2/org/videolan/android/libvlc-all/3.7.8/libvlc-all-3.7.8.aar \
+            --output "$LIBVLC_AAR"
+          echo "ee3392ee90b8dc36bee683191aed1c77a250e8329b8688630d05f8f9486ed726  $LIBVLC_AAR" | sha256sum --check
+          mkdir -p "$(dirname "$LIBVLC_SO")"
+          unzip -p "$LIBVLC_AAR" jni/arm64-v8a/libvlc.so > "$LIBVLC_SO"
+          test -s "$LIBVLC_SO"
+          "$NDK_PATH/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-nm" -D --defined-only "$LIBVLC_SO" > "$RUNNER_TEMP/libvlc-dav1d-exports.txt"
+          for symbol in dav1d_default_settings dav1d_open dav1d_close dav1d_data_wrap dav1d_send_data dav1d_get_picture dav1d_picture_unref dav1d_flush dav1d_version dav1d_version_api; do
+            grep -Eq "[[:space:]][TW][[:space:]]+$symbol$" "$RUNNER_TEMP/libvlc-dav1d-exports.txt" || {
+              echo "The Ibrahim Player libvlc.so does not export required dav1d API symbol: $symbol" >&2
+              exit 1
+            }
+          done
+          grep -q "#define DAV1D_API_VERSION_MAJOR 7" "$AV1_MODULE_PATH/jni/dav1d/include/dav1d/version.h"
+          strings "$LIBVLC_SO" | grep -Fxq "1.5.4"
+
+          # Replace AndroidX's default static-libdav1d link with the exact
+          # libvlc.so already packaged in the patched YouTube APK.
+          python3 - "$AV1_MODULE_PATH/jni/CMakeLists.txt" <<'PY'
+          from pathlib import Path
+          import sys
+          p = Path(sys.argv[1])
+          s = p.read_text()
+          s = s.replace(
+              'set(DAV1D_LIB_PATH "${libdav1d_jni_root}/nativelib/${ANDROID_ABI}/libdav1d.a")',
+              'if(NOT DEFINED IBRAHIM_LIBVLC_SO OR NOT EXISTS "${IBRAHIM_LIBVLC_SO}")\\n'
+              '    message(FATAL_ERROR "IBRAHIM_LIBVLC_SO must point to Ibrahim Player libvlc.so")\\n'
+              'endif()\\n'
+              'add_library(ibrahim_libvlc SHARED IMPORTED GLOBAL)\\n'
+              'set_target_properties(ibrahim_libvlc PROPERTIES IMPORTED_LOCATION "${IBRAHIM_LIBVLC_SO}")'
+          )
+          s = s.replace('PRIVATE ${DAV1D_LIB_PATH}', 'PRIVATE ibrahim_libvlc')
+          if 'PRIVATE ${DAV1D_LIB_PATH}' in s or 'set(DAV1D_LIB_PATH' in s:
+              raise SystemExit("Could not replace AndroidX static dav1d link")
+          if 'PRIVATE ibrahim_libvlc' not in s:
+              raise SystemExit("CMake does not link the Ibrahim LibVLC shared object")
+          s += '\\ntarget_link_options(dav1dJNI PRIVATE "-Wl,--no-undefined")\\n'
+          p.write_text(s)
+          PY
+
+          cmake -G Ninja -S "$AV1_MODULE_PATH/jni" -B "$RUNNER_TEMP/dav1d-jni-arm64" -DCMAKE_TOOLCHAIN_FILE="$NDK_PATH/build/cmake/android.toolchain.cmake" -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-26 -DANDROID_STL=c++_static -DIBRAHIM_LIBVLC_SO="$LIBVLC_SO" -DCMAKE_BUILD_TYPE=Release -DCMAKE_MAKE_PROGRAM="$(command -v ninja)"
           cmake --build "$RUNNER_TEMP/dav1d-jni-arm64" --target dav1dJNI --parallel 2
           JNI_SO="$RUNNER_TEMP/dav1d-jni-arm64/libdav1dJNI.so"
           test -s "$JNI_SO"
           "$NDK_PATH/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf" -h "$JNI_SO" | grep -q "AArch64"
           "$NDK_PATH/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf" -d "$JNI_SO" | tee "$RUNNER_TEMP/dav1d-needed.txt"
+          grep -q "libvlc.so" "$RUNNER_TEMP/dav1d-needed.txt" || {
+            echo "libdav1dJNI.so is not dynamically linked to Ibrahim Player's libvlc.so" >&2
+            exit 1
+          }
           if grep -q "libc++_shared.so" "$RUNNER_TEMP/dav1d-needed.txt"; then
             echo "Unexpected shared C++ runtime dependency; refusing to package a conflicting runtime." >&2
             exit 1
