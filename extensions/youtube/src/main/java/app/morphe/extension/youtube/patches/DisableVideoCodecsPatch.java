@@ -10,8 +10,6 @@
 
 package app.morphe.extension.youtube.patches;
 
-import android.media.MediaCodecInfo;
-import android.media.MediaCodecList;
 import android.os.Build;
 import android.view.Display;
 
@@ -152,85 +150,14 @@ public class DisableVideoCodecsPatch {
     }
 
     private static boolean hasAv1Decoder() {
-        // Prefer Ibrahim Player's app-bundled VideoLAN dav1d. The target phone may have no
-        // AV1 MediaCodec decoder at all; that must not force YouTube to discard AV1 streams.
-        if (IbrahimDav1dRendererFactory.isAvailable()) {
-            Logger.printDebug(() -> "Using Ibrahim bundled VideoLAN dav1d as the AV1 decoder");
-            return true;
-        }
-
-        // AV1 decoder capability reporting in Android MediaCodec starts at Android 10.
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-            return false;
-        }
-
-        try {
-            for (MediaCodecInfo info : new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()) {
-                if (info.isEncoder() || info.isAlias()) {
-                    continue;
-                }
-                for (String type : info.getSupportedTypes()) {
-                    if (!MIMETYPE_VIDEO_AV1.equalsIgnoreCase(type)) {
-                        continue;
-                    }
-                    try {
-                        info.getCapabilitiesForType(type);
-                    } catch (Exception unsupported) {
-                        continue;
-                    }
-
-                    final String kind = info.isHardwareAccelerated()
-                            ? "hardware"
-                            : info.isSoftwareOnly() ? "software" : "unclassified";
-                    Logger.printDebug(() -> "Found AV1 decoder (" + kind + "): " + info.getName());
-                    return true;
-                }
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "hasAv1Decoder failure", ex);
-        }
-
-        Logger.printDebug(() -> "No usable AV1 decoder found");
-        return false;
-    }
-
-    /**
-     * Prioritize Android's dav1d AV1 software decoder. Other codec order is preserved,
-     * so this affects only AV1 decoder selection in ExoPlayer.
-     */
-    public static MediaCodecInfo[] preferDav1dAv1Decoder(MediaCodecInfo[] codecInfos) {
-        if (codecInfos == null || codecInfos.length < 2 || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-            return codecInfos;
-        }
-
-        java.util.ArrayList<MediaCodecInfo> preferred = new java.util.ArrayList<>();
-        java.util.ArrayList<MediaCodecInfo> remaining = new java.util.ArrayList<>();
-
-        for (MediaCodecInfo info : codecInfos) {
-            boolean dav1dAv1 = false;
-            try {
-                if (!info.isEncoder() && !info.isAlias() && info.isSoftwareOnly()
-                        && info.getName().toLowerCase(java.util.Locale.ROOT).contains("dav1d")) {
-                    for (String type : info.getSupportedTypes()) {
-                        if (MIMETYPE_VIDEO_AV1.equalsIgnoreCase(type)) {
-                            info.getCapabilitiesForType(type);
-                            dav1dAv1 = true;
-                            break;
-                        }
-                    }
-                }
-            } catch (Exception ignored) {
-                dav1dAv1 = false;
-            }
-
-            if (dav1dAv1) preferred.add(info);
-            else remaining.add(info);
-        }
-
-        if (preferred.isEmpty()) return codecInfos;
-        preferred.addAll(remaining);
-        Logger.printDebug(() -> "Prioritizing Android dav1d AV1 decoder: " + preferred.get(0).getName());
-        return preferred.toArray(new MediaCodecInfo[0]);
+        // Only Ibrahim Player's bundled VideoLAN dav1d counts as an AV1 decoder.
+        // Ignore Android MediaCodec entirely: the phone's AV1 implementations are
+        // deliberately excluded from YouTube's AV1 selection policy.
+        boolean available = IbrahimDav1dRendererFactory.isAvailable();
+        Logger.printDebug(() -> available
+                ? "Ibrahim bundled VideoLAN dav1d is the only accepted AV1 decoder"
+                : "Ibrahim bundled dav1d unavailable; AV1 disabled and VP9 fallback selected");
+        return available;
     }
 
     private static VideoCodec resolveVideoCodec() {
