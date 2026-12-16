@@ -1,0 +1,80 @@
+name: Inspect YouTube 21.35.448 renderer bytecode
+
+on:
+  push:
+    branches:
+      - ibrahim/inspect-yt-21.35.448-renderer
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ibrahim/inspect-yt-21.35.448-renderer
+          persist-credentials: false
+
+      - name: Download stock YouTube 21.35.448
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p target report
+          curl --fail --location --retry 4 --retry-delay 3 \
+            "https://archive.org/download/jhc-apks/apks/com.google.android.youtube/com.google.android.youtube-21.35.448-all.apk" \
+            -o target/youtube-21.35.448-stock.apk
+          echo "c50a1b38130c2ba59e7672a9a9ccaa92d0d7fd49e495219f3d354a48bb5da4c6  target/youtube-21.35.448-stock.apk" \
+            | sha256sum --check
+          unzip -t target/youtube-21.35.448-stock.apk >/dev/null
+
+      - name: Decompile target DEX with JADX
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 \
+            "https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip" \
+            -o /tmp/jadx.zip
+          unzip -q /tmp/jadx.zip -d /tmp/jadx
+          chmod +x /tmp/jadx/bin/jadx
+          /tmp/jadx/bin/jadx --no-res --threads-count 4 \
+            -d report/decompiled target/youtube-21.35.448-stock.apk \
+            > report/jadx.log 2>&1
+          {
+            echo "## APK identity"
+            sha256sum target/youtube-21.35.448-stock.apk
+            echo
+            echo "## ExoPlayer implementation classes"
+            find report/decompiled -type f \
+              \( -iname '*ExoPlayerImpl*.java' -o -iname '*RenderersFactory*.java' -o -iname '*Renderer*.java' \) \
+              | grep -E 'androidx/media3|com/google/android/exoplayer2' | head -120 || true
+            echo
+            echo "## All createRenderers call-sites"
+            grep -R -n -E 'createRenderers\(' report/decompiled \
+              --include='*.java' | head -200 || true
+            echo
+            echo "## All Renderer[] array references"
+            grep -R -n -E 'Renderer\[\]|\[Landroidx/media3/exoplayer/Renderer;' \
+              report/decompiled --include='*.java' | head -250 || true
+            echo
+            echo "## ExoPlayerImpl renderer construction context"
+            while IFS= read -r f; do
+              echo "--- $f"
+              grep -n -C 8 -E 'createRenderers\(|renderersFactory|Renderer\[\]' "$f" | head -240 || true
+            done < <(find report/decompiled -type f -name 'ExoPlayerImpl.java')
+            echo
+            echo "## JADX diagnostics"
+            tail -80 report/jadx.log
+          } > report/renderer-hook-audit.txt
+          cat report/renderer-hook-audit.txt
+
+      - name: Upload target bytecode audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: YouTube-21.35.448-Renderer-Bytecode-Audit
+          path: |
+            report/renderer-hook-audit.txt
+            report/jadx.log
+          retention-days: 7
