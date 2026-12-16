@@ -18,7 +18,7 @@
 #include <libavutil/rational.h>
 #include <libswscale/swscale.h>
 
-#define TAG "IbrahimFFmpegDav1d" /* Bound to Ibrahim Player MPV Build 85 FFmpeg ABI. */
+#define TAG "IbrahimFFmpegDav1d" /* build retry 2: use the GitHub release-asset API for the pinned Build 85 APK. */ /* Bound to Ibrahim Player MPV Build 85 FFmpeg ABI. */
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, TAG, __VA_ARGS__)
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, TAG, __VA_ARGS__)
 
