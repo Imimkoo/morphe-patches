@@ -1,8 +1,8 @@
 /*
  * Ibrahim embedded VideoLAN runtime resource packaging.
  *
- * The LibVLC engine is bundled by Ibrahim Player. These ARM64 libraries are copied
- * into the target APK by the patcher; they are not loaded from Android MediaCodec.
+ * The VideoLAN runtime is bundled by Ibrahim Player. Its ARM64 shared libraries are copied
+ * into the target APK and used by YouTube's existing Media3 dav1d JNI adapter.
  */
 
 package app.morphe.patches.youtube.video.information
@@ -18,8 +18,8 @@ private val LIBRARIES = listOf("libvlc.so", "libvlcjni.so", "libc++_shared.so")
 /**
  * Copies Ibrahim Player's exact VideoLAN ARM64 runtime into the patched YouTube APK.
  *
- * This only packages the engine. Playback is not considered switched to LibVLC until
- * a separate player bridge initializes it and reports an active VideoLAN dav1d decode.
+ * Packages the native runtime required by the replacement dav1dJNI adapter.
+ * YouTube's existing Media3 Libdav1dVideoRenderer and Dav1dDecoder remain in use.
  */
 internal fun copyIbrahimLibVlcResources(): Boolean {
     val appAbis = listApkEntries("lib/").mapNotNullTo(mutableSetOf()) { path ->
@@ -44,8 +44,8 @@ internal fun copyIbrahimLibVlcResources(): Boolean {
 
 
 /**
- * Copies the Media3 dav1d JNI runtime into the host YouTube APK.
- * The Java renderer uses this library directly; it does not call Android MediaCodec for AV1.
+ * Replaces YouTube's stock Media3 dav1dJNI library with the Ibrahim-linked JNI adapter.
+ * The existing YouTube Libdav1dVideoRenderer loads this library through Dav1dLibrary.
  */
 internal fun copyIbrahimDav1dResources(): Boolean {
     val appAbis = listApkEntries("lib/").mapNotNullTo(mutableSetOf()) { path ->
