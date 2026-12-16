@@ -144,15 +144,22 @@ public class DisableVideoCodecsPatch {
     }
 
     /**
-     * @return DEFAULT when Android exposes a usable AV1 decoder, including software decoders.
-     *         VP9 is used only when no AV1 decoder is registered.
+     * @return DEFAULT when Ibrahim's bundled dav1d bridge is available, or Android exposes
+     *         a usable AV1 MediaCodec decoder. VP9 is only the fallback when neither path exists.
      */
     public static VideoCodec getDefaultVideoCodec() {
         return hasAv1Decoder() ? VideoCodec.DEFAULT : VideoCodec.VP9;
     }
 
     private static boolean hasAv1Decoder() {
-        // AV1 decoder capability reporting is supported from Android 10 onward.
+        // Prefer Ibrahim Player's app-bundled VideoLAN dav1d. The target phone may have no
+        // AV1 MediaCodec decoder at all; that must not force YouTube to discard AV1 streams.
+        if (IbrahimDav1dRendererFactory.isAvailable()) {
+            Logger.printDebug(() -> "Using Ibrahim bundled VideoLAN dav1d as the AV1 decoder");
+            return true;
+        }
+
+        // AV1 decoder capability reporting in Android MediaCodec starts at Android 10.
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             return false;
         }
