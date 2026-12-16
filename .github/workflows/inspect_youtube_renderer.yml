@@ -22,6 +22,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Re-run exact YouTube 21.35.448 DEX ABI audit for renderer integration.
           mkdir -p target report
           curl --fail --location --retry 4 --retry-delay 3 \
             "https://archive.org/download/jhc-apks/apks/com.google.android.youtube/com.google.android.youtube-21.35.448-all.apk" \
