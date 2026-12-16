@@ -54,7 +54,7 @@ jobs:
       - name: Download and verify the exact Ibrahim Player Build 85
         shell: bash
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/ibrahim-player-native"
