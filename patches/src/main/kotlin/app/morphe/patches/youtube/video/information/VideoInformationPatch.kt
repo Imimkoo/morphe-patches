@@ -10,6 +10,7 @@
 
 package app.morphe.patches.youtube.video.information
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
@@ -29,7 +30,6 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.misc.litho.context.conversionContextPatch
 import app.morphe.patches.shared.misc.textcomponent.hookSpannableString
 import app.morphe.patches.shared.misc.textcomponent.textComponentPatch
-import app.morphe.patches.shared.misc.videoinformation.ExoPlayerImplConstructorFingerprint
 import app.morphe.patches.shared.misc.videoinformation.PlaybackParametersSetterFingerprint
 import app.morphe.patches.shared.misc.videoinformation.PlaybackParametersToStringFingerprint
 import app.morphe.patches.shared.misc.videoinformation.PlayerControllerSetTimeReferenceFingerprint
@@ -55,8 +55,6 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ThreeRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -125,47 +123,72 @@ private fun installIbrahimDav1dRenderer() {
     val bridgeDescriptor =
         "Lapp/morphe/extension/youtube/patches/IbrahimDav1dRendererFactory;"
 
-    val hookSites = mutableListOf<Pair<MutableMethod, Int>>()
-    ExoPlayerImplConstructorFingerprint.matchAll().forEach { match ->
-        val method = match.method
-        val instructions = method.implementation?.instructions ?: return@forEach
-        instructions.forEachIndexed { index, instruction ->
-            val target = (instruction as? ReferenceInstruction)?.reference as? MethodReference
-                ?: return@forEachIndexed
+    // Hook the factory implementation at its return point, not only the ExoPlayerImpl
+    // constructor call. YouTube 21.35.448 can route renderer creation through a wrapper,
+    // so searching one constructor for a single hard-coded five-argument call is brittle.
+    val fingerprints = listOf(
+        Fingerprint(
+            name = "createRenderers",
+            returnType = rendererArrayDescriptor,
+        ),
+        Fingerprint(
+            returnType = rendererArrayDescriptor,
+            custom = { method, _ ->
+                method.parameterTypes.firstOrNull() == "Landroid/os/Handler;"
+            },
+        ),
+        // Last-resort ABI-safe scan: a method returning Media3 Renderer[] is itself
+        // a valid boundary. The injected Java bridge verifies the component type before
+        // changing the array and returns the original array if the host ABI differs.
+        Fingerprint(returnType = rendererArrayDescriptor),
+    )
 
-            // RenderersFactory.createRenderers has a Renderer[] return and begins
-            // with the event Handler. Match the ABI rather than a possibly renamed factory class.
-            if (target.returnType != rendererArrayDescriptor ||
-                target.parameterTypes.size != 5 ||
-                target.parameterTypes.firstOrNull() != "Landroid/os/Handler;"
-            ) {
-                return@forEachIndexed
+    var hookMethods = emptyList<MutableMethod>()
+    for (fingerprint in fingerprints) {
+        val candidates = fingerprint.matchAllOrNull()
+            .orEmpty()
+            .map { it.method }
+            .distinctBy { it.definingClass + "->" + it.name + it.parameterTypes.joinToString() }
+            .filter { method ->
+                val instructions = method.implementation?.instructions ?: return@filter false
+                instructions.any { it.opcode == Opcode.RETURN_OBJECT }
             }
-
-            if (instructions.getOrNull(index + 1)?.opcode == Opcode.MOVE_RESULT_OBJECT) {
-                hookSites += method to index
-            }
+        if (candidates.isNotEmpty()) {
+            hookMethods = candidates
+            break
         }
     }
 
-    check(hookSites.isNotEmpty()) {
-        "Could not find ExoPlayer RenderersFactory.createRenderers() in YouTube 21.35.448. " +
+    check(hookMethods.isNotEmpty()) {
+        "Could not find a Media3 Renderer[] factory implementation in YouTube 21.35.448. " +
             "Refusing to package dav1d as if it were connected to playback."
     }
 
-    // Insert from the end of each method so earlier instruction indexes remain valid.
-    hookSites.groupBy { it.first }.forEach { (method, sites) ->
-        sites.map { it.second }.distinct().sortedDescending().forEach { callIndex ->
-            val resultRegister = method.getInstruction<OneRegisterInstruction>(callIndex + 1).registerA
+    var insertedReturnCount = 0
+    hookMethods.forEach { method ->
+        val returnSites = method.implementation!!.instructions
+            .mapIndexedNotNull { index, instruction ->
+                if (instruction.opcode == Opcode.RETURN_OBJECT) index else null
+            }
+            .sortedDescending()
+
+        returnSites.forEach { returnIndex ->
+            val resultRegister =
+                method.getInstruction<OneRegisterInstruction>(returnIndex).registerA
             method.addInstructions(
-                callIndex + 2,
+                returnIndex,
                 """
                     invoke-static/range { v$resultRegister .. v$resultRegister }, $bridgeDescriptor->inject(Ljava/lang/Object;)Ljava/lang/Object;
                     move-result-object v$resultRegister
                     check-cast v$resultRegister, $rendererArrayDescriptor
                 """
             )
+            insertedReturnCount++
         }
+    }
+
+    check(insertedReturnCount > 0) {
+        "Found Media3 Renderer[] methods but no return sites to hook in YouTube 21.35.448."
     }
 }
 
