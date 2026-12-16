@@ -132,6 +132,35 @@ jobs:
                       renderer_index.append(entry)
           Path("report/renderer-index.json").write_text(json.dumps(renderer_index, indent=2))
 
+          reference_index = []
+          needles = (
+              "Lanxp;", "Lanxo;", "Libdav1dVideoRenderer",
+              "Dav1dDecoder", "Dav1dLibrary", "dav1dJNI",
+          )
+          for path in sorted(Path("target/dex").glob("classes*.dex")):
+              dex = DEX(path.read_bytes())
+              for cls in dex.get_classes():
+                  owner = cls.get_name()
+                  for method in cls.get_methods():
+                      code = method.get_code()
+                      if code is None:
+                          continue
+                      matches = []
+                      for ins in code.get_bc().get_instructions():
+                          output = ins.get_output()
+                          if any(needle in output for needle in needles):
+                              matches.append({"opcode": ins.get_name(), "output": output})
+                      if matches:
+                          reference_index.append({
+                              "dex": path.name,
+                              "class": owner,
+                              "superclass": cls.get_superclassname(),
+                              "method": method.get_name(),
+                              "descriptor": method.get_descriptor(),
+                              "references": matches,
+                          })
+          Path("report/renderer-references.json").write_text(json.dumps(reference_index, indent=2))
+
           with zipfile.ZipFile("target/youtube-21.35.448-stock.apk") as apk:
               native = [n for n in apk.namelist() if n.startswith("lib/") and n.endswith(".so")]
               Path("report/native-libraries.txt").write_text("\n".join(native) + "\n")
@@ -156,6 +185,11 @@ jobs:
                   lines.append(f"  METHOD {method['name']}{method['descriptor']} has_code={method['has_code']}")
                   for ins in method.get("instructions", []):
                       lines.append(f"    {ins['opcode']} {ins['output']}")
+          lines += ["", "==== AV1 RENDERER REFERENCES THROUGHOUT DEX ===="]
+          for item in reference_index:
+              lines += ["", f"CLASS {item['class']} {item['method']}{item['descriptor']}"]
+              for ins in item["references"]:
+                  lines.append(f"  {ins['opcode']} {ins['output']}")
           lines += ["", "==== GLOBAL RENDERER ABI INDEX ===="]
           for item in renderer_index:
               lines += ["", f"CLASS {item['class']} extends {item['superclass']} interfaces={item['interfaces']}"]
@@ -196,6 +230,7 @@ jobs:
             report/av1-class-abi.txt
             report/av1-class-abi.json
             report/renderer-index.json
+            report/renderer-references.json
             report/native-libraries.txt
             report/native-symbol-audit.txt
             report/*.so
