@@ -10,7 +10,6 @@
 
 package app.morphe.patches.youtube.video.information
 
-import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
@@ -119,57 +118,6 @@ private lateinit var playerStatusMethodRef : WeakReference<MutableMethod>
  * Media3 ABI and returns the original array unchanged when the bundled renderer
  * cannot be loaded, preventing an optional decoder mismatch from crashing YouTube.
  */
-private fun installIbrahimDav1dRenderer() {
-    val rendererArrayDescriptor = "[Landroidx/media3/exoplayer/Renderer;"
-    val bridgeDescriptor =
-        "Lapp/morphe/extension/youtube/patches/IbrahimDav1dRendererFactory;"
-
-    // Media3 creates renderers before constructing ExoPlayerImpl, then passes the
-    // resulting Renderer[] into the implementation constructor. Hook that real
-    // constructor argument rather than searching the constructor body for the
-    // earlier RenderersFactory.createRenderers() call.
-    val constructorMethods = ExoPlayerImplConstructorFingerprint.matchAll()
-        .map { it.method }
-        .distinctBy { method ->
-            method.definingClass + "->" + method.name +
-                method.parameterTypes.joinToString(prefix = "(", postfix = ")")
-        }
-
-    var injectedMethods = 0
-    constructorMethods.forEach { method ->
-        var parameterRegister = 1 // p0 is 'this' in an instance constructor.
-        val rendererRegisters = mutableListOf<Int>()
-
-        method.parameterTypes.forEach { parameterType ->
-            val descriptor = parameterType.toString()
-            if (descriptor == rendererArrayDescriptor) {
-                rendererRegisters += parameterRegister
-            }
-            parameterRegister += if (descriptor == "J" || descriptor == "D") 2 else 1
-        }
-
-        if (rendererRegisters.isNotEmpty()) {
-            val instructions = buildString {
-                rendererRegisters.forEach { register ->
-                    appendLine("invoke-static { p$register }, $bridgeDescriptor->inject(Ljava/lang/Object;)Ljava/lang/Object;")
-                    appendLine("move-result-object p$register")
-                    appendLine("check-cast p$register, $rendererArrayDescriptor")
-                }
-            }
-            method.addInstructions(0, instructions)
-            injectedMethods++
-        }
-    }
-
-    check(injectedMethods > 0) {
-        val signatures = constructorMethods.joinToString(separator = "; ") { method ->
-            method.definingClass + "->" + method.name +
-                method.parameterTypes.joinToString(prefix = "(", postfix = ")")
-        }
-        "Could not find the Media3 Renderer[] constructor parameter in YouTube 21.35.448. " +
-            "The dav1d renderer was not injected. ExoPlayerImpl constructors found: $signatures"
-    }
-}
 
 val videoInformationPatch = patch(
     description = "Hooks YouTube to get information about the current playing video.",
@@ -188,7 +136,6 @@ val videoInformationPatch = patch(
     execute {
         check(copyIbrahimLibVlcResources()) { "Ibrahim LibVLC requires an ARM64 YouTube APK." }
         check(copyIbrahimDav1dResources()) { "Ibrahim dav1d AV1 decoding requires an ARM64 YouTube APK and the generated JNI runtime." }
-        installIbrahimDav1dRenderer()
 
         val playerInitMethod = PlayerInitFingerprint.classDef.methods.first {
             MethodUtil.isConstructor(it)
