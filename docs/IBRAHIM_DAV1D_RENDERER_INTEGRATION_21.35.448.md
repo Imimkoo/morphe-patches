@@ -1,21 +1,29 @@
-# Ibrahim AV1 Software Renderer Integration (YouTube 21.35.448)
+# Ibrahim AV1 Decoder Integration (YouTube 21.35.448)
 
-This integration adds the AndroidX Media3 1.11.0 dav1d video renderer to the YouTube extension.
+YouTube 21.35.448 already ships the Media3 1.11.0 software AV1 path:
+
+- androidx.media3.decoder.av1.Libdav1dVideoRenderer
+- androidx.media3.decoder.av1.Dav1dDecoder
+- androidx.media3.decoder.av1.Dav1dLibrary
+- lib/arm64-v8a/libdav1dJNI.so
+
+The stock renderer and decoder classes are reused. The patch does not add a second renderer, duplicate Media3 decoder classes, or search for an obfuscated RenderersFactory.createRenderers() method. This avoids duplicate class definitions and avoids relying on a factory signature that is not present in the target DEX.
 
 ## Playback path
 
-- `Libdav1dVideoRenderer` is compiled into the YouTube extension from the Apache-2.0 AndroidX Media source at tag `1.11.0`.
-- The renderer accepts AV1 video formats when the native dav1d library is available and the format is not DRM-encrypted.
-- `DefaultRenderersFactory.buildVideoRenderers` is patched to use `EXTENSION_RENDERER_MODE_PREFER` (2), placing the software AV1 renderer ahead of the platform MediaCodec video renderer.
-- The native `dav1dJNI` bridge is built for ARM64 from the same AndroidX Media 1.11.0 JNI sources, against VideoLAN dav1d 1.5.4, and packaged as `lib/arm64-v8a/libdav1dJNI.so` in the target APK.
-- The original Ibrahim LibVLC ARM64 payload remains packaged as before. The Media3 renderer uses the bundled `dav1dJNI` entry point directly; it does not call undocumented internal LibVLC symbols.
+1. YouTube's existing Libdav1dVideoRenderer recognizes AV1 when Dav1dLibrary.isAvailable() returns true.
+2. The existing Dav1dDecoder loads the native library named dav1dJNI.
+3. The patch replaces the ARM64 libdav1dJNI.so with the Media3 1.11.0 JNI adapter built against VideoLAN dav1d 1.5.4.
+4. The adapter resolves the VideoLAN dav1d API symbols from Ibrahim Player's bundled libvlc.so, which is packaged alongside the JNI library.
+
+The decode path is therefore YouTube's app-bundled Media3 dav1d software decoder backed by Ibrahim Player's VideoLAN runtime. It does not use Android's MediaCodec AV1 decoder.
 
 ## Build requirements
 
-The official GitHub Actions workflow installs Android NDK r27.2.12479018, builds dav1d 1.5.4 with the Media3 1.11.0 cross-build script, compiles `dav1dJNI`, and places the ARM64 library under the generated patch resources before building the MPP.
+The GitHub Actions workflow downloads the exact Ibrahim LibVLC 3.7.8 ARM64 runtime from a pinned, previously verified build artifact. It verifies the artifact SHA-256, checks that libvlc.so exports the required dav1d 1.5.4 API symbols (API major 7), builds the Media3 1.11.0 JNI adapter for ARM64, and verifies that libdav1dJNI.so has a dynamic dependency on libvlc.so.
 
-The extension compiles against Media3 1.11.0 APIs as compile-only dependencies. This avoids bundling duplicate copies of Media3 classes already supplied by the YouTube host.
+The patch packages the generated libdav1dJNI.so and Ibrahim's native LibVLC payload into the MPP. The stock Java renderer classes remain owned by YouTube and are not copied into the extension.
 
 ## Verification limits
 
-A successful MPP build verifies that Java renderer classes and the native ARM64 library are packaged. It does not prove a particular YouTube response actually contains AV1 or that playback is selecting the renderer on a device. Runtime confirmation requires an AV1 stream and a player/decoder trace showing `Libdav1dVideoRenderer` / `libdav1d` active. DRM-encrypted AV1 streams are not supported by this renderer.
+A successful MPP build verifies the native binary architecture, required shared-library dependency, patch bundle contents, and project tests. It does not prove that a particular playback session received an AV1 stream or that the decoder rendered frames on a device. Runtime confirmation requires an AV1 stream and a decoder trace showing libdav1d active. DRM-encrypted AV1 streams remain unsupported by the Media3 dav1d renderer.
