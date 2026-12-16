@@ -15,9 +15,8 @@ configurations.testImplementation { extendsFrom(providedByOtherExtensions) }
 
 dependencies {
     implementation(libs.libass.jni)
-    // Ibrahim's embedded VideoLAN engine; native ARM64 libraries are packaged separately.
-    implementation("org.videolan.android:libvlc-all:3.7.8")
-    // Media3 1.11.0 dav1d renderer sources are compiled into this extension; host Media3 classes are reused.
+    // YouTube 21.35.448 already contains Media3 1.11.0 dav1d classes.
+    // These are compile-only APIs; the patch replaces the host dav1dJNI native library.
     compileOnly("androidx.media3:media3-common:1.11.0")
     compileOnly("androidx.media3:media3-decoder:1.11.0")
     compileOnly("androidx.media3:media3-exoplayer:1.11.0")
