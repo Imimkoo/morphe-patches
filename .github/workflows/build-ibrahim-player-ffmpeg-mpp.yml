@@ -57,7 +57,8 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/ibrahim-player-native"
           curl --fail --location --retry 4 --retry-delay 2 \
-            "https://github.com/Imimkoo/ibrahim-android-apps/releases/download/ibrahim-player-mpv-v1.2.0-build-85/Ibrahim-Player-MPV-1.2.0-ARM64.apk" \
+            -H "Accept: application/octet-stream" \
+            "https://api.github.com/repos/Imimkoo/ibrahim-android-apps/releases/assets/886656299" \
             -o "$RUNNER_TEMP/ibrahim-player-build-85.apk"
           echo "b135c2b5bb4e2220b8aadc422581bc0ef5c1c626ac974fe20816526333e75d90  $RUNNER_TEMP/ibrahim-player-build-85.apk" \
             | sha256sum --check
