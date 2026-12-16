@@ -104,10 +104,10 @@ jobs:
           s = p.read_text()
           s = s.replace(
               'set(DAV1D_LIB_PATH "${libdav1d_jni_root}/nativelib/${ANDROID_ABI}/libdav1d.a")',
-              'if(NOT DEFINED IBRAHIM_LIBVLC_SO OR NOT EXISTS "${IBRAHIM_LIBVLC_SO}")\\n'
-              '    message(FATAL_ERROR "IBRAHIM_LIBVLC_SO must point to Ibrahim Player libvlc.so")\\n'
-              'endif()\\n'
-              'add_library(ibrahim_libvlc SHARED IMPORTED GLOBAL)\\n'
+              'if(NOT DEFINED IBRAHIM_LIBVLC_SO OR NOT EXISTS "${IBRAHIM_LIBVLC_SO}")\n'
+              '    message(FATAL_ERROR "IBRAHIM_LIBVLC_SO must point to Ibrahim Player libvlc.so")\n'
+              'endif()\n'
+              'add_library(ibrahim_libvlc SHARED IMPORTED GLOBAL)\n'
               'set_target_properties(ibrahim_libvlc PROPERTIES IMPORTED_LOCATION "${IBRAHIM_LIBVLC_SO}")'
           )
           s = s.replace('PRIVATE ${DAV1D_LIB_PATH}', 'PRIVATE ibrahim_libvlc')
@@ -115,7 +115,7 @@ jobs:
               raise SystemExit("Could not replace AndroidX static dav1d link")
           if 'PRIVATE ibrahim_libvlc' not in s:
               raise SystemExit("CMake does not link the Ibrahim LibVLC shared object")
-          s += '\\ntarget_link_options(dav1dJNI PRIVATE "-Wl,--no-undefined")\\n'
+          s += '\ntarget_link_options(dav1dJNI PRIVATE "-Wl,--no-undefined")\n'
           p.write_text(s)
           PY
 
