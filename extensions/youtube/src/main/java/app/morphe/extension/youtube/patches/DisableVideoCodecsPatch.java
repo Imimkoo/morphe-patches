@@ -150,10 +150,18 @@ public class DisableVideoCodecsPatch {
     }
 
     private static boolean hasAv1Decoder() {
-        // YouTube's existing Media3 renderer loads the dav1dJNI library by this API.
-        // The MPP replaces that JNI binary with Ibrahim's adapter linked to VideoLAN
-        // dav1d inside libvlc.so. Android MediaCodec is deliberately not used as fallback.
-        boolean available = androidx.media3.decoder.av1.Dav1dLibrary.isAvailable();
+        // YouTube 21.35.448 already ships Media3's dav1d renderer and library class.
+        // Its AV1 Maven module is not published as a standalone artifact, so resolve the
+        // host-owned API reflectively rather than bundling duplicate Media3 decoder classes.
+        // The MPP replaces libdav1dJNI.so with Ibrahim's adapter linked to VideoLAN dav1d.
+        boolean available = false;
+        try {
+            Class<?> library = Class.forName("androidx.media3.decoder.av1.Dav1dLibrary");
+            Object result = library.getMethod("isAvailable").invoke(null);
+            available = Boolean.TRUE.equals(result);
+        } catch (ReflectiveOperationException | LinkageError error) {
+            Logger.printDebug(() -> "Ibrahim dav1d JNI unavailable: " + error.getClass().getSimpleName());
+        }
         Logger.printDebug(() -> available
                 ? "Ibrahim VideoLAN-linked dav1d JNI is available"
                 : "Ibrahim dav1d JNI unavailable; AV1 disabled and VP9 fallback selected");
