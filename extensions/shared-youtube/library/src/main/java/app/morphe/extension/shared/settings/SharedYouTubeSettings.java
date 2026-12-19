@@ -120,15 +120,17 @@ public class SharedYouTubeSettings extends BaseSettings {
 
     // Spoof video streams
     public static final BooleanSetting SPOOF_VIDEO_STREAMS = new BooleanSetting("morphe_spoof_video_streams", TRUE, true, "morphe_spoof_video_streams_user_dialog_message");
+    /** Ibrahim buffer switch; independent from YouTube's quality and cache settings. */
+    public static final BooleanSetting IBRAHIM_BUFFER_CONTROL_ENABLED = new BooleanSetting("morphe_ibrahim_buffer_control_enabled", TRUE);
     /** Maximum video buffer target requested by SABR, in tenths of a second. */
-    public static final IntegerSetting SABR_VIDEO_READAHEAD_TENTHS = new IntegerSetting("morphe_sabr_video_readahead_tenths", 30, true, parent(SPOOF_VIDEO_STREAMS));
+    public static final IntegerSetting SABR_VIDEO_READAHEAD_TENTHS = new IntegerSetting("morphe_sabr_video_readahead_tenths", 20, true);
     /** Conservative target used until playback has remained stable for the configured duration. */
     public static final IntegerSetting SABR_VIDEO_READAHEAD_LOW_TENTHS = new IntegerSetting("morphe_sabr_video_readahead_low_tenths", 30, true, parent(SPOOF_VIDEO_STREAMS));
     /** Refill threshold, in tenths of a second. */
-    public static final IntegerSetting SABR_VIDEO_READAHEAD_RESUME_TENTHS = new IntegerSetting("morphe_sabr_video_readahead_resume_tenths", 20, true, parent(SPOOF_VIDEO_STREAMS));
+    public static final IntegerSetting SABR_VIDEO_READAHEAD_RESUME_TENTHS = new IntegerSetting("morphe_sabr_video_readahead_resume_tenths", 10, true);
     /** Continuous playback time required before using the stable target, in seconds. */
     public static final IntegerSetting SABR_VIDEO_READAHEAD_STABLE_SECONDS = new IntegerSetting("morphe_sabr_video_readahead_stable_seconds", 5, true, parent(SPOOF_VIDEO_STREAMS));
-    public static final BooleanSetting SPOOF_VIDEO_STREAMS_STATS_FOR_NERDS = new BooleanSetting("morphe_spoof_video_streams_stats_for_nerds", TRUE, parent(SPOOF_VIDEO_STREAMS));
+    public static final BooleanSetting SPOOF_VIDEO_STREAMS_STATS_FOR_NERDS = new BooleanSetting("morphe_spoof_video_streams_stats_for_nerds", FALSE, parent(SPOOF_VIDEO_STREAMS));
     public static final BooleanSetting SPOOF_VIDEO_STREAMS_PLAYER_JS_QUACK = new BooleanSetting("morphe_spoof_video_streams_player_js_quack", TRUE, true, new JavaScriptClientAvailability());
     public static final EnumSetting<JavaScriptVariant> SPOOF_VIDEO_STREAMS_PLAYER_JS_VARIANT = new EnumSetting<>("morphe_spoof_video_streams_player_js_variant", JavaScriptVariant.HOUSE_BRAND, true, new JavaScriptVariantAvailability());
     public static final StringSetting SPOOF_VIDEO_STREAMS_PLAYER_JS_SCRIPTLETS = new StringSetting("morphe_spoof_video_streams_player_js_scriptlets", "", true, new JavaScriptVariantAvailability());

@@ -117,12 +117,10 @@ final class SabrReadaheadLimit {
     /** Playback clock observations used to detect seeking and rapid timeline navigation. */
     private static volatile long lastPlaybackPositionMs = -1;
     private static volatile long lastPlaybackUpdateMs = -1;
-    private static volatile long stableSinceMs = SystemClock.elapsedRealtime();
 
     static void onPlaybackStarted() {
         lastPlaybackPositionMs = -1;
         lastPlaybackUpdateMs = -1;
-        stableSinceMs = SystemClock.elapsedRealtime();
         playbackGeneration++;
         responseReaders.clear();
         synchronized (pendingVideoSegments) {
@@ -136,36 +134,15 @@ final class SabrReadaheadLimit {
     }
 
     static void onPlaybackTime(long positionMs) {
-        final long now = SystemClock.elapsedRealtime();
-        final long previousPosition = lastPlaybackPositionMs;
-        final long previousUpdate = lastPlaybackUpdateMs;
-
-        if (previousPosition < 0 || previousUpdate < 0) {
-            stableSinceMs = now;
-        } else {
-            final long elapsedMs = Math.max(1L, now - previousUpdate);
-            final long deltaMs = positionMs - previousPosition;
-            final long jumpThresholdMs = Math.max(2500L, elapsedMs * 3L + 500L);
-            if (elapsedMs > 2500L || deltaMs <= 0L || deltaMs > jumpThresholdMs) {
-                stableSinceMs = now;
-                Logger.printDebug(() -> "SABR low video readahead: timeline movement detected (delta="
-                        + deltaMs + "ms)");
-            }
-        }
-
         lastPlaybackPositionMs = positionMs;
-        lastPlaybackUpdateMs = now;
-        // Playback position and received media headers together provide a buffered-ahead estimate.
+        lastPlaybackUpdateMs = SystemClock.elapsedRealtime();
+        // Re-evaluate the same fixed target on every playback clock update, even on long videos.
         getVideoReadaheadLimitMs(getReadaheadLimitMs());
     }
 
     static long getConfiguredVideoTargetMs() {
-        final long stableDurationMs = SharedYouTubeSettings.SABR_VIDEO_READAHEAD_STABLE_SECONDS.get() * 1000L;
-        final boolean stable = SystemClock.elapsedRealtime() - stableSinceMs >= stableDurationMs;
-        final int targetTenths = stable
-                ? SharedYouTubeSettings.SABR_VIDEO_READAHEAD_TENTHS.get()
-                : SharedYouTubeSettings.SABR_VIDEO_READAHEAD_LOW_TENTHS.get();
-        return VideoBufferPolicy.normalizeTargetMs(targetTenths * 100L);
+        return VideoBufferPolicy.normalizeTargetMs(
+                SharedYouTubeSettings.SABR_VIDEO_READAHEAD_TENTHS.get() * 100L);
     }
 
     /** Current received video buffer ahead of the playback clock, or -1 when unknown. */
@@ -182,6 +159,13 @@ final class SabrReadaheadLimit {
     }
 
     private static long getVideoReadaheadLimitMs(long memoryLimitMs) {
+        if (!SharedYouTubeSettings.IBRAHIM_BUFFER_CONTROL_ENABLED.get()) {
+            synchronized (videoBufferLock) {
+                holdingVideoRequests = false;
+            }
+            return memoryLimitMs;
+        }
+
         final long targetMs = VideoBufferPolicy.clampTargetMs(getConfiguredVideoTargetMs(), memoryLimitMs);
         final long resumeMs = getConfiguredVideoResumeMs(targetMs);
 
@@ -192,9 +176,9 @@ final class SabrReadaheadLimit {
                 holdingVideoRequests = VideoBufferPolicy.shouldHold(
                         holdingVideoRequests, bufferedAheadMs, targetMs, resumeMs);
                 if (!wasHolding && holdingVideoRequests) {
-                    Logger.printDebug(() -> "SABR video readahead held at " + bufferedAheadMs + "ms ahead");
+                    Logger.printDebug(() -> "Ibrahim buffer controller: held at " + bufferedAheadMs + "ms");
                 } else if (wasHolding && !holdingVideoRequests) {
-                    Logger.printDebug(() -> "SABR video readahead resumed at " + bufferedAheadMs + "ms ahead");
+                    Logger.printDebug(() -> "Ibrahim buffer controller: resumed at " + bufferedAheadMs + "ms");
                 }
             }
             return Math.max(100L, Math.min(memoryLimitMs, holdingVideoRequests ? resumeMs : targetMs));

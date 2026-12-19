@@ -13,6 +13,8 @@ package app.morphe.extension.youtube.settings.preference;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
+import android.preference.Preference;
+import android.preference.PreferenceCategory;
 import android.preference.PreferenceScreen;
 import android.widget.Toolbar;
 
@@ -101,6 +103,8 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
                 removePreferences("morphe_about");
             }
 
+            removePreferences(Settings.PLAYBACK_BUFFER_SIZE.key);
+            addPasswordManagerPreference(activity);
             NewSettingsIndicator.markNewPreferences(preferenceScreen);
 
             Activity activity = getActivity();
@@ -123,6 +127,28 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
         } catch (Exception ex) {
             Logger.printException(() -> "initialize failure", ex);
         }
+    }
+
+    private void addPasswordManagerPreference(Activity activity) {
+        if (activity == null || preferenceScreen == null
+                || preferenceScreen.findPreference("ibrahim_password_manager") != null) {
+            return;
+        }
+
+        PreferenceCategory security = new PreferenceCategory(activity);
+        security.setKey("ibrahim_security_category");
+        security.setTitle("أمان إبراهيم");
+        preferenceScreen.addPreference(security);
+
+        Preference passwordManager = new Preference(activity);
+        passwordManager.setKey("ibrahim_password_manager");
+        passwordManager.setTitle("إدارة كلمة المرور");
+        passwordManager.setSummary("تغيير كلمة المرور الحالية أو تحديثها.");
+        passwordManager.setOnPreferenceClickListener(preference -> {
+            IbrahimAccessGate.showPasswordManager(activity);
+            return true;
+        });
+        security.addPreference(passwordManager);
     }
 
     private void initializeSearchIfUnlocked() {

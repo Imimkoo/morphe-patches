@@ -5,6 +5,7 @@ on:
     branches:
       - ibrahim/official-21.35.448-rebrand-buffer-rebuild
       - ibrahim/buffer-policy-unified-from-23088557
+      - ibrahim/continuous-buffer-password-panel
 
 permissions:
   contents: read
