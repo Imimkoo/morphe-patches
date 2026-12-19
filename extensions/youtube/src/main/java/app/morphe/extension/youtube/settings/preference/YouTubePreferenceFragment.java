@@ -104,7 +104,7 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
             }
 
             removePreferences(Settings.PLAYBACK_BUFFER_SIZE.key);
-            addPasswordManagerPreference(activity);
+            addPasswordManagerPreference(getActivity());
             NewSettingsIndicator.markNewPreferences(preferenceScreen);
 
             Activity activity = getActivity();
