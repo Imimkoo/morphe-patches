@@ -85,7 +85,7 @@ public final class DailymotionSource implements ExternalVideoSource {
             String thumbnail = string(item, "thumbnail_360_url");
             String creator = nestedString(item, "owner", "screenname");
             long durationMs = Math.max(0L, number(item, "duration")) * 1000L;
-            long publishedAtMs = Math.max(-1L, number(item, "created_time")) * 1000L;
+            long publishedAtMs = timestampMs(number(item, "created_time"));
             try {
                 videos.add(new ExternalVideo(
                         SOURCE_ID, id, title,
@@ -204,6 +204,10 @@ public final class DailymotionSource implements ExternalVideoSource {
             }
             return output.toString(StandardCharsets.UTF_8.name());
         }
+    }
+
+    private static long timestampMs(long seconds) {
+        return seconds < 0L ? -1L : seconds * 1000L;
     }
 
     private static int parsePage(String token) {
