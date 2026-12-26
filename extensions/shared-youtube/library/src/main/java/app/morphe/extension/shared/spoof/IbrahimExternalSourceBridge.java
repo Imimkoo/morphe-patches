@@ -72,6 +72,11 @@ public final class IbrahimExternalSourceBridge {
         );
     }
 
+    /** Clears the pending external stream after a failed handoff. */
+    public static void clear() {
+        activeLease = null;
+    }
+
     /** Returns a synthetic response only for the dedicated carrier ID during an active lease. */
     @Nullable
     public static byte[] getPlayerResponse(String videoId) {
