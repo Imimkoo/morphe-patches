@@ -49,7 +49,7 @@ public final class IbrahimExternalSourceBridge {
     }
 
     /** Registers one publicly reachable progressive MP4 stream for the next carrier playback. */
-    public static void registerPornhubStream(
+    public static void registerExternalStream(
             String title,
             String url,
             int width,
@@ -70,6 +70,18 @@ public final class IbrahimExternalSourceBridge {
                 Math.max(0L, durationMs),
                 Math.max(0L, contentLength)
         );
+    }
+
+    /** Backwards-compatible entry point for the isolated legacy source test. */
+    public static void registerPornhubStream(
+            String title,
+            String url,
+            int width,
+            int height,
+            long durationMs,
+            long contentLength
+    ) {
+        registerExternalStream(title, url, width, height, durationMs, contentLength);
     }
 
     /** Clears the pending external stream after a failed handoff. */
