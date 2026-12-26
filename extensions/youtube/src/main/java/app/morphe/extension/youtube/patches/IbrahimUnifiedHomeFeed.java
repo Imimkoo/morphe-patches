@@ -128,11 +128,11 @@ public final class IbrahimUnifiedHomeFeed {
                     ViewGroup.LayoutParams.MATCH_PARENT
             ));
 
-            TextView header = text("فيديوهات من الإنترنت", 18, TEXT, true);
+            TextView header = text(getContext(), "فيديوهات من الإنترنت", 18, TEXT, true);
             header.setPadding(dp(4), dp(12), dp(4), dp(12));
             rows.addView(header);
 
-            status = text("جارٍ تحميل الفيديوهات...", 14, MUTED, false);
+            status = text(getContext(), "جارٍ تحميل الفيديوهات...", 14, MUTED, false);
             status.setGravity(Gravity.CENTER);
             status.setPadding(dp(8), dp(18), dp(8), dp(18));
             rows.addView(status);
@@ -196,7 +196,7 @@ public final class IbrahimUnifiedHomeFeed {
                     ViewGroup.LayoutParams.MATCH_PARENT, dp(205)
             ));
 
-            TextView duration = text(formatDuration(video.getDurationMs()), 12, TEXT, true);
+            TextView duration = text(getContext(), formatDuration(video.getDurationMs()), 12, TEXT, true);
             duration.setBackground(roundBackground(Color.argb(210, 0, 0, 0), 5));
             duration.setPadding(dp(6), dp(3), dp(6), dp(3));
             FrameLayout.LayoutParams durationParams = new FrameLayout.LayoutParams(
@@ -210,13 +210,13 @@ public final class IbrahimUnifiedHomeFeed {
                     ViewGroup.LayoutParams.MATCH_PARENT, dp(205)
             ));
 
-            TextView title = text(video.getTitle(), 16, TEXT, true);
+            TextView title = text(getContext(), video.getTitle(), 16, TEXT, true);
             title.setMaxLines(2);
             title.setPadding(dp(2), dp(9), dp(2), dp(2));
             card.addView(title);
 
             String creator = video.getCreator().isEmpty() ? video.getSourceId() : video.getCreator();
-            TextView byline = text(creator + "  •  " + video.getSourceId(), 13, MUTED, false);
+            TextView byline = text(getContext(), creator + "  •  " + video.getSourceId(), 13, MUTED, false);
             byline.setMaxLines(1);
             byline.setPadding(dp(2), dp(4), dp(2), 0);
             card.addView(byline);
@@ -300,50 +300,14 @@ public final class IbrahimUnifiedHomeFeed {
         }
     }
 
-    private static TextView text(String value, int size, int color, boolean bold) {
-        TextView view = new TextViewHolder(value, size, color, bold).create();
+    private static TextView text(android.content.Context context, String value, int size, int color, boolean bold) {
+        TextView view = new TextView(context);
+        view.setText(value);
+        view.setTextSize(size);
+        view.setTextColor(color);
+        if (bold) view.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        view.setGravity(Gravity.CENTER_VERTICAL);
         return view;
-    }
-
-    private static final class TextViewHolder {
-        final String value;
-        final int size;
-        final int color;
-        final boolean bold;
-
-        TextViewHolder(String value, int size, int color, boolean bold) {
-            this.value = value;
-            this.size = size;
-            this.color = color;
-            this.bold = bold;
-        }
-
-        TextView create() {
-            TextView view = new TextViewHolderView().view;
-            view.setText(value);
-            view.setTextSize(size);
-            view.setTextColor(color);
-            if (bold) view.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-            view.setGravity(Gravity.CENTER_VERTICAL);
-            return view;
-        }
-    }
-
-    private static final class TextViewHolderView {
-        final TextView view = new TextView(HolderContext.get());
-    }
-
-    /**
-     * Created only from a TextView factory invoked on the UI thread.
-     * The context is set for the duration of that factory call.
-     */
-    private static final class HolderContext {
-        private static final ThreadLocal<android.content.Context> context = new ThreadLocal<>();
-        static android.content.Context get() {
-            android.content.Context value = context.get();
-            if (value == null) throw new IllegalStateException("Text view context is not set");
-            return value;
-        }
     }
 
     private static GradientDrawable roundBackground(int color, int radiusDp) {
