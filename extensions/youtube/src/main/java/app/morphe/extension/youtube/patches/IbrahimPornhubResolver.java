@@ -178,12 +178,12 @@ final class IbrahimPornhubResolver {
                 if (escaped) escaped = false;
                 else if (c == '\\') escaped = true;
                 else if (c == quote) inString = false;
-            } else if (c == '"' || c == '\\'') {
+            } else if (c == '"') {
                 inString = true;
                 quote = c;
-            } else if (c == '{') {
+            } else if (c == '"') {
                 depth++;
-            } else if (c == '}') {
+            } else if (c == '"') {
                 depth--;
                 if (depth == 0) return i;
             }
