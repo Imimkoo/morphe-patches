@@ -171,19 +171,17 @@ final class IbrahimPornhubResolver {
         int depth = 0;
         boolean inString = false;
         boolean escaped = false;
-        char quote = 0;
         for (int i = start; i < source.length(); i++) {
             char c = source.charAt(i);
             if (inString) {
                 if (escaped) escaped = false;
                 else if (c == '\\') escaped = true;
-                else if (c == quote) inString = false;
+                else if (c == '"') inString = false;
             } else if (c == '"') {
                 inString = true;
-                quote = c;
-            } else if (c == '"') {
+            } else if (c == '{') {
                 depth++;
-            } else if (c == '"') {
+            } else if (c == '}') {
                 depth--;
                 if (depth == 0) return i;
             }
