@@ -5,7 +5,6 @@
 package app.morphe.extension.youtube.patches;
 
 import android.app.Activity;
-import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Toast;
@@ -32,13 +31,13 @@ public final class IbrahimPornhubOpenActivity extends Activity {
 
                 runOnUiThread(() -> {
                     try {
-                        Uri carrier = Uri.parse("https://www.youtube.com/watch?v="
-                                + IbrahimExternalSourceBridge.CARRIER_VIDEO_ID);
-                        Intent play = new Intent(Intent.ACTION_VIEW, carrier);
-                        play.setClassName(getPackageName(),
-                                "com.google.android.apps.youtube.app.watchwhile.MainActivity");
-                        play.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                        startActivity(play);
+                        String carrier = "https://www.youtube.com/watch?v="
+                                + IbrahimExternalSourceBridge.CARRIER_VIDEO_ID;
+                        if (!LoadVideoPatch.openUrl(carrier, true)) {
+                            IbrahimExternalSourceBridge.clear();
+                            Toast.makeText(this, "YouTube could not accept the external video link",
+                                    Toast.LENGTH_LONG).show();
+                        }
                     } catch (Exception ex) {
                         IbrahimExternalSourceBridge.clear();
                         Toast.makeText(this, "Could not open the YouTube player: " + ex.getMessage(),
