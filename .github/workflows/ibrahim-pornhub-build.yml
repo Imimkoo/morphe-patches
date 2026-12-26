@@ -64,7 +64,9 @@ jobs:
           prerelease: true
           generate_release_notes: false
           body: |
-            Experimental unified external video source foundation for Morphe.
-            Adds provider-neutral metadata, playback capability and approval-gated source registry.
-            This MPP does not yet replace the YouTube home/search feed or claim multi-site playback.
+            Experimental Ibrahim unified video platform for Morphe.
+            Includes a public PeerTube adapter, approved-source aggregation and an in-place native Android feed surface in YouTube Home.
+            The first feed prototype currently supports public progressive MP4 handoff through the existing YouTube player bridge.
+            YouTube protobuf-native renderer injection, search replacement, HLS/DASH player integration and device validation remain in development.
+            This prerelease is experimental and is not a finished multi-site release.
           files: patches/build/libs/*.mpp
