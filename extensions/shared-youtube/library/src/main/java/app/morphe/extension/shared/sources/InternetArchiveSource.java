@@ -89,12 +89,8 @@ public final class InternetArchiveSource implements ExternalVideoSource {
         JsonObject root = JsonParser.parseString(
                 getJson(METADATA_API + encodePathSegment(video.getVideoId()))
         ).getAsJsonObject();
-        JsonArray files = array(object(root, "files"), "unused");
-        if (root.has("files") && root.get("files").isJsonArray()) {
-            files = root.getAsJsonArray("files");
-        } else {
-            files = new JsonArray();
-        }
+        JsonArray files = root.has("files") && root.get("files").isJsonArray()
+                ? root.getAsJsonArray("files") : new JsonArray();
 
         List<PlaybackCandidate> candidates = new ArrayList<>();
         for (JsonElement element : files) {
@@ -155,9 +151,7 @@ public final class InternetArchiveSource implements ExternalVideoSource {
 
     private static boolean isRestricted(JsonObject file) {
         String privateFlag = string(file, "private");
-        String source = string(file, "source");
-        return "true".equalsIgnoreCase(privateFlag)
-                || "original".equalsIgnoreCase(source) && "true".equalsIgnoreCase(privateFlag);
+        return "true".equalsIgnoreCase(privateFlag);
     }
 
     private static String getJson(String url) throws IOException {
@@ -231,15 +225,6 @@ public final class InternetArchiveSource implements ExternalVideoSource {
             result.append(encodePathSegment(segment));
         }
         return result.toString();
-    }
-
-    private static boolean isHttps(String url) {
-        try {
-            URI uri = URI.create(url);
-            return "https".equalsIgnoreCase(uri.getScheme()) && uri.getHost() != null;
-        } catch (Exception ignored) {
-            return false;
-        }
     }
 
     private static JsonObject object(JsonObject object, String name) {
