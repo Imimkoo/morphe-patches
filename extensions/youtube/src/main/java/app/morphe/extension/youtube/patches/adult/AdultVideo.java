@@ -1,5 +1,6 @@
 package app.morphe.extension.youtube.patches.adult;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -27,7 +28,7 @@ public final class AdultVideo {
         this.durationMs = Math.max(0L, durationMs);
         this.publishedAtMs = Math.max(0L, publishedAtMs);
         this.tags = tags == null ? Collections.emptyList()
-                : Collections.unmodifiableList(tags);
+                : Collections.unmodifiableList(new ArrayList<>(tags));
     }
 
     private static String required(String value, String name) {
