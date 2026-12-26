@@ -67,39 +67,7 @@ public final class DailymotionSource implements ExternalVideoSource {
                 .append("&sort=recent");
         if (query != null) url.append("&search=").append(encode(query));
 
-        JsonObject root = JsonParser.parseString(getJson(url.toString())).getAsJsonObject();
-        JsonArray items = root.has("list") && root.get("list").isJsonArray()
-                ? root.getAsJsonArray("list")
-                : root.has("data") && root.get("data").isJsonArray()
-                    ? root.getAsJsonArray("data") : new JsonArray();
-
-        List<ExternalVideo> videos = new ArrayList<>();
-        for (JsonElement element : items) {
-            if (element == null || !element.isJsonObject()) continue;
-            JsonObject item = element.getAsJsonObject();
-            String id = string(item, "id");
-            String title = string(item, "title");
-            if (id == null || title == null || !id.matches("[a-zA-Z0-9]+")) continue;
-
-            String pageUrl = "https://www.dailymotion.com/video/" + id;
-            String thumbnail = string(item, "thumbnail_360_url");
-            String creator = nestedString(item, "owner", "screenname");
-            long durationMs = Math.max(0L, number(item, "duration")) * 1000L;
-            long publishedAtMs = timestampMs(number(item, "created_time"));
-            try {
-                videos.add(new ExternalVideo(
-                        SOURCE_ID, id, title,
-                        creator == null ? "Dailymotion" : creator,
-                        pageUrl, thumbnail, durationMs, publishedAtMs,
-                        Collections.emptyList()
-                ));
-            } catch (IllegalArgumentException ignored) {
-                // Ignore malformed public catalog rows without failing the whole page.
-            }
-        }
-
-        String next = items.size() >= count ? Integer.toString(page + 1) : null;
-        return new ExternalVideoPage(videos, next);
+        return parseCatalog(getJson(url.toString()), page, count);
     }
 
     @Override
