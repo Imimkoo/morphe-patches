@@ -39,6 +39,13 @@ public final class UnifiedVideoPlatform {
                 ExternalSourceRegistry.AdmissionStatus.APPROVED
         );
 
+        InternetArchiveSource internetArchive = new InternetArchiveSource();
+        registry.register(internetArchive);
+        registry.setAdmissionStatus(
+                InternetArchiveSource.SOURCE_ID,
+                ExternalSourceRegistry.AdmissionStatus.APPROVED
+        );
+
         ThreadFactory threadFactory = runnable -> {
             Thread thread = new Thread(runnable, "Ibrahim-video-source");
             thread.setDaemon(true);
