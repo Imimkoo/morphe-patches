@@ -245,13 +245,28 @@ internal fun spoofVideoStreamsPatch(
                     accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
                     parameters = listOf(videoDetailsClass, playerProtoClass),
                     smali = """
+                        # Ibrahim external sources are checked before the optional regular stream-spoofing path.
+                        # Only the dedicated carrier ID has an active lease; normal YouTube responses are unchanged.
+                        iget-object v2, p1, $videoDetailsClass->c:Ljava/lang/String;
+                        if-eqz v2, :disabled
+                        invoke-static { v2 }, Lapp/morphe/extension/shared/spoof/IbrahimExternalSourceBridge;->getPlayerResponse(Ljava/lang/String;)[B
+                        move-result-object v3
+                        if-eqz v3, :regular_spoofing
+
+                        # Parse the synthetic response and hand its StreamingData to the existing native pipeline.
+                        sget-object v4, $playerProtoClass->a:$playerProtoClass
+                        invoke-static { v4, v3 }, ${parseByteArrayMethodRef.get()!!}
+                        move-result-object v5
+                        check-cast v5, $playerProtoClass
+                        iget-object v6, v5, $getStreamingDataField
+                        if-eqz v6, :disabled
+                        iput-object v6, p0, $setStreamingDataField
+                        return-void
+
+                        :regular_spoofing
                         invoke-static { }, $EXTENSION_CLASS->isSpoofingEnabled()Z
                         move-result v0
                         if-eqz v0, :disabled
-    
-                        # Get video ID.
-                        iget-object v2, p1, $videoDetailsClass->c:Ljava/lang/String;
-                        if-eqz v2, :disabled
     
                         # Get streaming data.
                         invoke-static { v2, p2 }, $EXTENSION_CLASS->getStreamingData(Ljava/lang/String;Ljava/lang/Object;)[B
