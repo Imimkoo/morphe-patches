@@ -29,8 +29,9 @@ val ibrahimPornhubSourcePatch = patch(
                 setAttribute("android:name", PORNHUB_ACTIVITY)
                 setAttribute("android:exported", "true")
                 setAttribute("android:excludeFromRecents", "true")
-                setAttribute("android:noHistory", "true")
-                setAttribute("android:theme", "@android:style/Theme.NoDisplay")
+                // This activity resolves the source asynchronously. NoDisplay activities must
+                // finish during onResume, so use a transparent theme and finish after resolution.
+                setAttribute("android:theme", "@android:style/Theme.Translucent.NoTitleBar")
                 appendChild("intent-filter") {
                     appendChild("action") {
                         setAttribute("android:name", "android.intent.action.VIEW")
