@@ -1,10 +1,11 @@
-name: Build Ibrahim Pornhub POC MPP
+name: Build Ibrahim Unified Platform MPP
 
 on:
   workflow_dispatch:
   push:
     branches:
       - ibrahim-pornhub-poc
+      - ibrahim-unified-platform
 
 permissions:
   contents: write
@@ -31,7 +32,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          ./gradlew :patches:test :extensions:youtube:testDebugUnitTest --no-daemon
+          ./gradlew :extensions:shared-youtube:library:testDebugUnitTest :patches:test :extensions:youtube:testDebugUnitTest --no-daemon
 
       - name: Build Morphe Android patch bundle
         env:
@@ -49,20 +50,21 @@ jobs:
       - name: Upload MPP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ibrahim-pornhub-poc-mpp
+          name: ibrahim-unified-platform-mpp
           path: patches/build/libs/*.mpp
           if-no-files-found: error
           retention-days: 30
 
       - name: Publish downloadable prerelease
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/ibrahim-unified-platform'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ibrahim-pornhub-poc-${{ github.run_number }}
-          name: Ibrahim Pornhub POC ${{ github.run_number }}
+          tag_name: ibrahim-unified-platform-${{ github.run_number }}
+          name: Ibrahim Unified Platform ${{ github.run_number }}
           prerelease: true
           generate_release_notes: false
           body: |
-            Experimental Morphe patch bundle for the Ibrahim Pornhub native-player proof of concept.
-            Supports only public direct progressive MP4 streams. No account, DRM, or challenge bypass.
+            Experimental unified external video source foundation for Morphe.
+            Adds provider-neutral metadata, playback capability and approval-gated source registry.
+            This MPP does not yet replace the YouTube home/search feed or claim multi-site playback.
           files: patches/build/libs/*.mpp
