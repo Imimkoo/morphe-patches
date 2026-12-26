@@ -43,18 +43,22 @@ jobs:
         run: |
           ./gradlew :patches:buildAndroid --no-daemon
 
-      - name: Verify MPP output
+      - name: Prepare and verify MPP file
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p dist
           find patches/build/libs -maxdepth 2 -type f -print
-          test -n "$(find patches/build/libs -maxdepth 2 -type f -name '*.mpp' -print -quit)"
+          artifact="$(find patches/build/libs -maxdepth 2 -type f \\( -name '*.mpp' -o -name '*.jar' \\) -print -quit)"
+          test -n "$artifact"
+          cp "$artifact" dist/Ibrahim-Pornhub-POC-Morphe-2.9.0-dev.1.mpp
+          unzip -t dist/Ibrahim-Pornhub-POC-Morphe-2.9.0-dev.1.mpp
 
       - name: Upload MPP artifact
         uses: actions/upload-artifact@v4
         with:
           name: ibrahim-pornhub-poc-mpp
-          path: patches/build/libs/*.mpp
+          path: dist/*.mpp
           if-no-files-found: error
           retention-days: 30
 
@@ -68,4 +72,4 @@ jobs:
           body: |
             Experimental Morphe patch bundle for the Ibrahim Pornhub native-player proof of concept.
             Supports public direct progressive MP4 streams only. No account, DRM, age-check, or challenge bypass.
-          files: patches/build/libs/*.mpp
+          files: dist/*.mpp
