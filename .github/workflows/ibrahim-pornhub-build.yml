@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - ibrahim-pornhub-poc
   workflow_dispatch:
   issue_comment:
     types:
@@ -16,7 +17,7 @@ permissions:
 
 jobs:
   build:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'issue_comment' && github.event.issue.pull_request && contains(github.event.comment.body, '/run-ibrahim-pornhub-build'))
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/ibrahim-pornhub-poc')) || (github.event_name == 'issue_comment' && github.event.issue.pull_request && contains(github.event.comment.body, '/run-ibrahim-pornhub-build'))
     runs-on: ubuntu-latest
     timeout-minutes: 70
     steps:
