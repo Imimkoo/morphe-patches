@@ -12,6 +12,7 @@ import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.Playabilit
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.PlayerResponse;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.Status;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.StreamingData;
+import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.VideoDetails;
 
 /**
  * Single-session bridge used only by the Ibrahim Pornhub source patch.
@@ -121,9 +122,18 @@ public final class IbrahimExternalSourceBridge {
                     .addFormats(format.build())
                     .build();
 
+            VideoDetails.Builder videoDetails = VideoDetails.newBuilder()
+                    .setVideoId(CARRIER_VIDEO_ID)
+                    .setTitle(lease.title)
+                    .setOwnerChannelName("PeerTube");
+            if (lease.durationMs > 0) {
+                videoDetails.setLengthSeconds((int) Math.min(Integer.MAX_VALUE, lease.durationMs / 1000L));
+            }
+
             return PlayerResponse.newBuilder()
                     .setPlayabilityStatus(PlayabilityStatus.newBuilder().setStatus(Status.OK).build())
                     .setStreamingData(streamingData)
+                    .setVideoDetails(videoDetails.build())
                     .build()
                     .toByteArray();
         } catch (Exception ignored) {
