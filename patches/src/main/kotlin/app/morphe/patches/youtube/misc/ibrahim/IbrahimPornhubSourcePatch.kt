@@ -51,6 +51,11 @@ val ibrahimPornhubSourcePatch = patch(
                         setAttribute("android:host", "pornhub.com")
                         setAttribute("android:pathPrefix", "/view_video.php")
                     }
+                    appendChild("data") {
+                        setAttribute("android:scheme", "https")
+                        setAttribute("android:host", "ar.pornhub.com")
+                        setAttribute("android:pathPrefix", "/view_video.php")
+                    }
                 }
             }
         }
