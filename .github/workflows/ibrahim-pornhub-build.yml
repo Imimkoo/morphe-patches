@@ -2,21 +2,25 @@ name: Build Ibrahim Pornhub POC MPP
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - ibrahim-pornhub-poc
+  issue_comment:
+    types:
+      - created
 
 permissions:
   contents: write
   actions: read
+  packages: read
 
 jobs:
   build:
+    if: github.event_name == 'workflow_dispatch' || (github.event.issue.pull_request && contains(github.event.comment.body, '/run-ibrahim-pornhub-build'))
     runs-on: ubuntu-latest
     timeout-minutes: 70
     steps:
-      - name: Checkout
+      - name: Checkout Ibrahim POC branch
         uses: actions/checkout@v7
+        with:
+          ref: ibrahim-pornhub-poc
 
       - name: Setup Java
         uses: actions/setup-java@v6
@@ -55,14 +59,13 @@ jobs:
           retention-days: 30
 
       - name: Publish downloadable prerelease
-        if: github.event_name == 'push'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ibrahim-pornhub-poc-${{ github.run_number }}
+          tag_name: ibrahim-pornhub-poc-${{ github.run_id }}
           name: Ibrahim Pornhub POC ${{ github.run_number }}
           prerelease: true
           generate_release_notes: false
           body: |
             Experimental Morphe patch bundle for the Ibrahim Pornhub native-player proof of concept.
-            Supports only public direct progressive MP4 streams. No account, DRM, or challenge bypass.
+            Supports public direct progressive MP4 streams only. No account, DRM, age-check, or challenge bypass.
           files: patches/build/libs/*.mpp
