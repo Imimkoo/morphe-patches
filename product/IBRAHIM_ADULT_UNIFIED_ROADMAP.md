@@ -109,7 +109,7 @@ Native YouTube player bridge for permitted compatible streams
 ### A — clean adult-only baseline
 - [x] Create a dedicated branch from the Pornhub POC.
 - [ ] Remove general-video provider work from this branch.
-- [ ] Define normalized video, creator, category, page, playback, and provider-capability models.
+- [x] Define normalized video, page, playback, and provider-capability contracts (creator/category expansion remains pending).
 - [ ] Move the Pornhub resolver behind the provider adapter interface.
 
 ### B — source inventory and adapters
@@ -138,4 +138,4 @@ Native YouTube player bridge for permitted compatible streams
 
 ## Current state
 
-Only the previous single-source Pornhub URL-to-player proof of concept exists at the starting commit. Full home/search replacement has not been implemented. The next code milestone is the provider-neutral adult-only contract and moving the existing resolver behind it, not adding random site scrapers before the YouTube feed integration path is understood.
+The branch now contains the provider-neutral adult-only contract (`AdultVideo`, `AdultVideoPage`, `AdultPlayback`, `AdultVideoSource`) and an approval-gated `AdultSourceRegistry`. The previous Pornhub URL-to-player proof of concept remains the only wired provider. Full home/search replacement has not been implemented. Next: adapt Pornhub to the new contract, add contract tests, then inspect and hook the regular YouTube Browse/Search renderer path before importing provider batches.
