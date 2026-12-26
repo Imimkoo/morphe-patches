@@ -192,6 +192,8 @@ internal fun spoofVideoStreamsPatch(
                 val playerProtoClass = parameterTypes.first().toString()
                 val getStreamingDataField = it.instructionMatches.first().fieldReference
                 val setStreamingDataField = it.instructionMatches[1].fieldReference
+                val getVideoDetailsField = it.instructionMatches[2].fieldReference
+                val setVideoDetailsField = videoDetailsMatch.fieldReference
                 val setPlayerConfigField = it.instructionMatches.last().fieldReference
                 val playerConfigClass = setPlayerConfigField.type
                 val (mediaCommonConfigField, mediaUstreamerRequestConfig) =
@@ -261,6 +263,12 @@ internal fun spoofVideoStreamsPatch(
                         iget-object v6, v5, $getStreamingDataField
                         if-eqz v6, :disabled
                         iput-object v6, p0, $setStreamingDataField
+
+                        # Replace the wrapper's displayed video details with the external title and duration.
+                        iget-object v7, v5, $getVideoDetailsField
+                        if-eqz v7, :keep_carrier_video_details
+                        iput-object v7, p0, $setVideoDetailsField
+                        :keep_carrier_video_details
                         return-void
 
                         :regular_spoofing
