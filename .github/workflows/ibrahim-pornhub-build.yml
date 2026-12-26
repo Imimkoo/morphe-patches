@@ -1,10 +1,10 @@
-name: Build Ibrahim Pornhub POC MPP
+name: Build Ibrahim Adult Unified MPP
 
 on:
   workflow_dispatch:
   push:
     branches:
-      - ibrahim-pornhub-poc
+      - ibrahim-adult-unified
 
 permissions:
   contents: write
@@ -49,7 +49,7 @@ jobs:
       - name: Upload MPP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ibrahim-pornhub-poc-mpp
+          name: ibrahim-adult-unified-mpp
           path: patches/build/libs/*.mpp
           if-no-files-found: error
           retention-days: 30
@@ -58,11 +58,11 @@ jobs:
         if: github.event_name == 'push'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ibrahim-pornhub-poc-${{ github.run_number }}
-          name: Ibrahim Pornhub POC ${{ github.run_number }}
+          tag_name: ibrahim-adult-unified-${{ github.run_number }}
+          name: Ibrahim Adult Unified ${{ github.run_number }}
           prerelease: true
           generate_release_notes: false
           body: |
-            Experimental Morphe patch bundle for the Ibrahim Pornhub native-player proof of concept.
-            Supports only public direct progressive MP4 streams. No account, DRM, or challenge bypass.
+            Experimental adult-only unified provider foundation for Morphe.
+            Public source discovery and playback capabilities only; no DRM, account, paywall, or access-control bypass.
           files: patches/build/libs/*.mpp
