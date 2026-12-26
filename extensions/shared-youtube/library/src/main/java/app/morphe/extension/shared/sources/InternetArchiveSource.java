@@ -60,7 +60,7 @@ public final class InternetArchiveSource implements ExternalVideoSource {
             throws Exception {
         int page = parsePage(pageToken);
         int count = Math.max(1, Math.min(requestedSize, 50));
-        String expression = "mediatype:movies";
+        String expression = "mediatype:movies AND access-restricted-item:false";
         if (query != null) {
             String safe = query.replace("\\", " ").replace("\"", " ").trim();
             expression += " AND (title:(\"" + safe + "\") OR description:(\"" + safe + "\"))";
@@ -71,6 +71,7 @@ public final class InternetArchiveSource implements ExternalVideoSource {
                 + "&fl[]=" + encode("title")
                 + "&fl[]=" + encode("creator")
                 + "&fl[]=" + encode("date")
+                + "&fl[]=" + encode("access-restricted-item")
                 + "&rows=" + count
                 + "&page=" + page
                 + "&output=json"
@@ -89,6 +90,8 @@ public final class InternetArchiveSource implements ExternalVideoSource {
         JsonObject root = JsonParser.parseString(
                 getJson(METADATA_API + encodePathSegment(video.getVideoId()))
         ).getAsJsonObject();
+        JsonObject metadata = object(root, "metadata");
+        if (isRestricted(metadata)) return Collections.emptyList();
         JsonArray files = root.has("files") && root.get("files").isJsonArray()
                 ? root.getAsJsonArray("files") : new JsonArray();
 
@@ -129,7 +132,8 @@ public final class InternetArchiveSource implements ExternalVideoSource {
             JsonObject item = element.getAsJsonObject();
             String id = string(item, "identifier");
             String title = string(item, "title");
-            if (id == null || title == null || !id.matches("[a-zA-Z0-9._-]+")) continue;
+            if (id == null || title == null || !id.matches("[a-zA-Z0-9._-]+")
+                    || isRestricted(item)) continue;
             String creator = string(item, "creator");
             String date = string(item, "date");
             try {
@@ -151,7 +155,9 @@ public final class InternetArchiveSource implements ExternalVideoSource {
 
     private static boolean isRestricted(JsonObject file) {
         String privateFlag = string(file, "private");
-        return "true".equalsIgnoreCase(privateFlag);
+        String restrictedFlag = string(file, "access-restricted-item");
+        return "true".equalsIgnoreCase(privateFlag)
+                || "true".equalsIgnoreCase(restrictedFlag);
     }
 
     private static String getJson(String url) throws IOException {
