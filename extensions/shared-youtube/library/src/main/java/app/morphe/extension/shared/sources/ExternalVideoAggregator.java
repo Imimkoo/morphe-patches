@@ -127,13 +127,23 @@ public final class ExternalVideoAggregator {
         Set<String> seenVideoKeys = new HashSet<>();
 
         long deadline = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(timeoutMs);
-        for (int completed = 0; completed < pending.size(); completed++) {
+        // Keep the initial count fixed: pending shrinks as results complete.
+        // Using pending.size() as the loop bound silently stopped after the first result.
+        final int expectedResults = pending.size();
+        for (int completed = 0; completed < expectedResults; completed++) {
             long remaining = deadline - System.nanoTime();
             if (remaining <= 0L) break;
+            Future<PageResult> finished;
             try {
-                Future<PageResult> finished = completion.poll(remaining, TimeUnit.NANOSECONDS);
+                finished = completion.poll(remaining, TimeUnit.NANOSECONDS);
                 if (finished == null) break;
-                pending.remove(finished);
+            } catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+                break;
+            }
+
+            String sourceId = pending.remove(finished);
+            try {
                 PageResult result = finished.get();
                 if (result.error != null) {
                     failedSources.add(result.sourceId);
@@ -149,9 +159,10 @@ public final class ExternalVideoAggregator {
                 }
             } catch (InterruptedException interrupted) {
                 Thread.currentThread().interrupt();
+                if (sourceId != null) failedSources.add(sourceId);
                 break;
             } catch (Exception failedTask) {
-                // Unexpected task failures are recorded below from the remaining future map.
+                if (sourceId != null) failedSources.add(sourceId);
             }
         }
 
