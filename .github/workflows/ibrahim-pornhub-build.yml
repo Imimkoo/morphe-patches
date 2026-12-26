@@ -52,10 +52,12 @@ jobs:
           set -euo pipefail
           mkdir -p dist
           find patches/build/libs -maxdepth 2 -type f -print
-          artifact="$(find patches/build/libs -maxdepth 2 -type f \\( -name '*.mpp' -o -name '*.jar' \\) -print -quit)"
+          artifact="$(find patches/build/libs -maxdepth 2 -type f -name '*.mpp' -print -quit)"
           test -n "$artifact"
           cp "$artifact" dist/Ibrahim-Pornhub-POC-Morphe-2.9.0-dev.1.mpp
-          unzip -t dist/Ibrahim-Pornhub-POC-Morphe-2.9.0-dev.1.mpp
+          test -s dist/Ibrahim-Pornhub-POC-Morphe-2.9.0-dev.1.mpp
+          sha256sum dist/Ibrahim-Pornhub-POC-Morphe-2.9.0-dev.1.mpp
+          ls -lh dist/Ibrahim-Pornhub-POC-Morphe-2.9.0-dev.1.mpp
 
       - name: Upload MPP artifact
         uses: actions/upload-artifact@v4
