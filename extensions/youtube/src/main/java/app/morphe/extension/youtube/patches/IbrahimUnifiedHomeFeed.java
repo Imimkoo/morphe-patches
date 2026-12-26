@@ -151,8 +151,9 @@ public final class IbrahimUnifiedHomeFeed {
             status.setText(firstPage ? "جارٍ تحميل فيديوهات PeerTube..." : "جارٍ تحميل المزيد...");
             new Thread(() -> {
                 try {
+                    Map<String, String> cursors = nextTokens.isEmpty() ? null : new HashMap<>(nextTokens);
                     UnifiedVideoPage page = UnifiedVideoPlatform.getInstance()
-                            .loadHomePage(new HashMap<>(nextTokens), PAGE_SIZE);
+                            .loadHomePage(cursors, PAGE_SIZE);
                     MAIN.post(() -> {
                         try {
                             nextTokens.clear();
