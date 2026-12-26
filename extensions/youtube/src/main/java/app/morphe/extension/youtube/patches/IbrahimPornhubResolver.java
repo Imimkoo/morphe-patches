@@ -126,6 +126,7 @@ final class IbrahimPornhubResolver {
             if (!"https".equalsIgnoreCase(uri.getScheme()) || !isPornhubHost(uri.getHost())) return;
             HttpResult response = request(endpoint, "application/json");
             if (response.status < 200 || response.status >= 300) return;
+            if (!isPornhubHost(response.finalUrl.getHost())) return;
             JSONArray items = new JSONArray(response.body);
             for (int i = 0; i < items.length(); i++) {
                 JSONObject item = items.optJSONObject(i);
