@@ -32,6 +32,13 @@ public final class UnifiedVideoPlatform {
                 ExternalSourceRegistry.AdmissionStatus.APPROVED
         );
 
+        DailymotionSource dailymotion = new DailymotionSource();
+        registry.register(dailymotion);
+        registry.setAdmissionStatus(
+                DailymotionSource.SOURCE_ID,
+                ExternalSourceRegistry.AdmissionStatus.APPROVED
+        );
+
         ThreadFactory threadFactory = runnable -> {
             Thread thread = new Thread(runnable, "Ibrahim-video-source");
             thread.setDaemon(true);
