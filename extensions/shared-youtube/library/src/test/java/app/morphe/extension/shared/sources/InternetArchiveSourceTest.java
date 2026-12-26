@@ -12,7 +12,7 @@ public class InternetArchiveSourceTest {
                 + "\"creator\":\"Archive Creator\",\"date\":\"2024-03-10\"}"
                 + "]}}";
 
-        ExternalVideoPage page = InternetArchiveSource.parseCatalog(json, 1, 20);
+        ExternalVideoPage page = InternetArchiveSource.parseCatalog(json, 1, 1);
 
         assertEquals(1, page.getVideos().size());
         assertEquals("internet-archive", page.getVideos().get(0).getSourceId());
