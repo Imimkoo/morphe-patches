@@ -121,6 +121,7 @@ final class IbrahimPornhubResolver {
 
     private static void collectMediaEndpoint(String endpoint, List<Candidate> out) {
         try {
+            endpoint = absoluteMediaUrl(endpoint);
             Uri uri = Uri.parse(endpoint);
             if (!"https".equalsIgnoreCase(uri.getScheme()) || !isPornhubHost(uri.getHost())) return;
             HttpResult response = request(endpoint, "application/json");
@@ -139,13 +140,14 @@ final class IbrahimPornhubResolver {
     private static void addCandidate(List<Candidate> out, String rawUrl, int height) {
         try {
             if (rawUrl == null || rawUrl.isEmpty()) return;
-            Uri uri = Uri.parse(rawUrl);
+            String mediaUrl = absoluteMediaUrl(rawUrl);
+            Uri uri = Uri.parse(mediaUrl);
             if (!"https".equalsIgnoreCase(uri.getScheme())) return;
             if (!isMediaHost(uri.getHost())) return;
             String path = uri.getPath() == null ? "" : uri.getPath().toLowerCase(Locale.ROOT);
             if (!path.endsWith(".mp4")) return;
-            for (Candidate candidate : out) if (candidate.url.equals(rawUrl)) return;
-            out.add(new Candidate(rawUrl, height));
+            for (Candidate candidate : out) if (candidate.url.equals(mediaUrl)) return;
+            out.add(new Candidate(mediaUrl, height));
         } catch (Exception ignored) {
         }
     }
@@ -174,7 +176,7 @@ final class IbrahimPornhubResolver {
             char c = source.charAt(i);
             if (inString) {
                 if (escaped) escaped = false;
-                else if (c == '\\\\') escaped = true;
+                else if (c == '\\') escaped = true;
                 else if (c == quote) inString = false;
             } else if (c == '"' || c == '\\'') {
                 inString = true;
@@ -271,6 +273,10 @@ final class IbrahimPornhubResolver {
     private static long parseLong(String value) {
         try { return Long.parseLong(value.replaceAll("[^0-9]", "")); }
         catch (Exception ignored) { return 0L; }
+    }
+
+    private static String absoluteMediaUrl(String value) throws Exception {
+        return new URL(new URL("https://www.pornhub.com/"), value).toString();
     }
 
     private static boolean isPornhubHost(String host) {
