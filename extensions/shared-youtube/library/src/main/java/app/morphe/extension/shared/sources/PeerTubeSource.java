@@ -102,12 +102,26 @@ public final class PeerTubeSource implements ExternalVideoSource {
             if (element == null || !element.isJsonObject()) continue;
             JsonObject file = element.getAsJsonObject();
             String fileUrl = string(file, "fileUrl");
-            if (isHttps(fileUrl)) progressive.add(file);
+            String mimeType = string(file, "mimeType");
+            boolean isMp4 = mimeType != null && mimeType.toLowerCase(java.util.Locale.ROOT).startsWith("video/mp4");
+            if (!isMp4 && fileUrl != null) {
+                try {
+                    String mediaPath = URI.create(fileUrl).getPath();
+                    isMp4 = mediaPath != null && mediaPath.toLowerCase(java.util.Locale.ROOT).endsWith(".mp4");
+                } catch (IllegalArgumentException ignored) {
+                    isMp4 = false;
+                }
+            }
+            if (isMp4 && isHttps(fileUrl)) progressive.add(file);
         }
         progressive.sort(Comparator.comparingInt(PeerTubeSource::resolutionId).reversed());
 
         for (JsonObject file : progressive) {
             String mime = string(file, "mimeType");
+            long sizeBytes = longValue(file, "size");
+            long bitrate = video.getDurationMs() > 0L
+                    ? (sizeBytes > 0L ? (sizeBytes * 8_000L) / video.getDurationMs() : 0L)
+                    : 0L;
             candidates.add(new PlaybackCandidate(
                     PlaybackCandidate.Kind.PROGRESSIVE,
                     string(file, "fileUrl"),
@@ -115,7 +129,7 @@ public final class PeerTubeSource implements ExternalVideoSource {
                     Collections.emptyMap(),
                     integer(file, "width"),
                     integer(file, "height"),
-                    longValue(file, "size"),
+                    bitrate,
                     -1L
             ));
         }
