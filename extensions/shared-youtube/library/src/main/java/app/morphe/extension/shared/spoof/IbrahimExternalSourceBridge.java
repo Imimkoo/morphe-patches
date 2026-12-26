@@ -22,7 +22,7 @@ import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.StreamingD
 @SuppressWarnings("unused")
 public final class IbrahimExternalSourceBridge {
     public static final String CARRIER_VIDEO_ID = "jNQXAC9IVRw";
-    private static final long LEASE_MILLISECONDS = 15L * 60L * 1000L;
+    private static final long LEASE_MILLISECONDS = 5L * 60L * 1000L;
 
     private static volatile Lease activeLease;
 
