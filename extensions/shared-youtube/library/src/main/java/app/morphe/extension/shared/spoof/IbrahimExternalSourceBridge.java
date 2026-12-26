@@ -63,7 +63,7 @@ public final class IbrahimExternalSourceBridge {
         if (height <= 0) height = 720;
         if (width <= 0) width = (height * 16) / 9;
         activeLease = new Lease(
-                title == null || title.isBlank() ? "External video" : title,
+                title == null || title.trim().isEmpty() ? "External video" : title,
                 url,
                 width,
                 height,
@@ -93,12 +93,14 @@ public final class IbrahimExternalSourceBridge {
 
         try {
             Format.Builder format = Format.newBuilder()
-                    .setItag(18)
+                    .setItag(lease.height >= 1080 ? 37 : lease.height >= 720 ? 22 : 18)
                     .setUrl(lease.url)
                     .setMimeType("video/mp4; codecs=\"avc1.64001F, mp4a.40.2\"")
                     .setWidth(lease.width)
                     .setHeight(lease.height)
                     .setBitrate(1_800_000)
+                    .setAudioChannels(2)
+                    .setFps(30)
                     .setQualityLabel(lease.height + "p");
             if (lease.durationMs > 0) format.setApproxDurationMs(lease.durationMs);
             if (lease.contentLength > 0) format.setContentLength(lease.contentLength);
