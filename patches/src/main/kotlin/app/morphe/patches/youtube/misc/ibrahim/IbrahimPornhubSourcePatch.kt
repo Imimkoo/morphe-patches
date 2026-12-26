@@ -8,6 +8,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patches.youtube.misc.spoof.spoofVideoStreamsPatch
 import app.morphe.patches.youtube.misc.loadvideo.loadVideoHookPatch
+import app.morphe.patches.youtube.video.buffer.playbackBufferPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 
 private const val PORNHUB_ACTIVITY =
@@ -18,7 +19,7 @@ val ibrahimPornhubSourcePatch = patch(
     description = "Opens public Pornhub MP4 video links in the native YouTube player (experimental).",
     default = true,
 ) {
-    dependsOn(spoofVideoStreamsPatch, loadVideoHookPatch)
+    dependsOn(spoofVideoStreamsPatch, loadVideoHookPatch, playbackBufferPatch)
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
