@@ -1,6 +1,9 @@
 name: Build Ibrahim Pornhub POC MPP
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
   issue_comment:
     types:
