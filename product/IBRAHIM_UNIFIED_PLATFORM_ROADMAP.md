@@ -90,6 +90,7 @@ Before a provider is enabled:
 - [x] Add provider-neutral video/page/playback models.
 - [x] Add a source adapter contract.
 - [x] Add an approval-gated registry.
+- [x] Add concurrent multi-source home/search aggregation, per-provider cursors, bounded waits and partial-failure reporting.
 - [ ] Run the shared-library unit tests and MPP build.
 
 ### M1 — one non-adult reference adapter
@@ -97,11 +98,10 @@ Before a provider is enabled:
 - Add one more source from NewPipe where possible.
 - Keep Pornhub isolated as a separate extractor experiment, not the architecture template.
 
-### M2 — multi-source aggregator
-- Concurrently request approved source home pages with bounded concurrency, per-source timeout/backoff and partial-result behavior.
-- Merge pages without title-only deduplication; use `sourceId + videoId` as the stable identity.
-- Provide global search with source filters and cursor-safe pagination.
-- Add metadata cache and per-source health status.
+### M2 — harden the multi-source aggregator
+- Add source-specific rate limits, backoff, health status and metadata caching.
+- Add cross-source duplicate detection only when a stable shared content ID can be verified; never merge on title alone.
+- Add source filters, ranking preferences and resilient continuation recovery.
 
 ### M3 — regular YouTube feed/search integration
 - Identify the regular YouTube Browse/Home/Search request and response hook.
@@ -123,4 +123,4 @@ Before a provider is enabled:
 
 ## Immediate next engineering action
 
-Complete and run M0 tests, then add a small official Dailymotion/PeerTube adapter as the first end-to-end source. In parallel, inspect the regular YouTube Browse path and implement feed/search response injection before importing a large batch of site providers. That sequencing prevents building a large catalog that the YouTube UI cannot yet display.
+Finish M0 CI validation, then add a small official Dailymotion/PeerTube adapter as the first end-to-end source. In parallel, inspect the regular YouTube Browse path and implement feed/search response injection before importing a large batch of site providers. That sequencing prevents building a large catalog that the YouTube UI cannot yet display.
