@@ -19,7 +19,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * Dailymotion public catalog adapter.
@@ -129,7 +128,7 @@ public final class DailymotionSource implements ExternalVideoSource {
                     "https://www.dailymotion.com/video/" + id,
                     string(item, "thumbnail_360_url"),
                     Math.max(0L, number(item, "duration")) * 1000L,
-                    Math.max(-1L, number(item, "created_time")) * 1000L,
+                    timestampMs(number(item, "created_time")),
                     Collections.emptyList()
             ));
         }
