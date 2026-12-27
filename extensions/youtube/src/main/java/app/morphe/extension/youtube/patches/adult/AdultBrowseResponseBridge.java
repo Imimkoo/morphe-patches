@@ -4,7 +4,6 @@ import com.google.protobuf.ByteString;
 import com.google.protobuf.MessageLite;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -91,7 +90,7 @@ public final class AdultBrowseResponseBridge {
             if (query == null || query.trim().isEmpty()) return false;
 
             UnifiedAdultVideoPage results = AdultUnifiedPlatform.getInstance()
-                    .search(query.trim(), Collections.emptyMap(), MAX_FEED_ITEMS);
+                    .searchInitial(query.trim(), MAX_FEED_ITEMS);
             BrowseResponseOuterClass.PageContents page =
                     buildPage(response.getContents(), results.getVideos());
             if (page == null) return false;
@@ -107,7 +106,7 @@ public final class AdultBrowseResponseBridge {
     private static BrowseResponseOuterClass.PageContents rewriteSelectedTab(
             BrowseResponseOuterClass.PageContents page, boolean search) throws Exception {
         UnifiedAdultVideoPage results = AdultUnifiedPlatform.getInstance()
-                .loadHome(Collections.emptyMap(), MAX_FEED_ITEMS);
+                .loadHomeInitial(MAX_FEED_ITEMS);
         if (results.getVideos().isEmpty()) return page;
 
         if (page.hasSingleColumnBrowseResultsRenderer()) {
@@ -139,7 +138,7 @@ public final class AdultBrowseResponseBridge {
     private static BrowseResponseOuterClass.PageContents rewritePage(
             BrowseResponseOuterClass.PageContents page, boolean search) throws Exception {
         UnifiedAdultVideoPage results = AdultUnifiedPlatform.getInstance()
-                .loadHome(Collections.emptyMap(), MAX_FEED_ITEMS);
+                .loadHomeContinuation(MAX_FEED_ITEMS);
         BrowseResponseOuterClass.PageContents rewritten = buildPage(page, results.getVideos());
         return rewritten == null ? page : rewritten;
     }

@@ -2,6 +2,8 @@ package app.morphe.extension.youtube.patches.adult;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
@@ -23,6 +25,10 @@ public final class AdultUnifiedPlatform {
     private final ExecutorService sourceExecutor;
     private final ExecutorService playbackExecutor;
     private final AdultVideoAggregator aggregator;
+    private final Map<String, String> homePageTokens = new LinkedHashMap<>();
+    private final Map<String, Map<String, String>> searchPageTokens =
+            new LinkedHashMap<>(16, 0.75f, true);
+    private static final int MAX_SEARCH_SESSIONS = 12;
 
     private AdultUnifiedPlatform() {
         for (AdultVideoSource source : AdultSourceCatalog.createInitialAdapters()) {
@@ -58,8 +64,68 @@ public final class AdultUnifiedPlatform {
         return aggregator.home(pageTokens, pageSize);
     }
 
+    /** Starts a fresh Home session and remembers each provider's independent continuation token. */
+    public synchronized UnifiedAdultVideoPage loadHomeInitial(int pageSize) {
+        homePageTokens.clear();
+        return loadHomeContinuation(pageSize);
+    }
+
+    /** Loads the next Home page, retaining cursors for temporarily failing providers. */
+    public synchronized UnifiedAdultVideoPage loadHomeContinuation(int pageSize) {
+        UnifiedAdultVideoPage page = aggregator.home(homePageTokens, pageSize);
+        advanceTokens(homePageTokens, page);
+        return page;
+    }
+
     public UnifiedAdultVideoPage search(String query, Map<String, String> pageTokens, int pageSize) {
         return aggregator.search(query, pageTokens, pageSize);
+    }
+
+    /** Starts a fresh query session and remembers independent provider cursors. */
+    public synchronized UnifiedAdultVideoPage searchInitial(String query, int pageSize) {
+        String key = normalizeQuery(query);
+        if (key.isEmpty()) return loadHomeInitial(pageSize);
+        Map<String, String> tokens = new LinkedHashMap<>();
+        searchPageTokens.put(key, tokens);
+        trimSearchSessions();
+        UnifiedAdultVideoPage page = aggregator.search(key, tokens, pageSize);
+        advanceTokens(tokens, page);
+        return page;
+    }
+
+    public synchronized UnifiedAdultVideoPage searchContinuation(String query, int pageSize) {
+        String key = normalizeQuery(query);
+        if (key.isEmpty()) return loadHomeContinuation(pageSize);
+        Map<String, String> tokens = searchPageTokens.get(key);
+        if (tokens == null) return searchInitial(key, pageSize);
+        UnifiedAdultVideoPage page = aggregator.search(key, tokens, pageSize);
+        advanceTokens(tokens, page);
+        return page;
+    }
+
+    private static String normalizeQuery(String query) {
+        return query == null ? "" : query.trim();
+    }
+
+    private static void advanceTokens(Map<String, String> tokens, UnifiedAdultVideoPage page) {
+        Map<String, String> next = new LinkedHashMap<>();
+        for (Map.Entry<String, String> item : tokens.entrySet()) {
+            if (page.getSourceErrors().containsKey(item.getKey())) {
+                next.put(item.getKey(), item.getValue());
+            }
+        }
+        next.putAll(page.getNextPageTokens());
+        tokens.clear();
+        tokens.putAll(next);
+    }
+
+    private void trimSearchSessions() {
+        while (searchPageTokens.size() > MAX_SEARCH_SESSIONS) {
+            Iterator<String> iterator = searchPageTokens.keySet().iterator();
+            if (!iterator.hasNext()) return;
+            iterator.next();
+            iterator.remove();
+        }
     }
 
     public List<AdultStreamCandidate> resolve(AdultVideo video, long timeoutMs) throws Exception {
