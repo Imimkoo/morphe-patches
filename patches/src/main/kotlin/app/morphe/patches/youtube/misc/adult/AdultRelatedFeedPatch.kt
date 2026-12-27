@@ -17,6 +17,17 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 private const val RELATED_RESPONSE_BRIDGE =
     "Lapp/morphe/extension/youtube/patches/adult/AdultNextResponseBridge;->rewrite(Ljava/util/List;)Ljava/util/List;"
 
+/**
+ * Routes the parsed list through a temporary register so high-numbered DEX return registers
+ * never appear directly in the compact invoke-static register list.
+ */
+internal fun relatedResponseHookInstructions(resultRegister: Int) = """
+    move-object t0, v$resultRegister
+    invoke-static { t0 }, $RELATED_RESPONSE_BRIDGE
+    move-result-object t0
+    move-object v$resultRegister, t0
+"""
+
 val ibrahimAdultRelatedFeedPatch = patch(
     name = "Ibrahim Adult: replace related videos",
     description = "Replaces the watch page related-items section with native YouTube cards from Ibrahim providers.",
@@ -45,10 +56,7 @@ val ibrahimAdultRelatedFeedPatch = patch(
             val resultRegister = (method.instructions[index] as OneRegisterInstruction).registerA
             method.addInstructions(
                 index,
-                """
-                    invoke-static { v$resultRegister }, $RELATED_RESPONSE_BRIDGE
-                    move-result-object v$resultRegister
-                """
+                relatedResponseHookInstructions(resultRegister)
             )
         }
     }
