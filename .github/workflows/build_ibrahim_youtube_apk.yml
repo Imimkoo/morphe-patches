@@ -311,6 +311,10 @@ jobs:
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    env:
+      # GitHub-hosted Linux runners may not expose /dev/kvm. Current Emulator builds
+      # refuse -accel off unless TCG software CPU emulation is explicitly enabled.
+      ANDROID_I_WANT_MY_TCG: "yes"
     steps:
       - name: Download APKs
         uses: actions/download-artifact@v4
@@ -323,14 +327,18 @@ jobs:
         with:
           packages: 'platform-tools emulator'
 
-      - name: Verify ARM64 emulator host
+      - name: Verify Linux emulator acceleration mode
         run: |
           uname -m
           command -v sdkmanager
           sdkmanager --version
-          test -e /dev/kvm || true
+          if [ -e /dev/kvm ]; then
+            echo "KVM is available; the emulator can use hardware acceleration."
+          else
+            echo "KVM is unavailable; ANDROID_I_WANT_MY_TCG=yes enables software CPU emulation."
+          fi
 
-      - name: Test reference and Ibrahim APK on ARM64 Android 14 emulator
+      - name: Test reference and Ibrahim APK on Android 15 API 35 x86_64 emulator
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -401,7 +409,7 @@ jobs:
           body: |
             Candidate Ibrahim YouTube APK built from a Google-signed YouTube 21.35.448 base APK.
             Includes Ibrahim Adult player foundation, Home feed and related-video patches.
-            The ARM64 Android 14 emulator startup smoke test passed for the Morphe reference and this candidate.
+            The Android 15 API 35 x86_64 emulator startup smoke test passed for the Morphe reference and this candidate.
             This validates installation and startup only; it does not certify live provider indexing, playback, pagination, seeking, quality switching, automatic next-video or Shorts swipe.
           files: |
             out/ibrahim-youtube-21.35.448-arm64.apk
