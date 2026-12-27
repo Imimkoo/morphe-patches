@@ -122,7 +122,7 @@ class PlayerResponseMethodHookParameterTest {
         val incorrect = currentTargetParameters().toMutableList()
         incorrect[12] = "Ljava/lang/String;"
         assertFailsWith<PatchException> {
-            validatePlayerResponseParameters(incorrect, 1, 2, 13)
+            validatePlayerResponseParameters(incorrect, 1, 2, 4, 13)
         }
     }
 
@@ -173,6 +173,7 @@ class PlayerResponseMethodHookParameterTest {
         playlistMethod.addInstructions(0, playlistIdHookInstructions(playlistDescriptor, 13))
         assertHookArguments(playlistMethod, playlistDescriptor, listOf(4, 13))
     }
+
     @Test
     fun allPlayerResponseHooksRemainCorrectWhenInsertedTogether() {
         val method = targetMethod()
