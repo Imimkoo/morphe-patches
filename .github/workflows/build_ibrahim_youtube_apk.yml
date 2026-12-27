@@ -96,13 +96,48 @@ jobs:
           java -jar temp/morpheapp-rv/morphe-desktop-2.8.0-all.jar options-create \
             -p temp/morpheapp-rv/patches-2.8.0.mpp \
             -o temp/ibrahim-options.json
-          jq '.["Custom branding"].enabled = true
-            | .["Custom branding"].options.customName = "Ibrahim"
-            | .["Custom branding"].options.appIcon = "black"' \
-            temp/ibrahim-options.json > temp/ibrahim-options.updated.json
-          mv temp/ibrahim-options.updated.json temp/ibrahim-options.json
-          jq -e '.["Custom branding"].options.customName == "Ibrahim"
-            and .["Custom branding"].options.appIcon == "black"' temp/ibrahim-options.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("temp/ibrahim-options.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          matches = []
+
+          def visit(node):
+              if isinstance(node, dict):
+                  if node.get("name") == "Custom branding":
+                      matches.append(node)
+                  value = node.get("Custom branding")
+                  if isinstance(value, dict):
+                      matches.append(value)
+                  for child in node.values():
+                      visit(child)
+              elif isinstance(node, list):
+                  for child in node:
+                      visit(child)
+
+          visit(data)
+          unique = {id(item): item for item in matches}.values()
+          targets = list(unique)
+          if len(targets) != 1:
+              raise SystemExit(
+                  f"Expected exactly one Custom branding options record; found {len(targets)}. "
+                  f"Top-level type={type(data).__name__}, "
+                  f"first element keys={list(data[0].keys()) if isinstance(data, list) and data and isinstance(data[0], dict) else 'n/a'}"
+              )
+
+          target = targets[0]
+          target["enabled"] = True
+          options = target.setdefault("options", {})
+          options["customName"] = "Ibrahim"
+          options["appIcon"] = "black"
+          path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+
+          check = json.loads(path.read_text(encoding="utf-8"))
+          print("Configured Custom branding options:", json.dumps(options, ensure_ascii=False))
+          print("Options JSON top-level type:", type(check).__name__)
+          PY
 
       - name: Create reproducible YouTube build configuration
         run: |
