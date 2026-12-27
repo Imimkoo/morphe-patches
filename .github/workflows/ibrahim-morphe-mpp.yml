@@ -55,7 +55,6 @@ jobs:
       - name: Upload Ibrahim Morphe Patches MPP
         uses: actions/upload-artifact@v7
         with:
-          archive: false
           path: dist
           if-no-files-found: error
           retention-days: 90
