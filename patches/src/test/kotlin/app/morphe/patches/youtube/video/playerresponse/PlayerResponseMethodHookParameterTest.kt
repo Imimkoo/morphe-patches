@@ -103,6 +103,7 @@ class PlayerResponseMethodHookParameterTest {
             currentTargetParameters(),
             videoIdParameter = 1,
             protoBufferParameter = 2,
+            playlistIdParameter = 4,
             playbackStateParameter = 13
         )
     }
@@ -112,7 +113,7 @@ class PlayerResponseMethodHookParameterTest {
         val incorrect = currentTargetParameters().toMutableList()
         incorrect[1] = "Ljava/lang/String;"
         assertFailsWith<PatchException> {
-            validatePlayerResponseParameters(incorrect, 1, 2, 13)
+            validatePlayerResponseParameters(incorrect, 1, 2, 4, 13)
         }
     }
 
@@ -128,7 +129,16 @@ class PlayerResponseMethodHookParameterTest {
     @Test
     fun rejectsAnOutOfRangeParameterPosition() {
         assertFailsWith<PatchException> {
-            validatePlayerResponseParameters(currentTargetParameters(), 1, 20, 13)
+            validatePlayerResponseParameters(currentTargetParameters(), 1, 20, 4, 13)
+        }
+    }
+
+    @Test
+    fun rejectsAnInvalidPlaylistIdParameter() {
+        val incorrect = currentTargetParameters().toMutableList()
+        incorrect[3] = "[B"
+        assertFailsWith<PatchException> {
+            validatePlayerResponseParameters(incorrect, 1, 2, 4, 13)
         }
     }
 
@@ -163,4 +173,31 @@ class PlayerResponseMethodHookParameterTest {
         playlistMethod.addInstructions(0, playlistIdHookInstructions(playlistDescriptor, 13))
         assertHookArguments(playlistMethod, playlistDescriptor, listOf(4, 13))
     }
+    @Test
+    fun allPlayerResponseHooksRemainCorrectWhenInsertedTogether() {
+        val method = targetMethod()
+        val afterDescriptor = "LBridge;->rewriteAfter([BLjava/lang/String;Z)[B"
+        val playlistDescriptor = "LBridge;->playlistId(Ljava/lang/String;Z)V"
+        val videoDescriptor = "LBridge;->videoId(Ljava/lang/String;Z)V"
+        val beforeDescriptor = "LBridge;->rewriteBefore([BLjava/lang/String;Z)[B"
+
+        // Match the production insertion order: after-buffer hooks, playlist, video ID,
+        // then before-video-ID buffer hooks. Every insertion occurs at method index zero.
+        method.addInstructions(0, protoBufferHookInstructions(afterDescriptor, 13))
+        method.addInstructions(0, playlistIdHookInstructions(playlistDescriptor, 13))
+        method.addInstructions(0, videoIdHookInstructions(videoDescriptor, 13))
+        method.addInstructions(0, protoBufferHookInstructions(beforeDescriptor, 13))
+
+        assertHookArguments(method, beforeDescriptor, listOf(2, 1, 13))
+        assertHookArguments(method, videoDescriptor, listOf(1, 13))
+        assertHookArguments(method, playlistDescriptor, listOf(4, 13))
+        assertHookArguments(method, afterDescriptor, listOf(2, 1, 13))
+
+        val originalCall = method.instructions.first { instruction ->
+            val reference = (instruction as? ReferenceInstruction)?.reference
+            reference is MethodReference && reference.toString() == "Laqyr;->touch()V"
+        } as FiveRegisterInstruction
+        assertEquals(method.p0Register, originalCall.registerC)
+    }
+
 }
