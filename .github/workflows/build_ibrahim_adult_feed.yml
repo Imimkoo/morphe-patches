@@ -47,6 +47,7 @@ jobs:
           required = {
               "Ibrahim Adult: multi-source player foundation",
               "Ibrahim Adult: replace Home feed",
+              "Ibrahim Adult: replace related videos",
           }
           missing = required - names
           if missing:
@@ -69,7 +70,7 @@ jobs:
           find patches/build/libs -maxdepth 2 -type f -print
           test -n "$(find patches/build/libs -maxdepth 2 -type f -name '*.mpp' -print -quit)"
           test -s patches-list.json
-          python3 -c 'import json; d=json.load(open("patches-list.json")); assert {"Ibrahim Adult: multi-source player foundation", "Ibrahim Adult: replace Home feed"}.issubset({x.get("name") for x in d.get("patches", [])})'
+          python3 -c 'import json; d=json.load(open("patches-list.json")); assert {"Ibrahim Adult: multi-source player foundation", "Ibrahim Adult: replace Home feed", "Ibrahim Adult: replace related videos"}.issubset({x.get("name") for x in d.get("patches", [])})'
       - name: Upload MPP artifact
         uses: actions/upload-artifact@v4
         with:
