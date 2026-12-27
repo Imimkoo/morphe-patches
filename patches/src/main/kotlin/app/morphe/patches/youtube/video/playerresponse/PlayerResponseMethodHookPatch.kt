@@ -76,7 +76,7 @@ internal fun playlistIdHookInstructions(
     move-object t0, p${PARAMETER_PLAYLIST_ID + registerOffset}
     move t1, p${playbackStateParameter + registerOffset}
     invoke-static { t0, t1 }, $methodDescriptor
-}
+"""
 
 /** Validates the argument positions used by the injected player-response hook. */
 internal fun validatePlayerResponseParameters(
