@@ -21,13 +21,18 @@ public final class AdultWatchResponseBridge {
         if (!AdultPlayerResponseBridge.hasSession(videoId)) {
             AdultVideo video = AdultVideoIdRegistry.find(videoId);
             if (video == null) return original;
+            Future<List<AdultStreamCandidate>> future =
+                    AdultUnifiedPlatform.getInstance().getPlaybackExecutor().submit(
+                            () -> AdultUnifiedPlatform.getInstance().resolve(video, 8000L));
             try {
-                Future<List<AdultStreamCandidate>> future =
-                        AdultUnifiedPlatform.getInstance().getPlaybackExecutor().submit(
-                                () -> AdultUnifiedPlatform.getInstance().resolve(video, 8000L));
                 List<AdultStreamCandidate> streams = future.get(9000L, TimeUnit.MILLISECONDS);
                 AdultPlayerResponseBridge.registerForVideoId(videoId, video, streams);
+            } catch (InterruptedException ex) {
+                future.cancel(true);
+                Thread.currentThread().interrupt();
+                return original;
             } catch (Exception ex) {
+                future.cancel(true);
                 return original;
             }
         }

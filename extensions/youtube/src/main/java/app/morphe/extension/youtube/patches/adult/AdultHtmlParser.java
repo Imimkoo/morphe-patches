@@ -40,6 +40,12 @@ final class AdultHtmlParser {
             "(?i)/video\\.?([a-z0-9]+)(?:/|$)");
     private static final Pattern EPORNER_ID = Pattern.compile(
             "(?i)/(?:hd-porn/|video-)([A-Za-z0-9]+)(?:/|$)");
+    private static final Pattern XNXX_ID = Pattern.compile(
+            "(?i)/video-?([0-9a-z]+)(?:/|$)");
+    private static final Pattern XHAMSTER_ID = Pattern.compile(
+            "(?i)/(?:videos/[^/]+-|movies/)([A-Za-z0-9]+)(?:/|\\.html|$)");
+    private static final Pattern SPANKBANG_ID = Pattern.compile(
+            "(?i)/([0-9a-z]+)/(?:video|play|embed)(?:/|$)");
 
     private AdultHtmlParser() {}
 
@@ -261,6 +267,15 @@ final class AdultHtmlParser {
                 if (matcher.find()) return matcher.group(1);
             } else if ("eporner".equals(sourceId)) {
                 matcher = EPORNER_ID.matcher(url.getPath());
+                if (matcher.find()) return matcher.group(1);
+            } else if ("xnxx".equals(sourceId)) {
+                matcher = XNXX_ID.matcher(url.getPath());
+                if (matcher.find()) return matcher.group(1);
+            } else if ("xhamster".equals(sourceId)) {
+                matcher = XHAMSTER_ID.matcher(url.getPath());
+                if (matcher.find()) return matcher.group(1);
+            } else if ("spankbang".equals(sourceId)) {
+                matcher = SPANKBANG_ID.matcher(url.getPath());
                 if (matcher.find()) return matcher.group(1);
             }
             String[] parts = url.getPath().split("/");

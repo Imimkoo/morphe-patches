@@ -43,6 +43,30 @@ public class AdultHtmlParserTest {
     }
 
     @Test
+    public void extractsSourceIdsFromNonFinalPathSegments() {
+        String xnxx = "<a href='/video-55awb78/skyrim_test_video' title='XNXX clip'></a>";
+        List<AdultHtmlParser.Card> xnxxCards = AdultHtmlParser.parseCards(xnxx,
+                "https://www.xnxx.com/", "xnxx",
+                Pattern.compile("/video-[^/]+/[^/?#]+"), "xnxx.com");
+        assertEquals(1, xnxxCards.size());
+        assertEquals("55awb78", xnxxCards.get(0).video.getSourceVideoId());
+
+        String xhamster = "<a href='/videos/femaleagent-shy-beauty-1509445' title='xHamster clip'></a>";
+        List<AdultHtmlParser.Card> xhamsterCards = AdultHtmlParser.parseCards(xhamster,
+                "https://xhamster.com/videos", "xhamster",
+                Pattern.compile("/videos/[^/?#]+"), "xhamster.com");
+        assertEquals(1, xhamsterCards.size());
+        assertEquals("1509445", xhamsterCards.get(0).video.getSourceVideoId());
+
+        String spankbang = "<a href='/56b3d/video/the+slut+maker' title='SpankBang clip'></a>";
+        List<AdultHtmlParser.Card> spankbangCards = AdultHtmlParser.parseCards(spankbang,
+                "https://spankbang.com/", "spankbang",
+                Pattern.compile("/[a-z0-9]+/(?:video|play)/[^?#]*"), "spankbang.com");
+        assertEquals(1, spankbangCards.size());
+        assertEquals("56b3d", spankbangCards.get(0).video.getSourceVideoId());
+    }
+
+    @Test
     public void findsProgressiveHlsAndDashCandidates() {
         String html = "<script>html5player.setVideoUrlHigh('https://cdn.example.com/a.mp4');"
                 + "html5player.setVideoHLS('https://cdn.example.com/master.m3u8');"

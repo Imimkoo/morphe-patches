@@ -44,6 +44,13 @@ public final class AdultBrowseResponseBridge {
             return;
         }
 
+        // Never replace channel pages, playlists, history, subscriptions, or other Browse pages.
+        if (NavigationBar.NavigationButton.getSelectedNavigationButton()
+                != NavigationBar.NavigationButton.HOME
+                || NavigationBar.isBackButtonVisible()) {
+            return;
+        }
+
         try {
             MessageLite payload = wrapper.patch_getAdultResponsePayload();
             if (payload == null) return;
@@ -82,15 +89,32 @@ public final class AdultBrowseResponseBridge {
         try {
             MessageLite payload = wrapper.patch_getAdultResponsePayload();
             if (payload == null) return false;
+
+            String query = NavigationBar.getCurrentSearchQuery();
+            if (query == null || query.trim().isEmpty()) return false;
+            String normalizedQuery = query.trim();
+
+            // A continuation response uses BrowseResponse.continuationContents. Do not restart
+            // SearchResponse from page one when YouTube requests the next page.
+            BrowseResponseOuterClass.BrowseResponse continuation =
+                    BrowseResponseOuterClass.BrowseResponse.parseFrom(payload.toByteArray());
+            if (continuation.hasContinuationContents()) {
+                UnifiedAdultVideoPage results = AdultUnifiedPlatform.getInstance()
+                        .searchContinuation(normalizedQuery, MAX_FEED_ITEMS);
+                BrowseResponseOuterClass.PageContents page =
+                        buildPage(continuation.getContinuationContents(), results.getVideos());
+                if (page == null) return false;
+                wrapper.patch_setAdultResponsePayload(continuation.toBuilder()
+                        .setContinuationContents(page).build());
+                return true;
+            }
+
             BrowseResponseOuterClass.SearchResponse response =
                     BrowseResponseOuterClass.SearchResponse.parseFrom(payload.toByteArray());
             if (!response.hasContents()) return false;
 
-            String query = NavigationBar.getCurrentSearchQuery();
-            if (query == null || query.trim().isEmpty()) return false;
-
             UnifiedAdultVideoPage results = AdultUnifiedPlatform.getInstance()
-                    .searchInitial(query.trim(), MAX_FEED_ITEMS);
+                    .searchInitial(normalizedQuery, MAX_FEED_ITEMS);
             BrowseResponseOuterClass.PageContents page =
                     buildPage(response.getContents(), results.getVideos());
             if (page == null) return false;
