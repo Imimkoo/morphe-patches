@@ -210,7 +210,7 @@ public final class AdultBrowseResponseBridge {
     }
 
     @Nullable
-    private static FeedCardLayoutOuterClass.Element findCardTemplate(
+    static FeedCardLayoutOuterClass.Element findCardTemplate(
             AdultFeedOuterClass.AdultSectionListRenderer sectionList) {
         for (AdultFeedOuterClass.AdultSectionContents section : sectionList.getContentsList()) {
             if (section.getItemSectionRenderer().isEmpty()) continue;
@@ -245,8 +245,48 @@ public final class AdultBrowseResponseBridge {
         return null;
     }
 
+    /**
+     * Finds a native Lockup/classic video card in the related-items section of a Next response.
+     * The same element model and template configuration are used by the Home/Search card bridge.
+     */
     @Nullable
-    private static FeedCardLayoutOuterClass.Element buildCard(
+    static FeedCardLayoutOuterClass.Element findNextCardTemplate(
+            NextResponseOuterClass.ItemSectionRenderer itemSection) {
+        if (itemSection == null) return null;
+        for (NextResponseOuterClass.TertiaryContents item : itemSection.getTertiaryContentsList()) {
+            if (!item.hasElementRenderer() || !item.getElementRenderer().hasNewElement()) continue;
+            try {
+                FeedCardLayoutOuterClass.Element candidate =
+                        FeedCardLayoutOuterClass.Element.parseFrom(
+                                item.getElementRenderer().getNewElement().toByteArray());
+                if (!candidate.hasType() || !candidate.getType().hasComponentType()
+                        || !candidate.getType().getComponentType().hasModel()) {
+                    continue;
+                }
+
+                FeedCardLayoutOuterClass.ComponentType component =
+                        candidate.getType().getComponentType();
+                FeedCardLayoutOuterClass.ElementModel model = component.getModel();
+                if (model.hasLockupModel()) {
+                    return candidate;
+                }
+                if (model.hasVideoWithContextModel()
+                        && component.hasTemplateConfig()
+                        && component.getTemplateConfig().hasUriTemplateConfig()) {
+                    CARD_TEMPLATE.onElement(
+                            component.getTemplateConfig().getUriTemplateConfig().getUri(),
+                            component.getSubscriptionConfig());
+                    return candidate;
+                }
+            } catch (Exception ignored) {
+                // A changed renderer shape must leave the native related list untouched.
+            }
+        }
+        return null;
+    }
+
+    @Nullable
+    static FeedCardLayoutOuterClass.Element buildCard(
             FeedCardLayoutOuterClass.Element template, AdultVideo video, String internalId) {
         try {
             FeedCardLayoutOuterClass.ComponentType component =
