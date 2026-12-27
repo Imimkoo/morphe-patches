@@ -113,6 +113,12 @@ final class AdultHtmlParser {
         return out;
     }
 
+    static String spankbangStreamKey(String html) {
+        Matcher matcher = Pattern.compile("(?i)\\bdata-streamkey\\s*=\\s*(['\"])(.*?)\\1")
+                .matcher(html == null ? "" : html);
+        return matcher.find() ? decode(matcher.group(2)).trim() : "";
+    }
+
     static String epornerHash(String html) {
         Matcher matcher = Pattern.compile("(?i)\\bhash\\s*[:=]\\s*['\"]([0-9a-f]{32})['\"]")
                 .matcher(html == null ? "" : html);

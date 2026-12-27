@@ -108,6 +108,21 @@ final class HtmlAdultVideoSource implements AdultVideoSource {
          * Use HTTPS only; if this endpoint changes or is unavailable, return no stream rather than
          * inventing a URL or falling back to an embed.
          */
+        if (streams.isEmpty() && "spankbang".equals(profile.id)) {
+            String streamKey = AdultHtmlParser.spankbangStreamKey(page.body);
+            if (!streamKey.isEmpty()) {
+                String form = "id=" + URLEncoder.encode(streamKey, StandardCharsets.UTF_8.name())
+                        + "&data=0";
+                String apiAddress = "https://" + profile.domain + "/api/videos/stream";
+                AdultSourceHttp.Response api = AdultSourceHttp.postForm(
+                        apiAddress, profile.domain, page.finalUrl, form);
+                if (api.status >= 200 && api.status < 300) {
+                    streams = AdultHtmlParser.parseStreams(
+                            api.body, api.finalUrl, profile.mediaDomain, page.finalUrl);
+                }
+            }
+        }
+
         if (streams.isEmpty() && "eporner".equals(profile.id)) {
             String hash = AdultHtmlParser.epornerHash(page.body);
             String token = AdultHtmlParser.epornerHashToken(hash);

@@ -103,6 +103,19 @@ public class AdultHtmlParserTest {
     }
 
     @Test
+    public void extractsSpankbangPublicStreamKeyAndApiUrls() {
+        String page = "<div class='player' data-streamkey='public-key-123'></div>";
+        assertEquals("public-key-123", AdultHtmlParser.spankbangStreamKey(page));
+
+        String api = "{\\"480p\\":\\"https:\\\\/\\\\/cdn.sb-cd.com\\\\/clip.mp4\\"}";
+        List<AdultStreamCandidate> streams = AdultHtmlParser.parseStreams(api,
+                "https://spankbang.com/api/videos/stream", "sb-cd.com",
+                "https://spankbang.com/abc/video/title");
+        assertEquals(1, streams.size());
+        assertEquals("https://cdn.sb-cd.com/clip.mp4", streams.get(0).getUrl());
+    }
+
+    @Test
     public void calculatesEpornerHashTokenDeterministically() {
         assertEquals("1234",
                 AdultHtmlParser.epornerHashToken("00000001000000020000000300000004"));

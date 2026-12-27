@@ -4,6 +4,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
@@ -81,6 +82,58 @@ final class AdultSourceHttp {
         }
 
         throw new IllegalStateException("Provider redirect limit reached");
+    }
+
+    /**
+     * Sends a small URL-encoded form to an approved provider endpoint. No cookies, credentials,
+     * challenge solving or cross-domain redirects are used.
+     */
+    static Response postForm(String address, String allowedDomain, String referer,
+                             String formBody) throws Exception {
+        URL url = new URL(address);
+        if (!"https".equalsIgnoreCase(url.getProtocol())
+                || !hostMatches(url.getHost(), allowedDomain)) {
+            throw new IllegalArgumentException("Request host is not an approved HTTPS source");
+        }
+        if (formBody == null || formBody.length() > 8192) {
+            throw new IllegalArgumentException("Provider form body is invalid");
+        }
+
+        byte[] body = formBody.getBytes(StandardCharsets.UTF_8);
+        HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+        connection.setRequestMethod("POST");
+        connection.setConnectTimeout(8000);
+        connection.setReadTimeout(10000);
+        connection.setInstanceFollowRedirects(false);
+        connection.setDoOutput(true);
+        connection.setFixedLengthStreamingMode(body.length);
+        connection.setRequestProperty("User-Agent",
+                "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 "
+                        + "(KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36");
+        connection.setRequestProperty("Accept", "application/json,text/plain,*/*;q=0.8");
+        connection.setRequestProperty("Content-Type",
+                "application/x-www-form-urlencoded; charset=UTF-8");
+        connection.setRequestProperty("X-Requested-With", "XMLHttpRequest");
+        if (referer != null && referer.startsWith("https://")) {
+            connection.setRequestProperty("Referer", referer);
+        }
+
+        try {
+            try (OutputStream output = connection.getOutputStream()) {
+                output.write(body);
+                output.flush();
+            }
+            int status = connection.getResponseCode();
+            if (status >= 300 && status < 400) {
+                throw new IllegalStateException("Cross-site or redirected provider POST was blocked");
+            }
+            InputStream stream = status >= 400
+                    ? connection.getErrorStream() : connection.getInputStream();
+            String responseBody = stream == null ? "" : read(stream);
+            return new Response(status, responseBody, url.toString());
+        } finally {
+            connection.disconnect();
+        }
     }
 
     private static String read(InputStream stream) throws Exception {
