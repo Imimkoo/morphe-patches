@@ -30,6 +30,8 @@ public class AdultPlayerResponseBridgeTest {
         assertTrue(response.getStreamingData().hasDashManifestUrl());
         assertEquals("https://cdn.example.com/master.m3u8",response.getStreamingData().getHlsManifestUrl());
         assertEquals("https://cdn.example.com/manifest.mpd",response.getStreamingData().getDashManifestUrl());
+        assertEquals("https://site.example.com",
+                AdultPlayerResponseBridge.getOriginForMediaUrl("https://cdn.example.com/video.mp4"));
         AdultPlayerResponseBridge.unregister(id);
     }
     @Test public void leavesNormalYoutubeResponsesUntouched(){

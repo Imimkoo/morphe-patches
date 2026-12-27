@@ -80,6 +80,18 @@ public final class AdultPlayerResponseBridge {
                     .setVideoDetails(details.build()).setStreamingData(data.build()).build().toByteArray();
         }catch(Exception ignored){return original;}
     }
+    /** Derives the Origin header from the Referer of an active stream session. */
+    @Nullable public static String getOriginForMediaUrl(String mediaUrl){
+        String referer=getRefererForMediaUrl(mediaUrl);
+        if(referer==null||referer.isEmpty())return null;
+        try{
+            URI uri=URI.create(referer);
+            String scheme=uri.getScheme(),host=uri.getHost();
+            if(scheme==null||host==null)return null;
+            int port=uri.getPort();
+            return scheme+"://"+host+(port<0?"":":"+port);
+        }catch(Exception ex){return null;}
+    }
     /** Looks up the page Referer only for a URL inside an active stream session. */
     @Nullable public static String getRefererForMediaUrl(String mediaUrl){
         if(mediaUrl==null)return null;String host;
