@@ -34,6 +34,17 @@ public final class AdultBrowseResponseBridge {
 
     public static void rewriteBrowse(AdultResponsePayloadInterface wrapper) {
         if (wrapper == null) return;
+
+        /*
+         * Search may use a distinct top-level protobuf while sharing the native response
+         * parcel adapter on some targets. Only attempt that shape while the search UI is active.
+         * If it does not match, keep the original response; never substitute Home results into Search.
+         */
+        if (NavigationBar.isSearchBarActive()) {
+            rewriteSearchIfAvailable(wrapper);
+            return;
+        }
+
         try {
             MessageLite payload = wrapper.patch_getAdultResponsePayload();
             if (payload == null) return;
@@ -65,26 +76,31 @@ public final class AdultBrowseResponseBridge {
     }
 
     public static void rewriteSearch(AdultResponsePayloadInterface wrapper) {
-        if (wrapper == null) return;
+        rewriteSearchIfAvailable(wrapper);
+    }
+
+    private static boolean rewriteSearchIfAvailable(AdultResponsePayloadInterface wrapper) {
         try {
             MessageLite payload = wrapper.patch_getAdultResponsePayload();
-            if (payload == null) return;
+            if (payload == null) return false;
             BrowseResponseOuterClass.SearchResponse response =
                     BrowseResponseOuterClass.SearchResponse.parseFrom(payload.toByteArray());
-            if (!response.hasContents()) return;
+            if (!response.hasContents()) return false;
 
             String query = NavigationBar.getCurrentSearchQuery();
-            if (query == null || query.trim().isEmpty()) return;
+            if (query == null || query.trim().isEmpty()) return false;
 
             UnifiedAdultVideoPage results = AdultUnifiedPlatform.getInstance()
                     .search(query.trim(), Collections.emptyMap(), MAX_FEED_ITEMS);
             BrowseResponseOuterClass.PageContents page =
                     buildPage(response.getContents(), results.getVideos());
-            if (page != null) {
-                wrapper.patch_setAdultResponsePayload(response.toBuilder().setContents(page).build());
-            }
+            if (page == null) return false;
+
+            wrapper.patch_setAdultResponsePayload(response.toBuilder().setContents(page).build());
+            return true;
         } catch (Exception ignored) {
-            // A failed provider or protobuf parse must not crash Search.
+            // A failed provider or protobuf shape must not crash Search or replace native results.
+            return false;
         }
     }
 
