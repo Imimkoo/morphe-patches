@@ -38,11 +38,13 @@ public final class AdultNextResponseBridge {
 
             FeedCardLayoutOuterClass.Element template =
                     AdultBrowseResponseBridge.findNextCardTemplate(originalSection);
-            if (template == null) return original;
+            if (template == null) return clearRelatedItems(original, relatedIndex);
 
             UnifiedAdultVideoPage page = AdultUnifiedPlatform.getInstance()
                     .loadRelatedInitial(MAX_RELATED_ITEMS);
-            if (page == null || page.getVideos().isEmpty()) return original;
+            if (page == null || page.getVideos().isEmpty()) {
+                return clearRelatedItems(original, relatedIndex);
+            }
 
             return rewriteRelatedItems(original, relatedIndex, template, page.getVideos());
         } catch (Exception ignored) {
@@ -58,8 +60,7 @@ public final class AdultNextResponseBridge {
     static List rewriteRelatedItems(
             List original, int relatedIndex, FeedCardLayoutOuterClass.Element template,
             List<AdultVideo> videos) throws Exception {
-        if (original == null || relatedIndex < 0 || relatedIndex >= original.size()
-                || template == null || videos == null || videos.isEmpty()) {
+        if (original == null || relatedIndex < 0 || relatedIndex >= original.size()) {
             return original;
         }
         Object value = original.get(relatedIndex);
@@ -75,6 +76,9 @@ public final class AdultNextResponseBridge {
         NextResponseOuterClass.ItemSectionRenderer originalSection =
                 relatedContents.getItemSectionRenderer();
         if (alreadyContainsIbrahimCard(originalSection)) return original;
+        if (template == null || videos == null || videos.isEmpty()) {
+            return clearRelatedItems(original, relatedIndex);
+        }
 
         NextResponseOuterClass.ItemSectionRenderer.Builder replacement =
                 originalSection.toBuilder().clearTertiaryContents();
@@ -98,13 +102,40 @@ public final class AdultNextResponseBridge {
             added++;
         }
 
-        if (added == 0) return original;
+        if (added == 0) return clearRelatedItems(original, relatedIndex);
 
         NextResponseOuterClass.SecondaryContents updatedRelated =
                 relatedContents.toBuilder()
                         .setItemSectionRenderer(replacement.build()).build();
         List updated = new ArrayList(original);
         updated.set(relatedIndex, updatedRelated);
+        return updated;
+    }
+
+    private static List clearRelatedItems(List original, int relatedIndex) {
+        if (original == null || relatedIndex < 0 || relatedIndex >= original.size()) {
+            return original;
+        }
+        Object value = original.get(relatedIndex);
+        if (!(value instanceof NextResponseOuterClass.SecondaryContents)) return original;
+
+        NextResponseOuterClass.SecondaryContents relatedContents =
+                (NextResponseOuterClass.SecondaryContents) value;
+        if (!relatedContents.hasItemSectionRenderer()
+                || !RELATED_SECTION_ID.equals(
+                        relatedContents.getItemSectionRenderer().getSectionIdentifier())) {
+            return original;
+        }
+
+        NextResponseOuterClass.ItemSectionRenderer section =
+                relatedContents.getItemSectionRenderer();
+        if (section.getTertiaryContentsCount() == 0) return original;
+
+        NextResponseOuterClass.SecondaryContents cleared =
+                relatedContents.toBuilder().setItemSectionRenderer(
+                        section.toBuilder().clearTertiaryContents().build()).build();
+        List updated = new ArrayList(original);
+        updated.set(relatedIndex, cleared);
         return updated;
     }
 
