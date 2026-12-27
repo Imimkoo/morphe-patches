@@ -1,8 +1,10 @@
 package app.morphe.extension.youtube.patches.adult;
 
-import java.util.LinkedHashMap;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
 import app.morphe.extension.shared.adult.AdultVideo;
@@ -12,53 +14,65 @@ public final class AdultVideoIdRegistry {
     private static final int MAX_ENTRIES = 1200;
     private static final long TTL_MS = 30L * 60L * 1000L;
     private static final AtomicLong NEXT_ID = new AtomicLong(1L);
-    private static final Map<String, Entry> BY_VIDEO = new ConcurrentHashMap<>();
-    private static final Map<String, Entry> BY_ID = new ConcurrentHashMap<>();
+    private static final Map<String, Entry> BY_VIDEO = new HashMap<>();
+    private static final Map<String, Entry> BY_ID = new HashMap<>();
 
     private AdultVideoIdRegistry() {}
 
     private static final class Entry {
+        final String id;
         final AdultVideo video;
         volatile long touchedAtMs;
-        Entry(AdultVideo video, long now) { this.video = video; touchedAtMs = now; }
+
+        Entry(String id, AdultVideo video, long now) {
+            this.id = id;
+            this.video = video;
+            this.touchedAtMs = now;
+        }
     }
 
-    public static String getOrCreate(AdultVideo video) {
+    /**
+     * The same provider video must keep the same carrier ID for the lifetime of its registry
+     * entry. Synchronization also prevents two concurrent Home/Search responses from creating
+     * competing IDs for the same video.
+     */
+    public static synchronized String getOrCreate(AdultVideo video) {
         if (video == null) throw new IllegalArgumentException("video is required");
+
         String key = video.getStableId();
         long now = System.currentTimeMillis();
         Entry existing = BY_VIDEO.get(key);
-        if (existing != null && now - existing.touchedAtMs < TTL_MS) {
-            existing.touchedAtMs = now;
-            return idForEntry(existing);
+        if (existing != null) {
+            if (now - existing.touchedAtMs < TTL_MS && BY_ID.get(existing.id) == existing) {
+                existing.touchedAtMs = now;
+                return existing.id;
+            }
+            BY_VIDEO.remove(key, existing);
+            BY_ID.remove(existing.id, existing);
         }
+
         String id = createId(NEXT_ID.getAndIncrement());
-        Entry entry = new Entry(video, now);
+        Entry entry = new Entry(id, video, now);
         BY_VIDEO.put(key, entry);
         BY_ID.put(id, entry);
         trim(now);
         return id;
     }
 
-    public static AdultVideo find(String id) {
+    public static synchronized AdultVideo find(String id) {
         if (id == null) return null;
         Entry entry = BY_ID.get(id);
         if (entry == null) return null;
+
         long now = System.currentTimeMillis();
         if (now - entry.touchedAtMs >= TTL_MS) {
             BY_ID.remove(id, entry);
             BY_VIDEO.remove(entry.video.getStableId(), entry);
             return null;
         }
+
         entry.touchedAtMs = now;
         return entry.video;
-    }
-
-    private static String idForEntry(Entry target) {
-        for (Map.Entry<String, Entry> item : BY_ID.entrySet()) {
-            if (item.getValue() == target) return item.getKey();
-        }
-        return "";
     }
 
     private static String createId(long value) {
@@ -69,15 +83,15 @@ public final class AdultVideoIdRegistry {
 
     private static void trim(long now) {
         if (BY_ID.size() <= MAX_ENTRIES) return;
-        BY_ID.entrySet().removeIf(item -> now - item.getValue().touchedAtMs >= TTL_MS);
-        BY_VIDEO.entrySet().removeIf(item -> now - item.getValue().touchedAtMs >= TTL_MS);
-        if (BY_ID.size() > MAX_ENTRIES) {
-            int remove = BY_ID.size() - MAX_ENTRIES;
-            for (String key : BY_ID.keySet()) {
-                if (remove-- <= 0) break;
-                Entry entry = BY_ID.remove(key);
-                if (entry != null) BY_VIDEO.remove(entry.video.getStableId(), entry);
-            }
+
+        List<Entry> entries = new ArrayList<>(BY_ID.values());
+        entries.removeIf(entry -> now - entry.touchedAtMs >= TTL_MS);
+        entries.sort(Comparator.comparingLong(entry -> entry.touchedAtMs));
+
+        for (Entry entry : entries) {
+            if (BY_ID.size() <= MAX_ENTRIES) break;
+            BY_ID.remove(entry.id, entry);
+            BY_VIDEO.remove(entry.video.getStableId(), entry);
         }
     }
 }
