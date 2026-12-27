@@ -30,6 +30,7 @@ public final class AdultUnifiedPlatform {
     private final ExecutorService playbackExecutor;
     private final AdultVideoAggregator aggregator;
     private final Map<String, String> homePageTokens = new LinkedHashMap<>();
+    private final Map<String, String> relatedPageTokens = new LinkedHashMap<>();
     private final Map<String, Map<String, String>> searchPageTokens =
             new LinkedHashMap<>(16, 0.75f, true);
     private static final int MAX_SEARCH_SESSIONS = 12;
@@ -86,6 +87,29 @@ public final class AdultUnifiedPlatform {
     private UnifiedAdultVideoPage loadHomeContinuationLocked(int pageSize) {
         UnifiedAdultVideoPage page = aggregator.home(homePageTokens, pageSize);
         advanceTokens(homePageTokens, page);
+        return page;
+    }
+
+    /**
+     * Related-video recommendations use an independent provider cursor so opening a watch page
+     * does not reset the Home feed's pagination.
+     */
+    public UnifiedAdultVideoPage loadRelatedInitial(int pageSize) {
+        synchronized (relatedPageTokens) {
+            relatedPageTokens.clear();
+            return loadRelatedContinuationLocked(pageSize);
+        }
+    }
+
+    public UnifiedAdultVideoPage loadRelatedContinuation(int pageSize) {
+        synchronized (relatedPageTokens) {
+            return loadRelatedContinuationLocked(pageSize);
+        }
+    }
+
+    private UnifiedAdultVideoPage loadRelatedContinuationLocked(int pageSize) {
+        UnifiedAdultVideoPage page = aggregator.home(relatedPageTokens, pageSize);
+        advanceTokens(relatedPageTokens, page);
         return page;
     }
 
