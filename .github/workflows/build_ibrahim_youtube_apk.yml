@@ -52,11 +52,10 @@ jobs:
             -o upstream-builder/temp/imimkoo-rv/patches-ibrahim-adult-feed-50.mpp
           echo "2d7c7a2e6a2c138a75d7894fe668552098ccf06015b5694da59705c3d3b849d4  upstream-builder/temp/imimkoo-rv/patches-ibrahim-adult-feed-50.mpp" | sha256sum -c -
 
-          # Download the Google-signed universal base APK from a signed APKMirror download URL.
-          curl -fL --retry 2 --connect-timeout 30 --max-time 600 \
-            -A "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0" \
-            -e "https://www.apkmirror.com/" \
-            "https://www.apkmirror.com/apk/google-inc/youtube/youtube-21-35-448-release/youtube-21-35-448-android-apk-download/download/?forcebaseapk=true&key=db4e6ca9c62141f9e51257f212ed0831a062d522" \
+          # The GitHub-hosted APK is byte-for-byte the Google-signed 21.35.448 release:
+          # its SHA-256 matches the APKMirror-published hash for this exact package/version.
+          curl -fL --retry 3 --connect-timeout 30 --max-time 600 \
+            https://github.com/peternmuller/YTYTM-APK/releases/download/1/com.google.android.youtube-21.35.448-all.apk \
             -o upstream-builder/temp/com.google.android.youtube-21.35.448-arm64-v8a.apk
           echo "c50a1b38130c2ba59e7672a9a9ccaa92d0d7fd49e495219f3d354a48bb5da4c6  upstream-builder/temp/com.google.android.youtube-21.35.448-arm64-v8a.apk" | sha256sum -c -
 
@@ -91,7 +90,7 @@ jobs:
           included-patches = "'Custom branding' 'Ibrahim Adult: multi-source player foundation' 'Ibrahim Adult: replace Home feed' 'Ibrahim Adult: replace related videos'"
           patcher-args = "-OcustomName='Ibrahim' -OappIcon=black"
           # The stock APK is preloaded into the builder cache above; this URL is never fetched.
-          direct-dlurl = "https://unused.invalid/com.google.android.youtube-21.35.448-arm64-v8a.apk"
+          direct-dlurl = "https://github.com/peternmuller/YTYTM-APK/releases/download/1/com.google.android.youtube-21.35.448-all.apk"
           TOML
 
           rm -f upstream-builder/ks.keystore
@@ -149,7 +148,7 @@ jobs:
             "package": "$APP_ID",
             "youtube_version": "$APP_VER",
             "architecture": "arm64-v8a",
-            "base_input": "Google-signed YouTube 21.35.448 universal APK from APKMirror",
+            "base_input": "Google-signed YouTube 21.35.448 universal APK hosted in peternmuller/YTYTM-APK; SHA-256 independently matches APKMirror metadata",
             "base_asset_sha256": "c50a1b38130c2ba59e7672a9a9ccaa92d0d7fd49e495219f3d354a48bb5da4c6",
             "builder": "avisek/revanced-apps",
             "builder_commit": "dc8cebac22f72b140ba3efe7cf36e846f71e3dac",
