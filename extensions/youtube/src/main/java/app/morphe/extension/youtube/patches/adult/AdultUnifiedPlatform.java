@@ -6,9 +6,13 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 import app.morphe.extension.shared.adult.AdultSourceRegistry;
 import app.morphe.extension.shared.adult.AdultStreamCandidate;
@@ -158,7 +162,36 @@ public final class AdultUnifiedPlatform {
                 && entry.getStatus() != AdultSourceRegistry.Status.EXPERIMENTAL)) {
             return Collections.emptyList();
         }
-        return entry.getSource().resolve(video);
+        return resolveWithTimeout(sourceExecutor, entry.getSource(), video, timeoutMs);
+    }
+
+    /**
+     * Resolves a provider stream on the source pool and enforces the caller's playback deadline.
+     * This pool is separate from playbackExecutor, so the caller can safely await this operation.
+     */
+    static List<AdultStreamCandidate> resolveWithTimeout(
+            ExecutorService executor, AdultVideoSource source, AdultVideo video, long timeoutMs)
+            throws Exception {
+        if (executor == null || source == null || video == null) return Collections.emptyList();
+
+        Future<List<AdultStreamCandidate>> request =
+                executor.submit(() -> source.resolve(video));
+        try {
+            List<AdultStreamCandidate> result = request.get(
+                    Math.max(250L, timeoutMs), TimeUnit.MILLISECONDS);
+            return result == null ? Collections.emptyList() : result;
+        } catch (TimeoutException exception) {
+            request.cancel(true);
+            throw exception;
+        } catch (InterruptedException exception) {
+            request.cancel(true);
+            Thread.currentThread().interrupt();
+            throw exception;
+        } catch (ExecutionException exception) {
+            Throwable cause = exception.getCause() == null ? exception : exception.getCause();
+            if (cause instanceof Exception) throw (Exception) cause;
+            throw new IllegalStateException("Provider playback resolution failed", cause);
+        }
     }
 
     public void setProviderStatus(String sourceId, AdultSourceRegistry.Status status,
