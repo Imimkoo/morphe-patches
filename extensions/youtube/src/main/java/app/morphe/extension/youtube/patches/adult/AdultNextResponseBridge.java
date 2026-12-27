@@ -34,6 +34,7 @@ public final class AdultNextResponseBridge {
                     (NextResponseOuterClass.SecondaryContents) original.get(relatedIndex);
             NextResponseOuterClass.ItemSectionRenderer originalSection =
                     relatedContents.getItemSectionRenderer();
+            if (alreadyContainsIbrahimCard(originalSection)) return original;
 
             FeedCardLayoutOuterClass.Element template =
                     AdultBrowseResponseBridge.findNextCardTemplate(originalSection);
@@ -43,40 +44,94 @@ public final class AdultNextResponseBridge {
                     .loadRelatedInitial(MAX_RELATED_ITEMS);
             if (page == null || page.getVideos().isEmpty()) return original;
 
-            NextResponseOuterClass.ItemSectionRenderer.Builder replacement =
-                    originalSection.toBuilder().clearTertiaryContents();
-            int added = 0;
-            for (AdultVideo video : page.getVideos()) {
-                if (video == null || added >= MAX_RELATED_ITEMS) break;
-
-                String internalId = AdultVideoIdRegistry.getOrCreate(video);
-                FeedCardLayoutOuterClass.Element card =
-                        AdultBrowseResponseBridge.buildCard(template, video, internalId);
-                if (card == null) continue;
-
-                NextResponseOuterClass.NewElement newElement =
-                        NextResponseOuterClass.NewElement.parseFrom(card.toByteArray());
-                NextResponseOuterClass.ElementRenderer renderer =
-                        NextResponseOuterClass.ElementRenderer.newBuilder()
-                                .setNewElement(newElement).build();
-                replacement.addTertiaryContents(
-                        NextResponseOuterClass.TertiaryContents.newBuilder()
-                                .setElementRenderer(renderer).build());
-                added++;
-            }
-
-            if (added == 0) return original;
-
-            NextResponseOuterClass.SecondaryContents updatedRelated =
-                    relatedContents.toBuilder()
-                            .setItemSectionRenderer(replacement.build()).build();
-            List updated = new ArrayList(original);
-            updated.set(relatedIndex, updatedRelated);
-            return updated;
+            return rewriteRelatedItems(original, relatedIndex, template, page.getVideos());
         } catch (Exception ignored) {
             // Unknown response AB tests or malformed provider data must not break the watch page.
             return original;
         }
+    }
+
+    /**
+     * Builds a replacement related section from a native YouTube card template. Package visibility
+     * allows deterministic fixture tests without performing provider network requests.
+     */
+    static List rewriteRelatedItems(
+            List original, int relatedIndex, FeedCardLayoutOuterClass.Element template,
+            List<AdultVideo> videos) throws Exception {
+        if (original == null || relatedIndex < 0 || relatedIndex >= original.size()
+                || template == null || videos == null || videos.isEmpty()) {
+            return original;
+        }
+        Object value = original.get(relatedIndex);
+        if (!(value instanceof NextResponseOuterClass.SecondaryContents)) return original;
+
+        NextResponseOuterClass.SecondaryContents relatedContents =
+                (NextResponseOuterClass.SecondaryContents) value;
+        if (!relatedContents.hasItemSectionRenderer()
+                || !RELATED_SECTION_ID.equals(
+                        relatedContents.getItemSectionRenderer().getSectionIdentifier())) {
+            return original;
+        }
+        NextResponseOuterClass.ItemSectionRenderer originalSection =
+                relatedContents.getItemSectionRenderer();
+        if (alreadyContainsIbrahimCard(originalSection)) return original;
+
+        NextResponseOuterClass.ItemSectionRenderer.Builder replacement =
+                originalSection.toBuilder().clearTertiaryContents();
+        int added = 0;
+        for (AdultVideo video : videos) {
+            if (video == null || added >= MAX_RELATED_ITEMS) break;
+
+            String internalId = AdultVideoIdRegistry.getOrCreate(video);
+            FeedCardLayoutOuterClass.Element card =
+                    AdultBrowseResponseBridge.buildCard(template, video, internalId);
+            if (card == null) continue;
+
+            NextResponseOuterClass.NewElement newElement =
+                    NextResponseOuterClass.NewElement.parseFrom(card.toByteArray());
+            NextResponseOuterClass.ElementRenderer renderer =
+                    NextResponseOuterClass.ElementRenderer.newBuilder()
+                            .setNewElement(newElement).build();
+            replacement.addTertiaryContents(
+                    NextResponseOuterClass.TertiaryContents.newBuilder()
+                            .setElementRenderer(renderer).build());
+            added++;
+        }
+
+        if (added == 0) return original;
+
+        NextResponseOuterClass.SecondaryContents updatedRelated =
+                relatedContents.toBuilder()
+                        .setItemSectionRenderer(replacement.build()).build();
+        List updated = new ArrayList(original);
+        updated.set(relatedIndex, updatedRelated);
+        return updated;
+    }
+
+    private static boolean alreadyContainsIbrahimCard(
+            NextResponseOuterClass.ItemSectionRenderer section) {
+        for (NextResponseOuterClass.TertiaryContents item : section.getTertiaryContentsList()) {
+            if (!item.hasElementRenderer() || !item.getElementRenderer().hasNewElement()) continue;
+            try {
+                FeedCardLayoutOuterClass.Element element =
+                        FeedCardLayoutOuterClass.Element.parseFrom(
+                                item.getElementRenderer().getNewElement().toByteArray());
+                if (!element.hasType() || !element.getType().hasComponentType()
+                        || !element.getType().getComponentType().hasModel()) continue;
+                FeedCardLayoutOuterClass.ElementModel model =
+                        element.getType().getComponentType().getModel();
+                if (!model.hasLockupModel()) continue;
+                FeedCardLayoutOuterClass.LockupViewModelHolder holder =
+                        model.getLockupModel().getViewModel();
+                if (holder.hasLockupViewModel()
+                        && holder.getLockupViewModel().getContentId().startsWith("IBR")) {
+                    return true;
+                }
+            } catch (Exception ignored) {
+                // Ignore non-video elements in the related section.
+            }
+        }
+        return false;
     }
 
     private static int findRelatedSection(List contents) {
