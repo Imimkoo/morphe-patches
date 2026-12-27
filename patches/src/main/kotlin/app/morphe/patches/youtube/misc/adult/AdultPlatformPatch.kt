@@ -6,14 +6,9 @@ package app.morphe.patches.youtube.misc.adult
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.youtube.misc.spoof.spoofVideoStreamsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
-import app.morphe.patches.youtube.video.playerresponse.Hook
-import app.morphe.patches.youtube.video.playerresponse.addPlayerResponseMethodHook
-import app.morphe.patches.youtube.video.playerresponse.playerResponseMethodHookPatch
 import app.morphe.patches.shared.misc.request.hookMediaRequest
 import app.morphe.patches.youtube.misc.request.mediaRequestPatch
 
-private const val PLAYER_BRIDGE =
-    "Lapp/morphe/extension/youtube/patches/adult/AdultWatchResponseBridge;->rewrite([BLjava/lang/String;Z)[B"
 private const val MEDIA_REQUEST_BRIDGE =
     "Lapp/morphe/extension/shared/adult/AdultMediaRequestBridge;->rewrite"
 
@@ -23,9 +18,11 @@ val ibrahimAdultPlatformPatch = patch(
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_YOUTUBE)
-    dependsOn(spoofVideoStreamsPatch, mediaRequestPatch, playerResponseMethodHookPatch)
+    // Keep the player-response rewrite detached until its DEX parameter/register mapping is
+    // verified on the exact YouTube 21.35.448 target. The previous injected hook caused a
+    // startup VerifyError on real ARM64 devices before MainActivity could finish launching.
+    dependsOn(spoofVideoStreamsPatch, mediaRequestPatch)
     execute {
-        addPlayerResponseMethodHook(Hook.ProtoBufferParameterBeforeVideoId(PLAYER_BRIDGE))
         hookMediaRequest(MEDIA_REQUEST_BRIDGE, replacesRequest = true)
     }
 }
