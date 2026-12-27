@@ -52,11 +52,13 @@ jobs:
             -o upstream-builder/temp/imimkoo-rv/patches-ibrahim-adult-feed-50.mpp
           echo "2d7c7a2e6a2c138a75d7894fe668552098ccf06015b5694da59705c3d3b849d4  upstream-builder/temp/imimkoo-rv/patches-ibrahim-adult-feed-50.mpp" | sha256sum -c -
 
-          # Hash-pinned user-provided ReVanced-r APK; this is pre-patched, not an untouched Google APK.
-          curl -fL --retry 3 \
-            https://github.com/vancedto/vanced.to/releases/download/2026-49/vanced.to_revanced-r_com.google.android.youtube_arm64v8a_v21.35.448_cli2.6.3_p2.5.0.11_c5053fb434.apk \
+          # Download the Google-signed universal base APK from a signed APKMirror download URL.
+          curl -fL --retry 2 --connect-timeout 30 --max-time 600 \
+            -A "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0" \
+            -e "https://www.apkmirror.com/" \
+            "https://www.apkmirror.com/apk/google-inc/youtube/youtube-21-35-448-release/youtube-21-35-448-android-apk-download/download/?forcebaseapk=true&key=db4e6ca9c62141f9e51257f212ed0831a062d522" \
             -o upstream-builder/temp/com.google.android.youtube-21.35.448-arm64-v8a.apk
-          echo "2c036b9a82dc608be36909f1cbdb999d730acb21cb5c6e6fdcd7d6089697e0ed  upstream-builder/temp/com.google.android.youtube-21.35.448-arm64-v8a.apk" | sha256sum -c -
+          echo "c50a1b38130c2ba59e7672a9a9ccaa92d0d7fd49e495219f3d354a48bb5da4c6  upstream-builder/temp/com.google.android.youtube-21.35.448-arm64-v8a.apk" | sha256sum -c -
 
           curl -fL --retry 3 \
             https://github.com/MorpheApp/morphe-desktop/releases/download/v2.8.0/morphe-desktop-2.8.0-all.jar \
@@ -88,7 +90,8 @@ jobs:
           arch = "arm64-v8a"
           included-patches = "'Custom branding' 'Ibrahim Adult: multi-source player foundation' 'Ibrahim Adult: replace Home feed' 'Ibrahim Adult: replace related videos'"
           patcher-args = "-OcustomName='Ibrahim' -OappIcon=black"
-          direct-dlurl = "https://github.com/vancedto/vanced.to/releases/download/2026-49/vanced.to_revanced-r_com.google.android.youtube_arm64v8a_v21.35.448_cli2.6.3_p2.5.0.11_c5053fb434.apk"
+          # The stock APK is preloaded into the builder cache above; this URL is never fetched.
+          direct-dlurl = "https://unused.invalid/com.google.android.youtube-21.35.448-arm64-v8a.apk"
           TOML
 
           rm -f upstream-builder/ks.keystore
@@ -111,9 +114,7 @@ jobs:
         run: |
           set -euo pipefail
           chmod +x build.sh
-          # The input APK is already patched and re-signed upstream. Verify its pinned hash,
-          # then bypass only this one Google-original-certificate check in the upstream builder.
-          sed -i '/ com.google.android.youtube$/d' sig.txt
+          # Preserve upstream Google certificate checks. Only a Google-signed base is accepted.
           ./build.sh config.toml
 
           APK="build/ibrahim-youtube-ibrahim-v21.35.448-arm64-v8a.apk"
@@ -138,6 +139,7 @@ jobs:
           echo "$BASE_PKG $BASE_VER" > ../out/base-input.txt
           "$AAPT2" dump badging "$APK" > ../out/application-badging.txt
           java -jar bin/apksigner.jar verify --verbose --print-certs "$STOCK" > ../out/base-signature.txt
+          grep -qi "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a" ../out/base-signature.txt
           java -jar bin/apksigner.jar verify --verbose --print-certs "$APK" > ../out/ibrahim-signature.txt
           sha256sum "$STOCK" ../out/ibrahim-youtube-21.35.448-arm64.apk > ../out/sha256.txt
 
@@ -147,8 +149,8 @@ jobs:
             "package": "$APP_ID",
             "youtube_version": "$APP_VER",
             "architecture": "arm64-v8a",
-            "base_input": "vancedto/vanced.to ReVanced-r pre-patched APK; not an untouched Google APK",
-            "base_asset_sha256": "2c036b9a82dc608be36909f1cbdb999d730acb21cb5c6e6fdcd7d6089697e0ed",
+            "base_input": "Google-signed YouTube 21.35.448 universal APK from APKMirror",
+            "base_asset_sha256": "c50a1b38130c2ba59e7672a9a9ccaa92d0d7fd49e495219f3d354a48bb5da4c6",
             "builder": "avisek/revanced-apps",
             "builder_commit": "dc8cebac22f72b140ba3efe7cf36e846f71e3dac",
             "morphe_cli": "2.8.0",
@@ -254,7 +256,7 @@ jobs:
           prerelease: true
           generate_release_notes: false
           body: |
-            Candidate Ibrahim YouTube APK built from the hash-pinned vanced.to ReVanced-r pre-patched input (not an untouched Google APK).
+            Candidate Ibrahim YouTube APK built from a Google-signed YouTube 21.35.448 base APK.
             Includes Ibrahim Adult player foundation, Home feed and related-video patches.
             The ARM64 Android 14 emulator startup smoke test passed for the Morphe reference and this candidate.
             This validates installation and startup only; it does not certify live provider indexing, playback, pagination, seeking, quality switching, automatic next-video or Shorts swipe.
