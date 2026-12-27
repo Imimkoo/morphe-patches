@@ -1,0 +1,221 @@
+name: Build and test Ibrahim YouTube APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - ibrahim-adult-feed
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout Ibrahim patches
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install build utilities
+        run: sudo apt-get update && sudo apt-get install -y jq zip unzip curl
+
+      - name: Fetch pinned open-source APK builder
+        run: |
+          git clone --recurse-submodules https://github.com/avisek/revanced-apps.git upstream-builder
+          git -C upstream-builder checkout dc8cebac22f72b140ba3efe7cf36e846f71e3dac
+          git -C upstream-builder submodule update --init --recursive
+
+      - name: Download and verify patching inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p upstream-builder/temp/morpheapp-rv upstream-builder/temp/imimkoo-rv out
+
+          curl -fL --retry 3 \
+            https://github.com/MorpheApp/morphe-patches/releases/download/v2.8.0/patches-2.8.0.mpp \
+            -o upstream-builder/temp/morpheapp-rv/patches-2.8.0.mpp
+          echo "fcef1aa1c63134da725941164457116893896e6146f55c1d51ec4383732892f5  upstream-builder/temp/morpheapp-rv/patches-2.8.0.mpp" | sha256sum -c -
+
+          curl -fL --retry 3 \
+            https://github.com/Imimkoo/morphe-patches/releases/download/ibrahim-adult-feed-46/patches-2.8.0.mpp \
+            -o upstream-builder/temp/imimkoo-rv/patches-ibrahim-adult-feed-46.mpp
+          echo "459dce45e0a45d49af0e50b7befe89a481a85574ba0df135b21b2bc53059795f  upstream-builder/temp/imimkoo-rv/patches-ibrahim-adult-feed-46.mpp" | sha256sum -c -
+
+          curl -fL --retry 3 \
+            https://github.com/MorpheApp/morphe-desktop/releases/download/v2.8.0/morphe-desktop-2.8.0-all.jar \
+            -o upstream-builder/temp/morpheapp-rv/morphe-desktop-2.8.0-all.jar
+          echo "75553a93e8fe8e12032a0e0ce1129191a8acd6e8198362e43dc2611214e5ead0  upstream-builder/temp/morpheapp-rv/morphe-desktop-2.8.0-all.jar" | sha256sum -c -
+
+          curl -fL --retry 3 \
+            https://github.com/avisek/revanced-apps/releases/download/74/youtube-morphe-v21.35.448-arm64-v8a.apk \
+            -o out/morphe-reference-v21.35.448-arm64.apk
+          echo "727288f6ae4e785ca6a93b6d10e40fba6001ecdf3d72cb0cfcaee883747a6c60  out/morphe-reference-v21.35.448-arm64.apk" | sha256sum -c -
+
+      - name: Create reproducible YouTube build configuration
+        run: |
+          cat > upstream-builder/config.toml <<'TOML'
+          enable-module-update = false
+          parallel-jobs = 1
+          remove-rv-integrations-checks = false
+
+          [YouTube-Ibrahim]
+          app-name = "Ibrahim YouTube"
+          patches-source = "Imimkoo/morphe-patches"
+          patches-version = "ibrahim-adult-feed-46"
+          cli-source = "MorpheApp/morphe-cli"
+          cli-version = "2.8.0"
+          rv-brand = "Ibrahim"
+          version = "21.35.448"
+          build-mode = "apk"
+          arch = "arm64-v8a"
+          included-patches = "'Custom branding'"
+          patcher-args = "-OcustomName='Ibrahim' -OappIcon=black"
+          apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/youtube"
+          TOML
+
+          keytool -genkeypair -v \
+            -keystore upstream-builder/ks.keystore \
+            -storepass 123456789 -keypass 123456789 \
+            -alias jhc -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Ibrahim YouTube CI" >/dev/null
+
+      - name: Build installable Ibrahim APK from original YouTube
+        working-directory: upstream-builder
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          NEXT_VER_CODE: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          chmod +x build.sh
+          ./build.sh config.toml
+          APK="build/ibrahim-youtube-ibrahim-v21.35.448-arm64-v8a.apk"
+          test -s "$APK"
+          cp "$APK" ../out/ibrahim-youtube-21.35.448-arm64.apk
+          STOCK="temp/com.google.android.youtube-21.35.448-arm64-v8a.apk"
+          test -s "$STOCK"
+          sha256sum "$STOCK" ../out/ibrahim-youtube-21.35.448-arm64.apk > ../out/sha256.txt
+
+          cat > ../out/provenance.json <<EOF
+          {
+            "app": "Ibrahim YouTube",
+            "package": "app.morphe.android.youtube",
+            "youtube_version": "21.35.448",
+            "architecture": "arm64-v8a",
+            "stock_source": "APKMirror, downloaded by the pinned upstream builder",
+            "stock_sha256": "$(sha256sum "$STOCK" | awk '{print $1}')",
+            "builder": "avisek/revanced-apps",
+            "builder_commit": "dc8cebac22f72b140ba3efe7cf36e846f71e3dac",
+            "morphe_cli": "2.8.0",
+            "morphe_cli_sha256": "75553a93e8fe8e12032a0e0ce1129191a8acd6e8198362e43dc2611214e5ead0",
+            "ibrahim_mpp_release": "ibrahim-adult-feed-46",
+            "ibrahim_mpp_sha256": "459dce45e0a45d49af0e50b7befe89a481a85574ba0df135b21b2bc53059795f"
+          }
+          EOF
+
+      - name: Upload APKs for automated device testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: ibrahim-youtube-apks
+          path: out/*
+          if-no-files-found: error
+          retention-days: 7
+
+  android-emulator-test:
+    needs: build
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - name: Download APKs
+        uses: actions/download-artifact@v4
+        with:
+          name: ibrahim-youtube-apks
+          path: out
+
+      - name: Test reference and Ibrahim APK on ARM64 Android emulator
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: arm64-v8a
+          profile: pixel_2
+          cores: 4
+          ram-size: 4096M
+          heap-size: 512M
+          emulator-boot-timeout: 900
+          disable-animations: true
+          script: |
+            set -euo pipefail
+            mkdir -p out/test
+            PKG="app.morphe.android.youtube"
+
+            run_startup_test() {
+              LABEL="$1"
+              APK="$2"
+              LOG="out/test/$LABEL-logcat.txt"
+
+              adb uninstall "$PKG" >/dev/null 2>&1 || true
+              adb install -r "$APK"
+              adb logcat -c
+              adb shell monkey -p "$PKG" 1
+              sleep 20
+              adb logcat -d -v threadtime > "$LOG"
+
+              PID="$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r' || true)"
+              if [ -z "$PID" ]; then
+                echo "$LABEL: process exited after launch"
+                tail -n 250 "$LOG"
+                return 1
+              fi
+
+              if grep -E "VerifyError|Verifier rejected class" "$LOG"; then
+                echo "$LABEL: Dalvik verifier error detected"
+                tail -n 250 "$LOG"
+                return 1
+              fi
+
+              echo "$LABEL STARTUP PASS (pid=$PID)" | tee -a out/test/report.txt
+              adb shell am force-stop "$PKG"
+              adb uninstall "$PKG" >/dev/null
+            }
+
+            run_startup_test "morphe-reference" "out/morphe-reference-v21.35.448-arm64.apk"
+            run_startup_test "ibrahim" "out/ibrahim-youtube-21.35.448-arm64.apk"
+
+      - name: Upload emulator logs and test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ibrahim-youtube-emulator-test
+          path: out/test/*
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Publish tested Ibrahim APK
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ibrahim-youtube-${{ github.run_number }}
+          name: Ibrahim YouTube 21.35.448 — Build ${{ github.run_number }}
+          prerelease: true
+          generate_release_notes: false
+          body: |
+            Installable Ibrahim YouTube APK built from the original YouTube 21.35.448 ARM64 package.
+            Built with Morphe Desktop 2.8.0 and Ibrahim Adult Feed MPP.
+            The GitHub Actions ARM64 Android emulator startup test passed for both the published Morphe reference APK and this Ibrahim build.
+            This validates installation and startup; it does not certify every external provider or streaming route.
+          files: |
+            out/ibrahim-youtube-21.35.448-arm64.apk
+            out/sha256.txt
+            out/provenance.json
