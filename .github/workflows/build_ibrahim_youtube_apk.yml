@@ -353,7 +353,7 @@ jobs:
           emulator-boot-timeout: 900
           disable-animations: true
           script: |
-            set -euo pipefail
+            set -eu
             mkdir -p out/test
             IBRAHIM_PKG="$(cat out/application-id.txt)"
             REF_PKG="$(cat out/reference-application-id.txt)"
