@@ -9,6 +9,11 @@ on:
 permissions:
   contents: write
 
+# Only the newest commit on this branch needs a build. Avoid racing release/index jobs.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -34,8 +39,6 @@ jobs:
           :extensions:youtube:testDebugUnitTest
           --no-daemon
       - name: Generate and verify Morphe patch index
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           ./gradlew :patches:generatePatchesList --no-daemon
@@ -52,15 +55,8 @@ jobs:
           missing = required - names
           if missing:
               raise SystemExit(f"Missing Ibrahim Adult patches in patches-list.json: {sorted(missing)}")
-          print(f"Verified {len(names)} patches, including both Ibrahim Adult components.")
+          print(f"Verified {len(names)} patches, including all three Ibrahim Adult components.")
           PY
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet -- patches-list.json; then
-            git add patches-list.json
-            git commit -m "Update generated patch index [skip ci]"
-            git push
-          fi
       - name: Build Morphe Android patch bundle
         run: ./gradlew :patches:buildAndroid --no-daemon
       - name: Verify MPP output
