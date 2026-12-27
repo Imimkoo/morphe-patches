@@ -65,13 +65,21 @@ public final class AdultUnifiedPlatform {
     }
 
     /** Starts a fresh Home session and remembers each provider's independent continuation token. */
-    public synchronized UnifiedAdultVideoPage loadHomeInitial(int pageSize) {
-        homePageTokens.clear();
-        return loadHomeContinuation(pageSize);
+    public UnifiedAdultVideoPage loadHomeInitial(int pageSize) {
+        synchronized (homePageTokens) {
+            homePageTokens.clear();
+            return loadHomeContinuationLocked(pageSize);
+        }
     }
 
     /** Loads the next Home page, retaining cursors for temporarily failing providers. */
-    public synchronized UnifiedAdultVideoPage loadHomeContinuation(int pageSize) {
+    public UnifiedAdultVideoPage loadHomeContinuation(int pageSize) {
+        synchronized (homePageTokens) {
+            return loadHomeContinuationLocked(pageSize);
+        }
+    }
+
+    private UnifiedAdultVideoPage loadHomeContinuationLocked(int pageSize) {
         UnifiedAdultVideoPage page = aggregator.home(homePageTokens, pageSize);
         advanceTokens(homePageTokens, page);
         return page;
@@ -82,25 +90,40 @@ public final class AdultUnifiedPlatform {
     }
 
     /** Starts a fresh query session and remembers independent provider cursors. */
-    public synchronized UnifiedAdultVideoPage searchInitial(String query, int pageSize) {
+    public UnifiedAdultVideoPage searchInitial(String query, int pageSize) {
         String key = normalizeQuery(query);
         if (key.isEmpty()) return loadHomeInitial(pageSize);
+
         Map<String, String> tokens = new LinkedHashMap<>();
-        searchPageTokens.put(key, tokens);
-        trimSearchSessions();
-        UnifiedAdultVideoPage page = aggregator.search(key, tokens, pageSize);
-        advanceTokens(tokens, page);
-        return page;
+        synchronized (this) {
+            searchPageTokens.put(key, tokens);
+            trimSearchSessions();
+        }
+
+        // Serialize pagination only for this query. Network waits for one search must not block
+        // Home requests or unrelated search sessions on the application-scoped platform.
+        synchronized (tokens) {
+            UnifiedAdultVideoPage page = aggregator.search(key, tokens, pageSize);
+            advanceTokens(tokens, page);
+            return page;
+        }
     }
 
-    public synchronized UnifiedAdultVideoPage searchContinuation(String query, int pageSize) {
+    public UnifiedAdultVideoPage searchContinuation(String query, int pageSize) {
         String key = normalizeQuery(query);
         if (key.isEmpty()) return loadHomeContinuation(pageSize);
-        Map<String, String> tokens = searchPageTokens.get(key);
+
+        Map<String, String> tokens;
+        synchronized (this) {
+            tokens = searchPageTokens.get(key);
+        }
         if (tokens == null) return searchInitial(key, pageSize);
-        UnifiedAdultVideoPage page = aggregator.search(key, tokens, pageSize);
-        advanceTokens(tokens, page);
-        return page;
+
+        synchronized (tokens) {
+            UnifiedAdultVideoPage page = aggregator.search(key, tokens, pageSize);
+            advanceTokens(tokens, page);
+            return page;
+        }
     }
 
     private static String normalizeQuery(String query) {
