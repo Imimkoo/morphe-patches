@@ -13,6 +13,7 @@ package app.morphe.patches.youtube.video.playerresponse
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -27,9 +28,9 @@ fun addPlayerResponseMethodHook(hook: Hook) {
     hooks += hook
 }
 
-// Parameter numbers of the patched method.
+// Parameter registers include p0 for the receiver; the first declared argument is p1.
 private const val PARAMETER_VIDEO_ID = 1
-private const val PARAMETER_PROTO_BUFFER = 3
+private const val PARAMETER_PROTO_BUFFER = 2
 private const val PARAMETER_PLAYLIST_ID = 4
 private var parameterIsShortAndOpeningOrPlaying = -1
 
@@ -50,7 +51,7 @@ val playerResponseMethodHookPatch = patch {
     )
 
     execute {
-        val fingerprint : Fingerprint
+        val fingerprint: Fingerprint
         if (is_20_46_or_greater) {
             parameterIsShortAndOpeningOrPlaying = 13
             fingerprint = PlayerParameterBuilderFingerprint
@@ -60,6 +61,19 @@ val playerResponseMethodHookPatch = patch {
         }
 
         val playerResponseMethod = fingerprint.method
+        val parameterTypes = playerResponseMethod.parameterTypes.map(CharSequence::toString)
+
+        // Fail during patching instead of emitting bytecode with incorrectly typed registers.
+        if (parameterTypes.getOrNull(PARAMETER_VIDEO_ID - 1) != "Ljava/lang/String;") {
+            throw PatchException("Unexpected video ID parameter in player response method.")
+        }
+        if (parameterTypes.getOrNull(PARAMETER_PROTO_BUFFER - 1) != "[B") {
+            throw PatchException("Unexpected protobuf byte-array parameter in player response method.")
+        }
+        if (parameterTypes.getOrNull(parameterIsShortAndOpeningOrPlaying - 1) != "Z") {
+            throw PatchException("Unexpected playback-state parameter in player response method.")
+        }
+
         playerResponseMethodRef = WeakReference(playerResponseMethod)
 
         // On some app targets the method has too many registers pushing the parameters past v15.
