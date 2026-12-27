@@ -81,6 +81,7 @@ jobs:
           arch = "arm64-v8a"
           included-patches = "'Custom branding'"
           patcher-args = "-OcustomName='Ibrahim' -OappIcon=black"
+          uptodown-dlurl = "https://youtube.en.uptodown.com/android"
           apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/youtube"
           TOML
 
@@ -94,6 +95,13 @@ jobs:
           test -s upstream-builder/ks.keystore
           keytool -list -keystore upstream-builder/ks.keystore \
             -storetype JKS -storepass 123456789 -alias jhc
+
+      - name: Enable Uptodown stock APK source
+        working-directory: upstream-builder
+        run: |
+          set -euo pipefail
+          sed -i 's/DL_SRCS=("direct" "archive" "apkmirror")/DL_SRCS=("direct" "uptodown" "archive" "apkmirror")/' utils.sh
+          grep -F 'DL_SRCS=("direct" "uptodown" "archive" "apkmirror")' utils.sh
 
       - name: Build installable Ibrahim APK from original YouTube
         working-directory: upstream-builder
