@@ -212,7 +212,7 @@ jobs:
 
   android-emulator-test:
     needs: build
-    runs-on: macos-15
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 45
     steps:
       - name: Download APKs
@@ -220,6 +220,16 @@ jobs:
         with:
           name: ibrahim-youtube-apks
           path: out
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Verify ARM64 emulator host
+        run: |
+          uname -m
+          command -v sdkmanager
+          sdkmanager --version
+          test -e /dev/kvm || true
 
       - name: Test reference and Ibrahim APK on ARM64 Android 14 emulator
         uses: ReactiveCircus/android-emulator-runner@v2
