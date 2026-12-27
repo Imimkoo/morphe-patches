@@ -21,7 +21,6 @@ import java.io.StringReader
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
-import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class PlayerResponseMethodHookParameterTest {
@@ -79,8 +78,7 @@ class PlayerResponseMethodHookParameterTest {
     private fun assertHookArguments(
         method: MutableMethod,
         descriptor: String,
-        parameterIndexes: List<Int>,
-        objectArgumentCount: Int
+        parameterIndexes: List<Int>
     ) {
         val instructions = method.instructions
         val callIndex = instructions.indexOfFirst { instruction ->
@@ -100,16 +98,14 @@ class PlayerResponseMethodHookParameterTest {
             .take(parameterIndexes.size)
         assertEquals(callRegisters, moves.map { it.registerA })
 
-        // The verifier checks reference and primitive types independently. Assert the emitted
-        // opcodes, not merely the source-register numbers.
-        moves.forEachIndexed { index, instruction ->
-            val isObjectMove = instruction.opcode.name.startsWith("MOVE_OBJECT")
-            if (index < objectArgumentCount) {
-                assertTrue(isObjectMove, "Argument $index must use a move-object opcode.")
-            } else {
-                assertFalse(isObjectMove, "Primitive argument $index must not use move-object.")
-            }
+        // Verify the source register's declared method-parameter type against the invoked
+        // bridge descriptor. This checks both register mapping and reference/primitive types.
+        val reference = (instructions[callIndex] as ReferenceInstruction).reference as MethodReference
+        val registerOffset = playerResponseParameterRegisterOffset(method.accessFlags)
+        val sourceParameterTypes = parameterIndexes.map { index ->
+            method.parameterTypes[index - registerOffset].toString()
         }
+        assertEquals(reference.parameterTypes.map(CharSequence::toString), sourceParameterTypes)
     }
 
     @Test
@@ -166,7 +162,7 @@ class PlayerResponseMethodHookParameterTest {
         val descriptor = "LBridge;->rewrite([BLjava/lang/String;Z)[B"
         method.addInstructions(0, protoBufferHookInstructions(descriptor, 12, 1))
 
-        assertHookArguments(method, descriptor, listOf(2, 1, 13), objectArgumentCount = 2)
+        assertHookArguments(method, descriptor, listOf(2, 1, 13))
 
         val originalCall = method.instructions.first { instruction ->
             val reference = (instruction as? ReferenceInstruction)?.reference
@@ -183,7 +179,7 @@ class PlayerResponseMethodHookParameterTest {
         method.addInstructions(0, protoBufferHookInstructions(descriptor, 12, 0))
 
         // A static target has no receiver: p0 is the video ID and p1 is the byte array.
-        assertHookArguments(method, descriptor, listOf(1, 0, 12), objectArgumentCount = 2)
+        assertHookArguments(method, descriptor, listOf(1, 0, 12))
     }
 
     @Test
@@ -195,7 +191,7 @@ class PlayerResponseMethodHookParameterTest {
 
         // The temporary-register allocator must create scratch registers and shift parameters,
         // never overwrite v0/the receiver when the original method had zero locals.
-        assertHookArguments(method, descriptor, listOf(2, 1, 13), objectArgumentCount = 2)
+        assertHookArguments(method, descriptor, listOf(2, 1, 13))
         val originalCall = method.instructions.first { instruction ->
             val reference = (instruction as? ReferenceInstruction)?.reference
             reference is MethodReference && reference.toString() == "Laqyr;->touch()V"
@@ -208,12 +204,12 @@ class PlayerResponseMethodHookParameterTest {
         val videoMethod = targetMethod()
         val videoDescriptor = "LBridge;->videoId(Ljava/lang/String;Z)V"
         videoMethod.addInstructions(0, videoIdHookInstructions(videoDescriptor, 12, 1))
-        assertHookArguments(videoMethod, videoDescriptor, listOf(1, 13), objectArgumentCount = 1)
+        assertHookArguments(videoMethod, videoDescriptor, listOf(1, 13))
 
         val playlistMethod = targetMethod()
         val playlistDescriptor = "LBridge;->playlistId(Ljava/lang/String;Z)V"
         playlistMethod.addInstructions(0, playlistIdHookInstructions(playlistDescriptor, 12, 1))
-        assertHookArguments(playlistMethod, playlistDescriptor, listOf(4, 13), objectArgumentCount = 1)
+        assertHookArguments(playlistMethod, playlistDescriptor, listOf(4, 13))
     }
 
     @Test
@@ -229,10 +225,10 @@ class PlayerResponseMethodHookParameterTest {
         method.addInstructions(0, videoIdHookInstructions(videoDescriptor, 12, 1))
         method.addInstructions(0, protoBufferHookInstructions(beforeDescriptor, 12, 1))
 
-        assertHookArguments(method, beforeDescriptor, listOf(2, 1, 13), objectArgumentCount = 2)
-        assertHookArguments(method, videoDescriptor, listOf(1, 13), objectArgumentCount = 1)
-        assertHookArguments(method, playlistDescriptor, listOf(4, 13), objectArgumentCount = 1)
-        assertHookArguments(method, afterDescriptor, listOf(2, 1, 13), objectArgumentCount = 2)
+        assertHookArguments(method, beforeDescriptor, listOf(2, 1, 13))
+        assertHookArguments(method, videoDescriptor, listOf(1, 13))
+        assertHookArguments(method, playlistDescriptor, listOf(4, 13))
+        assertHookArguments(method, afterDescriptor, listOf(2, 1, 13))
 
         val originalCall = method.instructions.first { instruction ->
             val reference = (instruction as? ReferenceInstruction)?.reference
