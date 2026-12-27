@@ -18,6 +18,7 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_46_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
+import com.android.tools.smali.dexlib2.AccessFlags
 import java.lang.ref.WeakReference
 
 private val hooks = mutableSetOf<Hook>()
@@ -26,46 +27,58 @@ fun addPlayerResponseMethodHook(hook: Hook) {
     hooks += hook
 }
 
-// Parameter registers include p0 for the receiver; the first declared argument is p1.
-private const val PARAMETER_VIDEO_ID = 1
-private const val PARAMETER_PROTO_BUFFER = 2
-private const val PARAMETER_PLAYLIST_ID = 4
-private var parameterIsShortAndOpeningOrPlaying = -1
+// These are zero-based indexes into parameterTypes (the receiver is not included).
+private const val PARAMETER_VIDEO_ID = 0
+private const val PARAMETER_PROTO_BUFFER = 1
+private const val PARAMETER_PLAYLIST_ID = 3
+private const val PARAMETER_OPENING_OR_PLAYING = 12
 
-private lateinit var playerResponseMethodRef : WeakReference<MutableMethod>
+// DEX p-registers include the receiver for instance methods, but not for static methods.
+private var parameterRegisterOffset = 1
+private lateinit var playerResponseMethodRef: WeakReference<MutableMethod>
+
+internal fun playerResponseParameterRegisterOffset(accessFlags: Int): Int =
+    if (accessFlags and AccessFlags.STATIC.value != 0) 0 else 1
 
 /*
- * Never borrow v0-v3 for hook arguments. In methods with a large parameter list those registers
- * can be live locals (or overlap the receiver when the method has few locals). The patcher's
- * temporary-register allocator chooses registers that are free at the insertion point and adds
- * registers when needed, while preserving the types of each argument.
+ * Temporary registers are allocated by Morphe Patcher 2.8.0. Parameter positions are
+ * calculated from the method's actual static/instance access flag; assuming an instance
+ * receiver for a static method shifts every hook argument and can produce a VerifyError.
  */
-internal fun protoBufferHookInstructions(methodDescriptor: String, playbackStateParameter: Int) = """
-    move-object t0, p$PARAMETER_PROTO_BUFFER
-    move-object t1, p$PARAMETER_VIDEO_ID
-    move t2, p$playbackStateParameter
+internal fun protoBufferHookInstructions(
+    methodDescriptor: String,
+    playbackStateParameter: Int,
+    registerOffset: Int = 1
+) = """
+    move-object t0, p${PARAMETER_PROTO_BUFFER + registerOffset}
+    move-object t1, p${PARAMETER_VIDEO_ID + registerOffset}
+    move t2, p${playbackStateParameter + registerOffset}
     invoke-static { t0, t1, t2 }, $methodDescriptor
     move-result-object t0
-    move-object p$PARAMETER_PROTO_BUFFER, t0
+    move-object p${PARAMETER_PROTO_BUFFER + registerOffset}, t0
 """
 
-internal fun videoIdHookInstructions(methodDescriptor: String, playbackStateParameter: Int) = """
-    move-object t0, p$PARAMETER_VIDEO_ID
-    move t1, p$playbackStateParameter
+internal fun videoIdHookInstructions(
+    methodDescriptor: String,
+    playbackStateParameter: Int,
+    registerOffset: Int = 1
+) = """
+    move-object t0, p${PARAMETER_VIDEO_ID + registerOffset}
+    move t1, p${playbackStateParameter + registerOffset}
     invoke-static { t0, t1 }, $methodDescriptor
 """
 
-internal fun playlistIdHookInstructions(methodDescriptor: String, playbackStateParameter: Int) = """
-    move-object t0, p$PARAMETER_PLAYLIST_ID
-    move t1, p$playbackStateParameter
+internal fun playlistIdHookInstructions(
+    methodDescriptor: String,
+    playbackStateParameter: Int,
+    registerOffset: Int = 1
+) = """
+    move-object t0, p${PARAMETER_PLAYLIST_ID + registerOffset}
+    move t1, p${playbackStateParameter + registerOffset}
     invoke-static { t0, t1 }, $methodDescriptor
-"""
+}
 
-/**
- * Validates the 1-based argument positions used by the injected player-response hook.
- * The receiver is not part of parameterTypes. Keeping this check pure makes the
- * String/byte[] register mapping regression-testable without an APK fixture.
- */
+/** Validates the argument positions used by the injected player-response hook. */
 internal fun validatePlayerResponseParameters(
     parameterTypes: List<String>,
     videoIdParameter: Int,
@@ -73,16 +86,16 @@ internal fun validatePlayerResponseParameters(
     playlistIdParameter: Int,
     playbackStateParameter: Int
 ) {
-    if (parameterTypes.getOrNull(videoIdParameter - 1) != "Ljava/lang/String;") {
+    if (parameterTypes.getOrNull(videoIdParameter) != "Ljava/lang/String;") {
         throw PatchException("Unexpected video ID parameter in player response method.")
     }
-    if (parameterTypes.getOrNull(protoBufferParameter - 1) != "[B") {
+    if (parameterTypes.getOrNull(protoBufferParameter) != "[B") {
         throw PatchException("Unexpected protobuf byte-array parameter in player response method.")
     }
-    if (parameterTypes.getOrNull(playlistIdParameter - 1) != "Ljava/lang/String;") {
+    if (parameterTypes.getOrNull(playlistIdParameter) != "Ljava/lang/String;") {
         throw PatchException("Unexpected playlist ID parameter in player response method.")
     }
-    if (parameterTypes.getOrNull(playbackStateParameter - 1) != "Z") {
+    if (parameterTypes.getOrNull(playbackStateParameter) != "Z") {
         throw PatchException("Unexpected playback-state parameter in player response method.")
     }
 }
@@ -96,10 +109,8 @@ val playerResponseMethodHookPatch = patch {
     execute {
         val fingerprint: Fingerprint
         if (is_20_46_or_greater) {
-            parameterIsShortAndOpeningOrPlaying = 13
             fingerprint = PlayerParameterBuilderFingerprint
         } else {
-            parameterIsShortAndOpeningOrPlaying = 13
             fingerprint = PlayerParameterBuilder2026Fingerprint
         }
 
@@ -111,9 +122,10 @@ val playerResponseMethodHookPatch = patch {
             PARAMETER_VIDEO_ID,
             PARAMETER_PROTO_BUFFER,
             PARAMETER_PLAYLIST_ID,
-            parameterIsShortAndOpeningOrPlaying
+            PARAMETER_OPENING_OR_PLAYING
         )
 
+        parameterRegisterOffset = playerResponseParameterRegisterOffset(playerResponseMethod.accessFlags)
         playerResponseMethodRef = WeakReference(playerResponseMethod)
     }
 
@@ -121,7 +133,11 @@ val playerResponseMethodHookPatch = patch {
         fun hookProtoBufferParameter(hook: Hook) {
             playerResponseMethodRef.get()!!.addInstructions(
                 0,
-                protoBufferHookInstructions(hook.toString(), parameterIsShortAndOpeningOrPlaying)
+                protoBufferHookInstructions(
+                    hook.toString(),
+                    PARAMETER_OPENING_OR_PLAYING,
+                    parameterRegisterOffset
+                )
             )
         }
 
@@ -131,13 +147,26 @@ val playerResponseMethodHookPatch = patch {
         val videoIdHooks = hooks.filterIsInstance<Hook.VideoId>().asReversed()
         val afterVideoIdHooks = hooks.filterIsInstance<Hook.ProtoBufferParameter>().asReversed()
 
-        // Add the hooks in this specific order as they insert instructions at the beginning of the method.
         afterVideoIdHooks.forEach(::hookProtoBufferParameter)
         playlistIdHooks.forEach { hook ->
-            playerResponseMethodRef.get()!!.addInstructions(0, playlistIdHookInstructions(hook.toString(), parameterIsShortAndOpeningOrPlaying))
+            playerResponseMethodRef.get()!!.addInstructions(
+                0,
+                playlistIdHookInstructions(
+                    hook.toString(),
+                    PARAMETER_OPENING_OR_PLAYING,
+                    parameterRegisterOffset
+                )
+            )
         }
         videoIdHooks.forEach { hook ->
-            playerResponseMethodRef.get()!!.addInstructions(0, videoIdHookInstructions(hook.toString(), parameterIsShortAndOpeningOrPlaying))
+            playerResponseMethodRef.get()!!.addInstructions(
+                0,
+                videoIdHookInstructions(
+                    hook.toString(),
+                    PARAMETER_OPENING_OR_PLAYING,
+                    parameterRegisterOffset
+                )
+            )
         }
         beforeVideoIdHooks.forEach(::hookProtoBufferParameter)
 
