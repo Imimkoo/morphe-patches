@@ -70,6 +70,7 @@ internal fun validatePlayerResponseParameters(
     parameterTypes: List<String>,
     videoIdParameter: Int,
     protoBufferParameter: Int,
+    playlistIdParameter: Int,
     playbackStateParameter: Int
 ) {
     if (parameterTypes.getOrNull(videoIdParameter - 1) != "Ljava/lang/String;") {
@@ -77,6 +78,9 @@ internal fun validatePlayerResponseParameters(
     }
     if (parameterTypes.getOrNull(protoBufferParameter - 1) != "[B") {
         throw PatchException("Unexpected protobuf byte-array parameter in player response method.")
+    }
+    if (parameterTypes.getOrNull(playlistIdParameter - 1) != "Ljava/lang/String;") {
+        throw PatchException("Unexpected playlist ID parameter in player response method.")
     }
     if (parameterTypes.getOrNull(playbackStateParameter - 1) != "Z") {
         throw PatchException("Unexpected playback-state parameter in player response method.")
@@ -106,6 +110,7 @@ val playerResponseMethodHookPatch = patch {
             parameterTypes,
             PARAMETER_VIDEO_ID,
             PARAMETER_PROTO_BUFFER,
+            PARAMETER_PLAYLIST_ID,
             parameterIsShortAndOpeningOrPlaying
         )
 
