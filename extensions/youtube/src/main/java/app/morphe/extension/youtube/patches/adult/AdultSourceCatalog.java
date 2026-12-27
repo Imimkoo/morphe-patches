@@ -9,12 +9,12 @@ public final class AdultSourceCatalog {
     private AdultSourceCatalog(){}
     public static List<AdultVideoSource> createInitialAdapters(){
         List<AdultVideoSource> list=new ArrayList<>();
-        list.add(new HtmlAdultVideoSource(new HtmlAdultVideoSource.Profile("pornhub","Pornhub","www.pornhub.com","/video","/video/search?search=","","/view_video\\.php\\?viewkey=[A-Za-z0-9]+","phncdn.com")));
-        list.add(new HtmlAdultVideoSource(new HtmlAdultVideoSource.Profile("xvideos","XVideos","www.xvideos.com","/","/?k=","","/video[0-9]+/[^/?#]+","xvideos-cdn.com")));
-        list.add(new HtmlAdultVideoSource(new HtmlAdultVideoSource.Profile("xnxx","XNXX","www.xnxx.com","/","/search/","","/video-[^/]+/[^/?#]+","xnxx-cdn.com")));
+        list.add(new HtmlAdultVideoSource(new HtmlAdultVideoSource.Profile("pornhub","Pornhub","pornhub.com","/video","/video/search?search=","","/view_video\\.php\\?viewkey=[A-Za-z0-9]+","phncdn.com")));
+        list.add(new HtmlAdultVideoSource(new HtmlAdultVideoSource.Profile("xvideos","XVideos","xvideos.com","/","/?k=","","/video[0-9]+/[^/?#]+","xvideos-cdn.com")));
+        list.add(new HtmlAdultVideoSource(new HtmlAdultVideoSource.Profile("xnxx","XNXX","xnxx.com","/","/search/","","/video-[^/]+/[^/?#]+","xnxx-cdn.com")));
         list.add(new HtmlAdultVideoSource(new HtmlAdultVideoSource.Profile("xhamster","xHamster","xhamster.com","/videos","/search/","","/videos/[^/?#]+","xhcdn.com")));
         list.add(new HtmlAdultVideoSource(new HtmlAdultVideoSource.Profile("spankbang","SpankBang","spankbang.com","/","/s/","/","/[a-z0-9]+/(?:video|play)/[^?#]*","sb-cd.com")));
-        list.add(new HtmlAdultVideoSource(new HtmlAdultVideoSource.Profile("eporner","Eporner","www.eporner.com","/","/search/","/","/video-[^/]+/[^/?#]+","epornercdn.com")));
+        list.add(new HtmlAdultVideoSource(new HtmlAdultVideoSource.Profile("eporner","Eporner","eporner.com","/","/search/","/","/video-[^/]+/[^/?#]+","epornercdn.com")));
         return Collections.unmodifiableList(list);
     }
     public static void registerCandidates(AdultSourceRegistry registry){
