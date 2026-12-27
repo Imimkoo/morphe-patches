@@ -27,10 +27,10 @@ group = "app.morphe"
 patches {
     about {
         // Pull request builds pass -PpatchesName to tell test builds apart from releases.
-        name = providers.gradleProperty("patchesName").getOrElse("Morphe Patches")
-        description = "Patches for Morphe"
-        source = "git@github.com:MorpheApp/morphe-patches.git"
-        author = "MorpheApp"
+        name = providers.gradleProperty("patchesName").getOrElse("Ibrahim Morphe Patches")
+        description = "Morphe Patches with Ibrahim Buffer control."
+        source = "https://github.com/Imimkoo/morphe-patches/tree/ibrahim/morphe-2.8.0-buffer-clean"
+        author = "Ibrahim"
         contact = "na"
         website = "https://morphe.software"
         license = "GNU General Public License v3.0, with additional GPL section 7 requirements"
