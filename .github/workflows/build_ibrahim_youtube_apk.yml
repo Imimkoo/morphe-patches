@@ -102,6 +102,21 @@ jobs:
           set -euo pipefail
           sed -i 's/DL_SRCS=("direct" "archive" "apkmirror")/DL_SRCS=("direct" "uptodown" "archive" "apkmirror")/' utils.sh
           grep -F 'DL_SRCS=("direct" "uptodown" "archive" "apkmirror")' utils.sh
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("utils.sh")
+          source = path.read_text()
+          needle = 'data_url=$($HTMLQ "#detail-download-button" --attribute data-url <<<"$resp") || return 1'
+          replacement = """data_url=$($HTMLQ "#detail-download-button" --attribute data-url <<<"$resp") || return 1
+          if [ -z "$data_url" ]; then
+          	pr "Uptodown diagnostic: data_code=$data_code versionURL=$versionURL data_version=${data_version-} bundle=$is_bundle"
+          	printf '%s\\n' "$resp" | grep -oE '.{0,100}(detail-download-button|data-url|dw.uptodown|download-button|download)[^<]{0,240}' | head -30 || :
+          	return 1
+          fi"""
+          if needle not in source:
+              raise SystemExit("Could not locate Uptodown download URL parser")
+          path.write_text(source.replace(needle, replacement, 1))
+          PY
 
       - name: Build installable Ibrahim APK from original YouTube
         working-directory: upstream-builder
