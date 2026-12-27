@@ -40,24 +40,24 @@ private lateinit var playerResponseMethodRef : WeakReference<MutableMethod>
  * temporary-register allocator chooses registers that are free at the insertion point and adds
  * registers when needed, while preserving the types of each argument.
  */
-internal fun protoBufferHookInstructions(methodDescriptor: String) = """
+internal fun protoBufferHookInstructions(methodDescriptor: String, playbackStateParameter: Int) = """
     move-object t0, p$PARAMETER_PROTO_BUFFER
     move-object t1, p$PARAMETER_VIDEO_ID
-    move t2, p$parameterIsShortAndOpeningOrPlaying
+    move t2, p$playbackStateParameter
     invoke-static { t0, t1, t2 }, $methodDescriptor
     move-result-object t0
     move-object p$PARAMETER_PROTO_BUFFER, t0
 """
 
-internal fun videoIdHookInstructions(methodDescriptor: String) = """
+internal fun videoIdHookInstructions(methodDescriptor: String, playbackStateParameter: Int) = """
     move-object t0, p$PARAMETER_VIDEO_ID
-    move t1, p$parameterIsShortAndOpeningOrPlaying
+    move t1, p$playbackStateParameter
     invoke-static { t0, t1 }, $methodDescriptor
 """
 
-internal fun playlistIdHookInstructions(methodDescriptor: String) = """
+internal fun playlistIdHookInstructions(methodDescriptor: String, playbackStateParameter: Int) = """
     move-object t0, p$PARAMETER_PLAYLIST_ID
-    move t1, p$parameterIsShortAndOpeningOrPlaying
+    move t1, p$playbackStateParameter
     invoke-static { t0, t1 }, $methodDescriptor
 """
 
@@ -116,7 +116,7 @@ val playerResponseMethodHookPatch = patch {
         fun hookProtoBufferParameter(hook: Hook) {
             playerResponseMethodRef.get()!!.addInstructions(
                 0,
-                protoBufferHookInstructions(hook.toString())
+                protoBufferHookInstructions(hook.toString(), parameterIsShortAndOpeningOrPlaying)
             )
         }
 
@@ -129,10 +129,10 @@ val playerResponseMethodHookPatch = patch {
         // Add the hooks in this specific order as they insert instructions at the beginning of the method.
         afterVideoIdHooks.forEach(::hookProtoBufferParameter)
         playlistIdHooks.forEach { hook ->
-            playerResponseMethodRef.get()!!.addInstructions(0, playlistIdHookInstructions(hook.toString()))
+            playerResponseMethodRef.get()!!.addInstructions(0, playlistIdHookInstructions(hook.toString(), parameterIsShortAndOpeningOrPlaying))
         }
         videoIdHooks.forEach { hook ->
-            playerResponseMethodRef.get()!!.addInstructions(0, videoIdHookInstructions(hook.toString()))
+            playerResponseMethodRef.get()!!.addInstructions(0, videoIdHookInstructions(hook.toString(), parameterIsShortAndOpeningOrPlaying))
         }
         beforeVideoIdHooks.forEach(::hookProtoBufferParameter)
 
