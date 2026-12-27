@@ -15,7 +15,7 @@ import app.morphe.patches.youtube.misc.request.mediaRequestPatch
 private const val PLAYER_BRIDGE =
     "Lapp/morphe/extension/youtube/patches/adult/AdultWatchResponseBridge;->rewrite([BLjava/lang/String;Z)[B"
 private const val MEDIA_REQUEST_BRIDGE =
-    "Lapp/morphe/extension/shared/adult/AdultMediaRequestBridge;->rewrite(Lapp/morphe/extension/shared/patches/MediaHttpRequest;Ljava/lang/Object;)Lapp/morphe/extension/shared/patches/MediaHttpRequest;"
+    "Lapp/morphe/extension/shared/adult/AdultMediaRequestBridge;->rewrite"
 
 val ibrahimAdultPlatformPatch = patch(
     name = "Ibrahim Adult: multi-source player foundation",
