@@ -211,7 +211,7 @@ jobs:
 
   android-emulator-test:
     needs: build
-    runs-on: macos-15
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 45
     steps:
       - name: Download APKs
