@@ -74,8 +74,11 @@ enum Status {
 }
 
 message StreamingData {
+  optional int32 expiresInSeconds = 1;
   repeated Format formats = 2;
   repeated Format adaptiveFormats = 3;
+  optional string dashManifestUrl = 4;
+  optional string hlsManifestUrl = 5;
   optional string serverAbrStreamingUrl = 15;
 }
 
