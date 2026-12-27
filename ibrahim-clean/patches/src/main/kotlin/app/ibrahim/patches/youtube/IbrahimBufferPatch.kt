@@ -52,8 +52,8 @@ internal object ExploderUIFullscreenButtonFingerprint : Fingerprint(
 )
 
 val ibrahimSmartBufferPatch = patch(
-    name = "Ibrahim smart buffer control",
-    description = "Adds a native Ibrahim control for forward-buffer target and resume thresholds."
+    name = "Ibrahim Buffer Control",
+    description = "Adds native controls for the YouTube forward-buffer target and resume thresholds only."
 ) {
     compatibleWith(Constants.COMPATIBILITY_YOUTUBE)
     extendWith("extensions/ibrahim-youtube.mpe")
