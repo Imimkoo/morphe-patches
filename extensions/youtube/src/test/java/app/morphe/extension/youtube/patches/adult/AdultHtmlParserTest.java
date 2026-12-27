@@ -1,34 +1,97 @@
 package app.morphe.extension.youtube.patches.adult;
+
 import org.junit.Test;
+
 import java.util.List;
 import java.util.regex.Pattern;
+
 import app.morphe.extension.shared.adult.AdultStreamCandidate;
+
 import static org.junit.Assert.*;
 
 public class AdultHtmlParserTest {
-    @Test public void parsesPublicCardsWithoutFollowingExternalHosts(){
-        String html="<a href='/view_video.php?viewkey=abc123' title='Public clip'><img src='/thumb.jpg' alt='Public clip'>2:30</a>";
-        List<AdultHtmlParser.Card> cards=AdultHtmlParser.parseCards(html,"https://www.pornhub.com/video",
-                "pornhub",Pattern.compile("/view_video\\.php\\?viewkey=[A-Za-z0-9]+"),"www.pornhub.com");
-        assertEquals(1,cards.size());
-        assertEquals("Public clip",cards.get(0).video.getTitle());
-        assertEquals("https://www.pornhub.com/thumb.jpg",cards.get(0).video.getThumbnailUrl());
+    @Test
+    public void parsesPublicPornhubCardsWithoutFollowingForeignHosts() {
+        String html = "<a href='/view_video.php?viewkey=abc123' title='Public clip'>"
+                + "<img src='/thumb.jpg' alt='Public clip'>2:30</a>"
+                + "<a href='https://foreign.example/view_video.php?viewkey=bad123'>Foreign</a>";
+        List<AdultHtmlParser.Card> cards = AdultHtmlParser.parseCards(html,
+                "https://www.pornhub.com/video", "pornhub",
+                Pattern.compile("/view_video\\.php\\?viewkey=[A-Za-z0-9]+"), "pornhub.com");
+        assertEquals(1, cards.size());
+        assertEquals("abc123", cards.get(0).video.getSourceVideoId());
+        assertEquals("Public clip", cards.get(0).video.getTitle());
+        assertEquals("https://www.pornhub.com/thumb.jpg", cards.get(0).video.getThumbnailUrl());
+        assertEquals(150000L, cards.get(0).video.getDurationMs());
     }
-    @Test public void findsProgressiveHlsAndDashCandidates(){
-        String html="<script>html5player.setVideoUrlHigh('https://cdn.example.com/a.mp4');"
-                +"html5player.setVideoHLS('https://cdn.example.com/master.m3u8');"
-                +"var dashManifestUrl='https://cdn.example.com/manifest.mpd';</script>";
-        List<AdultStreamCandidate> streams=AdultHtmlParser.parseStreams(html,
-                "https://www.example.com/watch/1","example.com","https://www.example.com/watch/1");
-        assertEquals(3,streams.size());
-        assertTrue(streams.stream().anyMatch(s->s.getProtocol()==AdultStreamCandidate.Protocol.PROGRESSIVE));
-        assertTrue(streams.stream().anyMatch(s->s.getProtocol()==AdultStreamCandidate.Protocol.HLS));
-        assertTrue(streams.stream().anyMatch(s->s.getProtocol()==AdultStreamCandidate.Protocol.DASH));
+
+    @Test
+    public void recognizesCurrentXvideosAndEpornerLinkShapes() {
+        String xvideos = "<a href='/video.ucuvbkfda4e/a-title' title='A title'></a>";
+        List<AdultHtmlParser.Card> xv = AdultHtmlParser.parseCards(xvideos,
+                "https://www.xvideos.com/", "xvideos",
+                Pattern.compile("/video(?:[0-9]+|\\.[A-Za-z0-9]+)/[^/?#]+"), "xvideos.com");
+        assertEquals(1, xv.size());
+        assertEquals("ucuvbkfda4e", xv.get(0).video.getSourceVideoId());
+
+        String eporner = "<a href='/hd-porn/95008/a-title' title='A title'></a>";
+        List<AdultHtmlParser.Card> ep = AdultHtmlParser.parseCards(eporner,
+                "https://www.eporner.com/", "eporner",
+                Pattern.compile("/(?:hd-porn/[^/]+/[^/?#]+|video-[^/]+/[^/?#]+)"), "eporner.com");
+        assertEquals(1, ep.size());
+        assertEquals("95008", ep.get(0).video.getSourceVideoId());
     }
-    @Test public void rejectsDrmAndForeignHosts(){
-        String html="<script>var file='https://evil.example/video.mp4';</script>";
-        assertTrue(AdultHtmlParser.parseStreams(html,"https://source.example/watch","source.example","").isEmpty());
-        String drm="<script>{\"hasDrm\":true,\"file\":\"https://cdn.example/video.mp4\"}</script>";
-        assertTrue(AdultHtmlParser.parseStreams(drm,"https://example.com/watch","example.com","").isEmpty());
+
+    @Test
+    public void findsProgressiveHlsAndDashCandidates() {
+        String html = "<script>html5player.setVideoUrlHigh('https://cdn.example.com/a.mp4');"
+                + "html5player.setVideoHLS('https://cdn.example.com/master.m3u8');"
+                + "var dashManifestUrl='https://cdn.example.com/manifest.mpd';</script>";
+        List<AdultStreamCandidate> streams = AdultHtmlParser.parseStreams(html,
+                "https://www.example.com/watch/1", "example.com",
+                "https://www.example.com/watch/1");
+        assertEquals(3, streams.size());
+        assertTrue(streams.stream().anyMatch(s ->
+                s.getProtocol() == AdultStreamCandidate.Protocol.PROGRESSIVE));
+        assertTrue(streams.stream().anyMatch(s ->
+                s.getProtocol() == AdultStreamCandidate.Protocol.HLS));
+        assertTrue(streams.stream().anyMatch(s ->
+                s.getProtocol() == AdultStreamCandidate.Protocol.DASH));
+    }
+
+    @Test
+    public void extractsJsonBackedProviderStreamsAndQuality() {
+        String html = "<script>window.initials={\"videoModel\":{\"sources\":{"
+                + "\"standard\":{\"720p\":[{\"url\":\"https://cdn.example.com/v.mp4\"}]}}}};</script>"
+                + "<script>var flashvars_123={\"mediaDefinitions\":["
+                + "{\"quality\":\"1080p\",\"videoUrl\":\"https://cdn.example.com/h.mp4\"}]};</script>"
+                + "<script>var hls='https:\\/\\/cdn.example.com/master.m3u8';</script>";
+        List<AdultStreamCandidate> streams = AdultHtmlParser.parseStreams(html,
+                "https://www.example.com/watch/1", "example.com",
+                "https://www.example.com/watch/1");
+        assertEquals(3, streams.size());
+        assertTrue(streams.stream().anyMatch(s ->
+                s.getProtocol() == AdultStreamCandidate.Protocol.PROGRESSIVE && s.getHeight() == 720));
+        assertTrue(streams.stream().anyMatch(s ->
+                s.getProtocol() == AdultStreamCandidate.Protocol.PROGRESSIVE && s.getHeight() == 1080));
+        assertTrue(streams.stream().anyMatch(s ->
+                s.getProtocol() == AdultStreamCandidate.Protocol.HLS));
+    }
+
+    @Test
+    public void calculatesEpornerHashTokenDeterministically() {
+        assertEquals("1234",
+                AdultHtmlParser.epornerHashToken("00000001000000020000000300000004"));
+        assertEquals("", AdultHtmlParser.epornerHashToken("not-a-hash"));
+    }
+
+    @Test
+    public void rejectsDrmAndForeignMediaHosts() {
+        String foreign = "<script>var file='https://evil.example/video.mp4';</script>";
+        assertTrue(AdultHtmlParser.parseStreams(foreign,
+                "https://source.example/watch", "source.example", "").isEmpty());
+        String drm = "<script>{\"hasDrm\":true,\"file\":\"https://cdn.example/video.mp4\"}</script>";
+        assertTrue(AdultHtmlParser.parseStreams(drm,
+                "https://example.com/watch", "example.com", "").isEmpty());
     }
 }

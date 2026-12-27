@@ -47,7 +47,7 @@ public final class AdultVideoAggregator {
     private UnifiedAdultVideoPage collect(String query, Map<String, String> cursors, int size) {
         int limit = Math.max(1, Math.min(50, size));
         Map<String, String> tokens = cursors == null ? Collections.emptyMap() : cursors;
-        List<AdultVideoSource> sources = registry.getEnabledSources();
+        List<AdultVideoSource> sources = registry.getFeedSources();
         Map<String, Future<AdultVideoPage>> work = new LinkedHashMap<>();
 
         for (AdultVideoSource source : sources) {

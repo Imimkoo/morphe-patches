@@ -15,7 +15,7 @@ import app.morphe.extension.shared.adult.AdultVideoAggregator;
 import app.morphe.extension.shared.adult.AdultVideoSource;
 import app.morphe.extension.shared.adult.UnifiedAdultVideoPage;
 
-/** Application-scoped adult-only catalog. Providers stay disabled until independently verified. */
+/** Application-scoped catalog using public-only experimental providers. */
 public final class AdultUnifiedPlatform {
     private static volatile AdultUnifiedPlatform instance;
 
@@ -26,14 +26,12 @@ public final class AdultUnifiedPlatform {
 
     private AdultUnifiedPlatform() {
         for (AdultVideoSource source : AdultSourceCatalog.createInitialAdapters()) {
-            registry.register(source, AdultSourceRegistry.Status.PENDING_REVIEW,
-                    "Awaiting live listing, pagination, and playback verification.");
+            registry.register(source, AdultSourceRegistry.Status.EXPERIMENTAL,
+                    "Best-effort public adapter. Provider listing and playback are not certified.");
         }
 
-        ThreadFactory sourceFactory = daemonFactory("Ibrahim-adult-source");
-        ThreadFactory playbackFactory = daemonFactory("Ibrahim-adult-playback");
-        sourceExecutor = Executors.newFixedThreadPool(6, sourceFactory);
-        playbackExecutor = Executors.newFixedThreadPool(2, playbackFactory);
+        sourceExecutor = Executors.newFixedThreadPool(6, daemonFactory("Ibrahim-adult-source"));
+        playbackExecutor = Executors.newFixedThreadPool(2, daemonFactory("Ibrahim-adult-playback"));
         aggregator = new AdultVideoAggregator(registry, sourceExecutor, 8000L);
     }
 
@@ -67,13 +65,13 @@ public final class AdultUnifiedPlatform {
     public List<AdultStreamCandidate> resolve(AdultVideo video, long timeoutMs) throws Exception {
         if (video == null) return Collections.emptyList();
         AdultSourceRegistry.Entry entry = registry.get(video.getSourceId());
-        if (entry == null || entry.getStatus() != AdultSourceRegistry.Status.ENABLED) {
+        if (entry == null || (entry.getStatus() != AdultSourceRegistry.Status.ENABLED
+                && entry.getStatus() != AdultSourceRegistry.Status.EXPERIMENTAL)) {
             return Collections.emptyList();
         }
         return entry.getSource().resolve(video);
     }
 
-    /** Explicit admission entry point used only after provider smoke tests pass. */
     public void setProviderStatus(String sourceId, AdultSourceRegistry.Status status,
                                   long verifiedAtMs, String note) {
         registry.setStatus(sourceId, status, verifiedAtMs, note);
