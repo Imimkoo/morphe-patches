@@ -73,7 +73,7 @@ class AdultRelatedResponseHookTest {
         assertNotEquals(19, moveIntoTemporary.registerA)
         assertTrue(moveIntoTemporary.registerA < 16)
 
-        val resultMove = instructions[callIndex + 1] as TwoRegisterInstruction
+        val resultMove = instructions[callIndex + 1] as OneRegisterInstruction
         assertEquals(call.registerC, resultMove.registerA)
 
         val moveBack = instructions[callIndex + 2] as TwoRegisterInstruction
