@@ -11,11 +11,9 @@
 package app.morphe.patches.youtube.video.playerresponse
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_46_or_greater
@@ -34,15 +32,34 @@ private const val PARAMETER_PROTO_BUFFER = 2
 private const val PARAMETER_PLAYLIST_ID = 4
 private var parameterIsShortAndOpeningOrPlaying = -1
 
-// Registers used to pass the parameters to the extension.
-private var playerResponseMethodCopyRegisters = false
-private lateinit var registerVideoId: String
-private lateinit var registerProtoBuffer: String
-private lateinit var registerPlaylistId: String
-private lateinit var registerIsShortAndOpeningOrPlaying: String
-
 private lateinit var playerResponseMethodRef : WeakReference<MutableMethod>
-private var numberOfInstructionsAdded = 0
+
+/*
+ * Never borrow v0-v3 for hook arguments. In methods with a large parameter list those registers
+ * can be live locals (or overlap the receiver when the method has few locals). The patcher's
+ * temporary-register allocator chooses registers that are free at the insertion point and adds
+ * registers when needed, while preserving the types of each argument.
+ */
+internal fun protoBufferHookInstructions(methodDescriptor: String) = """
+    move-object t0, p$PARAMETER_PROTO_BUFFER
+    move-object t1, p$PARAMETER_VIDEO_ID
+    move t2, p$parameterIsShortAndOpeningOrPlaying
+    invoke-static { t0, t1, t2 }, $methodDescriptor
+    move-result-object t0
+    move-object p$PARAMETER_PROTO_BUFFER, t0
+"""
+
+internal fun videoIdHookInstructions(methodDescriptor: String) = """
+    move-object t0, p$PARAMETER_VIDEO_ID
+    move t1, p$parameterIsShortAndOpeningOrPlaying
+    invoke-static { t0, t1 }, $methodDescriptor
+"""
+
+internal fun playlistIdHookInstructions(methodDescriptor: String) = """
+    move-object t0, p$PARAMETER_PLAYLIST_ID
+    move t1, p$parameterIsShortAndOpeningOrPlaying
+    invoke-static { t0, t1 }, $methodDescriptor
+"""
 
 /**
  * Validates the 1-based argument positions used by the injected player-response hook.
@@ -93,35 +110,14 @@ val playerResponseMethodHookPatch = patch {
         )
 
         playerResponseMethodRef = WeakReference(playerResponseMethod)
-
-        // On some app targets the method has too many registers pushing the parameters past v15.
-        // If needed, move the parameters to 4-bit registers, so they can be passed to the extension.
-        playerResponseMethodCopyRegisters =
-            playerResponseMethod.p0Register + parameterIsShortAndOpeningOrPlaying > 15
-
-        if (playerResponseMethodCopyRegisters) {
-            registerVideoId = "v0"
-            registerProtoBuffer = "v1"
-            registerPlaylistId = "v2"
-            registerIsShortAndOpeningOrPlaying = "v3"
-        } else {
-            registerVideoId = "p$PARAMETER_VIDEO_ID"
-            registerProtoBuffer = "p$PARAMETER_PROTO_BUFFER"
-            registerPlaylistId = "p$PARAMETER_PLAYLIST_ID"
-            registerIsShortAndOpeningOrPlaying = "p$parameterIsShortAndOpeningOrPlaying"
-        }
     }
 
     finalize {
         fun hookProtoBufferParameter(hook: Hook) {
             playerResponseMethodRef.get()!!.addInstructions(
                 0,
-                """
-                    invoke-static { $registerProtoBuffer, $registerVideoId, $registerIsShortAndOpeningOrPlaying }, $hook
-                    move-result-object $registerProtoBuffer
-                """
+                protoBufferHookInstructions(hook.toString())
             )
-            numberOfInstructionsAdded += 2
         }
 
         // Reverse the order in order to preserve insertion order of the hooks.
@@ -133,39 +129,12 @@ val playerResponseMethodHookPatch = patch {
         // Add the hooks in this specific order as they insert instructions at the beginning of the method.
         afterVideoIdHooks.forEach(::hookProtoBufferParameter)
         playlistIdHooks.forEach { hook ->
-            playerResponseMethodRef.get()!!.addInstruction(
-                0,
-                "invoke-static { $registerPlaylistId, $registerIsShortAndOpeningOrPlaying }, $hook",
-            )
-            numberOfInstructionsAdded++
+            playerResponseMethodRef.get()!!.addInstructions(0, playlistIdHookInstructions(hook.toString()))
         }
         videoIdHooks.forEach { hook ->
-            playerResponseMethodRef.get()!!.addInstruction(
-                0,
-                "invoke-static { $registerVideoId, $registerIsShortAndOpeningOrPlaying }, $hook",
-            )
-            numberOfInstructionsAdded++
+            playerResponseMethodRef.get()!!.addInstructions(0, videoIdHookInstructions(hook.toString()))
         }
         beforeVideoIdHooks.forEach(::hookProtoBufferParameter)
-
-        if (playerResponseMethodCopyRegisters) {
-            playerResponseMethodRef.get()!!.addInstructions(
-                0,
-                """
-                    move-object/from16 $registerVideoId, p$PARAMETER_VIDEO_ID
-                    move-object/from16 $registerProtoBuffer, p$PARAMETER_PROTO_BUFFER
-                    move-object/from16 $registerPlaylistId, p$PARAMETER_PLAYLIST_ID
-                    move/from16        $registerIsShortAndOpeningOrPlaying, p$parameterIsShortAndOpeningOrPlaying
-                """
-            )
-            numberOfInstructionsAdded += 4
-
-            // Move the modified register back.
-            playerResponseMethodRef.get()!!.addInstruction(
-                numberOfInstructionsAdded,
-                "move-object/from16 p$PARAMETER_PROTO_BUFFER, $registerProtoBuffer",
-            )
-        }
 
         hooks.clear()
     }
