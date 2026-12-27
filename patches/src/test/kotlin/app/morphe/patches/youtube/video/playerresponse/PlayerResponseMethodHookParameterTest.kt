@@ -1,7 +1,9 @@
 package app.morphe.patches.youtube.video.playerresponse
 
 import app.morphe.patcher.patch.PatchException
-import org.junit.Test
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 
 class PlayerResponseMethodHookParameterTest {
     private fun currentTargetParameters(): List<String> = listOf(
@@ -33,22 +35,24 @@ class PlayerResponseMethodHookParameterTest {
         )
     }
 
-    @Test(expected = PatchException::class)
+    @Test
     fun rejectsStringWhereTheProtobufByteArrayMustBe() {
         val incorrect = currentTargetParameters().toMutableList()
         incorrect[1] = "Ljava/lang/String;"
-        validatePlayerResponseParameters(incorrect, 1, 2, 13)
+        assertFailsWith<PatchException> { validatePlayerResponseParameters(incorrect, 1, 2, 13) }
     }
 
-    @Test(expected = PatchException::class)
+    @Test
     fun rejectsAChangedPlaybackStateParameter() {
         val incorrect = currentTargetParameters().toMutableList()
         incorrect[12] = "Ljava/lang/String;"
-        validatePlayerResponseParameters(incorrect, 1, 2, 13)
+        assertFailsWith<PatchException> { validatePlayerResponseParameters(incorrect, 1, 2, 13) }
     }
 
-    @Test(expected = PatchException::class)
+    @Test
     fun rejectsAnOutOfRangeParameterPosition() {
-        validatePlayerResponseParameters(currentTargetParameters(), 1, 20, 13)
+        assertFailsWith<PatchException> {
+            validatePlayerResponseParameters(currentTargetParameters(), 1, 20, 13)
+        }
     }
 }
