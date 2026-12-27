@@ -44,6 +44,28 @@ private lateinit var registerIsShortAndOpeningOrPlaying: String
 private lateinit var playerResponseMethodRef : WeakReference<MutableMethod>
 private var numberOfInstructionsAdded = 0
 
+/**
+ * Validates the 1-based argument positions used by the injected player-response hook.
+ * The receiver is not part of parameterTypes. Keeping this check pure makes the
+ * String/byte[] register mapping regression-testable without an APK fixture.
+ */
+internal fun validatePlayerResponseParameters(
+    parameterTypes: List<String>,
+    videoIdParameter: Int,
+    protoBufferParameter: Int,
+    playbackStateParameter: Int
+) {
+    if (parameterTypes.getOrNull(videoIdParameter - 1) != "Ljava/lang/String;") {
+        throw PatchException("Unexpected video ID parameter in player response method.")
+    }
+    if (parameterTypes.getOrNull(protoBufferParameter - 1) != "[B") {
+        throw PatchException("Unexpected protobuf byte-array parameter in player response method.")
+    }
+    if (parameterTypes.getOrNull(playbackStateParameter - 1) != "Z") {
+        throw PatchException("Unexpected playback-state parameter in player response method.")
+    }
+}
+
 val playerResponseMethodHookPatch = patch {
     dependsOn(
         sharedExtensionPatch,
@@ -63,16 +85,12 @@ val playerResponseMethodHookPatch = patch {
         val playerResponseMethod = fingerprint.method
         val parameterTypes = playerResponseMethod.parameterTypes.map(CharSequence::toString)
 
-        // Fail during patching instead of emitting bytecode with incorrectly typed registers.
-        if (parameterTypes.getOrNull(PARAMETER_VIDEO_ID - 1) != "Ljava/lang/String;") {
-            throw PatchException("Unexpected video ID parameter in player response method.")
-        }
-        if (parameterTypes.getOrNull(PARAMETER_PROTO_BUFFER - 1) != "[B") {
-            throw PatchException("Unexpected protobuf byte-array parameter in player response method.")
-        }
-        if (parameterTypes.getOrNull(parameterIsShortAndOpeningOrPlaying - 1) != "Z") {
-            throw PatchException("Unexpected playback-state parameter in player response method.")
-        }
+        validatePlayerResponseParameters(
+            parameterTypes,
+            PARAMETER_VIDEO_ID,
+            PARAMETER_PROTO_BUFFER,
+            parameterIsShortAndOpeningOrPlaying
+        )
 
         playerResponseMethodRef = WeakReference(playerResponseMethod)
 
