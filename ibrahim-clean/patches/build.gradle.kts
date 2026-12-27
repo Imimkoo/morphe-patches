@@ -13,9 +13,9 @@ group = "app.ibrahim"
 
 patches {
     about {
-        name = "Ibrahim YouTube Controls"
-        description = "A standalone YouTube patch bundle: video ad blocking, native AV1 software decode eligibility, and Ibrahim buffer controls."
-        source = "https://github.com/Imimkoo/morphe-patches/tree/ibrahim/clean-standalone-mpp/ibrahim-clean"
+        name = "Ibrahim Buffer"
+        description = "A standalone YouTube patch bundle containing only Ibrahim forward-buffer control."
+        source = "https://github.com/Imimkoo/morphe-patches/tree/ibrahim/buffer-only-mpp/ibrahim-clean"
         author = "Ibrahim"
         contact = "na"
         website = "na"
