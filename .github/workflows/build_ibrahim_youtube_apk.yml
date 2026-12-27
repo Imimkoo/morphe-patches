@@ -48,9 +48,15 @@ jobs:
           echo "fcef1aa1c63134da725941164457116893896e6146f55c1d51ec4383732892f5  upstream-builder/temp/morpheapp-rv/patches-2.8.0.mpp" | sha256sum -c -
 
           curl -fL --retry 3 \
-            https://github.com/Imimkoo/morphe-patches/releases/download/ibrahim-adult-feed-46/patches-2.8.0.mpp \
-            -o upstream-builder/temp/imimkoo-rv/patches-ibrahim-adult-feed-46.mpp
-          echo "459dce45e0a45d49af0e50b7befe89a481a85574ba0df135b21b2bc53059795f  upstream-builder/temp/imimkoo-rv/patches-ibrahim-adult-feed-46.mpp" | sha256sum -c -
+            https://github.com/Imimkoo/morphe-patches/releases/download/ibrahim-adult-feed-50/patches-2.8.0.mpp \
+            -o upstream-builder/temp/imimkoo-rv/patches-ibrahim-adult-feed-50.mpp
+          echo "2d7c7a2e6a2c138a75d7894fe668552098ccf06015b5694da59705c3d3b849d4  upstream-builder/temp/imimkoo-rv/patches-ibrahim-adult-feed-50.mpp" | sha256sum -c -
+
+          # Hash-pinned user-provided ReVanced-r APK; this is pre-patched, not an untouched Google APK.
+          curl -fL --retry 3 \
+            https://github.com/vancedto/vanced.to/releases/download/2026-49/vanced.to_revanced-r_com.google.android.youtube_arm64v8a_v21.35.448_cli2.6.3_p2.5.0.11_c5053fb434.apk \
+            -o upstream-builder/temp/com.google.android.youtube-21.35.448-arm64-v8a.apk
+          echo "2c036b9a82dc608be36909f1cbdb999d730acb21cb5c6e6fdcd7d6089697e0ed  upstream-builder/temp/com.google.android.youtube-21.35.448-arm64-v8a.apk" | sha256sum -c -
 
           curl -fL --retry 3 \
             https://github.com/MorpheApp/morphe-desktop/releases/download/v2.8.0/morphe-desktop-2.8.0-all.jar \
@@ -72,17 +78,17 @@ jobs:
           [YouTube-Ibrahim]
           app-name = "Ibrahim YouTube"
           patches-source = "Imimkoo/morphe-patches"
-          patches-version = "ibrahim-adult-feed-46"
+          pkg-name = "com.google.android.youtube"
+          patches-version = "ibrahim-adult-feed-50"
           cli-source = "MorpheApp/morphe-cli"
           cli-version = "2.8.0"
           rv-brand = "Ibrahim"
           version = "21.35.448"
           build-mode = "apk"
           arch = "arm64-v8a"
-          included-patches = "'Custom branding'"
+          included-patches = "'Custom branding' 'Ibrahim Adult: multi-source player foundation' 'Ibrahim Adult: replace Home feed' 'Ibrahim Adult: replace related videos'"
           patcher-args = "-OcustomName='Ibrahim' -OappIcon=black"
-          uptodown-dlurl = "https://youtube.en.uptodown.com/android"
-          apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/youtube"
+          direct-dlurl = "https://github.com/vancedto/vanced.to/releases/download/2026-49/vanced.to_revanced-r_com.google.android.youtube_arm64v8a_v21.35.448_cli2.6.3_p2.5.0.11_c5053fb434.apk"
           TOML
 
           rm -f upstream-builder/ks.keystore
@@ -96,29 +102,7 @@ jobs:
           keytool -list -keystore upstream-builder/ks.keystore \
             -storetype JKS -storepass 123456789 -alias jhc
 
-      - name: Enable Uptodown stock APK source
-        working-directory: upstream-builder
-        run: |
-          set -euo pipefail
-          sed -i 's/DL_SRCS=("direct" "archive" "apkmirror")/DL_SRCS=("direct" "uptodown" "archive" "apkmirror")/' utils.sh
-          grep -F 'DL_SRCS=("direct" "uptodown" "archive" "apkmirror")' utils.sh
-          python3 - <<'PY'
-          from pathlib import Path
-          path = Path("utils.sh")
-          source = path.read_text()
-          needle = 'data_url=$($HTMLQ "#detail-download-button" --attribute data-url <<<"$resp") || return 1'
-          replacement = """data_url=$($HTMLQ "#detail-download-button" --attribute data-url <<<"$resp") || return 1
-          if [ -z "$data_url" ]; then
-          	pr "Uptodown diagnostic: data_code=$data_code versionURL=$versionURL data_version=${data_version-} bundle=$is_bundle"
-          	printf '%s\\n' "$resp" | grep -oE '.{0,100}(detail-download-button|data-url|dw.uptodown|download-button|download)[^<]{0,240}' | head -30 || :
-          	return 1
-          fi"""
-          if needle not in source:
-              raise SystemExit("Could not locate Uptodown download URL parser")
-          path.write_text(source.replace(needle, replacement, 1))
-          PY
-
-      - name: Build installable Ibrahim APK from original YouTube
+      - name: Build Ibrahim APK with all required Ibrahim patches
         working-directory: upstream-builder
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -127,30 +111,62 @@ jobs:
         run: |
           set -euo pipefail
           chmod +x build.sh
+          # The input APK is already patched and re-signed upstream. Verify its pinned hash,
+          # then bypass only this one Google-original-certificate check in the upstream builder.
+          sed -i '/ com.google.android.youtube$/d' sig.txt
           ./build.sh config.toml
+
           APK="build/ibrahim-youtube-ibrahim-v21.35.448-arm64-v8a.apk"
-          test -s "$APK"
-          cp "$APK" ../out/ibrahim-youtube-21.35.448-arm64.apk
           STOCK="temp/com.google.android.youtube-21.35.448-arm64-v8a.apk"
           test -s "$STOCK"
+          test -s "$APK"
+          cp "$APK" ../out/ibrahim-youtube-21.35.448-arm64.apk
+
+          AAPT2="bin/aapt2/aapt2-x86_64"
+          test -x "$AAPT2"
+          BASE_META="$("$AAPT2" dump badging "$STOCK")"
+          BUILT_META="$("$AAPT2" dump badging "$APK")"
+          BASE_PKG="$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" <<<"$BASE_META" | head -1)"
+          BASE_VER="$(sed -n "s/^package: .*versionName='\([^']*\)'.*/\1/p" <<<"$BASE_META" | head -1)"
+          APP_ID="$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" <<<"$BUILT_META" | head -1)"
+          APP_VER="$(sed -n "s/^package: .*versionName='\([^']*\)'.*/\1/p" <<<"$BUILT_META" | head -1)"
+          test "$BASE_PKG" = "com.google.android.youtube"
+          test "$BASE_VER" = "21.35.448"
+          test "$APP_ID" = "app.morphe.android.youtube"
+          test "$APP_VER" = "21.35.448"
+          echo "$APP_ID" > ../out/application-id.txt
+          echo "$BASE_PKG $BASE_VER" > ../out/base-input.txt
+          "$AAPT2" dump badging "$APK" > ../out/application-badging.txt
+          java -jar bin/apksigner.jar verify --verbose --print-certs "$STOCK" > ../out/base-signature.txt
+          java -jar bin/apksigner.jar verify --verbose --print-certs "$APK" > ../out/ibrahim-signature.txt
           sha256sum "$STOCK" ../out/ibrahim-youtube-21.35.448-arm64.apk > ../out/sha256.txt
 
           cat > ../out/provenance.json <<EOF
           {
             "app": "Ibrahim YouTube",
-            "package": "app.morphe.android.youtube",
-            "youtube_version": "21.35.448",
+            "package": "$APP_ID",
+            "youtube_version": "$APP_VER",
             "architecture": "arm64-v8a",
-            "stock_source": "APKMirror, downloaded by the pinned upstream builder",
-            "stock_sha256": "$(sha256sum "$STOCK" | awk '{print $1}')",
+            "base_input": "vancedto/vanced.to ReVanced-r pre-patched APK; not an untouched Google APK",
+            "base_asset_sha256": "2c036b9a82dc608be36909f1cbdb999d730acb21cb5c6e6fdcd7d6089697e0ed",
             "builder": "avisek/revanced-apps",
             "builder_commit": "dc8cebac22f72b140ba3efe7cf36e846f71e3dac",
             "morphe_cli": "2.8.0",
             "morphe_cli_sha256": "75553a93e8fe8e12032a0e0ce1129191a8acd6e8198362e43dc2611214e5ead0",
-            "ibrahim_mpp_release": "ibrahim-adult-feed-46",
-            "ibrahim_mpp_sha256": "459dce45e0a45d49af0e50b7befe89a481a85574ba0df135b21b2bc53059795f"
+            "ibrahim_mpp_release": "ibrahim-adult-feed-50",
+            "ibrahim_mpp_sha256": "2d7c7a2e6a2c138a75d7894fe668552098ccf06015b5694da59705c3d3b849d4",
+            "included_ibrahim_patches": [
+              "Ibrahim Adult: multi-source player foundation",
+              "Ibrahim Adult: replace Home feed",
+              "Ibrahim Adult: replace related videos"
+            ]
           }
           EOF
+
+          REF_META="$("$AAPT2" dump badging ../out/morphe-reference-v21.35.448-arm64.apk)"
+          REF_ID="$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" <<<"$REF_META" | head -1)"
+          test -n "$REF_ID"
+          echo "$REF_ID" > ../out/reference-application-id.txt
 
       - name: Upload APKs for automated device testing
         uses: actions/upload-artifact@v4
@@ -171,10 +187,10 @@ jobs:
           name: ibrahim-youtube-apks
           path: out
 
-      - name: Test reference and Ibrahim APK on ARM64 Android emulator
+      - name: Test reference and Ibrahim APK on ARM64 Android 14 emulator
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
-          api-level: 30
+          api-level: 34
           target: google_apis
           arch: arm64-v8a
           profile: pixel_2
@@ -186,40 +202,39 @@ jobs:
           script: |
             set -euo pipefail
             mkdir -p out/test
-            PKG="app.morphe.android.youtube"
+            IBRAHIM_PKG="$(cat out/application-id.txt)"
+            REF_PKG="$(cat out/reference-application-id.txt)"
 
             run_startup_test() {
               LABEL="$1"
               APK="$2"
+              PKG="$3"
               LOG="out/test/$LABEL-logcat.txt"
-
               adb uninstall "$PKG" >/dev/null 2>&1 || true
               adb install -r "$APK"
               adb logcat -c
               adb shell monkey -p "$PKG" 1
-              sleep 20
+              sleep 25
               adb logcat -d -v threadtime > "$LOG"
-
               PID="$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r' || true)"
               if [ -z "$PID" ]; then
                 echo "$LABEL: process exited after launch"
-                tail -n 250 "$LOG"
+                tail -n 300 "$LOG"
                 return 1
               fi
-
-              if grep -E "VerifyError|Verifier rejected class" "$LOG"; then
-                echo "$LABEL: Dalvik verifier error detected"
-                tail -n 250 "$LOG"
+              if grep -E "FATAL EXCEPTION|VerifyError|Verifier rejected class" "$LOG"; then
+                echo "$LABEL: fatal startup/verifier error detected"
+                tail -n 300 "$LOG"
                 return 1
               fi
-
-              echo "$LABEL STARTUP PASS (pid=$PID)" | tee -a out/test/report.txt
+              adb shell dumpsys activity activities > "out/test/$LABEL-activities.txt"
+              echo "$LABEL STARTUP PASS (pid=$PID package=$PKG)" | tee -a out/test/report.txt
               adb shell am force-stop "$PKG"
               adb uninstall "$PKG" >/dev/null
             }
 
-            run_startup_test "morphe-reference" "out/morphe-reference-v21.35.448-arm64.apk"
-            run_startup_test "ibrahim" "out/ibrahim-youtube-21.35.448-arm64.apk"
+            run_startup_test "morphe-reference" "out/morphe-reference-v21.35.448-arm64.apk" "$REF_PKG"
+            run_startup_test "ibrahim" "out/ibrahim-youtube-21.35.448-arm64.apk" "$IBRAHIM_PKG"
 
       - name: Upload emulator logs and test report
         if: always()
@@ -230,7 +245,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
-      - name: Publish tested Ibrahim APK
+      - name: Publish tested Ibrahim candidate APK
         if: success()
         uses: softprops/action-gh-release@v2
         with:
@@ -239,11 +254,16 @@ jobs:
           prerelease: true
           generate_release_notes: false
           body: |
-            Installable Ibrahim YouTube APK built from the original YouTube 21.35.448 ARM64 package.
-            Built with Morphe Desktop 2.8.0 and Ibrahim Adult Feed MPP.
-            The GitHub Actions ARM64 Android emulator startup test passed for both the published Morphe reference APK and this Ibrahim build.
-            This validates installation and startup; it does not certify every external provider or streaming route.
+            Candidate Ibrahim YouTube APK built from the hash-pinned vanced.to ReVanced-r pre-patched input (not an untouched Google APK).
+            Includes Ibrahim Adult player foundation, Home feed and related-video patches.
+            The ARM64 Android 14 emulator startup smoke test passed for the Morphe reference and this candidate.
+            This validates installation and startup only; it does not certify live provider indexing, playback, pagination, seeking, quality switching, automatic next-video or Shorts swipe.
           files: |
             out/ibrahim-youtube-21.35.448-arm64.apk
             out/sha256.txt
             out/provenance.json
+            out/application-id.txt
+            out/application-badging.txt
+            out/base-input.txt
+            out/base-signature.txt
+            out/ibrahim-signature.txt
