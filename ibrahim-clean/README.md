@@ -16,8 +16,10 @@ A separate Morphe-compatible patch bundle for **one feature only**: Ibrahim's na
 
 ## Compatibility
 - Package: `com.google.android.youtube`
-- Declared target: YouTube `21.35.448`
+- Declared experimental target: YouTube `21.35.448`
 - Minimum Android API: 29
+
+The 21.35.448 fingerprint target is marked experimental because it has not yet been applied to and exercised against that exact APK in an on-device test.
 - Patcher dependency: 2.6.0
 
 The CI workflow validates that the MPP is a readable archive and checks its manifest. This is a build check, not a substitute for applying the patch to the exact APK and testing playback on a device. Do not assume compatibility with other YouTube versions until their fingerprints have been verified.
