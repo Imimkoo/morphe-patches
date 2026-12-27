@@ -84,11 +84,16 @@ jobs:
           apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/youtube"
           TOML
 
-          keytool -genkeypair -v \
+          rm -f upstream-builder/ks.keystore
+          keytool -genkeypair -noprompt \
             -keystore upstream-builder/ks.keystore \
+            -storetype JKS \
             -storepass 123456789 -keypass 123456789 \
             -alias jhc -keyalg RSA -keysize 2048 -validity 10000 \
-            -dname "CN=Ibrahim YouTube CI" >/dev/null
+            -dname "CN=Ibrahim YouTube CI"
+          test -s upstream-builder/ks.keystore
+          keytool -list -keystore upstream-builder/ks.keystore \
+            -storetype JKS -storepass 123456789 -alias jhc
 
       - name: Build installable Ibrahim APK from original YouTube
         working-directory: upstream-builder
