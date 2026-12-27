@@ -70,6 +70,14 @@ public final class AdultStreamCandidate {
     public long getContentLength(){return contentLength;} public long getExpiresAtMs(){return expiresAtMs;}
     public boolean isAudioOnly(){return audioOnly;} public boolean isVideoOnly(){return videoOnly;}
     public String getReferer(){return referer;} public Map<String,String> getHeaders(){return headers;}
-    public boolean isNativePlayerCandidate(){return protocol==Protocol.PROGRESSIVE||protocol==Protocol.HLS||protocol==Protocol.DASH;}
+    public boolean isNativePlayerCandidate(){
+        if(protocol==Protocol.HLS || protocol==Protocol.DASH) return true;
+        if(protocol!=Protocol.PROGRESSIVE) return false;
+        String mime=mimeType.toLowerCase(Locale.ROOT);
+        // The native YouTube player is only offered formats it can identify reliably.
+        // Other containers remain visible as source capabilities but are not misreported as playable.
+        return mime.startsWith("video/mp4") || mime.startsWith("video/webm")
+                || mime.startsWith("audio/mp4") || mime.startsWith("audio/webm");
+    }
     public boolean isExpired(long now){return expiresAtMs>0&&now>=expiresAtMs;}
 }

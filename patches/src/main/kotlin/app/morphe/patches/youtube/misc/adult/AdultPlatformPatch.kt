@@ -13,7 +13,7 @@ import app.morphe.patches.shared.misc.request.hookMediaRequest
 import app.morphe.patches.youtube.misc.request.mediaRequestPatch
 
 private const val PLAYER_BRIDGE =
-    "Lapp/morphe/extension/shared/adult/AdultPlayerResponseBridge;->rewrite([BLjava/lang/String;Z)[B"
+    "Lapp/morphe/extension/youtube/patches/adult/AdultWatchResponseBridge;->rewrite([BLjava/lang/String;Z)[B"
 private const val MEDIA_REQUEST_BRIDGE =
     "Lapp/morphe/extension/shared/adult/AdultMediaRequestBridge;->rewrite(Lapp/morphe/extension/shared/patches/MediaHttpRequest;Ljava/lang/Object;)Lapp/morphe/extension/shared/patches/MediaHttpRequest;"
 

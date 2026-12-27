@@ -30,12 +30,23 @@ public final class AdultPlayerResponseBridge {
     }
     /** Returns an internal 11-character ID that can be carried through a YouTube video card. */
     public static String register(AdultVideo video,List<AdultStreamCandidate> streams){
+        String id=createId(NEXT_ID.getAndIncrement());
+        registerForVideoId(id,video,streams);
+        return id;
+    }
+    public static void registerForVideoId(String videoId,AdultVideo video,List<AdultStreamCandidate> streams){
+        if(videoId==null||!videoId.matches("IBR[A-Z0-9]{8}"))throw new IllegalArgumentException("Invalid internal video ID");
         if(video==null||streams==null||streams.isEmpty())throw new IllegalArgumentException("Video and streams are required");
         List<AdultStreamCandidate> valid=new ArrayList<>();
         for(AdultStreamCandidate s:streams)if(s!=null&&s.isNativePlayerCandidate()&&!s.isExpired(System.currentTimeMillis()))valid.add(s);
         if(valid.isEmpty())throw new IllegalArgumentException("No compatible non-DRM stream");
-        String id=createId(NEXT_ID.getAndIncrement());
-        SESSIONS.put(id,new Session(video,valid));trim();return id;
+        SESSIONS.put(videoId,new Session(video,valid));trim();
+    }
+    public static boolean hasSession(String videoId){
+        Session s=videoId==null?null:SESSIONS.get(videoId);
+        if(s==null)return false;
+        if(System.currentTimeMillis()>=s.expiresAt){SESSIONS.remove(videoId,s);return false;}
+        return true;
     }
     public static void unregister(String videoId){if(videoId!=null)SESSIONS.remove(videoId);}
     /** Rewrites only IDs previously registered by this bridge; ordinary YouTube responses pass through. */

@@ -189,6 +189,44 @@ public final class NavigationBar {
      *         is on screen and the search results are behind the player (and not visible).
      *         Detecting the search is covered by the player can be done by checking {@link PlayerType#isMaximizedOrFullscreen()}.
      */
+    /**
+     * Returns the current query text from the active native search widget, when available.
+     * Only EditText values are considered, so suggestion labels are never mistaken for a query.
+     */
+    @Nullable
+    public static String getCurrentSearchQuery() {
+        String query = findSearchQuery(searchBarResultsRef.get());
+        if (query != null && !query.trim().isEmpty()) return query.trim();
+        query = findSearchQuery(toolbarLayoutRef.get());
+        return query == null ? "" : query.trim();
+    }
+
+    @Nullable
+    private static String findSearchQuery(@Nullable View root) {
+        if (root == null) return null;
+        if (root instanceof android.widget.EditText) {
+            CharSequence value = ((android.widget.EditText) root).getText();
+            if (value != null && value.length() > 0) return value.toString();
+            return null;
+        }
+        // Some YouTube builds wrap the input in a SearchView with no EditText at the root.
+        if (root.getClass().getName().contains("SearchView")) {
+            try {
+                java.lang.reflect.Method method = root.getClass().getMethod("getQuery");
+                Object value = method.invoke(root);
+                if (value != null && !value.toString().trim().isEmpty()) return value.toString();
+            } catch (Exception ignored) { }
+        }
+        if (root instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) root;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                String query = findSearchQuery(group.getChildAt(i));
+                if (query != null && !query.trim().isEmpty()) return query;
+            }
+        }
+        return null;
+    }
+
     public static boolean isSearchBarActive() {
         View searchbarResults = searchBarResultsRef.get();
         if (searchbarResults == null || !isSearchBarAttached) {

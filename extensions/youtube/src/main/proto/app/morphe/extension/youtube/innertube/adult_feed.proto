@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package app.morphe.extension.youtube.innertube;
+
+option optimize_for = LITE_RUNTIME;
+option java_package = "app.morphe.extension.youtube.innertube";
+option java_outer_classname = "AdultFeedOuterClass";
+
+// Subset of SectionListRenderer used by regular Browse and Search responses.
+message AdultSectionListRenderer {
+    repeated AdultSectionContents contents = 1;
+}
+
+message AdultSectionContents {
+    bytes itemSectionRenderer = 50195462;
+}
+
+message AdultItemSectionRenderer {
+    repeated AdultTertiaryContents tertiaryContents = 1;
+}
+
+message AdultTertiaryContents {
+    bytes elementRenderer = 153515154;
+}
+
+message AdultElementRenderer {
+    bytes newElement = 172660663;
+}
