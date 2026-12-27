@@ -30,6 +30,12 @@ jobs:
       - name: Install build utilities
         run: sudo apt-get update && sudo apt-get install -y jq zip unzip curl
 
+      - name: Set up Android SDK tools
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android build tools
+        run: sdkmanager "build-tools;35.0.0"
+
       - name: Fetch pinned open-source APK builder
         run: |
           git clone --recurse-submodules https://github.com/avisek/revanced-apps.git upstream-builder
@@ -111,10 +117,19 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           NEXT_VER_CODE: ${{ github.run_number }}
         run: |
-          set -euo pipefail
+          set -euxo pipefail
           chmod +x build.sh
           # Preserve upstream Google certificate checks. Only a Google-signed base is accepted.
-          ./build.sh config.toml
+          ./build.sh config.toml 2>&1 | tee ../out/build.log
+          grep -Eq 'Applying [1-9][0-9]* patches' ../out/build.log
+          for patch in \
+            "Custom branding" \
+            "MicroG support" \
+            "Ibrahim Adult: multi-source player foundation" \
+            "Ibrahim Adult: replace Home feed" \
+            "Ibrahim Adult: replace related videos"; do
+            grep -Fq "INFO: Applied: $patch" ../out/build.log
+          done
 
           APK="build/ibrahim-youtube-ibrahim-v21.35.448-arm64-v8a.apk"
           STOCK="temp/com.google.android.youtube-21.35.448-arm64-v8a.apk"
@@ -122,8 +137,10 @@ jobs:
           test -s "$APK"
           cp "$APK" ../out/ibrahim-youtube-21.35.448-arm64.apk
 
-          AAPT2="bin/aapt2/aapt2-x86_64"
+          AAPT2="$ANDROID_HOME/build-tools/35.0.0/aapt2"
+          APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
           test -x "$AAPT2"
+          test -x "$APKSIGNER"
           BASE_META="$("$AAPT2" dump badging "$STOCK")"
           BUILT_META="$("$AAPT2" dump badging "$APK")"
           BASE_PKG="$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" <<<"$BASE_META" | head -1)"
@@ -132,14 +149,16 @@ jobs:
           APP_VER="$(sed -n "s/^package: .*versionName='\([^']*\)'.*/\1/p" <<<"$BUILT_META" | head -1)"
           test "$BASE_PKG" = "com.google.android.youtube"
           test "$BASE_VER" = "21.35.448"
+          printf 'Verified input package=%s version=%s; output package=%s version=%s\\n' \
+            "$BASE_PKG" "$BASE_VER" "$APP_ID" "$APP_VER"
           test "$APP_ID" = "app.morphe.android.youtube"
           test "$APP_VER" = "21.35.448"
           echo "$APP_ID" > ../out/application-id.txt
           echo "$BASE_PKG $BASE_VER" > ../out/base-input.txt
           "$AAPT2" dump badging "$APK" > ../out/application-badging.txt
-          java -jar bin/apksigner.jar verify --verbose --print-certs "$STOCK" > ../out/base-signature.txt
+          "$APKSIGNER" verify --verbose --print-certs "$STOCK" > ../out/base-signature.txt
           grep -qi "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a" ../out/base-signature.txt
-          java -jar bin/apksigner.jar verify --verbose --print-certs "$APK" > ../out/ibrahim-signature.txt
+          "$APKSIGNER" verify --verbose --print-certs "$APK" > ../out/ibrahim-signature.txt
           sha256sum "$STOCK" ../out/ibrahim-youtube-21.35.448-arm64.apk > ../out/sha256.txt
 
           cat > ../out/provenance.json <<EOF
