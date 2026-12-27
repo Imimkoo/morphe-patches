@@ -104,6 +104,24 @@ public class AdultNextResponseBridgeTest {
     }
 
     @Test
+    public void clearsOrdinaryYouTubeRelatedVideosWhenProviderFeedIsEmpty() throws Exception {
+        NextResponseOuterClass.SecondaryContents comments = section("comments");
+        List<NextResponseOuterClass.SecondaryContents> original = new ArrayList<>();
+        original.add(comments);
+        original.add(relatedSection(lockupTemplate()));
+
+        List<?> updated = AdultNextResponseBridge.rewriteRelatedItems(
+                original, 1, lockupTemplate(), Collections.emptyList());
+
+        assertNotSame(original, updated);
+        assertSame(comments, updated.get(0));
+        NextResponseOuterClass.SecondaryContents updatedRelated =
+                (NextResponseOuterClass.SecondaryContents) updated.get(1);
+        assertEquals(0,
+                updatedRelated.getItemSectionRenderer().getTertiaryContentsCount());
+    }
+
+    @Test
     public void buildsNativeYouTubeRelatedCardsAndPreservesOtherSections() throws Exception {
         NextResponseOuterClass.SecondaryContents comments = section("comments");
         List<NextResponseOuterClass.SecondaryContents> original = new ArrayList<>();
