@@ -103,7 +103,7 @@ public final class AdultBrowseResponseBridge {
                         .searchContinuation(normalizedQuery, MAX_FEED_ITEMS);
                 BrowseResponseOuterClass.PageContents page =
                         buildPage(continuation.getContinuationContents(), results.getVideos());
-                if (page == null) return false;
+                if (page == null) page = BrowseResponseOuterClass.PageContents.newBuilder().build();
                 wrapper.patch_setAdultResponsePayload(continuation.toBuilder()
                         .setContinuationContents(page).build());
                 return true;
@@ -117,7 +117,7 @@ public final class AdultBrowseResponseBridge {
                     .searchInitial(normalizedQuery, MAX_FEED_ITEMS);
             BrowseResponseOuterClass.PageContents page =
                     buildPage(response.getContents(), results.getVideos());
-            if (page == null) return false;
+            if (page == null) page = BrowseResponseOuterClass.PageContents.newBuilder().build();
 
             wrapper.patch_setAdultResponsePayload(response.toBuilder().setContents(page).build());
             return true;
@@ -131,7 +131,6 @@ public final class AdultBrowseResponseBridge {
             BrowseResponseOuterClass.PageContents page, boolean search) throws Exception {
         UnifiedAdultVideoPage results = AdultUnifiedPlatform.getInstance()
                 .loadHomeInitial(MAX_FEED_ITEMS);
-        if (results.getVideos().isEmpty()) return page;
 
         if (page.hasSingleColumnBrowseResultsRenderer()) {
             BrowseResponseOuterClass.TabbedResults tabs = page.getSingleColumnBrowseResultsRenderer();
@@ -156,7 +155,7 @@ public final class AdultBrowseResponseBridge {
             }
         }
         BrowseResponseOuterClass.PageContents direct = buildPage(page, results.getVideos());
-        return direct == null ? page : direct;
+        return direct == null ? BrowseResponseOuterClass.PageContents.newBuilder().build() : direct;
     }
 
     private static BrowseResponseOuterClass.PageContents rewritePage(
@@ -164,19 +163,23 @@ public final class AdultBrowseResponseBridge {
         UnifiedAdultVideoPage results = AdultUnifiedPlatform.getInstance()
                 .loadHomeContinuation(MAX_FEED_ITEMS);
         BrowseResponseOuterClass.PageContents rewritten = buildPage(page, results.getVideos());
-        return rewritten == null ? page : rewritten;
+        return rewritten == null ? BrowseResponseOuterClass.PageContents.newBuilder().build() : rewritten;
     }
 
     private static BrowseResponseOuterClass.PageContents buildPage(
             BrowseResponseOuterClass.PageContents page, List<AdultVideo> videos) throws Exception {
-        if (page == null || videos == null || videos.isEmpty()) return null;
+        if (page == null) return null;
         if (!page.hasSectionListRenderer()) return null;
 
         AdultFeedOuterClass.AdultSectionListRenderer current =
                 AdultFeedOuterClass.AdultSectionListRenderer.parseFrom(
                         page.getSectionListRenderer());
+        if (videos == null || videos.isEmpty()) {
+            return clearVideoSectionList(page);
+        }
+
         FeedCardLayoutOuterClass.Element template = findCardTemplate(current);
-        if (template == null) return null;
+        if (template == null) return clearVideoSectionList(page);
 
         AdultFeedOuterClass.AdultItemSectionRenderer.Builder items =
                 AdultFeedOuterClass.AdultItemSectionRenderer.newBuilder();
@@ -198,7 +201,7 @@ public final class AdultBrowseResponseBridge {
             items.addTertiaryContents(tertiary);
             added++;
         }
-        if (added == 0) return null;
+        if (added == 0) return clearVideoSectionList(page);
 
         AdultFeedOuterClass.AdultSectionContents section =
                 AdultFeedOuterClass.AdultSectionContents.newBuilder()
@@ -207,6 +210,13 @@ public final class AdultBrowseResponseBridge {
                 AdultFeedOuterClass.AdultSectionListRenderer.newBuilder()
                         .addContents(section).build();
         return page.toBuilder().setSectionListRenderer(replacement.toByteString()).build();
+    }
+
+    private static BrowseResponseOuterClass.PageContents clearVideoSectionList(
+            BrowseResponseOuterClass.PageContents page) {
+        AdultFeedOuterClass.AdultSectionListRenderer empty =
+                AdultFeedOuterClass.AdultSectionListRenderer.newBuilder().build();
+        return page.toBuilder().setSectionListRenderer(empty.toByteString()).build();
     }
 
     @Nullable
