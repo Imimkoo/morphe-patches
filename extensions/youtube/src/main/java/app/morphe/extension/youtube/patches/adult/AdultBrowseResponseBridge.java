@@ -124,8 +124,8 @@ public final class AdultBrowseResponseBridge {
             BrowseResponseOuterClass.PageContents page, boolean search) throws Exception {
         UnifiedAdultVideoPage results = AdultUnifiedPlatform.getInstance()
                 .loadHome(Collections.emptyMap(), MAX_FEED_ITEMS);
-        return buildPage(page, results.getVideos()) == null
-                ? page : buildPage(page, results.getVideos());
+        BrowseResponseOuterClass.PageContents rewritten = buildPage(page, results.getVideos());
+        return rewritten == null ? page : rewritten;
     }
 
     private static BrowseResponseOuterClass.PageContents buildPage(
@@ -153,12 +153,9 @@ public final class AdultBrowseResponseBridge {
             NextResponseOuterClass.ElementRenderer elementRenderer =
                     NextResponseOuterClass.ElementRenderer.newBuilder()
                             .setNewElement(newElement).build();
-            AdultFeedOuterClass.AdultElementRenderer wrapper =
-                    AdultFeedOuterClass.AdultElementRenderer.newBuilder()
-                            .setNewElement(elementRenderer.toByteString()).build();
             AdultFeedOuterClass.AdultTertiaryContents tertiary =
                     AdultFeedOuterClass.AdultTertiaryContents.newBuilder()
-                            .setElementRenderer(wrapper.toByteString()).build();
+                            .setElementRenderer(elementRenderer.toByteString()).build();
             items.addTertiaryContents(tertiary);
             added++;
         }
@@ -183,10 +180,8 @@ public final class AdultBrowseResponseBridge {
                         AdultFeedOuterClass.AdultItemSectionRenderer.parseFrom(
                                 section.getItemSectionRenderer());
                 for (AdultFeedOuterClass.AdultTertiaryContents item : itemSection.getTertiaryContentsList()) {
-                    AdultFeedOuterClass.AdultElementRenderer elementRenderer =
-                            AdultFeedOuterClass.AdultElementRenderer.parseFrom(item.getElementRenderer());
                     NextResponseOuterClass.ElementRenderer renderer =
-                            NextResponseOuterClass.ElementRenderer.parseFrom(elementRenderer.getNewElement());
+                            NextResponseOuterClass.ElementRenderer.parseFrom(item.getElementRenderer());
                     FeedCardLayoutOuterClass.Element candidate =
                             FeedCardLayoutOuterClass.Element.parseFrom(
                                     renderer.getNewElement().toByteArray());
