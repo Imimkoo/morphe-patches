@@ -33,6 +33,29 @@ jobs:
           :extensions:shared-youtube:library:testDebugUnitTest
           :extensions:youtube:testDebugUnitTest
           --no-daemon
+      - name: Generate and verify Morphe patch index
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          ./gradlew :patches:generatePatchesList --no-daemon
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("patches-list.json").read_text())
+          names = {item.get("name") for item in data.get("patches", [])}
+          required = "Ibrahim Adult: multi-source player foundation"
+          if required not in names:
+              raise SystemExit(f"Missing patch in patches-list.json: {required}")
+          print(f"Verified {len(names)} patches; Ibrahim Adult is indexed.")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- patches-list.json; then
+            git add patches-list.json
+            git commit -m "Update generated patch index [skip ci]"
+            git push
+          fi
       - name: Build Morphe Android patch bundle
         run: ./gradlew :patches:buildAndroid --no-daemon
       - name: Verify MPP output
@@ -41,11 +64,15 @@ jobs:
           set -euo pipefail
           find patches/build/libs -maxdepth 2 -type f -print
           test -n "$(find patches/build/libs -maxdepth 2 -type f -name '*.mpp' -print -quit)"
+          test -s patches-list.json
+          python3 -c 'import json; d=json.load(open("patches-list.json")); assert any(x.get("name") == "Ibrahim Adult: multi-source player foundation" for x in d.get("patches", []))'
       - name: Upload MPP artifact
         uses: actions/upload-artifact@v4
         with:
           name: ibrahim-adult-feed-mpp
-          path: patches/build/libs/*.mpp
+          path: |
+            patches/build/libs/*.mpp
+            patches-list.json
           if-no-files-found: error
           retention-days: 30
       - name: Publish prerelease
@@ -60,4 +87,6 @@ jobs:
             Ibrahim Adult Feed development bundle.
             Includes the adult provider foundation and native progressive/HLS/DASH response mapping.
             Provider live verification and full YouTube Home/Search/related replacement are tracked separately.
-          files: patches/build/libs/*.mpp
+          files: |
+            patches/build/libs/*.mpp
+            patches-list.json
