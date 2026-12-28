@@ -213,6 +213,15 @@ class PlayerResponseMethodHookParameterTest {
     }
 
     @Test
+    fun adultWatchResponseBridgeUsesTheNativePlayerResponseParameters() {
+        val method = targetMethod()
+        val descriptor =
+            "Lapp/morphe/extension/youtube/patches/adult/AdultWatchResponseBridge;->rewrite([BLjava/lang/String;Z)[B"
+        method.addInstructions(0, protoBufferHookInstructions(descriptor, 12, 1))
+        assertHookArguments(method, descriptor, listOf(2, 1, 13))
+    }
+
+    @Test
     fun allPlayerResponseHooksRemainCorrectWhenInsertedTogether() {
         val method = targetMethod()
         val afterDescriptor = "LBridge;->rewriteAfter([BLjava/lang/String;Z)[B"
