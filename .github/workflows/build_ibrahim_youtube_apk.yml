@@ -249,12 +249,24 @@ jobs:
           test -s "$APK"
           cp "$APK" ../out/ibrahim-youtube-21.35.448-arm64.apk
 
+          # Build a second ABI only for the x86_64 CI emulator. The deliverable remains ARM64.
+          sed 's/^arch = "arm64-v8a"$/arch = "x86_64"/' config.toml > config-x86_64.toml
+          grep -Fq 'arch = "x86_64"' config-x86_64.toml
+          ./build.sh config-x86_64.toml 2>&1 | tee ../out/build-x86_64.log
+          X86_APK="build/ibrahim-youtube-ibrahim-v21.35.448-x86_64.apk"
+          X86_STOCK="temp/com.google.android.youtube-21.35.448-x86_64.apk"
+          test -s "$X86_STOCK"
+          test -s "$X86_APK"
+          cp "$X86_APK" ../out/ibrahim-youtube-21.35.448-x86_64-test.apk
+
           AAPT2="$ANDROID_HOME/build-tools/35.0.0/aapt2"
           APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
           test -x "$AAPT2"
           test -x "$APKSIGNER"
           BASE_META="$("$AAPT2" dump badging "$STOCK")"
           BUILT_META="$("$AAPT2" dump badging "$APK")"
+          X86_BASE_META="$("$AAPT2" dump badging "$X86_STOCK")"
+          X86_BUILT_META="$("$AAPT2" dump badging "$X86_APK")"
           BASE_PKG="$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" <<<"$BASE_META" | head -1)"
           BASE_VER="$(sed -n "s/^package: .*versionName='\([^']*\)'.*/\1/p" <<<"$BASE_META" | head -1)"
           APP_ID="$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" <<<"$BUILT_META" | head -1)"
@@ -263,16 +275,27 @@ jobs:
           test "$BASE_VER" = "21.35.448"
           printf 'Verified input package=%s version=%s; output package=%s version=%s\\n' \
             "$BASE_PKG" "$BASE_VER" "$APP_ID" "$APP_VER"
+          X86_BASE_PKG="$(sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p" <<<"$X86_BASE_META" | head -1)"
+          X86_TEST_PKG="$(sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p" <<<"$X86_BUILT_META" | head -1)"
+          X86_TEST_VER="$(sed -n "s/^package: .*versionName='\\([^']*\\)'.*/\\1/p" <<<"$X86_BUILT_META" | head -1)"
+          test "$BASE_PKG" = "com.google.android.youtube"
+          test "$BASE_VER" = "21.35.448"
           test "$APP_ID" = "app.morphe.android.youtube"
           test "$APP_VER" = "21.35.448"
+          test "$X86_BASE_PKG" = "com.google.android.youtube"
+          test "$X86_TEST_PKG" = "$APP_ID"
+          test "$X86_TEST_VER" = "$APP_VER"
+          grep -Fq "native-code: 'x86_64'" <<<"$X86_BUILT_META"
           grep -Fq "application: label='Ibrahim'" <<<"$BUILT_META"
+          grep -Fq "application: label='Ibrahim'" <<<"$X86_BUILT_META"
           echo "$APP_ID" > ../out/application-id.txt
           echo "$BASE_PKG $BASE_VER" > ../out/base-input.txt
           "$AAPT2" dump badging "$APK" > ../out/application-badging.txt
           "$APKSIGNER" verify --verbose --print-certs "$STOCK" > ../out/base-signature.txt
           grep -qi "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a" ../out/base-signature.txt
           "$APKSIGNER" verify --verbose --print-certs "$APK" > ../out/ibrahim-signature.txt
-          sha256sum "$STOCK" ../out/ibrahim-youtube-21.35.448-arm64.apk > ../out/sha256.txt
+          "$APKSIGNER" verify --verbose --print-certs "$X86_APK" > ../out/ibrahim-x86_64-test-signature.txt
+          sha256sum "$STOCK" ../out/ibrahim-youtube-21.35.448-arm64.apk ../out/ibrahim-youtube-21.35.448-x86_64-test.apk > ../out/sha256.txt
 
           cat > ../out/provenance.json <<EOF
           {
@@ -280,6 +303,7 @@ jobs:
             "package": "$APP_ID",
             "youtube_version": "$APP_VER",
             "architecture": "arm64-v8a",
+            "emulator_test_apk": "x86_64 ABI build of the same patch set; not the phone deliverable",
             "base_input": "Google-signed YouTube 21.35.448 universal APK hosted in peternmuller/YTYTM-APK; SHA-256 independently matches APKMirror metadata",
             "base_asset_sha256": "c50a1b38130c2ba59e7672a9a9ccaa92d0d7fd49e495219f3d354a48bb5da4c6",
             "builder": "avisek/revanced-apps",
@@ -379,7 +403,7 @@ jobs:
           body: |
             Candidate Ibrahim YouTube APK built from a Google-signed YouTube 21.35.448 base APK.
             Includes Ibrahim Adult player foundation, Home feed and related-video patches.
-            The Android 15 API 35 x86_64 emulator startup smoke test passed for the Morphe reference and this candidate.
+            The Android 14 AOSP x86_64 emulator startup smoke test passed for the x86_64 test build of this same patch set.
             This validates installation and startup only; it does not certify live provider indexing, playback, pagination, seeking, quality switching, automatic next-video or Shorts swipe.
           files: |
             out/ibrahim-youtube-21.35.448-arm64.apk

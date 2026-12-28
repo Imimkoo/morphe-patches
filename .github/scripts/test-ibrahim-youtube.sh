@@ -2,7 +2,7 @@
 set -euo pipefail
 
 mkdir -p out/test
-APK="out/ibrahim-youtube-21.35.448-arm64.apk"
+APK="out/ibrahim-youtube-21.35.448-x86_64-test.apk"
 PKG="$(cat out/application-id.txt)"
 LOG="out/test/ibrahim-logcat.txt"
 
@@ -36,6 +36,6 @@ if grep -E "FATAL EXCEPTION|VerifyError|Verifier rejected class" "$APP_LOG"; the
 fi
 
 adb shell dumpsys activity activities > out/test/ibrahim-activities.txt
-echo "IBRAHIM STARTUP PASS (pid=$PID package=$PKG component=$COMPONENT)" | tee -a out/test/report.txt
+echo "IBRAHIM STARTUP PASS (pid=$PID package=$PKG)" | tee -a out/test/report.txt
 adb shell am force-stop "$PKG"
 adb uninstall "$PKG" >/dev/null
