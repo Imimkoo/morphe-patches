@@ -352,42 +352,7 @@ jobs:
           heap-size: 512M
           emulator-boot-timeout: 900
           disable-animations: true
-          script: |
-            set -eu
-            mkdir -p out/test
-            IBRAHIM_PKG="$(cat out/application-id.txt)"
-            REF_PKG="$(cat out/reference-application-id.txt)"
-
-            run_startup_test() {
-              LABEL="$1"
-              APK="$2"
-              PKG="$3"
-              LOG="out/test/$LABEL-logcat.txt"
-              adb uninstall "$PKG" >/dev/null 2>&1 || true
-              adb install -r "$APK"
-              adb logcat -c
-              adb shell monkey -p "$PKG" 1
-              sleep 25
-              adb logcat -d -v threadtime > "$LOG"
-              PID="$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r' || true)"
-              if [ -z "$PID" ]; then
-                echo "$LABEL: process exited after launch"
-                tail -n 300 "$LOG"
-                return 1
-              fi
-              if grep -E "FATAL EXCEPTION|VerifyError|Verifier rejected class" "$LOG"; then
-                echo "$LABEL: fatal startup/verifier error detected"
-                tail -n 300 "$LOG"
-                return 1
-              fi
-              adb shell dumpsys activity activities > "out/test/$LABEL-activities.txt"
-              echo "$LABEL STARTUP PASS (pid=$PID package=$PKG)" | tee -a out/test/report.txt
-              adb shell am force-stop "$PKG"
-              adb uninstall "$PKG" >/dev/null
-            }
-
-            run_startup_test "morphe-reference" "out/morphe-reference-v21.35.448-arm64.apk" "$REF_PKG"
-            run_startup_test "ibrahim" "out/ibrahim-youtube-21.35.448-arm64.apk" "$IBRAHIM_PKG"
+          script: bash .github/scripts/test-ibrahim-youtube.sh
 
       - name: Upload emulator logs and test report
         if: always()
