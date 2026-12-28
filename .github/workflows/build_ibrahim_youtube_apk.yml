@@ -226,6 +226,8 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           NEXT_VER_CODE: ${{ github.run_number }}
+          MPP_TAG: ${{ steps.resolve-mpp.outputs.tag }}
+          MPP_SHA256: ${{ steps.resolve-mpp.outputs.sha256 }}
         run: |
           set -euxo pipefail
           chmod +x build.sh
@@ -284,8 +286,8 @@ jobs:
             "builder_commit": "dc8cebac22f72b140ba3efe7cf36e846f71e3dac",
             "morphe_cli": "2.8.0",
             "morphe_cli_sha256": "75553a93e8fe8e12032a0e0ce1129191a8acd6e8198362e43dc2611214e5ead0",
-            "ibrahim_mpp_release": "ibrahim-adult-feed-50",
-            "ibrahim_mpp_sha256": "2d7c7a2e6a2c138a75d7894fe668552098ccf06015b5694da59705c3d3b849d4",
+            "ibrahim_mpp_release": "$MPP_TAG",
+            "ibrahim_mpp_sha256": "$MPP_SHA256",
             "included_ibrahim_patches": [
               "Ibrahim Adult: multi-source player foundation",
               "Ibrahim Adult: replace Home feed",
