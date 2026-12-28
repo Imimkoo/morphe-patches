@@ -13,16 +13,9 @@ adb uninstall "$PKG" >/dev/null 2>&1 || true
 adb install -r "$APK"
 adb logcat -c
 
-# Open the app's actual launcher activity instead of launching through the system launcher.
-COMPONENT="$(adb shell cmd package resolve-activity --brief --user 0 "$PKG" 2>/dev/null | tr -d '\r' | tail -n 1)"
-if [[ -z "$COMPONENT" || "$COMPONENT" != */* ]]; then
-  echo "Could not resolve the Ibrahim launcher activity for $PKG"
-  adb shell dumpsys package "$PKG" > out/test/package-dump.txt
-  exit 1
-fi
-
-echo "Resolved launcher activity: $COMPONENT" | tee out/test/report.txt
-adb shell am start -W -n "$COMPONENT" | tee out/test/activity-start.txt
+# Open the app's launcher activity directly, without the system launcher process.
+adb shell am start -W -a android.intent.action.MAIN \
+  -c android.intent.category.LAUNCHER -p "$PKG" | tee out/test/activity-start.txt
 
 # Let the app complete Activity/Application initialization before checking process state.
 sleep 20
